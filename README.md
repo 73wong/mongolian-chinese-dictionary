@@ -12,7 +12,7 @@
 
 收藏和学习记录保存在设备中，不会通过 GitHub 自动同步。更新前可在 App 的数据管理中备份；覆盖安装需要保持应用签名一致。
 
-> 本文介绍 1.1.2 的功能与构建方式。下载安装包时，请以对应 Release 的说明为准。
+> 本文介绍 1.2.0 的功能与构建方式。下载安装包时，请以对应 Release 的说明为准。
 
 ## 主要功能
 
@@ -27,21 +27,20 @@
 
 转写模糊查询仅合并 `o/u`、`O/U`、`t/d`、`k/g`，不合并 `a/e`。它与系统输入法的键位布局是不同概念。
 
-## 1.1.2 更新内容
+## 1.2.0 更新内容
 
-- 简化搜索首页与筛选面板，加入居中的传统蒙古文标题和 `Monggol Hitad Toli`。
-- 使用预构建的 SQLite 索引，按需读取词条，减少启动及页面切换时整库解析的开销。
-- 将部分词表枚举与相关短语处理移到后台，减少界面阻塞。
-- 合并重复的 `mori(n)` 词条，并迁移对应收藏与学习记录。
-- 修正 11 条以 `cengk`、`cengg` 开头的词条音标，将相应的 `tʃiŋ…` 改为 `tʃəŋ…`；缺失音标的词条未补造音标。
+- **瑞士黑白极简 UI 重做**：纯中性灰阶配色、统一矢量图标，重构词条详情页顶栏、Hero 词头排版与短释义自适应高度，优化筛选面板对称网格与高对比黑白开关。
+- **全新矢量图标与短名**：采用 `MongolianUniversalWhite.ttf` 精准矢量轮廓的深黑「ᠲᠣᠯᠢ」自适应图标（含 Android 13+ 单色主题图层），英文桌面名称精简为 `Toli`。
+- **竖排与音标精修**：完善竖排标点、直立冒号感叹号、避头避尾禁则及全站 `NotoSerif` IPA 渲染。
+- **阿尔泰转写与词库扩充**：默认显示统一阿尔泰转写（支持设置切换原始键位转写及双模式搜索）；新增 197 条核验喀尔喀西里尔补全、7,143 条参见词条原地展开、960 组隐性 n 词条合并与多项词头/音标/释义纠错。
 
-版本字段为 `1.1.2-offline`（versionCode `18`）。历史发布内容见 [Releases](https://github.com/73wong/mongolian-chinese-dictionary/releases)。
+版本字段为 `1.2.0-offline`（versionCode `19`）。完整变更见 [v1.2.0 发布说明](docs/releases/v1.2.0.md)，历史版本见 [Releases](https://github.com/73wong/mongolian-chinese-dictionary/releases)。
 
 ## 词库与语音
 
 | 项目 | 数量 / 说明 |
 | --- | --- |
-| 当前源码应用修正规则后的词条 | 53,413 条 |
+| 当前源码应用修正与合并规则后的词条 | 52,904 条（含 25,910 条带语音、26,679 条带西里尔） |
 | 原始数据包中的词条 | 53,412 条 |
 | 原始数据清单中带离线语音的词条 | 25,911 条 |
 | 原始数据清单中的音频文件 | 25,903 个，部分词条共用录音 |
@@ -157,14 +156,14 @@ adb shell am instrument -w -e indexedOnly true org.example.mongoldictionary.test
 
 Get `mongolian-chinese-dictionary.apk` from [Releases](https://github.com/73wong/mongolian-chinese-dictionary/releases). The APK includes dictionary data and available recordings; regular users do not need the data archive or crawler tools.
 
-This README describes version 1.1.2. Refer to each Release for its included changes.
+This README describes version 1.2.0 (`Toli` / `蒙汉词典`). Refer to [v1.2.0 release notes](docs/releases/v1.2.0.md) and each Release for included changes.
 
 ### Features and data
 
-- Vertical traditional Mongolian, Roman transliteration, IPA, Cyrillic Mongolian, definitions and examples, where available.
-- Search filters, optional transliteration equivalences, offline audio, favorites, study rounds and calendar statistics.
-- Dictionary import/export, long-press text copying, bilingual input guides and entry feedback through GitHub Issues.
-- The current compiled dictionary has **53,413 entries** after corrections and duplicate merging. The original archive contains 53,412 entries, with audio references for 25,911 entries across 25,903 audio files.
+- Swiss Monochrome UI with pure vector **ᠲᠣᠯᠢ** adaptive launcher icon (`Toli`), vertical traditional Mongolian, unified Altaic / ASCII Roman transliteration, IPA, Cyrillic Mongolian, and in-place cross-reference definitions.
+- Search filters, fuzzy transliteration search, offline audio playback, favorites, recent lookups, and background SQLite indexing.
+- Dictionary import/export, long-press text copying, bilingual input guides, and entry feedback through GitHub Issues.
+- The current compiled dictionary has **52,904 entries** after audited corrections, supplemental entries, and optional-n duplicate merging (25,910 with offline audio; 26,679 with Cyrillic Mongolian). The original archive contains 53,412 entries, with audio references for 25,911 entries across 25,903 audio files.
 
 Missing recordings have not been replaced with similar-word recordings or synthetic speech. Favorites and study progress stay on the device and are not automatically synchronized.
 

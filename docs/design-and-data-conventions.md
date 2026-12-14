@@ -2,22 +2,23 @@
 
 This document captures the established design, linguistic, typographic, and engineering rules for **Monggol Hitad Toli** (`org.example.mongoldictionary`). Any future UI, data, or tooling work should preserve these invariants unless explicitly changed by the owner.
 
-## 1. Visual Identity & UI ("Scholar Amber" — Western Academic Minimalism)
+## 1. Visual Identity & UI ("Swiss Monochrome" — International Typographic Minimalism)
 
-- **Aesthetic**: Western academic reference publishing (Oxford / Swiss editorial minimalism). Generous whitespace, sharp typography, calm hierarchy — **no Chinese scroll/ink-wash clichés**, **no green accents anywhere**.
+- **Aesthetic**: Pure Swiss editorial monochrome (strictly achromatic grayscale, zero chromatic accents). Hierarchy is carried exclusively by typographic weight, scale, negative space, crisp `1dp` hairlines, and inverted `#111111` active states — **no drop shadows**, **no decorative short rules**, **no color tint noise**.
 - **Color Palette** (`UiTheme.java`):
-  - Canvas background: `#F7F7F5` (`BG`)
-  - Card surface: `#FFFFFF` (`SURFACE`), `1dp` border `#E4E3DD` (`BORDER`), hairline `#EFEEE9` (`HAIRLINE`)
-  - Typography: Carbon ink `#141414` (`INK`), secondary `#52565E` (`INK_SECONDARY`), muted `#8A8E96` (`INK_MUTED`)
-  - Accent: Burnished amber `#B4690E` (`AMBER`), amber text `#8C4F08` (`AMBER_TEXT`), amber tint `#FDF3E3` (`AMBER_TINT`), amber border `#EBD2A6` (`AMBER_BORDER`)
-- **Responsive Layout**: Centered max column width `680dp` on wide/tablet screens (`UiTheme.responsiveColumn`).
+  - Canvas background: `#F6F6F6` (`BG`)
+  - Card surface: `#FFFFFF` (`SURFACE`), `1dp` border `#E2E2E2` (`BORDER`), hairline `#ECECEC` (`HAIRLINE`), subtle fill `#EDEDED` (`SURFACE_SUBTLE`), inverted active fill `#111111` (`SURFACE_ACTIVE`)
+  - Typography: Deep carbon ink `#111111` (`INK`), body `#333333` (`INK_BODY`), secondary `#555555` (`INK_SECONDARY`), muted `#767676` (`INK_MUTED`), faint `#A8A8A8` (`INK_FAINT`)
+- **Launcher Icon & Name**: Pure Android Adaptive `VectorDrawable` (`108dp`, `icon_foreground.xml` + Android 13+ `icon_monochrome.xml`) on solid `#111111` (`@color/icon_background`) featuring the authentic `MongolianUniversalWhite.ttf` vector silhouette of `ᠲᠣᠯᠢ` (*toli*) centered in the `66dp` safe circle; concise launcher label `Toli` (English) / `蒙汉词典` (Chinese).
+- **Responsive Layout**: Centered max column width `680dp` on wide/tablet screens (`UiTheme.wrapResponsive`).
 - **Home Masthead**: `"Monggol Hitad Toli"` — **never** put a hyphen or en-dash between `Monggol` and `Hitad` (avoids confusion with NNBSP `-` in transliteration).
 - **Product Focus**: Prioritize core dictionary lookup, typography, and data quality. Bottom Study tab and `"＋ 加入学习"` / `"学习设置"` entry points are intentionally hidden (Study code remains intact in the repo for potential future reuse); Home shows `☆ 收藏生词` and `最近查词` (30 MRU entries).
-- **Unified Audio Controls**: Both search/recent list cards and the entry detail page use the same speaker icon (`ic_audio.xml` / `ic_audio_stop.xml`), directly tappable to play/stop entry pronunciation.
-- **Detail Hero Card**:
-  - Traditional Mongolian sits directly on the pure white card surface (**no nested gray box**), separated from right-hand metadata by a delicate `1dp` vertical hairline (`UiTheme.HAIRLINE`).
-  - Optical sizing: Transliteration `26sp` serif, Cyrillic `22sp` medium sans-serif, IPA `22sp` `Typeface.SERIF` (`NotoSerif`).
-  - Multi-word headwords wrap cleanly word-by-word across side-by-side columns; height automatically grows to prevent vertical clipping even when Cyrillic/IPA are absent; 4+ word headwords cap width at `148dp` with left-aligned horizontal scrolling.
+- **Unified Audio Controls**: Both search/recent list cards and the entry detail page use crisp monochrome speaker icons (`ic_audio.xml` / `ic_audio_stop.xml`), switching cleanly to inverted `#111111` fill with white stop icon while playing.
+- **Detail Page**:
+  - Uncluttered header with unified `ic_back` + `返回` on left and 3 uniform `40dp` icon actions (`ic_star_outline`/`ic_star_filled`, `ic_copy`, `ic_flag`) on right.
+  - Hero Card: Traditional Mongolian sits directly on the pure white card surface, separated from right-hand metadata by a `1dp` vertical hairline (`UiTheme.HAIRLINE`). Optical scale: Transliteration `26sp` LiberationSerif (`#111111`), Cyrillic `19sp` medium sans (`#333333`), IPA `18sp` `Typeface.SERIF` (`NotoSerif`, `#767676`), with consistent `14dp` top spacing before the monochrome audio pill.
+  - Multi-word headwords wrap cleanly word-by-word across side-by-side columns; height automatically grows to prevent vertical clipping; 4+ word headwords cap width at `148dp` with left-aligned horizontal scrolling.
+  - Definition Card trims vertical height cleanly (`setTrimHeight(120)`) for short entries while preserving `320dp` column wrapping for long multi-sense entries; sense numbers (`①`–`⑩`) render in bold `#111111` and POS/domain tags (`〔…〕`/`〈…〉`) in `#555555`.
 
 ## 2. Vertical Typography & IPA Rendering (`VerticalTextView.java`)
 

@@ -52,8 +52,10 @@ public class MainActivity extends Activity {
     private int audioCount = -1;
     private WordAudioView wordAudio;
     private String activeAudioEntryId;
+    private View activeAudioContainer;
     private ImageView activeAudioIcon;
     private TextView activeAudioLabel;
+    private boolean activeAudioIsDetail;
     private int audioGeneration;
 
     private int dp(int n) { return UiTheme.dp(this, n); }
@@ -236,7 +238,7 @@ public class MainActivity extends Activity {
         row.setMinimumHeight(dp(56));
         row.setPadding(dp(16), dp(12), dp(14), dp(12));
         if (action != null) {
-            row.setBackground(UiTheme.ripplePill(this, Color.TRANSPARENT, 0, 0, false));
+            row.setBackground(UiTheme.rippleGhost(this, 0));
             row.setClickable(true);
             row.setFocusable(true);
             row.setOnClickListener(v -> action.run());
@@ -245,7 +247,7 @@ public class MainActivity extends Activity {
         textCol.setOrientation(LinearLayout.VERTICAL);
         TextView primary = new TextView(this);
         primary.setText(title);
-        primary.setTextSize(16);
+        primary.setTextSize(15);
         primary.setTextColor(UiTheme.INK);
         textCol.addView(primary);
         TextView secondary = null;
@@ -259,12 +261,12 @@ public class MainActivity extends Activity {
         }
         row.addView(textCol, new LinearLayout.LayoutParams(0, -2, 1));
         if (action != null) {
-            TextView chevron = new TextView(this);
-            chevron.setText("›");
-            chevron.setTextSize(20);
-            chevron.setTextColor(UiTheme.INK_MUTED);
-            chevron.setPadding(dp(8), 0, dp(2), 0);
-            row.addView(chevron);
+            ImageView chevron = new ImageView(this);
+            chevron.setImageResource(R.drawable.ic_chevron_right);
+            chevron.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            LinearLayout.LayoutParams cLp = new LinearLayout.LayoutParams(dp(16), dp(16));
+            cLp.leftMargin = dp(8);
+            row.addView(chevron, cLp);
         }
         card.addView(row, new LinearLayout.LayoutParams(-1, -2));
         return secondary != null ? secondary : primary;
@@ -273,28 +275,12 @@ public class MainActivity extends Activity {
     private LinearLayout cardContainer(LinearLayout parent, int topMarginDp) {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(UiTheme.card(this, UiTheme.SURFACE, UiTheme.BORDER, 14));
-        card.setElevation(dp(1));
+        card.setBackground(UiTheme.card(this, UiTheme.SURFACE, UiTheme.BORDER, UiTheme.RADIUS_CARD));
+        UiTheme.clipRounded(card, UiTheme.RADIUS_CARD);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.topMargin = dp(topMarginDp);
         parent.addView(card, lp);
         return card;
-    }
-
-    private TextView actionPill(String labelText, boolean accent, Runnable onClick) {
-        TextView btn = new TextView(this);
-        btn.setText(labelText);
-        btn.setTextSize(13);
-        btn.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        btn.setTextColor(accent ? UiTheme.AMBER_TEXT : UiTheme.INK_SECONDARY);
-        btn.setGravity(Gravity.CENTER);
-        btn.setMinHeight(dp(40));
-        btn.setPadding(dp(14), dp(8), dp(14), dp(8));
-        btn.setBackground(UiTheme.ripplePill(this, accent ? UiTheme.AMBER_TINT : UiTheme.SURFACE, accent ? UiTheme.AMBER_BORDER : UiTheme.BORDER, 20, accent));
-        btn.setClickable(true);
-        btn.setFocusable(true);
-        btn.setOnClickListener(v -> onClick.run());
-        return btn;
     }
 
     private void home() {
@@ -303,12 +289,20 @@ public class MainActivity extends Activity {
         settingsOpen = false;
         shell();
 
-        // Editorial top chrome: settings menu + subtle input guide link
+        // Swiss Editorial top chrome: optically left-aligned menu + subtle input guide link
         LinearLayout topBar = new LinearLayout(this);
         topBar.setGravity(Gravity.CENTER_VERTICAL);
         root.addView(topBar, new LinearLayout.LayoutParams(-1, dp(48)));
-        startupMenu = AppNavigation.settings(this, topBar, () -> settingsPage());
+        startupMenu = new ImageButton(this);
+        startupMenu.setImageResource(R.drawable.ic_menu);
+        startupMenu.setScaleType(ImageView.ScaleType.CENTER);
+        startupMenu.setPadding(0, 0, dp(16), 0);
+        startupMenu.setContentDescription(tr("设置"));
+        startupMenu.setBackground(UiTheme.rippleGhost(this, 20));
+        startupMenu.setElevation(0);
+        startupMenu.setOnClickListener(v -> settingsPage());
         startupMenu.setEnabled(loaded);
+        topBar.addView(startupMenu, new LinearLayout.LayoutParams(dp(44), dp(44)));
         topBar.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
         TextView help = new TextView(this);
         help.setText(tr("输入指南"));
@@ -317,20 +311,20 @@ public class MainActivity extends Activity {
         help.setTextColor(UiTheme.INK_SECONDARY);
         help.setGravity(Gravity.CENTER);
         help.setMinHeight(dp(44));
-        help.setPadding(dp(12), 0, dp(4), 0);
-        help.setBackground(UiTheme.ripplePill(this, Color.TRANSPARENT, 0, 10, false));
+        help.setPadding(dp(12), 0, dp(2), 0);
+        help.setBackground(UiTheme.rippleGhost(this, 10));
         help.setOnClickListener(v -> openInputGuide());
         topBar.addView(help);
 
-        // Collapsible Western Academic Masthead
+        // Collapsible Swiss Editorial Masthead
         final LinearLayout landing = new LinearLayout(this);
         landing.setOrientation(LinearLayout.VERTICAL);
         landing.setGravity(Gravity.CENTER_HORIZONTAL);
         root.addView(landing);
 
         HomeWordmark wordmark = new HomeWordmark(this);
-        LinearLayout.LayoutParams wmLp = new LinearLayout.LayoutParams(-1, dp(96));
-        wmLp.topMargin = dp(Math.max(8, Math.min(26, getResources().getConfiguration().screenHeightDp / 32)));
+        LinearLayout.LayoutParams wmLp = new LinearLayout.LayoutParams(-1, dp(92));
+        wmLp.topMargin = dp(Math.max(8, Math.min(24, getResources().getConfiguration().screenHeightDp / 34)));
         landing.addView(wordmark, wmLp);
 
         TextView title = new TextView(this);
@@ -339,35 +333,29 @@ public class MainActivity extends Activity {
         title.setTextColor(UiTheme.INK);
         title.setGravity(Gravity.CENTER);
         title.setTypeface(UiTheme.serif(this));
-        title.setPadding(0, dp(8), 0, dp(8));
+        title.setPadding(0, dp(6), 0, dp(20));
         landing.addView(title);
-
-        View accentRule = UiTheme.amberRule(this, 36);
-        LinearLayout.LayoutParams ruleLp = new LinearLayout.LayoutParams(dp(36), dp(2));
-        ruleLp.bottomMargin = dp(20);
-        landing.addView(accentRule, ruleLp);
         landing.setVisibility(searching ? View.GONE : View.VISIBLE);
 
-        // Elevated Pure White Search Field
+        // Architectural Flat Search Field
         final LinearLayout searchBar = new LinearLayout(this);
         searchBar.setGravity(Gravity.CENTER_VERTICAL);
-        searchBar.setBackground(UiTheme.card(this, UiTheme.SURFACE, UiTheme.BORDER, 14));
-        searchBar.setElevation(dp(2));
+        searchBar.setBackground(UiTheme.card(this, UiTheme.SURFACE, UiTheme.BORDER, UiTheme.RADIUS_CARD));
         searchBar.setPadding(dp(14), 0, dp(4), 0);
-        LinearLayout.LayoutParams sbLp = new LinearLayout.LayoutParams(-1, dp(54));
-        sbLp.topMargin = dp(4);
+        LinearLayout.LayoutParams sbLp = new LinearLayout.LayoutParams(-1, dp(52));
+        sbLp.topMargin = dp(2);
         root.addView(searchBar, sbLp);
 
         ImageView searchIcon = new ImageView(this);
         searchIcon.setImageResource(R.drawable.ic_search);
         searchIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(dp(22), dp(22));
+        LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(dp(20), dp(20));
         iconLp.rightMargin = dp(10);
         searchBar.addView(searchIcon, iconLp);
 
         search = new EditText(this);
         search.setSingleLine(true);
-        search.setTextSize(17);
+        search.setTextSize(16);
         search.setTextColor(UiTheme.INK);
         search.setHintTextColor(UiTheme.INK_MUTED);
         search.setHint(tr("搜蒙文、转写或中文"));
@@ -375,25 +363,26 @@ public class MainActivity extends Activity {
         search.setContentDescription(tr("搜索词条"));
         search.setText(query);
         search.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
-        searchBar.addView(search, new LinearLayout.LayoutParams(0, dp(52), 1));
+        searchBar.addView(search, new LinearLayout.LayoutParams(0, dp(50), 1));
 
-        TextView clear = new TextView(this);
-        clear.setText("×");
-        clear.setTextSize(20);
-        clear.setTextColor(UiTheme.INK_MUTED);
-        clear.setGravity(Gravity.CENTER);
+        ImageView clear = new ImageView(this);
+        clear.setImageResource(R.drawable.ic_close);
+        clear.setScaleType(ImageView.ScaleType.CENTER);
         clear.setContentDescription(tr("清空搜索"));
         clear.setVisibility(query.isEmpty() ? View.GONE : View.VISIBLE);
-        clear.setBackground(UiTheme.ripplePill(this, Color.TRANSPARENT, 0, 22, false));
+        clear.setBackground(UiTheme.rippleGhost(this, 20));
+        clear.setClickable(true);
+        clear.setFocusable(true);
         clear.setOnClickListener(v -> search.setText(""));
-        searchBar.addView(clear, new LinearLayout.LayoutParams(dp(44), dp(48)));
+        searchBar.addView(clear, new LinearLayout.LayoutParams(dp(40), dp(44)));
 
         ImageButton filter = new ImageButton(this);
         filter.setImageResource(R.drawable.ic_settings_controls);
-        filter.setBackground(UiTheme.ripplePill(this, Color.TRANSPARENT, 0, 22, false));
+        filter.setScaleType(ImageView.ScaleType.CENTER);
+        filter.setBackground(UiTheme.rippleGhost(this, 20));
         filter.setContentDescription(tr("搜索筛选"));
         filter.setOnClickListener(v -> filters());
-        searchBar.addView(filter, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        searchBar.addView(filter, new LinearLayout.LayoutParams(dp(44), dp(44)));
 
         // Subtle Utility Strip: Active Scope Filter + Saved Words Toggle
         LinearLayout tools = new LinearLayout(this);
@@ -404,13 +393,13 @@ public class MainActivity extends Activity {
         root.addView(tools, toolsLp);
 
         FrameLayout tagTarget = new FrameLayout(this);
-        tools.addView(tagTarget, new LinearLayout.LayoutParams(-2, dp(40)));
+        tools.addView(tagTarget, new LinearLayout.LayoutParams(-2, dp(36)));
         filterTag = new TextView(this);
         filterTag.setTextSize(12);
         filterTag.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        filterTag.setTextColor(UiTheme.AMBER_TEXT);
-        filterTag.setPadding(dp(10), dp(6), dp(10), dp(6));
-        filterTag.setBackground(UiTheme.ripplePill(this, UiTheme.AMBER_TINT, UiTheme.AMBER_BORDER, 16, true));
+        filterTag.setTextColor(UiTheme.SURFACE);
+        filterTag.setPadding(dp(11), dp(6), dp(11), dp(6));
+        filterTag.setBackground(UiTheme.ripplePill(this, UiTheme.SURFACE_ACTIVE, 0, 18, true));
         FrameLayout.LayoutParams tagLayout = new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER_VERTICAL);
         tagLayout.rightMargin = dp(8);
         tagTarget.addView(filterTag, tagLayout);
@@ -421,7 +410,7 @@ public class MainActivity extends Activity {
         favoritesChip.setTextSize(13);
         favoritesChip.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         favoritesChip.setGravity(Gravity.CENTER);
-        favoritesChip.setMinHeight(dp(36));
+        favoritesChip.setMinHeight(dp(34));
         favoritesChip.setPadding(dp(12), dp(6), dp(12), dp(6));
         favoritesChip.setClickable(true);
         favoritesChip.setFocusable(true);
@@ -444,8 +433,10 @@ public class MainActivity extends Activity {
         clearHistoryButton = new TextView(this);
         clearHistoryButton.setText(tr("清空历史"));
         clearHistoryButton.setTextSize(12);
-        clearHistoryButton.setTextColor(UiTheme.AMBER_TEXT);
-        clearHistoryButton.setPadding(dp(10), dp(6), dp(4), dp(6));
+        clearHistoryButton.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        clearHistoryButton.setTextColor(UiTheme.INK_SECONDARY);
+        clearHistoryButton.setPadding(dp(10), dp(6), dp(2), dp(6));
+        clearHistoryButton.setBackground(UiTheme.rippleGhost(this, 8));
         clearHistoryButton.setVisibility(View.GONE);
         clearHistoryButton.setOnClickListener(v -> clearHistory());
         statusRow.addView(clearHistoryButton);
@@ -464,8 +455,8 @@ public class MainActivity extends Activity {
         loadMoreButton.setText(tr("加载更多结果"));
         loadMoreButton.setTextSize(14);
         loadMoreButton.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        loadMoreButton.setTextColor(UiTheme.AMBER_TEXT);
-        loadMoreButton.setBackground(UiTheme.ripplePill(this, UiTheme.AMBER_TINT, UiTheme.AMBER_BORDER, 12, true));
+        loadMoreButton.setTextColor(UiTheme.INK);
+        loadMoreButton.setBackground(UiTheme.ripplePill(this, UiTheme.SURFACE, UiTheme.BORDER_STRONG, UiTheme.RADIUS_CARD, false));
         loadMoreButton.setStateListAnimator(null);
         loadMoreButton.setVisibility(View.GONE);
         loadMoreButton.setOnClickListener(v -> {
@@ -490,7 +481,9 @@ public class MainActivity extends Activity {
         });
 
         search.setOnFocusChangeListener((v, focus) -> {
-            searchBar.setBackground(UiTheme.card(this, UiTheme.SURFACE, focus ? UiTheme.AMBER : UiTheme.BORDER, 14));
+            searchBar.setBackground(focus
+                ? UiTheme.cardStroke(this, UiTheme.SURFACE, UiTheme.BORDER_STRONG, 1.5f, UiTheme.RADIUS_CARD)
+                : UiTheme.card(this, UiTheme.SURFACE, UiTheme.BORDER, UiTheme.RADIUS_CARD));
             if (focus) {
                 searching = true;
                 landing.setVisibility(View.GONE);
@@ -550,11 +543,11 @@ public class MainActivity extends Activity {
     private void updateFavoritesChip() {
         if (favoritesChip == null) return;
         favoritesChip.setText((onlyFavorites ? "★ " : "☆ ") + tr("收藏生词") + "  " + favorites.size());
-        favoritesChip.setTextColor(onlyFavorites ? UiTheme.AMBER_TEXT : UiTheme.INK_SECONDARY);
+        favoritesChip.setTextColor(onlyFavorites ? UiTheme.SURFACE : UiTheme.INK_SECONDARY);
         favoritesChip.setBackground(UiTheme.ripplePill(
             this,
-            onlyFavorites ? UiTheme.AMBER_TINT : UiTheme.SURFACE,
-            onlyFavorites ? UiTheme.AMBER_BORDER : UiTheme.BORDER,
+            onlyFavorites ? UiTheme.SURFACE_ACTIVE : UiTheme.SURFACE,
+            onlyFavorites ? 0 : UiTheme.BORDER,
             18,
             onlyFavorites
         ));
@@ -609,8 +602,8 @@ public class MainActivity extends Activity {
                 if (convertView == null) {
                     LinearLayout card = new LinearLayout(MainActivity.this);
                     card.setOrientation(LinearLayout.VERTICAL);
-                    card.setPadding(dp(16), dp(13), dp(14), dp(13));
-                    card.setBackground(UiTheme.rippleCard(MainActivity.this, UiTheme.SURFACE, UiTheme.BORDER, 12, false));
+                    card.setPadding(dp(16), dp(13), dp(12), dp(13));
+                    card.setBackground(UiTheme.rippleCard(MainActivity.this, UiTheme.SURFACE, UiTheme.BORDER, UiTheme.RADIUS_CARD, false));
 
                     LinearLayout topRow = new LinearLayout(MainActivity.this);
                     topRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -628,34 +621,33 @@ public class MainActivity extends Activity {
 
                     h.star = new TextView(MainActivity.this);
                     h.star.setText("★");
-                    h.star.setTextSize(15);
-                    h.star.setTextColor(UiTheme.AMBER);
+                    h.star.setTextSize(13);
+                    h.star.setTextColor(UiTheme.INK);
                     h.star.setPadding(dp(8), 0, dp(4), 0);
                     topRow.addView(h.star);
 
                     h.audioBtn = new ImageView(MainActivity.this);
                     h.audioBtn.setScaleType(ImageView.ScaleType.CENTER);
-                    h.audioBtn.setBackground(UiTheme.ripplePill(MainActivity.this, UiTheme.AMBER_TINT, UiTheme.AMBER_BORDER, 18, true));
                     h.audioBtn.setContentDescription(tr("朗读词条"));
                     h.audioBtn.setFocusable(false);
                     h.audioBtn.setFocusableInTouchMode(false);
                     h.audioBtn.setClickable(true);
                     LinearLayout.LayoutParams aLp = new LinearLayout.LayoutParams(dp(36), dp(36));
-                    aLp.leftMargin = dp(6);
+                    aLp.leftMargin = dp(4);
                     topRow.addView(h.audioBtn, aLp);
 
                     h.meta = new TextView(MainActivity.this);
-                    h.meta.setTextSize(16);
-                    h.meta.setTextColor(UiTheme.INK_SECONDARY);
+                    h.meta.setTextSize(14);
+                    h.meta.setTextColor(UiTheme.INK_MUTED);
                     h.meta.setSingleLine(true);
                     h.meta.setEllipsize(TextUtils.TruncateAt.END);
-                    h.meta.setPadding(0, dp(4), 0, 0);
+                    h.meta.setPadding(0, dp(3), 0, 0);
                     card.addView(h.meta);
 
                     h.definition = new TextView(MainActivity.this);
                     h.definition.setTextSize(14);
-                    h.definition.setTextColor(UiTheme.INK_SECONDARY);
-                    h.definition.setLineSpacing(0, 1.32f);
+                    h.definition.setTextColor(UiTheme.INK_BODY);
+                    h.definition.setLineSpacing(0, 1.34f);
                     h.definition.setMaxLines(2);
                     h.definition.setEllipsize(TextUtils.TruncateAt.END);
                     h.definition.setPadding(0, dp(5), 0, 0);
@@ -676,9 +668,9 @@ public class MainActivity extends Activity {
 
                 if (item.hasAudio) {
                     boolean playingThis = key(entry).equals(activeAudioEntryId);
-                    h.audioBtn.setImageResource(playingThis ? R.drawable.ic_audio_stop : R.drawable.ic_audio);
+                    styleListAudioButton(h.audioBtn, playingThis);
                     h.audioBtn.setVisibility(View.VISIBLE);
-                    h.audioBtn.setOnClickListener(v -> toggleEntryAudio(entry, h.audioBtn, null));
+                    h.audioBtn.setOnClickListener(v -> toggleEntryAudio(entry, h.audioBtn, h.audioBtn, null, false));
                 } else {
                     h.audioBtn.setVisibility(View.GONE);
                     h.audioBtn.setOnClickListener(null);
@@ -806,30 +798,19 @@ public class MainActivity extends Activity {
         hideKeyboard();
         shell();
 
-        // Editorial Top Bar with Back button
+        // Swiss Editorial Top Bar with unified vector Back button
         LinearLayout topBar = new LinearLayout(this);
         topBar.setGravity(Gravity.CENTER_VERTICAL);
         root.addView(topBar, new LinearLayout.LayoutParams(-1, dp(50)));
-
-        TextView back = new TextView(this);
-        back.setText("‹  " + tr("返回"));
-        back.setTextSize(15);
-        back.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        back.setTextColor(UiTheme.AMBER_TEXT);
-        back.setGravity(Gravity.CENTER_VERTICAL);
-        back.setMinHeight(dp(48));
-        back.setPadding(0, 0, dp(16), 0);
-        back.setOnClickListener(v -> closeSettings());
-        topBar.addView(back);
+        topBar.addView(UiTheme.backButton(this, tr("返回"), () -> closeSettings()));
 
         TextView title = new TextView(this);
         title.setText(tr("设置"));
         title.setTextSize(24);
         title.setTypeface(UiTheme.serif(this));
         title.setTextColor(UiTheme.INK);
-        title.setPadding(dp(2), dp(6), 0, dp(6));
+        title.setPadding(dp(2), dp(6), 0, dp(10));
         root.addView(title);
-        root.addView(UiTheme.amberRule(this, 32));
 
         ScrollView scroll = new ScrollView(this);
         LinearLayout content = new LinearLayout(this);
@@ -911,104 +892,91 @@ public class MainActivity extends Activity {
         details = true;
         shell();
 
-        // Minimal Editorial Top Action Bar
+        // Uncluttered Swiss Top Action Bar: Back on left, 3 crisp uniform icon actions on right
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
         root.addView(header, new LinearLayout.LayoutParams(-1, dp(50)));
-
-        TextView back = new TextView(this);
-        back.setText("‹  " + tr("返回"));
-        back.setTextSize(15);
-        back.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        back.setTextColor(UiTheme.AMBER_TEXT);
-        back.setGravity(Gravity.CENTER_VERTICAL);
-        back.setMinHeight(dp(48));
-        back.setPadding(0, 0, dp(12), 0);
-        back.setOnClickListener(v -> home());
-        header.addView(back);
-
+        header.addView(UiTheme.backButton(this, tr("返回"), () -> home()));
         header.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
 
-        final TextView starPill = actionPill("", favorites.contains(key(e)), () -> {});
-        updateDetailStar(starPill, e);
-        starPill.setOnClickListener(v -> {
+        final ImageView starBtn = UiTheme.headerIcon(this, R.drawable.ic_star_outline, "", () -> {});
+        updateDetailStar(starBtn, e);
+        starBtn.setOnClickListener(v -> {
             String k = key(e);
             if (!favorites.remove(k)) favorites.add(k);
             prefs.edit().putStringSet("entries", new HashSet<>(favorites)).apply();
-            updateDetailStar(starPill, e);
+            updateDetailStar(starBtn, e);
         });
-        LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(-2, -2);
-        pillLp.rightMargin = dp(8);
-        header.addView(starPill, pillLp);
+        LinearLayout.LayoutParams starLp = new LinearLayout.LayoutParams(dp(40), dp(40));
+        starLp.rightMargin = dp(4);
+        header.addView(starBtn, starLp);
 
-        TextView copyPill = actionPill(tr("复制"), false, () -> showCopyDialog(e));
-        header.addView(copyPill, pillLp);
+        ImageView copyBtn = UiTheme.headerIcon(this, R.drawable.ic_copy, tr("复制"), () -> showCopyDialog(e));
+        LinearLayout.LayoutParams copyLp = new LinearLayout.LayoutParams(dp(40), dp(40));
+        copyLp.rightMargin = dp(4);
+        header.addView(copyBtn, copyLp);
 
-        TextView feedbackPill = actionPill(UiText.language(this).equals("en") ? "Report" : "反馈", false, () -> EntryFeedback.show(this, e));
-        header.addView(feedbackPill);
+        ImageView feedbackBtn = UiTheme.headerIcon(this, R.drawable.ic_flag, UiText.language(this).equals("en") ? "Report" : "反馈", () -> EntryFeedback.show(this, e));
+        header.addView(feedbackBtn, new LinearLayout.LayoutParams(dp(40), dp(40)));
 
         ScrollView scroll = new ScrollView(this);
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(0, dp(8), 0, dp(24));
+        content.setPadding(0, dp(6), 0, dp(24));
         scroll.addView(content);
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
-        // 1. Oxford-Style Hero Headword Card (Left vertical Mongolian + delicate vertical hairline + Right metadata stack)
+        // 1. Swiss Architectural Hero Headword Card
         LinearLayout heroCard = cardContainer(content, 2);
         heroCard.setOrientation(LinearLayout.HORIZONTAL);
         heroCard.setBaselineAligned(false);
-        heroCard.setPadding(dp(20), dp(18), dp(20), dp(18));
+        heroCard.setPadding(dp(20), dp(20), dp(20), dp(20));
         heroCard.setGravity(Gravity.CENTER_VERTICAL);
 
         HorizontalScrollView monScroll = new HorizontalScrollView(this);
         monScroll.setHorizontalScrollBarEnabled(false);
         monScroll.setFillViewport(true);
-        monScroll.setPadding(dp(2), dp(4), dp(2), dp(4));
-        VerticalTextView headMon = new VerticalTextView(this, field(e, "mongolian"), 36, 124, false)
+        monScroll.setPadding(dp(2), dp(2), dp(2), dp(2));
+        VerticalTextView headMon = new VerticalTextView(this, field(e, "mongolian"), 36, 116, false)
                 .setCenterVertically(true);
         int desiredMonW = (int) Math.ceil(headMon.getContentWidth()) + dp(4);
         int monBoxW = Math.max(dp(64), Math.min(dp(148), desiredMonW));
         boolean monScrolls = desiredMonW > monBoxW;
         monScroll.addView(headMon, new FrameLayout.LayoutParams(-2, -1, monScrolls ? (Gravity.START | Gravity.CENTER_VERTICAL) : Gravity.CENTER));
-        LinearLayout.LayoutParams monLp = new LinearLayout.LayoutParams(monBoxW, -1);
-        heroCard.addView(monScroll, monLp);
+        heroCard.addView(monScroll, new LinearLayout.LayoutParams(monBoxW, -1));
 
         View vDivider = new View(this);
         vDivider.setBackgroundColor(UiTheme.HAIRLINE);
         LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(dp(1), -1);
-        divLp.setMargins(dp(14), dp(8), dp(20), dp(8));
+        divLp.setMargins(dp(14), dp(4), dp(18), dp(4));
         heroCard.addView(vDivider, divLp);
 
         LinearLayout metaCol = new LinearLayout(this);
         metaCol.setOrientation(LinearLayout.VERTICAL);
         metaCol.setGravity(Gravity.CENTER_VERTICAL);
-        metaCol.setMinimumHeight((int) Math.ceil(headMon.getContentHeight()) + dp(8));
+        metaCol.setMinimumHeight((int) Math.ceil(headMon.getContentHeight()) + dp(4));
         heroCard.addView(metaCol, new LinearLayout.LayoutParams(0, -2, 1));
 
         TextView headTr = new TextView(this);
         headTr.setText(TransliterationDisplay.format(this, field(e, "transliteration")));
         headTr.setTypeface(UiTheme.serif(this));
         headTr.setTextSize(26);
+        headTr.setLineSpacing(0, 1.08f);
         headTr.setTextColor(UiTheme.INK);
         headTr.setTextIsSelectable(true);
         metaCol.addView(headTr);
-
-        View heroRule = UiTheme.amberRule(this, 28);
-        LinearLayout.LayoutParams hrLp = new LinearLayout.LayoutParams(dp(28), dp(2));
-        hrLp.setMargins(0, dp(8), 0, dp(8));
-        metaCol.addView(heroRule, hrLp);
 
         String cyr = field(e, "pronunciation_extra").replace("\n", ", ").trim();
         if (!cyr.isEmpty()) {
             TextView cyrView = new TextView(this);
             cyrView.setText(cyr);
-            cyrView.setTextSize(22);
+            cyrView.setTextSize(19);
             cyrView.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            cyrView.setTextColor(UiTheme.INK);
+            cyrView.setTextColor(UiTheme.INK_BODY);
             cyrView.setTextIsSelectable(true);
-            cyrView.setPadding(0, 0, 0, dp(4));
-            metaCol.addView(cyrView);
+            LinearLayout.LayoutParams cyrLp = new LinearLayout.LayoutParams(-2, -2);
+            cyrLp.topMargin = dp(6);
+            metaCol.addView(cyrView, cyrLp);
         }
 
         String ipaRaw = field(e, "pronunciation").trim();
@@ -1016,47 +984,47 @@ public class MainActivity extends Activity {
             TextView ipaView = new TextView(this);
             ipaView.setText(PronunciationDisplay.format(ipaRaw));
             ipaView.setTypeface(Typeface.SERIF);
-            ipaView.setTextSize(22);
-            ipaView.setTextColor(UiTheme.INK_SECONDARY);
+            ipaView.setTextSize(18);
+            ipaView.setTextColor(UiTheme.INK_MUTED);
             ipaView.setTextIsSelectable(true);
-            ipaView.setPadding(0, 0, 0, dp(12));
-            metaCol.addView(ipaView);
+            LinearLayout.LayoutParams ipaLp = new LinearLayout.LayoutParams(-2, -2);
+            ipaLp.topMargin = dp(4);
+            metaCol.addView(ipaView, ipaLp);
         }
 
         final boolean hasAudio = !e.optString("audio_file").trim().isEmpty();
-        LinearLayout audioPill = new LinearLayout(this);
+        final LinearLayout audioPill = new LinearLayout(this);
         audioPill.setOrientation(LinearLayout.HORIZONTAL);
         audioPill.setGravity(Gravity.CENTER_VERTICAL);
-        audioPill.setMinimumHeight(dp(40));
-        audioPill.setPadding(dp(14), dp(8), dp(16), dp(8));
-        audioPill.setBackground(UiTheme.ripplePill(this, hasAudio ? UiTheme.AMBER_TINT : UiTheme.SURFACE_SUBTLE, hasAudio ? UiTheme.AMBER_BORDER : UiTheme.BORDER, 20, hasAudio));
+        audioPill.setMinimumHeight(dp(36));
+        audioPill.setPadding(dp(13), dp(7), dp(15), dp(7));
 
         final ImageView audioIcon = new ImageView(this);
-        audioIcon.setImageResource(R.drawable.ic_audio);
-        audioIcon.setAlpha(hasAudio ? 1f : 0.35f);
-        LinearLayout.LayoutParams aiLp = new LinearLayout.LayoutParams(dp(18), dp(18));
-        aiLp.rightMargin = dp(8);
+        LinearLayout.LayoutParams aiLp = new LinearLayout.LayoutParams(dp(16), dp(16));
+        aiLp.rightMargin = dp(7);
         audioPill.addView(audioIcon, aiLp);
 
         final TextView audioText = new TextView(this);
-        audioText.setText(hasAudio ? tr("朗读词条") : tr("暂无录音"));
-        audioText.setTextSize(14);
+        audioText.setTextSize(13);
         audioText.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        audioText.setTextColor(hasAudio ? UiTheme.AMBER_TEXT : UiTheme.INK_MUTED);
         audioPill.addView(audioText);
+
+        styleDetailAudioPill(audioPill, audioIcon, audioText, hasAudio, false);
 
         if (hasAudio) {
             audioPill.setClickable(true);
             audioPill.setFocusable(true);
-            audioPill.setOnClickListener(v -> toggleEntryAudio(e, audioIcon, audioText));
+            audioPill.setOnClickListener(v -> toggleEntryAudio(e, audioPill, audioIcon, audioText, true));
         }
-        metaCol.addView(audioPill, new LinearLayout.LayoutParams(-2, -2));
+        LinearLayout.LayoutParams audioLp = new LinearLayout.LayoutParams(-2, -2);
+        audioLp.topMargin = dp(14);
+        metaCol.addView(audioPill, audioLp);
 
-        // 2. Editorial Definition & Examples Card
-        LinearLayout defCard = cardContainer(content, 14);
+        // 2. Editorial Definition & Examples Card (dynamic trimmed height eliminates empty bottom voids)
+        LinearLayout defCard = cardContainer(content, 12);
         LinearLayout defHeader = new LinearLayout(this);
         defHeader.setGravity(Gravity.CENTER_VERTICAL);
-        defHeader.setPadding(dp(18), dp(12), dp(18), dp(10));
+        defHeader.setPadding(dp(18), dp(12), dp(18), dp(11));
         TextView defTitle = new TextView(this);
         defTitle.setText(tr("释义与例句"));
         defTitle.setTextSize(12);
@@ -1075,11 +1043,13 @@ public class MainActivity extends Activity {
 
         final HorizontalScrollView panel = new HorizontalScrollView(this);
         panel.setHorizontalScrollBarEnabled(true);
-        panel.setPadding(dp(10), dp(8), dp(10), dp(12));
-        final VerticalTextView defView = new VerticalTextView(this, field(e, "definition"), 22, 340, true).annotate(e);
+        panel.setPadding(dp(8), dp(6), dp(8), dp(10));
+        final VerticalTextView defView = new VerticalTextView(this, field(e, "definition"), 22, 320, true)
+                .setTrimHeight(120)
+                .annotate(e);
         panel.addView(defView, new ViewGroup.LayoutParams(-2, -2));
         panel.post(() -> {
-            if (defView.getContentWidth() > panel.getWidth() - dp(20)) {
+            if (defView.getContentWidth() > panel.getWidth() - dp(16)) {
                 swipeHint.setVisibility(View.VISIBLE);
             }
         });
@@ -1095,13 +1065,49 @@ public class MainActivity extends Activity {
         content.addView(colophon);
     }
 
-    private void updateDetailStar(TextView pill, JSONObject e) {
+    private void updateDetailStar(ImageView btn, JSONObject e) {
         boolean starred = favorites.contains(key(e));
-        pill.setText(starred ? "★" : "☆");
-        pill.setTextSize(16);
-        pill.setContentDescription(starred ? tr("★ 已收藏 · 点击取消") : tr("☆ 收藏词条"));
-        pill.setTextColor(starred ? UiTheme.AMBER : UiTheme.INK_SECONDARY);
-        pill.setBackground(UiTheme.ripplePill(this, starred ? UiTheme.AMBER_TINT : UiTheme.SURFACE, starred ? UiTheme.AMBER_BORDER : UiTheme.BORDER, 20, starred));
+        btn.setImageResource(starred ? R.drawable.ic_star_filled : R.drawable.ic_star_outline);
+        String desc = starred ? tr("★ 已收藏 · 点击取消") : tr("☆ 收藏词条");
+        btn.setContentDescription(desc);
+        btn.setTooltipText(desc);
+        btn.setBackground(starred
+            ? UiTheme.ripplePill(this, UiTheme.SURFACE_SUBTLE, 0, 20, false)
+            : UiTheme.rippleGhost(this, 20));
+    }
+
+    private void styleListAudioButton(ImageView btn, boolean playing) {
+        if (playing) {
+            btn.setBackground(UiTheme.ripplePill(this, UiTheme.SURFACE_ACTIVE, 0, 18, true));
+            btn.setImageResource(R.drawable.ic_audio_stop);
+            btn.clearColorFilter();
+        } else {
+            btn.setBackground(UiTheme.rippleGhost(this, 18));
+            btn.setImageResource(R.drawable.ic_audio);
+            btn.setColorFilter(UiTheme.INK_SECONDARY);
+        }
+    }
+
+    private void styleDetailAudioPill(View container, ImageView icon, TextView label, boolean hasAudio, boolean playing) {
+        if (!hasAudio) {
+            container.setBackground(UiTheme.rounded(this, UiTheme.BG, 20));
+            icon.setImageResource(R.drawable.ic_audio);
+            icon.setColorFilter(UiTheme.INK_FAINT);
+            label.setText(tr("暂无录音"));
+            label.setTextColor(UiTheme.INK_FAINT);
+        } else if (playing) {
+            container.setBackground(UiTheme.ripplePill(this, UiTheme.SURFACE_ACTIVE, 0, 20, true));
+            icon.setImageResource(R.drawable.ic_audio_stop);
+            icon.clearColorFilter();
+            label.setText(tr("正在播放"));
+            label.setTextColor(UiTheme.SURFACE);
+        } else {
+            container.setBackground(UiTheme.ripplePill(this, 0xFFF2F2F2, UiTheme.BORDER, 20, false));
+            icon.setImageResource(R.drawable.ic_audio);
+            icon.setColorFilter(UiTheme.INK);
+            label.setText(tr("朗读词条"));
+            label.setTextColor(UiTheme.INK);
+        }
     }
 
     private void packages() {
@@ -1183,7 +1189,7 @@ public class MainActivity extends Activity {
         });
     }
 
-    private void toggleEntryAudio(JSONObject entry, ImageView iconView, TextView labelView) {
+    private void toggleEntryAudio(JSONObject entry, View containerView, ImageView iconView, TextView labelView, boolean isDetail) {
         String id = key(entry);
         if (id.equals(activeAudioEntryId)) {
             stopAudio();
@@ -1192,10 +1198,15 @@ public class MainActivity extends Activity {
         stopAudio();
         final int gen = ++audioGeneration;
         activeAudioEntryId = id;
+        activeAudioContainer = containerView;
         activeAudioIcon = iconView;
         activeAudioLabel = labelView;
-        if (iconView != null) iconView.setImageResource(R.drawable.ic_audio_stop);
-        if (labelView != null) labelView.setText(tr("正在播放"));
+        activeAudioIsDetail = isDetail;
+        if (isDetail && containerView != null && iconView != null && labelView != null) {
+            styleDetailAudioPill(containerView, iconView, labelView, true, true);
+        } else if (iconView != null) {
+            styleListAudioButton(iconView, true);
+        }
         new Thread(() -> {
             File file = store.audio(entry);
             runOnUiThread(() -> {
@@ -1229,14 +1240,15 @@ public class MainActivity extends Activity {
         if (wordAudio != null) wordAudio.stop();
         if (player != null) { player.release(); player = null; }
         activeAudioEntryId = null;
-        if (activeAudioIcon != null) {
-            activeAudioIcon.setImageResource(R.drawable.ic_audio);
-            activeAudioIcon = null;
+        if (activeAudioIsDetail && activeAudioContainer != null && activeAudioIcon != null && activeAudioLabel != null) {
+            styleDetailAudioPill(activeAudioContainer, activeAudioIcon, activeAudioLabel, true, false);
+        } else if (activeAudioIcon != null) {
+            styleListAudioButton(activeAudioIcon, false);
         }
-        if (activeAudioLabel != null) {
-            activeAudioLabel.setText(tr("朗读词条"));
-            activeAudioLabel = null;
-        }
+        activeAudioContainer = null;
+        activeAudioIcon = null;
+        activeAudioLabel = null;
+        activeAudioIsDetail = false;
     }
 
     @Override protected void onDestroy() { searchGeneration++; searchHandler.removeCallbacksAndMessages(null); searchWorker.shutdownNow(); super.onDestroy(); }

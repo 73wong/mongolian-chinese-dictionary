@@ -37,6 +37,7 @@ public final class VerticalTextView extends View {
     private final float inset, gap;
     private float contentWidth, contentHeight;
     private float maxColumnBottom;
+    private float minTrimHeight;
     private boolean centerVertically;
     private final boolean useVertPunct;
 
@@ -48,14 +49,16 @@ public final class VerticalTextView extends View {
         final float advance, breadth;
         final float drawDx, drawDy; // Offset from (x, y) to drawText origin for upright glyphs
         final int color;
+        final boolean bold;
         float x, y;
         String ipa;
 
         Piece(Context context, String text, boolean sideways, TextPaint paint, TextPaint mongolPaint,
-              float uprightHeight, float baselineOffset, float textSizePx, int color, boolean useVertPunct) {
+              float uprightHeight, float baselineOffset, float textSizePx, int color, boolean bold, boolean useVertPunct) {
             this.text = text;
             this.sideways = sideways;
             this.color = color;
+            this.bold = bold;
             this.display = toVerticalGlyph(text, useVertPunct);
 
             if (!sideways) {
@@ -149,7 +152,7 @@ public final class VerticalTextView extends View {
 
         float density = getResources().getDisplayMetrics().density;
         ipaMarkerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        ipaMarkerPaint.setColor(UiTheme.AMBER);
+        ipaMarkerPaint.setColor(UiTheme.INK_MUTED);
         ipaMarkerPaint.setStrokeWidth(density);
         ipaMarkerPaint.setPathEffect(new DashPathEffect(new float[]{5, 4}, 0));
 
@@ -160,17 +163,22 @@ public final class VerticalTextView extends View {
         for (String token : tokens(text)) {
             int cp = token.codePointAt(0);
             int color = UiTheme.INK;
+            boolean bold = false;
             if (highlightSyntax) {
                 if (token.equals("〔")) inPos = true;
                 else if (token.equals("〈")) inDomain = true;
 
-                if (inPos || (cp >= 0x2460 && cp <= 0x2473)) color = UiTheme.AMBER_TEXT;
-                else if (inDomain) color = UiTheme.INK_SECONDARY;
+                if (cp >= 0x2460 && cp <= 0x2473) {
+                    color = UiTheme.INK;
+                    bold = true;
+                } else if (inPos || inDomain) {
+                    color = UiTheme.INK_SECONDARY;
+                }
 
                 if (token.equals("〕")) inPos = false;
                 else if (token.equals("〉")) inDomain = false;
             }
-            pieces.add(new Piece(context, token, isSideways(cp), paint, mongolPaint, uprightHeight, baselineOffset, textSizePx, color, useVertPunct));
+            pieces.add(new Piece(context, token, isSideways(cp), paint, mongolPaint, uprightHeight, baselineOffset, textSizePx, color, bold, useVertPunct));
         }
 
         contentHeight = heightDp * density;
@@ -191,6 +199,13 @@ public final class VerticalTextView extends View {
     public VerticalTextView setCenterVertically(boolean center) {
         this.centerVertically = center;
         invalidate();
+        return this;
+    }
+
+    /** Trims vertical card height to fit short entries cleanly while preserving column wrap height for long ones. */
+    public VerticalTextView setTrimHeight(int minHeightDp) {
+        this.minTrimHeight = minHeightDp * getResources().getDisplayMetrics().density;
+        requestLayout();
         return this;
     }
 
@@ -243,7 +258,7 @@ public final class VerticalTextView extends View {
         label.setTextColor(UiTheme.INK);
         int pad = (int) (14 * density);
         label.setPadding(pad, pad / 2, pad, pad / 2);
-        android.graphics.drawable.GradientDrawable background = UiTheme.card(getContext(), UiTheme.SURFACE, UiTheme.BORDER, 10);
+        android.graphics.drawable.GradientDrawable background = UiTheme.card(getContext(), UiTheme.SURFACE, UiTheme.BORDER_STRONG, 10);
         label.setBackground(background);
         label.measure(MeasureSpec.UNSPECIFIED, MeasureSpec.UNSPECIFIED);
         pronunciationPopup = new android.widget.PopupWindow(label, -2, -2, true);
@@ -468,7 +483,15 @@ public final class VerticalTextView extends View {
 
     @Override protected void onMeasure(int widthSpec, int heightSpec) {
         int desiredW = (int) Math.ceil(contentWidth);
-        int desiredH = (int) Math.ceil(centerVertically ? Math.max(maxColumnBottom + inset, contentHeight) : contentHeight);
+        float h;
+        if (minTrimHeight > 0f) {
+            h = Math.max(minTrimHeight, maxColumnBottom + inset);
+        } else if (centerVertically) {
+            h = Math.max(maxColumnBottom + inset, contentHeight);
+        } else {
+            h = contentHeight;
+        }
+        int desiredH = (int) Math.ceil(h);
         setMeasuredDimension(resolveSize(desiredW, widthSpec), resolveSize(desiredH, heightSpec));
     }
 
@@ -495,12 +518,14 @@ public final class VerticalTextView extends View {
                 canvas.restore();
             } else {
                 paint.setColor(piece.color);
+                paint.setFakeBoldText(piece.bold);
                 canvas.drawText(piece.display, px + piece.drawDx, py + piece.drawDy, paint);
             }
             if (piece.ipa != null) {
                 canvas.drawLine(px + piece.breadth, py, px + piece.breadth, py + piece.advance, ipaMarkerPaint);
             }
         }
+        paint.setFakeBoldText(false);
         paint.setColor(UiTheme.INK);
     }
 }

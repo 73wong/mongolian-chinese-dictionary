@@ -2,6 +2,8 @@ package org.example.mongoldictionary;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.Outline;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -9,27 +11,39 @@ import android.graphics.drawable.RippleDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/** Western academic publishing design system: crisp archival neutral canvas, carbon ink, burnished amber accent. */
+/** Swiss International Monochrome design system: calibrated achromatic grays, deep carbon ink, crisp hairlines. */
 final class UiTheme {
-    static final int BG = 0xFFF7F7F5;
+    // Pure achromatic surfaces (R=G=B, zero warm/cool tint clash)
+    static final int BG = 0xFFF6F6F6;
     static final int SURFACE = 0xFFFFFFFF;
-    static final int SURFACE_SUBTLE = 0xFFF0EFEA;
-    static final int BORDER = 0xFFE4E3DD;
-    static final int HAIRLINE = 0xFFECEBE6;
+    static final int SURFACE_SUBTLE = 0xFFEDEDED;
+    static final int SURFACE_ACTIVE = 0xFF111111;
 
-    static final int INK = 0xFF141414;
-    static final int INK_SECONDARY = 0xFF52565E;
-    static final int INK_MUTED = 0xFF8A8E96;
+    // Crisp architectural strokes
+    static final int BORDER = 0xFFE2E2E2;
+    static final int BORDER_STRONG = 0xFF111111;
+    static final int HAIRLINE = 0xFFECECEC;
 
-    static final int AMBER = 0xFFB4690E;
-    static final int AMBER_TEXT = 0xFF8C4F08;
-    static final int AMBER_TINT = 0xFFFDF3E3;
-    static final int AMBER_BORDER = 0xFFEBD2A6;
-    static final int RIPPLE = 0x1FB4690E;
-    static final int RIPPLE_NEUTRAL = 0x14141414;
+    // Calibrated typographic ink hierarchy (WCAG AA compliant on white)
+    static final int INK = 0xFF111111;
+    static final int INK_BODY = 0xFF333333;
+    static final int INK_SECONDARY = 0xFF555555;
+    static final int INK_MUTED = 0xFF767676;
+    static final int INK_FAINT = 0xFFA8A8A8;
+
+    // Neutral monochrome touch ripples
+    static final int RIPPLE = 0x16000000;
+    static final int RIPPLE_ON_DARK = 0x29FFFFFF;
+
+    // Unified corner radii
+    static final int RADIUS_CARD = 12;
+    static final int RADIUS_SHEET = 20;
 
     private static Typeface serifFace;
 
@@ -44,6 +58,10 @@ final class UiTheme {
         return Math.round(value * context.getResources().getDisplayMetrics().density);
     }
 
+    static int dpFloat(Context context, float value) {
+        return Math.max(1, Math.round(value * context.getResources().getDisplayMetrics().density));
+    }
+
     static GradientDrawable rounded(Context context, int fillColor, int radiusDp) {
         GradientDrawable d = new GradientDrawable();
         d.setColor(fillColor);
@@ -52,23 +70,46 @@ final class UiTheme {
     }
 
     static GradientDrawable card(Context context, int fillColor, int strokeColor, int radiusDp) {
+        return cardStroke(context, fillColor, strokeColor, 1f, radiusDp);
+    }
+
+    static GradientDrawable cardStroke(Context context, int fillColor, int strokeColor, float strokeDp, int radiusDp) {
         GradientDrawable d = new GradientDrawable();
         d.setColor(fillColor);
         d.setCornerRadius(dp(context, radiusDp));
-        d.setStroke(Math.max(1, dp(context, 1)), strokeColor);
+        if (strokeColor != 0) {
+            d.setStroke(dpFloat(context, strokeDp), strokeColor);
+        }
         return d;
     }
 
-    static Drawable rippleCard(Context context, int fillColor, int strokeColor, int radiusDp, boolean amberRipple) {
+    static Drawable rippleCard(Context context, int fillColor, int strokeColor, int radiusDp, boolean onDark) {
         GradientDrawable content = card(context, fillColor, strokeColor, radiusDp);
-        return new RippleDrawable(ColorStateList.valueOf(amberRipple ? RIPPLE : RIPPLE_NEUTRAL), content, null);
+        return new RippleDrawable(ColorStateList.valueOf(onDark ? RIPPLE_ON_DARK : RIPPLE), content, null);
     }
 
-    static Drawable ripplePill(Context context, int fillColor, int strokeColor, int radiusDp, boolean amberRipple) {
+    static Drawable ripplePill(Context context, int fillColor, int strokeColor, int radiusDp, boolean onDark) {
         GradientDrawable content = strokeColor == 0
                 ? rounded(context, fillColor, radiusDp)
                 : card(context, fillColor, strokeColor, radiusDp);
-        return new RippleDrawable(ColorStateList.valueOf(amberRipple ? RIPPLE : RIPPLE_NEUTRAL), content, null);
+        GradientDrawable mask = rounded(context, Color.BLACK, radiusDp);
+        return new RippleDrawable(ColorStateList.valueOf(onDark ? RIPPLE_ON_DARK : RIPPLE), content, mask);
+    }
+
+    static Drawable rippleGhost(Context context, int radiusDp) {
+        GradientDrawable mask = rounded(context, Color.BLACK, radiusDp);
+        return new RippleDrawable(ColorStateList.valueOf(RIPPLE), null, mask);
+    }
+
+    /** Clips child ripples cleanly to rounded card corners. */
+    static void clipRounded(View view, int radiusDp) {
+        final float radiusPx = dp(view.getContext(), radiusDp);
+        view.setOutlineProvider(new ViewOutlineProvider() {
+            @Override public void getOutline(View v, Outline outline) {
+                outline.setRoundRect(0, 0, v.getWidth(), v.getHeight(), radiusPx);
+            }
+        });
+        view.setClipToOutline(true);
     }
 
     static View hairline(Context context) {
@@ -78,12 +119,47 @@ final class UiTheme {
         return line;
     }
 
-    static View amberRule(Context context, int widthDp) {
-        View rule = new View(context);
-        rule.setBackground(rounded(context, AMBER, 2));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(context, widthDp), dp(context, 2));
-        rule.setLayoutParams(lp);
-        return rule;
+    /** Unified Swiss top-bar back control with vector chevron, aligned flush to content margin. */
+    static LinearLayout backButton(Context context, String label, Runnable onClick) {
+        LinearLayout btn = new LinearLayout(context);
+        btn.setOrientation(LinearLayout.HORIZONTAL);
+        btn.setGravity(Gravity.CENTER_VERTICAL);
+        btn.setMinimumHeight(dp(context, 44));
+        btn.setPadding(dp(context, 2), 0, dp(context, 12), 0);
+        btn.setBackground(rippleGhost(context, 10));
+        btn.setClickable(true);
+        btn.setFocusable(true);
+        btn.setOnClickListener(v -> onClick.run());
+
+        ImageView icon = new ImageView(context);
+        icon.setImageResource(R.drawable.ic_back);
+        icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams iLp = new LinearLayout.LayoutParams(dp(context, 20), dp(context, 20));
+        iLp.rightMargin = dp(context, 4);
+        btn.addView(icon, iLp);
+
+        TextView text = new TextView(context);
+        text.setText(label);
+        text.setTextSize(15);
+        text.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        text.setTextColor(INK);
+        btn.addView(text);
+
+        return btn;
+    }
+
+    /** Unified 40dp architectural circular icon button for headers and toolbars. */
+    static ImageView headerIcon(Context context, int drawableRes, String description, Runnable onClick) {
+        ImageView btn = new ImageView(context);
+        btn.setImageResource(drawableRes);
+        btn.setScaleType(ImageView.ScaleType.CENTER);
+        btn.setContentDescription(description);
+        btn.setTooltipText(description);
+        btn.setBackground(rippleGhost(context, 20));
+        btn.setClickable(true);
+        btn.setFocusable(true);
+        btn.setOnClickListener(v -> onClick.run());
+        return btn;
     }
 
     /** Adaptive shell: full width on phones, centered 680dp editorial column on tablets/wide screens. */

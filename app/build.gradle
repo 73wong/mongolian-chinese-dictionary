@@ -7,8 +7,8 @@ android {
         testInstrumentationRunner "org.example.mongoldictionary.RenderingChecks"
         minSdk 26
         targetSdk 34
-        versionCode 18
-        versionName '1.1.2-offline'
+        versionCode 19
+        versionName '1.2.0-offline'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
