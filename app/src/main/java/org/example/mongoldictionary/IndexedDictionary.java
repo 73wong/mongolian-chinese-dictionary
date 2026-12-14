@@ -10,9 +10,18 @@ import org.json.JSONObject;
 
 /** Disk-backed rows: no full JSON graph is needed to open or search the dictionary. */
 final class IndexedDictionary extends AbstractList<JSONObject> {
+    static final class SearchPage {
+        final List<JSONObject> items;
+        final boolean hasMore;
+        SearchPage(List<JSONObject> items, boolean hasMore) {
+            this.items = items;
+            this.hasMore = hasMore;
+        }
+    }
+
     private final SQLiteDatabase db;
     private final int count;
-    private final LruCache<Integer,JSONObject> cache=new LruCache<>(256);
+    private final LruCache<Integer,JSONObject> cache=new LruCache<>(512);
     private static IndexedDictionary shared;
     private static String sharedVersion;
     static synchronized IndexedDictionary open(Context context)throws Exception {
@@ -57,7 +66,7 @@ final class IndexedDictionary extends AbstractList<JSONObject> {
                         JSONObject row=rows.get(pos);entry.bindLong(1,pos);entry.bindString(2,row.getString("id"));entry.bindString(3,row.toString());entry.executeInsert();
                         for(int field=0;field<SearchRules.FIELDS.length;field++){
                             String n=SearchRules.prepare(row.optString(SearchRules.FIELDS[field]),false);
-                            for(String variant:field==2?n.split("\\n"):new String[]{n}){
+                            for(String variant:SearchRules.variants(n,field)){
                                 String folded=variant.toLowerCase(java.util.Locale.ROOT);value.clearBindings();value.bindLong(1,pos);value.bindLong(2,field+1);value.bindString(3,variant);value.bindString(4,folded);
                                 if(field==1){value.bindString(5,fuzzy(variant));value.bindString(6,fuzzy(folded));}value.executeInsert();
                             }
@@ -81,22 +90,110 @@ final class IndexedDictionary extends AbstractList<JSONObject> {
             if(!c.moveToFirst())throw new IllegalStateException("Missing dictionary row");row=new JSONObject(c.getString(0));cache.put(position,row);return row;
         }catch(org.json.JSONException e){throw new IllegalStateException(e);}
     }
-    private static String fuzzy(String value){return value.replace('u','o').replace('U','O').replace('d','t').replace('g','k');}
-    List<JSONObject> search(String query,int scope,int mode,boolean folded,boolean ambiguous,Set<String> favorites,boolean starsOnly,java.util.function.BooleanSupplier cancelled){
-        String q=SearchRules.prepare(query,folded);List<JSONObject> result=new ArrayList<>();if(q.isEmpty())return result;
-        String column=ambiguous?(folded?"fc":"f"):(folded?"c":"n");
-        // Transliteration equivalences apply only to field 2. Keep other fields literal.
-        String predicate=predicate(column,mode);String where=ambiguous?"((field=2 AND "+predicate+") OR (field<>2 AND "+predicate(folded?"c":"n",mode)+"))":predicate;
-        List<String> args=new ArrayList<>();addArgs(args,ambiguous?fuzzy(q):q,mode);if(ambiguous)addArgs(args,q,mode);
-        if(scope!=0){where="field=? AND ("+where+")";args.add(0,String.valueOf(scope));}
-        try(Cursor cursor=db.rawQuery("SELECT DISTINCT pos FROM search_values WHERE "+where+" ORDER BY pos",args.toArray(new String[0]))){
-            while(cursor.moveToNext()){
-                if(cancelled.getAsBoolean())return Collections.emptyList();
-                JSONObject row=get(cursor.getInt(0));
-                if((!starsOnly||favorites.contains(row.optString("id")))&&SearchRules.matches(row,query,scope,mode,folded,ambiguous))result.add(row);
-            }
-        }return result;
+
+    int countAudio(){
+        try(Cursor c=db.rawQuery("SELECT count(*) FROM entries WHERE payload LIKE '%\"audio_file\":\"_%' AND payload NOT LIKE '%\"audio_file\":\"\"%'",null)){
+            return c.moveToFirst()?c.getInt(0):0;
+        }
     }
+
+    private static String fuzzy(String value){return value.replace('u','o').replace('U','O').replace('d','t').replace('g','k');}
+
+    /** Fast ranked search using single-query JOINs and bounded page size (eliminates N+1 queries). */
+    SearchPage searchPage(String query,int scope,int mode,boolean folded,boolean ambiguous,Set<String> favorites,boolean starsOnly,int limit,java.util.function.BooleanSupplier cancelled){
+        String q=SearchRules.prepare(query,folded);
+        if(q.isEmpty())return new SearchPage(Collections.emptyList(),false);
+
+        // Fast path when filtering inside favorites: look up only favorited entries directly by ID.
+        if(starsOnly){
+            List<JSONObject> favHits=new ArrayList<>();
+            Map<String,JSONObject> lookup=byId();
+            for(String id:favorites){
+                if(cancelled.getAsBoolean())return new SearchPage(Collections.emptyList(),false);
+                JSONObject row=lookup.get(id);
+                if(row!=null&&SearchRules.matches(row,query,scope,mode,folded,ambiguous))favHits.add(row);
+            }
+            return new SearchPage(favHits,false);
+        }
+
+        String tq=SearchRules.prepare(TransliterationDisplay.toSearchAscii(query),folded);
+        String litColumn=folded?"c":"n";
+        String transColumn=ambiguous?(folded?"fc":"f"):litColumn;
+        String transQuery=ambiguous?fuzzy(tq):tq;
+
+        LinkedHashMap<Integer,JSONObject> collected=new LinkedHashMap<>();
+        boolean hasMore=false;
+
+        // For Contains (3) or Prefix (0), prioritize exact matches first, then prefix, then contains.
+        int[] stages=(mode==3)?new int[]{1,0,3}:(mode==0)?new int[]{1,0}:new int[]{mode};
+        for(int stage:stages){
+            if(cancelled.getAsBoolean())return new SearchPage(Collections.emptyList(),false);
+            int remaining=limit-collected.size();
+            if(remaining<=0){hasMore=true;break;}
+            if(collectStage(query,scope,mode,folded,ambiguous,q,transQuery,litColumn,transColumn,stage,remaining+1,collected,cancelled)){
+                hasMore=true;
+            }
+            if(collected.size()>limit){
+                hasMore=true;
+                break;
+            }
+        }
+
+        List<JSONObject> items=new ArrayList<>(Math.min(limit,collected.size()));
+        for(JSONObject row:collected.values()){
+            if(items.size()>=limit){hasMore=true;break;}
+            items.add(row);
+        }
+        return new SearchPage(items,hasMore);
+    }
+
+    private boolean collectStage(String rawQuery,int scope,int requestedMode,boolean folded,boolean ambiguous,String q,String transQuery,String litColumn,String transColumn,int sqlMode,int fetchLimit,LinkedHashMap<Integer,JSONObject> collected,java.util.function.BooleanSupplier cancelled){
+        List<String> args=new ArrayList<>();
+        String where;
+        if(scope==2){
+            where="sv.field=? AND ("+predicate("sv."+transColumn,sqlMode)+")";
+            args.add("2");addArgs(args,transQuery,sqlMode);
+        }else if(scope!=0){
+            where="sv.field=? AND ("+predicate("sv."+litColumn,sqlMode)+")";
+            args.add(String.valueOf(scope));addArgs(args,q,sqlMode);
+        }else if(!ambiguous&&transQuery.equals(q)){
+            where=predicate("sv."+litColumn,sqlMode);
+            addArgs(args,q,sqlMode);
+        }else{
+            where="((sv.field=2 AND "+predicate("sv."+transColumn,sqlMode)+") OR (sv.field<>2 AND "+predicate("sv."+litColumn,sqlMode)+"))";
+            addArgs(args,transQuery,sqlMode);addArgs(args,q,sqlMode);
+        }
+        // Over-fetch slightly when deduplicating across earlier stages to keep pagination accurate.
+        int targetSize=collected.size()+fetchLimit;
+        int sqlLimit=targetSize+1;
+        args.add(String.valueOf(sqlLimit));
+        // Avoid global temp B-tree sort before LIMIT so single-char & prefix queries return in milliseconds.
+        String sql="SELECT DISTINCT e.pos, e.payload FROM search_values sv JOIN entries e ON e.pos=sv.pos WHERE "+where+" LIMIT ?";
+        int seenInStage=0;
+        try(Cursor cursor=db.rawQuery(sql,args.toArray(new String[0]))){
+            while(cursor.moveToNext()){
+                if(cancelled.getAsBoolean())return false;
+                seenInStage++;
+                int pos=cursor.getInt(0);
+                if(collected.containsKey(pos))continue;
+                JSONObject row=cache.get(pos);
+                if(row==null){
+                    try{row=new JSONObject(cursor.getString(1));cache.put(pos,row);}
+                    catch(org.json.JSONException ignored){continue;}
+                }
+                if(SearchRules.matches(row,rawQuery,scope,requestedMode,folded,ambiguous)){
+                    collected.put(pos,row);
+                    if(collected.size()>=targetSize)break;
+                }
+            }
+        }
+        return seenInStage>=sqlLimit;
+    }
+
+    List<JSONObject> search(String query,int scope,int mode,boolean folded,boolean ambiguous,Set<String> favorites,boolean starsOnly,java.util.function.BooleanSupplier cancelled){
+        return searchPage(query,scope,mode,folded,ambiguous,favorites,starsOnly,500,cancelled).items;
+    }
+
     private static String predicate(String column,int mode){
         if(mode==1)return column+"=?";
         if(mode==0)return column+">=? AND "+column+"<?";
@@ -104,18 +201,43 @@ final class IndexedDictionary extends AbstractList<JSONObject> {
         return "instr("+column+",?)>0";
     }
     private static void addArgs(List<String> args,String query,int mode){args.add(query);if(mode==0)args.add(query+"\uDBFF\uDFFF");else if(mode==2)args.add(query);}
-    Map<String,JSONObject> byId(){
-        LinkedHashMap<String,Integer> positions=new LinkedHashMap<>();
-        try(Cursor c=db.rawQuery("SELECT id,pos FROM entries ORDER BY pos",null)){while(c.moveToNext())positions.put(c.getString(0),c.getInt(1));}
-        return new AbstractMap<String,JSONObject>(){
-            @Override public int size(){return positions.size();}
-            @Override public boolean containsKey(Object key){return positions.containsKey(key);}
-            @Override public Set<String> keySet(){return Collections.unmodifiableSet(positions.keySet());}
-            @Override public JSONObject get(Object key){Integer p=positions.get(key);return p==null?null:IndexedDictionary.this.get(p);}
+    private Map<String,JSONObject> idView;
+    private final LruCache<String,Integer> idPositions=new LruCache<>(512);
+    private Set<String> orderedKeys;
+    private int positionFor(Object key){
+        if(!(key instanceof String))return -1;
+        Integer cached=idPositions.get((String)key);if(cached!=null)return cached;
+        int position=-1;
+        try(Cursor c=db.rawQuery("SELECT pos FROM entries WHERE id=?",new String[]{(String)key})){if(c.moveToFirst())position=c.getInt(0);}
+        idPositions.put((String)key,position);return position;
+    }
+    private synchronized Set<String> orderedKeys(){
+        if(orderedKeys==null){
+            String[] ids=new String[count];
+            try(Cursor c=db.rawQuery("SELECT id,pos FROM entries ORDER BY id",null)){while(c.moveToNext())ids[c.getInt(1)]=c.getString(0);}
+            orderedKeys=Collections.unmodifiableSet(new LinkedHashSet<>(Arrays.asList(ids)));
+        }
+        return orderedKeys;
+    }
+    synchronized Map<String,JSONObject> byId(){
+        if(idView!=null)return idView;
+        // Dashboard access is proportional to enrolled cards, never the full dictionary.
+        Set<String> keys=new AbstractSet<String>(){
+            @Override public int size(){return count;}
+            @Override public boolean contains(Object key){return positionFor(key)>=0;}
+            @Override public Iterator<String> iterator(){return orderedKeys().iterator();}
+        };
+        Set<String> readOnlyKeys=Collections.unmodifiableSet(keys);
+        idView=new AbstractMap<String,JSONObject>(){
+            @Override public int size(){return count;}
+            @Override public boolean containsKey(Object key){return positionFor(key)>=0;}
+            @Override public Set<String> keySet(){return readOnlyKeys;}
+            @Override public JSONObject get(Object key){int position=positionFor(key);return position<0?null:IndexedDictionary.this.get(position);}
             @Override public Set<Map.Entry<String,JSONObject>> entrySet(){return new AbstractSet<Map.Entry<String,JSONObject>>(){
-                public int size(){return positions.size();}
-                public Iterator<Map.Entry<String,JSONObject>> iterator(){Iterator<String> keys=positions.keySet().iterator();return new Iterator<Map.Entry<String,JSONObject>>(){public boolean hasNext(){return keys.hasNext();}public Map.Entry<String,JSONObject> next(){String key=keys.next();return new SimpleImmutableEntry<>(key,get(key));}};}
+                public int size(){return count;}
+                public Iterator<Map.Entry<String,JSONObject>> iterator(){Iterator<String> iterator=readOnlyKeys.iterator();return new Iterator<Map.Entry<String,JSONObject>>(){public boolean hasNext(){return iterator.hasNext();}public Map.Entry<String,JSONObject> next(){String key=iterator.next();return new SimpleImmutableEntry<>(key,get(key));}};}
             };}
         };
+        return idView;
     }
 }

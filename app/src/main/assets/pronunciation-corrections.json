@@ -82,5 +82,152 @@
     "from": "tʃiŋɡə̆ldə̆x",
     "to": "tʃəŋɡə̆ldə̆x",
     "reason": "User-confirmed initial vowel correction: i to schwa, 2026-11-13"
+  },
+  {
+    "id": "entry-4c29b9ed-3e37-509f-bf52-64f66aaa976c",
+    "transliteration": "bui /1",
+    "from": "bʊɪ～\nbə̆buib",
+    "to": "bʊɪ, iː, jiː（长元音后）",
+    "reason": "User-confirmed correction: remove OCR artifact bə̆buib and record colloquial iː / jiː readings, 2026-12-14"
+  },
+  {
+    "id": "entry-bb970c23-0135-509f-b559-6fc30debe7c7",
+    "transliteration": "chi",
+    "from": "tʂ@ː",
+    "to": "tʂʅː",
+    "reason": "Fix corrupted retroflex apical vowel U+0285 (ʅ) encoded as '@' in Chinese loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-07d02dc9-f667-5587-8758-beae04f3a731",
+    "transliteration": "el rEn tai",
+    "from": "ə■rʐəntɑi",
+    "to": "ərʐəntɑi",
+    "reason": "Remove PUA font corruption (■\\ue00b) in Chinese rhotic loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-41346ecb-66c9-58a5-b05b-9a2ea76f2d96",
+    "transliteration": "el rEn juwan",
+    "from": "ə■rʐəndʐʊɑn",
+    "to": "ərʐəndʐʊɑn",
+    "reason": "Remove PUA font corruption (■\\ue00b) in Chinese rhotic loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-f7472c5d-2276-5b7c-8a05-9822a9db49dc",
+    "transliteration": "gUngsE",
+    "from": "guŋs2ː",
+    "to": "guŋsɿː",
+    "reason": "Fix corrupted apical vowel U+027F (ɿ) encoded as '2' in Chinese loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-24bfe736-7045-5866-adba-056933a61b38",
+    "transliteration": "la zhi",
+    "from": "lɑːdʐ@ː",
+    "to": "lɑːdʐʅː",
+    "reason": "Fix corrupted retroflex apical vowel U+0285 (ʅ) encoded as '@' in Chinese loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-297fe997-08ba-5705-a8b7-79e49469affa",
+    "transliteration": "lingSi",
+    "from": "liŋʂ@ː",
+    "to": "liŋʂʅː",
+    "reason": "Fix corrupted retroflex apical vowel U+0285 (ʅ) encoded as '@' in Chinese loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-7e434b98-bbe8-5e13-ac1f-97aec36e72f1",
+    "transliteration": "ribEn",
+    "from": "ʐ@bən",
+    "to": "ʐʅbən",
+    "reason": "Fix corrupted retroflex apical vowel U+0285 (ʅ) encoded as '@' in Chinese loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-bc9bb123-c557-5e88-952a-bad5f5b90c49",
+    "transliteration": "sinsEjiyUn",
+    "from": "ʃins2ːdʒyn",
+    "to": "ʃinsɿːdʒyn",
+    "reason": "Fix corrupted apical vowel U+027F (ɿ) encoded as '2' in Chinese loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-3cf9a2eb-8b87-58de-8586-ab4161551e3f",
+    "transliteration": "sEquwansU",
+    "from": "s2ːxʊɑnsuː",
+    "to": "sɿːxʊɑnsuː",
+    "reason": "Fix corrupted apical vowel U+027F (ɿ) encoded as '2' in Chinese loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-8f80e04d-3c63-5376-b0b2-071c4b642b05",
+    "transliteration": "sEling",
+    "from": "s2ːliŋ",
+    "to": "sɿːliŋ",
+    "reason": "Fix corrupted apical vowel U+027F (ɿ) encoded as '2' in Chinese loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-f9eede47-ea1d-59ae-b418-bd63a098b89e",
+    "transliteration": "sElingbU'",
+    "from": "s2ːliŋbuː",
+    "to": "sɿːliŋbuː",
+    "reason": "Fix corrupted apical vowel U+027F (ɿ) encoded as '2' in Chinese loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-3988c5d5-f2cb-5b93-8e7d-6197df5f4620",
+    "transliteration": "sElingyuwan",
+    "from": "s2ːliŋjʊɑn",
+    "to": "sɿːliŋjʊɑn",
+    "reason": "Fix corrupted apical vowel U+027F (ɿ) encoded as '2' in Chinese loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-e590c81d-24f5-5293-9bf5-026295c52a2a",
+    "transliteration": "sEcuwan",
+    "from": "s2ːtʂʊɑn",
+    "to": "sɿːtʂʊɑn",
+    "reason": "Fix corrupted apical vowel U+027F (ɿ) encoded as '2' in Chinese loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-76a60140-0650-5d2f-b101-aec270eee0b1",
+    "transliteration": "taiSi",
+    "from": "tɑiʂ@ː",
+    "to": "tɑiʂʅː",
+    "reason": "Fix corrupted retroflex apical vowel U+0285 (ʅ) encoded as '@' in Chinese loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-84622c47-1762-5538-8e7a-939dd8c0bc23",
+    "transliteration": "taizi",
+    "from": "tɑidz2ː",
+    "to": "tɑidzɿː",
+    "reason": "Fix corrupted apical vowel U+027F (ɿ) encoded as '2' in Chinese loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-57e53418-ee62-5333-82fc-9cba716955e8",
+    "transliteration": "tangzirUng",
+    "from": "tɑŋdz2ːruŋ～\ntɑnsrɑ̆ŋ",
+    "to": "tɑŋdzɿːruŋ～\ntɑnsrɑ̆ŋ",
+    "reason": "Fix corrupted apical vowel U+027F (ɿ) encoded as '2' in Chinese loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-4f409f92-f486-5ef7-9992-0a62b5b88751",
+    "transliteration": "tUsE",
+    "from": "tuːs2ː",
+    "to": "tuːsɿː",
+    "reason": "Fix corrupted apical vowel U+027F (ɿ) encoded as '2' in Chinese loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-60f95c9f-0b75-5bb0-9f85-6e1b188d3ba0",
+    "transliteration": "zhi piyou",
+    "from": "dʐ@ːpiɔ",
+    "to": "dʐʅːpiɔ",
+    "reason": "Fix corrupted retroflex apical vowel U+0285 (ʅ) encoded as '@' in Chinese loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-a6b2981e-1c01-5848-92bb-c982206bc147",
+    "transliteration": "Diyan chi",
+    "from": "diɛntʂʃː",
+    "to": "diɛntʂʅː",
+    "reason": "Fix mis-encoded apical vowel ʅ (written as ʃ) in Diyan chi, 2026-12-14"
+  },
+  {
+    "id": "entry-93de08d0-6ca6-5f9d-98cb-a10293f4c00e",
+    "transliteration": "KUngzi",
+    "from": "kuŋdz2ː",
+    "to": "kuŋdzɿː",
+    "reason": "Fix corrupted apical vowel U+027F (ɿ) encoded as '2' in Chinese loanword IPA, 2026-12-14"
   }
 ]

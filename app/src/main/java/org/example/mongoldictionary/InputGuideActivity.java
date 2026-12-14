@@ -13,7 +13,7 @@ public class InputGuideActivity extends Activity {
     private int savedY;
     private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
     private String tr(String zh,String en){return language.equals("en")?en:zh;}
-    private TextView text(String value,int size){TextView t=new TextView(this);t.setText(value);t.setTextSize(size);t.setTextColor(Color.rgb(25,57,53));t.setTextIsSelectable(true);t.setPadding(0,dp(8),0,dp(8));body.addView(t);return t;}
+    private TextView text(String value,int size){TextView t=new TextView(this);t.setText(value);t.setTextSize(size);t.setTextColor(UiTheme.INK);t.setTextIsSelectable(true);t.setLineSpacing(0,1.35f);t.setPadding(0,dp(8),0,dp(8));body.addView(t);return t;}
     private void button(String title,Runnable action){Button b=new Button(this);b.setText(title);b.setAllCaps(false);body.addView(b);b.setOnClickListener(v->action.run());}
     @Override public void onCreate(Bundle state){super.onCreate(state);savedY=state==null?0:state.getInt("guideY");render();}
     @Override public void onResume(){super.onResume();if(!UiText.language(this).equals(language)){savedY=scroll.getScrollY();render();}}
@@ -35,10 +35,10 @@ public class InputGuideActivity extends Activity {
     }
     private void render(){
         language=UiText.language(this);
-        LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setPadding(dp(18),dp(12),dp(18),dp(8));root.setBackgroundColor(Color.rgb(248,247,242));setContentView(root);
-        Button back=new Button(this);back.setText(tr("‹ 返回","‹ Back"));root.addView(back);back.setOnClickListener(v->finish());
+        LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setPadding(dp(20),dp(14),dp(20),dp(12));root.setBackgroundColor(UiTheme.BG);setContentView(root);
         scroll=new ScrollView(this);body=new LinearLayout(this);body.setOrientation(1);scroll.addView(body);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
-        text(tr("输入与转写指南","Input & transliteration guide"),26);
+        TextView heading=text(tr("输入与转写指南","Input & transliteration guide"),24);heading.setTypeface(UiTheme.serif(this));
+        body.addView(UiTheme.amberRule(this,32));
         try(java.io.InputStream in=getAssets().open("input-guide.json")){
             JSONObject guide=new JSONObject(new String(DictionaryStore.read(in,200000),java.nio.charset.StandardCharsets.UTF_8));
             text(guide.getString("note_"+language),16);
@@ -46,7 +46,7 @@ public class InputGuideActivity extends Activity {
             chart(chartFile(this),tr("蒙古文字、转写与按键 · 点击放大","Letters, transliteration and keys · Tap to zoom"));
             text(guide.getString("fuzzy_"+language),16);
             text(tr("原站完整说明","Full source guide"),21);String url=guide.getString("source");
-            TextView link=text(url,15);link.setTextIsSelectable(false);link.setTextColor(Color.rgb(24,100,122));link.setPaintFlags(link.getPaintFlags()|android.graphics.Paint.UNDERLINE_TEXT_FLAG);link.setContentDescription(tr("原站链接：点击打开，长按复制","Source link: tap to open, long-press to copy"));
+            TextView link=text(url,15);link.setTextIsSelectable(false);link.setTextColor(UiTheme.AMBER_TEXT);link.setPaintFlags(link.getPaintFlags()|android.graphics.Paint.UNDERLINE_TEXT_FLAG);link.setContentDescription(tr("原站链接：点击打开，长按复制","Source link: tap to open, long-press to copy"));
             link.setOnClickListener(v->openBrowser(url));
             link.setOnLongClickListener(v->{TextCopy.copy(this,url);Toast.makeText(this,tr("链接已复制","Link copied"),Toast.LENGTH_SHORT).show();return true;});
             text(tr("点击链接用浏览器打开，长按复制链接。","Tap the link to open it in your browser; long-press to copy."),14);

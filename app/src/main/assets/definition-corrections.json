@@ -694,5 +694,129 @@
     "confirmed_by": "user",
     "confirmed_date": "2026-10-19",
     "review_number": 77
+  },
+  {
+    "id": "entry-05a7bdeb-2ceb-500e-99fc-3017cb8727ca",
+    "transliteration": "bOke",
+    "original": "〔名〕摔跤手。",
+    "definition": "〔名〕①摔跤手。②摔跤（运动）。",
+    "confirmed_by": "user_and_dictionary_crosscheck",
+    "confirmed_date": "2026-11-18",
+    "sources": [
+      "https://mongoltoli.mn/dictionary/detail/16458",
+      "Bawden, Mongolian-English Dictionary, p. 63"
+    ]
+  },
+  {
+    "id": "entry-2ed02c3e-eafd-5984-9c14-15c81b94d9fd",
+    "transliteration": "alim_a(n)",
+    "original": "〔名〕梨。",
+    "definition": "〔名〕①梨 ②〈蒙国〉苹果。",
+    "confirmed_by": "a1_vocabulary_crosscheck_and_user_review",
+    "confirmed_date": "2026-12-14"
+  },
+  {
+    "id": "entry-f0e88bd2-6d22-50fa-8e45-44001b12688b",
+    "transliteration": "bal /2",
+    "original": "〔名〕①石墨，铅条 ②锈污，锈迹：ᠴᠠᠢ ᠶᠢᠨ ᠪᠠᠯ 茶锈；ᠵᠡᠰ ᠦᠨ ᠪᠠᠯ 铜锈；ᠲᠤᠭᠤᠯᠭᠠᠨ ᠤ ᠪᠠᠯ 铅污。",
+    "definition": "〔名〕①石墨，铅条 ②锈污，锈迹：ᠴᠠᠢ ᠶᠢᠨ ᠪᠠᠯ 茶锈；ᠵᠡᠰ ᠦᠨ ᠪᠠᠯ 铜锈；ᠲᠤᠭᠤᠯᠭᠠᠨ ᠤ ᠪᠠᠯ 铅污 ③〈蒙国口〉圆珠笔，笔（全称 ᠲᠣᠰᠣᠨ ᠪᠠᠯ）。",
+    "confirmed_by": "a1_vocabulary_crosscheck_and_user_review",
+    "confirmed_date": "2026-12-14"
+  },
+  {
+    "id": "entry-80d65b1f-0b2e-5cae-8073-01ad3aa42d31",
+    "transliteration": "bariy_a(n) /2",
+    "original": "〔名〕①〈医〉骨疡 ②正骨术，推拿术。",
+    "definition": "〔名〕①〈医〉骨疡 ②正骨术，推拿术 ③〈蒙国·体〉终点。",
+    "confirmed_by": "a1_vocabulary_crosscheck_and_user_review",
+    "confirmed_date": "2026-12-14"
+  },
+  {
+    "id": "entry-9dbeabf6-a8f0-5b13-a87d-41417e0c3c78",
+    "transliteration": "bilaGu(n)",
+    "original": "〔名〕布鲁棒(一种猎具)。",
+    "definition": "〔名〕①布鲁棒(一种猎具) ②〈蒙国〉蛋糕。",
+    "confirmed_by": "a1_vocabulary_crosscheck_and_user_review",
+    "confirmed_date": "2026-12-14"
+  },
+  {
+    "id": "entry-0b96e32e-52bd-52b4-bc74-6ed217a493ca",
+    "transliteration": "Gal toGoG_a",
+    "original": "锅灶，炊事。",
+    "definition": "①锅灶，炊事 ②〈蒙国〉厨房。",
+    "confirmed_by": "a1_vocabulary_crosscheck_and_user_review",
+    "confirmed_date": "2026-12-14"
+  },
+  {
+    "id": "entry-5a43e800-853a-5ef4-b9a7-cf9568726364",
+    "transliteration": "Gar bOmbOge",
+    "original": "手球。",
+    "definition": "①手球 ②〈蒙国〉排球。",
+    "confirmed_by": "a1_vocabulary_crosscheck_and_user_review",
+    "confirmed_date": "2026-12-14"
+  },
+  {
+    "id": "entry-669ebf2a-0e28-5a8d-980f-fb3fd0d14fb1",
+    "transliteration": "jiruGtu",
+    "original": "〔形〕带画的，有插图的。",
+    "definition": "〔形〕带画的，有插图的〔名〕〈蒙国〉电视机。",
+    "confirmed_by": "a1_vocabulary_crosscheck_and_user_review",
+    "confirmed_date": "2026-12-14"
+  },
+  {
+    "id": "entry-55af421a-5920-5062-87b5-61be33bda776",
+    "transliteration": "ongGoca(n)",
+    "original": "〔名〕①(喂饮牲口的)槽：ᠬᠤᠳᠳᠤᠭ ᠤᠨ ᠣᠩᠭᠣᠴᠠ 井边水槽；ᠭᠠᠬᠠᠢ ᠶᠢᠨ ᠣᠩᠭᠣᠴᠠ 猪食槽 ②船：ᠳᠠᠷᠪᠠᠭᠤᠯᠲᠤ ᠣᠩᠭᠣᠴᠠ 帆船 ③畦：ᠣᠩᠭᠣᠴᠠ ᠭᠠᠷᠭᠠᠵᠤ ᠨᠣᠭᠣᠭ᠎ᠠ ᠲᠠᠷᠢᠬᠤ 开畦种菜 ④(洗澡、洗衣等用的)池子。",
+    "definition": "〔名〕①(喂饮牲口的)槽：ᠬᠤᠳᠳᠤᠭ ᠤᠨ ᠣᠩᠭᠣᠴᠠ 井边水槽；ᠭᠠᠬᠠᠢ ᠶᠢᠨ ᠣᠩᠭᠣᠴᠠ 猪食槽 ②船：ᠳᠠᠷᠪᠠᠭᠤᠯᠲᠤ ᠣᠩᠭᠣᠴᠠ 帆船 ③畦：ᠣᠩᠭᠣᠴᠠ ᠭᠠᠷᠭᠠᠵᠤ ᠨᠣᠭᠣᠭ᠎ᠠ ᠲᠠᠷᠢᠬᠤ 开畦种菜 ④(洗澡、洗衣等用的)池子。〈蒙国〉日常亦简称飞机（全称 ᠨᠢᠰᠬᠦ ᠣᠩᠭᠣᠴᠠ）。",
+    "confirmed_by": "a1_vocabulary_crosscheck_and_user_review",
+    "confirmed_date": "2026-12-14"
+  },
+  {
+    "id": "entry-0b05dfe4-fa3b-5b4b-841f-6f2f991ca48a",
+    "transliteration": "tasulburi",
+    "original": "〔名〕①段，段落 ②〈语〉读，中断，停顿 ③(从联单上撕下的)联、收据、回执 ④隔墙，隔扇，隔子。",
+    "definition": "〔名〕①段，段落 ②〈语〉读，中断，停顿 ③(从联单上撕下的)联、收据、回执 ④隔墙，隔扇，隔子 ⑤〈蒙国〉票（车票、门票等）。",
+    "confirmed_by": "a1_vocabulary_crosscheck_and_user_review",
+    "confirmed_date": "2026-12-14"
+  },
+  {
+    "id": "entry-0c555fe9-fe67-5f00-90b3-15547daa81d8",
+    "transliteration": "umdaG_a",
+    "original": "〔名〕半发酵奶酪，保温稀释奶酪。",
+    "definition": "〔名〕①半发酵奶酪，保温稀释奶酪 ②〈蒙国〉饮料，汽水。",
+    "confirmed_by": "a1_vocabulary_crosscheck_and_user_review",
+    "confirmed_date": "2026-12-14"
+  },
+  {
+    "id": "entry-6fb90e41-683d-59b6-9ffe-6306f82f8739",
+    "transliteration": "UjUm(n)",
+    "original": "〔名〕葡萄。",
+    "definition": "〔名〕①葡萄 ②〈蒙国〉葡萄干（鲜葡萄作 ᠤᠰᠤᠨ ᠦᠵᠦᠮ）。",
+    "confirmed_by": "a1_vocabulary_crosscheck_and_user_review",
+    "confirmed_date": "2026-12-14"
+  },
+  {
+    "id": "entry-ba725cdd-53bf-553f-8fc4-39a86e95e0be",
+    "transliteration": "egUrgebci",
+    "original": "〔名〕背带：ᠫᠤᠤ ᠶᠢᠨ ᠡᠭᠦᠷᠭᠡᠪᠴᠢ 枪带。",
+    "definition": "〔名〕①背带：ᠫᠤᠤ ᠶᠢᠨ ᠡᠭᠦᠷᠭᠡᠪᠴᠢ 枪带 ②〈蒙国〉双肩包，背包。",
+    "confirmed_by": "a1_vocabulary_crosscheck_and_user_review",
+    "confirmed_date": "2026-12-14"
+  },
+  {
+    "id": "entry-263a7c92-3d3e-5c9b-a613-e49bd7dde2ed",
+    "transliteration": "kOtOci",
+    "original": "〔名〕〈旧〉牵马人，马童，马前卒。",
+    "definition": "〔名〕①〈旧〉牵马人，马童，马前卒 ②〈蒙国〉导游，向导。",
+    "confirmed_by": "a1_vocabulary_crosscheck_and_user_review",
+    "confirmed_date": "2026-12-14"
+  },
+  {
+    "id": "entry-bd21f5da-5e56-5e58-9a6c-b4ad884f89a6",
+    "transliteration": "kitad",
+    "original": "〔名〕①汉(族) ②汉人 ③汉语，汉文：ᠲᠡᠷᠡ ᠬᠢᠲᠠᠳ ᠲᠠᠭᠠᠨ ᠰᠠᠢᠨ 他汉语讲得很好。",
+    "definition": "〔名〕①汉(族) ②汉人 ③汉语，汉文：ᠲᠡᠷᠡ ᠬᠢᠲᠠᠳ ᠲᠠᠭᠠᠨ ᠰᠠᠢᠨ 他汉语讲得很好 ④〈蒙国〉中国，汉语，中国人。",
+    "confirmed_by": "a1_vocabulary_crosscheck_and_user_review",
+    "confirmed_date": "2026-12-14"
   }
 ]

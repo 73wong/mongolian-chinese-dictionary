@@ -13,22 +13,29 @@ final class DictionaryFont {
         if (mongolian == null) mongolian = Typeface.createFromAsset(context.getAssets(), "fonts/MongolianUniversalWhite.ttf");
         return mongolian;
     }
-    private static boolean part(char c) {
+    static boolean part(char c) {
         return (c >= '\u1800' && c <= '\u18af') || c == '\u202f' || c == '\u200c' || c == '\u200d';
     }
     static CharSequence apply(Context context, String text) {
+        if (text == null || text.isEmpty()) return "";
+        int first = -1;
+        for (int i = 0; i < text.length(); i++) {
+            if (part(text.charAt(i))) { first = i; break; }
+        }
+        if (first < 0) return text;
+        Typeface face = get(context);
         SpannableString result = new SpannableString(text);
-        for (int i=0; i<text.length();) {
+        for (int i = first; i < text.length();) {
             if (!part(text.charAt(i))) { i++; continue; }
-            int start=i++;
-            while (i<text.length() && part(text.charAt(i))) i++;
-            result.setSpan(new FontSpan(get(context)),start,i,Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            int start = i++;
+            while (i < text.length() && part(text.charAt(i))) i++;
+            result.setSpan(new FontSpan(face), start, i, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         return result;
     }
     private static final class FontSpan extends MetricAffectingSpan {
         private final Typeface face;
-        FontSpan(Typeface face) { this.face=face; }
+        FontSpan(Typeface face) { this.face = face; }
         @Override public void updateDrawState(TextPaint paint) { paint.setTypeface(face); }
         @Override public void updateMeasureState(TextPaint paint) { paint.setTypeface(face); }
     }

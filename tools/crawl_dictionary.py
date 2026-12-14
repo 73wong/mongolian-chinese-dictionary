@@ -31,7 +31,11 @@ def choose(row,existing,heads):
         if row.get('audio_urls') and not old.get('audio_file'):patch['audio_urls']=row['audio_urls']
         return (patch if len(patch)>1 else None),'existing'
     head=(row['mongolian'],row['transliteration'])
-    if head in heads:return None,'identity_conflict'
+    if head in heads:
+        # Distinct source locations identify homonyms, not duplicate headwords.
+        peers=[r for r in existing.values() if (r.get('mongolian'),r.get('transliteration'))==head]
+        if not row.get('source_page') or not peers or any(not r.get('source_page') or r['source_page']==row['source_page'] for r in peers):
+            return None,'identity_conflict'
     result=dict(row);result['id']='entry-'+str(uuid.uuid5(uuid.NAMESPACE_URL,core.BASE+'/p01/dic7/'+json.dumps(key,ensure_ascii=False)))
     return result,'new'
 

@@ -34,5 +34,131 @@
     "transliteration": "tentUr tentUr",
     "confirmed_by": "user",
     "confirmed_date": "2026-10-19"
+  },
+  {
+    "id": "entry-ea93efcb-8354-5321-a8be-51149c0ea5e9",
+    "original_mongolian": "ᠬᠥᠮᠦᠨ",
+    "original_transliteration": "kOmUn /1 ～kUmUn",
+    "mongolian": "ᠬᠥᠮᠦᠨ",
+    "transliteration": "kOmUn /1",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-11-18"
+  },
+  {
+    "id": "entry-d3720b0f-5240-5fb0-85d1-72d0bbeaca99",
+    "original_mongolian": "ᠬᠥᠮᠦᠨ",
+    "original_transliteration": "kOmUn /2～kUmUn",
+    "mongolian": "ᠬᠥᠮᠦᠨ",
+    "transliteration": "kOmUn /2",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-11-18"
+  },
+  {
+    "id": "entry-7ae836cf-51b1-5019-b499-c07b29ce68e6",
+    "original_mongolian": "ᠬᠥᠮᠦᠨᠯᠢᠭ",
+    "original_transliteration": "kOmUnlig～kUmUnlig",
+    "mongolian": "ᠬᠥᠮᠦᠨᠯᠢᠭ",
+    "transliteration": "kOmUnlig",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-11-18"
+  },
+  {
+    "id": "entry-a17a2425-3836-59af-9d7b-55aa3d4a92a5",
+    "original_mongolian": "ᠬᠥᠮᠦᠨᠴᠢᠯᠡᠬᠦ",
+    "original_transliteration": "kOmUncilekU～kUmUncilekU",
+    "mongolian": "ᠬᠥᠮᠦᠨᠴᠢᠯᠡᠬᠦ",
+    "transliteration": "kOmUncilekU",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-11-18"
+  },
+  {
+    "id": "entry-2bd7b174-2895-55f4-8c3f-7f2cca7ba162",
+    "original_mongolian": "ᠬᠠᠯᠠᠰᠠᠭᠤ ᠬᠣᠯᠴᠥᠭᠦᠦ",
+    "original_transliteration": "qalasaGu kolcOgUU",
+    "mongolian": "ᠬᠠᠯᠠᠰᠠᠭᠤ ᠬᠣᠯᠴᠥᠭᠦᠦ",
+    "transliteration": "qalasaGu kOlcOgUU",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-08"
+  },
+  {
+    "id": "entry-28d3faaa-b727-5689-b4bb-b4e227046ab4",
+    "original_mongolian": "ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨᠲᠦ",
+    "original_transliteration": "bUrildUkUntU～bOrildUkUntU",
+    "mongolian": "ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨᠲᠦ",
+    "transliteration": "bUrildUkUntU",
+    "confirmed_by": "user_and_live_source_headword",
+    "confirmed_date": "2026-12-09"
+  },
+  {
+    "id": "entry-2e7322e5-11fc-5664-a7bd-73f3cdf2adb9",
+    "original_mongolian": "ᠨᠢᠭᠡ ᠪᠦᠷᠢᠯᠳᠦᠭᠬᠨᠲᠦ ᠥᠭᠦᠯᠡᠪᠦᠷᠢ",
+    "original_transliteration": "nige bUrildUgkntU OgUlebUri",
+    "mongolian": "ᠨᠢᠭᠡ ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨᠲᠦ ᠥᠭᠦᠯᠡᠪᠦᠷᠢ",
+    "transliteration": "nige bUrildUkUntU OgUlebUri",
+    "confirmed_by": "user_and_live_source_headword",
+    "confirmed_date": "2026-12-09"
+  },
+  {
+    "id": "entry-87b47183-f388-5405-984d-597d4d5d8071",
+    "original_mongolian": "ᠬᠣᠶᠠᠷ ᠪᠦᠷᠢᠯᠳᠦᠭᠬᠨᠲᠦ ᠥᠭᠦᠯᠡᠪᠦᠷᠢ",
+    "original_transliteration": "qoyar bUrildUgkntU OgUlebUri",
+    "mongolian": "ᠬᠣᠶᠠᠷ ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨᠲᠦ ᠥᠭᠦᠯᠡᠪᠦᠷᠢ",
+    "transliteration": "qoyar bUrildUkUntU OgUlebUri",
+    "confirmed_by": "user_and_live_source_headword",
+    "confirmed_date": "2026-12-09"
+  },
+  {
+    "id": "entry-88dee510-d0f0-5322-a364-8929ff4d4428",
+    "original_mongolian": "ᠭᠠᠭᠴᠠ ᠪᠦᠷᠢᠯᠳᠦᠭᠬᠨᠲᠦ ᠥᠭᠦᠯᠡᠪᠦᠷᠢ",
+    "original_transliteration": "GaGca bUrildUgkntU OgUlebUri",
+    "mongolian": "ᠭᠠᠭᠴᠠ ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨᠲᠦ ᠥᠭᠦᠯᠡᠪᠦᠷᠢ",
+    "transliteration": "GaGca bUrildUkUntU OgUlebUri",
+    "confirmed_by": "user_and_live_source_headword",
+    "confirmed_date": "2026-12-09"
+  },
+  {
+    "id": "entry-426cb794-6e4e-5874-9629-eebd72a5debd",
+    "original_mongolian": "ᠴᠠᠬᠢᠯᠭᠠᠨ ᠰᠲ᠋ᠠᠨᠻᠢ",
+    "original_transliteration": "cakilGan sTanxi",
+    "mongolian": "ᠴᠠᠬᠢᠯᠭᠠᠨ ᠰᠲ᠋ᠠᠨᠼᠢ",
+    "transliteration": "cakilGan sTanCi",
+    "confirmed_by": "user_and_corpus_audit",
+    "confirmed_date": "2026-12-14"
+  },
+  {
+    "id": "entry-05330524-d5eb-5077-8e59-0305a3555f24",
+    "original_mongolian": "ᠳᠡᠰᠯᠡᠭᠴᠢ ᠣᠹᠢᠻᠧᠷ",
+    "original_transliteration": "deslegci ofixEr",
+    "mongolian": "ᠳᠡᠰᠯᠡᠭᠴᠢ ᠣᠹᠢᠼᠧᠷ",
+    "transliteration": "deslegci ofiCEr",
+    "confirmed_by": "user_and_corpus_audit",
+    "confirmed_date": "2026-12-14"
+  },
+  {
+    "id": "entry-d11ea780-f83d-5096-94f7-ccbf34f297ea",
+    "original_mongolian": "ᠭᠧᠨᠧᠷᠠᠯ ᠣᠹᠢᠻᠧᠷ",
+    "original_transliteration": "gEnEral ofixEr",
+    "mongolian": "ᠭᠧᠨᠧᠷᠠᠯ ᠣᠹᠢᠼᠧᠷ",
+    "transliteration": "gEnEral ofiCEr",
+    "confirmed_by": "user_and_corpus_audit",
+    "confirmed_date": "2026-12-14"
+  },
+  {
+    "id": "entry-3bde0c11-d2da-58de-b1b6-bd4c11bc5996",
+    "original_mongolian": "ᠬᠤᠷᠠᠩᠳᠠ ᠣᠹᠢᠻᠧᠷ",
+    "original_transliteration": "qurangda ofixEr",
+    "mongolian": "ᠬᠤᠷᠠᠩᠳᠠ ᠣᠹᠢᠼᠧᠷ",
+    "transliteration": "qurangda ofiCEr",
+    "confirmed_by": "user_and_corpus_audit",
+    "confirmed_date": "2026-12-14"
+  },
+  {
+    "id": "entry-83c0c5e0-bf8e-584c-ace2-7b1fb9270593",
+    "original_mongolian": "ᠰᠢᠳᠦᠨ ᠦ ᠪᠦᠷᠻᠦᠪᠴᠢ",
+    "original_transliteration": "sidUn-U bUrxUbci",
+    "mongolian": "ᠰᠢᠳᠦᠨ ᠦ ᠪᠦᠷᠬᠦᠪᠴᠢ",
+    "transliteration": "sidUn-U bUrkUbci",
+    "confirmed_by": "user_and_corpus_audit",
+    "confirmed_date": "2026-12-14"
   }
 ]

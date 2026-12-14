@@ -28,9 +28,19 @@ final class ReferenceDefinitions {
     }
    }
   }
+  try(InputStream in=context.getAssets().open("cyrillic-additions.json")){
+   JSONArray cyrillics=new JSONArray(new String(DictionaryStore.read(in,1024*1024),StandardCharsets.UTF_8));
+   Map<String,JSONObject> byIdCyr=new HashMap<>();for(JSONObject row:rows)byIdCyr.put(row.optString("id"),row);
+   for(int i=0;i<cyrillics.length();i++){
+    JSONObject c=cyrillics.getJSONObject(i),row=byIdCyr.get(c.getString("id"));
+    if(row!=null&&row.optString("transliteration").equals(c.getString("transliteration"))&&row.optString("pronunciation_extra").trim().isEmpty()){
+     row.put("pronunciation_extra",c.getString("cyrillic"));
+    }
+   }
+  }
   JSONArray mappings;
-  try(InputStream in=context.getAssets().open("reference-resolutions.json")){mappings=new JSONArray(new String(DictionaryStore.read(in,8*1024*1024),StandardCharsets.UTF_8));}
-  Map<String,JSONObject> byId=new HashMap<>();for(JSONObject row:rows){row.remove("resolved_definition");row.remove("definition_reference");byId.put(row.optString("id"),row);}
+  try(InputStream in=context.getAssets().open("reference-resolutions.json")){mappings=new JSONArray(new String(DictionaryStore.read(in,16*1024*1024),StandardCharsets.UTF_8));}
+  Map<String,JSONObject> byId=new HashMap<>();for(JSONObject row:rows){row.remove("resolved_definition");row.remove("definition_reference");row.remove("definition_reference_id");row.remove("definition_reference_note");byId.put(row.optString("id"),row);}
   for(int i=0;i<mappings.length();i++){
    JSONObject m=mappings.getJSONObject(i),row=byId.get(m.getString("id")),target=byId.get(m.getString("target_id"));
    if(row==null||target==null||!row.optString("definition").equals(m.getString("original"))||!target.optString("definition").equals(m.getString("target_definition")))continue;
@@ -38,14 +48,15 @@ final class ReferenceDefinitions {
    JSONArray chain=m.getJSONArray("chain");boolean valid=true;
    for(int j=0;j<chain.length();j++)if(!byId.containsKey(chain.getString(j))||!byId.get(chain.getString(j)).optString("definition").equals(m.getJSONArray("chain_definitions").getString(j)))valid=false;
    if(!valid)continue;
-   row.put("resolved_definition",target.getString("definition"));row.put("definition_reference",target.optString("transliteration"));
+   String resolved=m.optString("resolved_definition");
+   row.put("resolved_definition",resolved.isEmpty()?target.getString("definition"):resolved);
   }
   try(InputStream in=context.getAssets().open("definition-corrections.json")){
    JSONArray corrections=new JSONArray(new String(DictionaryStore.read(in,1024*1024),StandardCharsets.UTF_8));
    for(int i=0;i<corrections.length();i++){
     JSONObject c=corrections.getJSONObject(i),row=byId.get(c.getString("id"));
     if(row!=null&&row.optString("transliteration").equals(c.getString("transliteration"))&&row.optString("definition").equals(c.getString("original"))){
-     row.put("resolved_definition",c.getString("definition"));row.remove("definition_reference");
+     row.put("resolved_definition",c.getString("definition"));
     }
    }
   }

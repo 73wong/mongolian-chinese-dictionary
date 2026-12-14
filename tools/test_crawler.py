@@ -5,6 +5,11 @@ import crawl_dictionary as c
 class Checks(unittest.TestCase):
  def setUp(self):
   self.row=dict(id='existing-id',mongolian='ᠨᠣᠮ',transliteration='nom',definition='书',source_page='1',pronunciation='nɔm',pronunciation_extra='ном',audio_urls=['example'])
+ def test_distinct_source_page_preserves_homonym(self):
+  other=dict(self.row,definition='wrestler',source_page='501c')
+  old=dict(self.row,source_page='502a')
+  patch,status=c.choose(other,{c.core.identity(old):old},{(old['mongolian'],old['transliteration'])})
+  self.assertEqual(status,'new');self.assertEqual(patch['definition'],'wrestler')
  def test_existing_complete_is_skipped(self):
   old=dict(self.row,audio_file='local.mp3');patch,status=c.choose(self.row,{c.core.identity(old):old},set());self.assertIsNone(patch)
  def test_missing_fields_use_original_id(self):

@@ -76,10 +76,10 @@ public final class StudyStore {
         due.addAll(fresh.subList(0,Math.min(allowance,fresh.size())));return due;
     }
     public int[] counts(Set<String> available,long now){int active=0,due=0,fresh=0,paused=0;
-        for(String id:available){JSONObject c=cards().optJSONObject(id);if(c==null)continue;if(c.optBoolean("paused")){paused++;continue;}active++;if(c.optInt("seen")==0){if(c.optLong("due")<=now)fresh++;}else if(c.optLong("due")<=now)due++;}
+        for(Iterator<String> it=cards().keys();it.hasNext();){String id=it.next();if(!available.contains(id))continue;JSONObject c=cards().optJSONObject(id);if(c.optBoolean("paused")){paused++;continue;}active++;if(c.optInt("seen")==0){if(c.optLong("due")<=now)fresh++;}else if(c.optLong("due")<=now)due++;}
         return new int[]{active,due,fresh,paused};
     }
-    public long nextDue(Set<String> available,long now){long next=Long.MAX_VALUE;for(String id:available){JSONObject c=cards().optJSONObject(id);if(c!=null&&!c.optBoolean("paused")&&c.optInt("seen")>0&&c.optLong("due")>now)next=Math.min(next,c.optLong("due"));}return next;}
+    public long nextDue(Set<String> available,long now){long next=Long.MAX_VALUE;for(Iterator<String> it=cards().keys();it.hasNext();){String id=it.next();if(!available.contains(id))continue;JSONObject c=cards().optJSONObject(id);if(c!=null&&!c.optBoolean("paused")&&c.optInt("seen")>0&&c.optLong("due")>now)next=Math.min(next,c.optLong("due"));}return next;}
     public int interval(String id,int rating){JSONObject c=cards().optJSONObject(id);int previous=c==null?0:c.optInt("interval");
         if(rating==0)return 0;if(rating==1)return Math.min(365,Math.max(1,(int)Math.ceil(previous*1.2)));
         if(rating==2)return previous==0?1:Math.min(365,(int)Math.ceil(previous*2.0));
@@ -121,15 +121,33 @@ public final class StudyStore {
     public static final class DayStats {
         public final Set<String> words=new HashSet<>(),newWords=new HashSet<>(),reviewWords=new HashSet<>();
         public int repetitions;
+        public int recallAttempts,recallSuccesses;
     }
-    public Map<String,DayStats> calendar() {
-        Map<String,DayStats> result=new TreeMap<>();JSONArray history=data.optJSONArray("history");if(history==null)return result;
+    public Map<String,DayStats> calendar() { return summarize(data.optJSONArray("history")); }
+    static Map<String,DayStats> summarize(JSONArray history) {
+        Map<String,DayStats> result=new TreeMap<>();if(history==null)return result;
         Map<String,Long> first=new HashMap<>();
         for(int i=0;i<history.length();i++){JSONObject r=history.optJSONObject(i);if(r==null)continue;String id=r.optString("id");long time=r.optLong("time");first.put(id,Math.min(time,first.getOrDefault(id,Long.MAX_VALUE)));}
         for(int i=0;i<history.length();i++){
             JSONObject r=history.optJSONObject(i);if(r==null)continue;String id=r.optString("id");long time=r.optLong("time");String day=r.optString("day",date(time));
             DayStats stats=result.computeIfAbsent(day,k->new DayStats());stats.words.add(id);stats.repetitions++;
             if(time==first.get(id))stats.newWords.add(id);else stats.reviewWords.add(id);
+        }
+        // Use the first attempt per word/day, after its first recorded learning day.
+        Map<String,JSONObject> attempts=new HashMap<>();
+        Map<String,String> firstDays=new HashMap<>();
+        for(Map.Entry<String,DayStats> e:result.entrySet())for(String id:e.getValue().newWords)firstDays.putIfAbsent(id,e.getKey());
+        for(int i=0;i<history.length();i++){
+            JSONObject r=history.optJSONObject(i);if(r==null)continue;
+            String id=r.optString("id"),day=r.optString("day",date(r.optLong("time")));
+            String firstDay=firstDays.get(id);
+            if(firstDay==null||day.compareTo(firstDay)<=0)continue;
+            String key=day+"/"+id;JSONObject old=attempts.get(key);
+            if(old==null||r.optLong("time")<old.optLong("time"))attempts.put(key,r);
+        }
+        for(JSONObject r:attempts.values()){
+            DayStats stats=result.get(r.optString("day",date(r.optLong("time"))));stats.recallAttempts++;
+            if(r.optInt("rating")>=1&&!r.optBoolean("hinted"))stats.recallSuccesses++;
         }
         return result;
     }

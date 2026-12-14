@@ -3,6 +3,26 @@ import org.json.JSONObject;
 public final class SearchChecks {
  static void check(boolean value){if(!value)throw new AssertionError("search rule failed");}
  public static void run()throws Exception{
+  JSONObject optional=new JSONObject().put("transliteration","ide(n)");
+  for(String query:new String[]{"ide","iden","ide(n)"})check(SearchRules.matches(optional,query,2,1,false,false));
+  for(String query:new String[]{"id","ide(nn)","IDEN","idenn"})check(!SearchRules.matches(optional,query,2,1,false,false));
+  check(!SearchRules.matches(new JSONObject().put("definition","ide(n)"),"iden",4,1,false,false));
+  check(!SearchRules.matches(new JSONObject().put("transliteration","ide(r)"),"ider",2,1,false,false));
+
+  check(PronunciationDisplay.format("box").equals("[box]"));
+  check(PronunciationDisplay.format("[box]").equals("[box]"));
+  check(PronunciationDisplay.format("/ʊː/ · /uː/").equals("[ʊː], [uː]"));
+  check(PronunciationDisplay.format("").isEmpty());
+
+  check(VerticalTextView.tokens("ᠲᠠ \u200dᠤᠤ?").contains("\u200dᠤᠤ?"));
+
+  JSONObject particle=new JSONObject().put("transliteration","uu / UU");
+  check(SearchRules.matches(particle,"uu",2,1,false,false));
+  check(SearchRules.matches(particle,"UU",2,1,false,false));
+  check(!SearchRules.matches(particle,"uU",2,1,false,false));
+  check(!SearchRules.matches(new JSONObject().put("transliteration","uu"),"UU",2,1,false,false));
+  check(SearchRules.matches(new JSONObject().put("transliteration","aci/2"),"aci/2",2,1,false,false));
+
   JSONObject r=new JSONObject().put("mongolian","ᠬᠡᠷᠡᠭ\u202fᠢᠶᠡᠨ").put("transliteration","kereg bolqu").put("pronunciation_extra","хэрэг\nөөр").put("definition","发生事情");
   String[][] pairs={{"morin","murin"},{"kOl","gUl"},{"kereg","gereg"},{"tala","dala"}};
   for(String[] pair:pairs)for(int direction=0;direction<2;direction++){

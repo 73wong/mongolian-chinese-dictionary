@@ -1,320 +1,1259 @@
 package org.example.mongoldictionary;
 
 import android.app.Activity;
-import android.os.Bundle;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
+import android.media.MediaPlayer;
+import android.os.Bundle;
 import android.text.Editable;
+import android.text.TextUtils;
 import android.text.TextWatcher;
+import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.*;
-import org.json.*;
 import java.io.*;
-import java.nio.charset.StandardCharsets;
 import java.util.*;
+import org.json.*;
 
 public class MainActivity extends Activity {
     private List<JSONObject> entries = new ArrayList<>();
     private final List<JSONObject> visible = new ArrayList<>();
     private Set<String> favorites;
-    private SharedPreferences prefs;
+    private final List<String> history = new ArrayList<>();
+    private SharedPreferences prefs, historyPrefs;
     private DictionaryStore store;
-    private android.media.MediaPlayer player;
-    private static final int IMPORT=41, EXPORT=42, RESTORE_STUDY=43;
+    private MediaPlayer player;
+    private static final int IMPORT = 41, EXPORT = 42, RESTORE_STUDY = 43, PAGE_SIZE = 200;
+
     private LinearLayout root;
     private EditText search;
     private TextView count;
     private ListView list;
+    private Button loadMoreButton;
+    private TextView favoritesChip, clearHistoryButton;
     private boolean onlyFavorites = false, details = false;
     private String query = "";
-    private boolean searching=false,settingsOpen=false,ignoreCase=false,fuzzy=true;
-    private int scope=0,matchMode=0,resultPosition=0,resultTop=0;
+    private boolean searching = false, settingsOpen = false, ignoreCase = false, fuzzy = true;
+    private int scope = 0, matchMode = 0, resultPosition = 0, resultTop = 0, searchLimit = PAGE_SIZE;
     private TextView filterTag;
-    private String[] scopes(){return new String[]{UiText.get(MainActivity.this,"全部字段"),UiText.get(MainActivity.this,"传统蒙古文"),UiText.get(MainActivity.this,"转写字母"),UiText.get(MainActivity.this,"西里尔蒙古文"),UiText.get(MainActivity.this,"中文释义")};}
-    private String[] modes(){return new String[]{UiText.get(MainActivity.this,"前段一致"),UiText.get(MainActivity.this,"完全一致"),UiText.get(MainActivity.this,"后段一致"),UiText.get(MainActivity.this,"部分一致")};}
-    private Button action(String title,Runnable work){Button b=new Button(this);b.setText(title);b.setAllCaps(false);b.setTextColor(Color.rgb(25,57,53));android.graphics.drawable.GradientDrawable bg=new android.graphics.drawable.GradientDrawable();bg.setColor(Color.WHITE);bg.setCornerRadius(dp(12));bg.setStroke(dp(1),Color.rgb(215,225,220));b.setBackground(bg);LinearLayout.LayoutParams bp=new LinearLayout.LayoutParams(-1,dp(54));bp.setMargins(0,dp(5),0,dp(5));root.addView(b,bp);b.setOnClickListener(v->work.run());return b;}
-    private void hideKeyboard(){if(root==null)return;((android.view.inputmethod.InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(root.getWindowToken(),0);}
-    private void navigation(){AppNavigation.bar(this,root,0);}
+    private View beforeSettingsView;
     private LinearLayout beforeSettings;
-    private String beforeSettingsLanguage;
-    private boolean beforeSettingsDetails,settingsFromStudy;
+    private String beforeSettingsLanguage, beforeSettingsTranslit;
+    private boolean beforeSettingsDetails;
     private boolean loaded;
     private ImageButton startupMenu;
-    private void closeSettings(){
-        settingsOpen=false;getIntent().removeExtra("destination");
-        if(beforeSettings!=null&&UiText.language(this).equals(beforeSettingsLanguage)){root=beforeSettings;details=beforeSettingsDetails;setContentView(root);}else home();
-        beforeSettings=null;
-        if(settingsFromStudy){settingsFromStudy=false;AppNavigation.open(this,StudyActivity.class,null);}
+
+    private final android.os.Handler searchHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final java.util.concurrent.ExecutorService searchWorker = java.util.concurrent.Executors.newSingleThreadExecutor();
+    private volatile int searchGeneration;
+    private int audioCount = -1;
+    private WordAudioView wordAudio;
+    private String activeAudioEntryId;
+    private ImageView activeAudioIcon;
+    private TextView activeAudioLabel;
+    private int audioGeneration;
+
+    private int dp(int n) { return UiTheme.dp(this, n); }
+    private String tr(String zh) { return UiText.get(this, zh); }
+    private String field(JSONObject e, String name) { return name.equals("definition") ? ReferenceDefinitions.text(e) : e.optString(name, ""); }
+    private String key(JSONObject e) { return field(e, "id"); }
+    private String legacyKey(JSONObject e) {
+        return field(e, "mongolian") + "\u0001" + field(e, "transliteration") + "\u0001" + field(e, "source_page") + "\u0001" + e.optString("definition");
+    }
+    private String[] scopes() { return new String[]{tr("全部字段"), tr("传统蒙古文"), tr("转写字母"), tr("西里尔蒙古文"), tr("中文释义")}; }
+    private void hideKeyboard() {
+        if (root == null) return;
+        ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(root.getWindowToken(), 0);
     }
 
-    private final android.os.Handler searchHandler=new android.os.Handler(android.os.Looper.getMainLooper());
-    private final java.util.concurrent.ExecutorService searchWorker=java.util.concurrent.Executors.newSingleThreadExecutor();
-    private volatile int searchGeneration;
-    private int audioCount=-1;
-    private WordAudioView wordAudio;
-    private int dp(int n) { return (int)(n * getResources().getDisplayMetrics().density); }
-    private String field(JSONObject e, String name) { return name.equals("definition")?ReferenceDefinitions.text(e):e.optString(name, ""); }
-    private String key(JSONObject e) { return field(e,"id"); }
-    private String legacyKey(JSONObject e) {
-        return field(e,"mongolian") + "\u0001" + field(e,"transliteration") + "\u0001" + field(e,"source_page") + "\u0001" + e.optString("definition");
+    private void closeSettings() {
+        settingsOpen = false;
+        getIntent().removeExtra("destination");
+        if (beforeSettingsView != null && beforeSettings != null
+                && UiText.language(this).equals(beforeSettingsLanguage)
+                && TransliterationDisplay.style(this).equals(beforeSettingsTranslit)) {
+            root = beforeSettings;
+            details = beforeSettingsDetails;
+            setContentView(beforeSettingsView);
+        } else {
+            home();
+        }
+        beforeSettings = null;
+        beforeSettingsView = null;
     }
-    @Override protected void onNewIntent(android.content.Intent intent){super.onNewIntent(intent);setIntent(intent);if("settings".equals(intent.getStringExtra("destination"))){settingsFromStudy=true;if(loaded)settingsPage();}else if(settingsOpen){settingsFromStudy=false;closeSettings();}}
+
+    private void loadHistory() {
+        history.clear();
+        String raw = historyPrefs.getString("ids", "");
+        if (raw.isEmpty()) return;
+        for (String id : raw.split("\n")) if (!id.isEmpty() && !history.contains(id)) history.add(id);
+    }
+
+    private void recordHistory(String id) {
+        if (id == null || id.isEmpty()) return;
+        history.remove(id);
+        history.add(0, id);
+        while (history.size() > 30) history.remove(history.size() - 1);
+        historyPrefs.edit().putString("ids", String.join("\n", history)).apply();
+    }
+
+    private void clearHistory() {
+        history.clear();
+        historyPrefs.edit().remove("ids").apply();
+        refresh();
+    }
+
+    private JSONObject findById(String id) {
+        if (entries instanceof IndexedDictionary) return ((IndexedDictionary) entries).byId().get(id);
+        for (JSONObject e : entries) if (id.equals(key(e))) return e;
+        return null;
+    }
+
+    @Override protected void onNewIntent(android.content.Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if ("settings".equals(intent.getStringExtra("destination"))) {
+            if (loaded) settingsPage();
+        } else if (settingsOpen) {
+            closeSettings();
+        }
+    }
+
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        settingsFromStudy=state!=null?state.getBoolean("settingsFromStudy"):"settings".equals(getIntent().getStringExtra("destination"));
         prefs = getSharedPreferences("favorites", MODE_PRIVATE);
+        historyPrefs = getSharedPreferences("history", MODE_PRIVATE);
         favorites = new HashSet<>(prefs.getStringSet("entries", Collections.emptySet()));
+        loadHistory();
         EntryAliases.migrateFavorites(favorites);
-        if (state != null) { query=state.getString("query", ""); onlyFavorites=state.getBoolean("favorites"); }
-        SharedPreferences options=getSharedPreferences("ui",MODE_PRIVATE);
-        scope=options.getInt("scope",0);matchMode=scope==0?3:options.getInt("match",0);ignoreCase=options.getBoolean("ignoreCase",false);fuzzy=options.getBoolean("fuzzyTransliteration",true);
-        if(state!=null){searching=state.getBoolean("searching");settingsOpen=state.getBoolean("settingsOpen");resultPosition=state.getInt("resultPosition");resultTop=state.getInt("resultTop");}
-        store=new DictionaryStore(this);
-        final boolean restoreSettings=settingsOpen;
-        final Set<String> startupFavorites=new HashSet<>(favorites);
+        if (state != null) {
+            query = state.getString("query", "");
+            onlyFavorites = state.getBoolean("favorites");
+        }
+        SharedPreferences options = getSharedPreferences("ui", MODE_PRIVATE);
+        scope = options.getInt("scope", 0);
+        matchMode = scope == 0 ? 3 : options.getInt("match", 0);
+        ignoreCase = options.getBoolean("ignoreCase", false);
+        fuzzy = options.getBoolean("fuzzyTransliteration", true);
+        if (state != null) {
+            searching = state.getBoolean("searching");
+            settingsOpen = state.getBoolean("settingsOpen");
+            resultPosition = state.getInt("resultPosition");
+            resultTop = state.getInt("resultTop");
+        }
+        store = new DictionaryStore(this);
+        final boolean restoreSettings = settingsOpen;
+        final Set<String> startupFavorites = new HashSet<>(favorites);
+        final boolean needsMigration = !prefs.getBoolean("migratedV1", false);
         home();
-        new Thread(()->{
-          try {
-            List<JSONObject> loaded=store.load();
-            try (InputStream migration=getAssets().open("favorite-migrations.json")) {
-                ByteArrayOutputStream migratedBytes=new ByteArrayOutputStream();
-                byte[] buf=new byte[4096]; int length;
-                while((length=migration.read(buf))!=-1) migratedBytes.write(buf,0,length);
-                JSONObject mapping=new JSONObject(migratedBytes.toString("UTF-8"));
-                for(Iterator<String> keys=mapping.keys();keys.hasNext();) {
-                    String previous=keys.next();
-                    if(startupFavorites.remove(previous)) startupFavorites.add(mapping.getString(previous));
+        new Thread(() -> {
+            try {
+                List<JSONObject> loadedRows = store.load();
+                if (needsMigration) {
+                    try (InputStream migration = getAssets().open("favorite-migrations.json")) {
+                        ByteArrayOutputStream migratedBytes = new ByteArrayOutputStream();
+                        byte[] buf = new byte[4096];
+                        int length;
+                        while ((length = migration.read(buf)) != -1) migratedBytes.write(buf, 0, length);
+                        JSONObject mapping = new JSONObject(migratedBytes.toString("UTF-8"));
+                        for (Iterator<String> keys = mapping.keys(); keys.hasNext();) {
+                            String previous = keys.next();
+                            if (startupFavorites.remove(previous)) startupFavorites.add(mapping.getString(previous));
+                        }
+                    }
+                    boolean hasLegacyFavorites = false;
+                    for (String favorite : startupFavorites) if (favorite.indexOf('\u0001') >= 0) { hasLegacyFavorites = true; break; }
+                    if (hasLegacyFavorites) {
+                        for (JSONObject entry : loadedRows) {
+                            if (startupFavorites.remove(legacyKey(entry))) startupFavorites.add(key(entry));
+                        }
+                    }
+                    prefs.edit().putStringSet("entries", new HashSet<>(startupFavorites)).putBoolean("migratedV1", true).apply();
                 }
-                prefs.edit().putStringSet("entries",new HashSet<>(startupFavorites)).apply();
-            }
-            boolean hasLegacyFavorites=false;for(String favorite:startupFavorites)if(favorite.indexOf('\u0001')>=0){hasLegacyFavorites=true;break;}
-            if(hasLegacyFavorites)for(JSONObject entry:loaded)if(startupFavorites.remove(legacyKey(entry)))startupFavorites.add(key(entry));
-            prefs.edit().putStringSet("entries",new HashSet<>(startupFavorites)).apply();
-            runOnUiThread(()->{
-              if(isFinishing()||isDestroyed())return;
-              try {
-                entries=loaded;favorites.clear();favorites.addAll(startupFavorites);MainActivity.this.loaded=true;
-                if(startupMenu!=null)startupMenu.setEnabled(true);
-                if(restoreSettings||"settings".equals(getIntent().getStringExtra("destination")))settingsPage();else refresh();
-              }catch(Exception e){loadError();}
-            });
-          }catch(Exception e){runOnUiThread(()->loadError());}
-        },"dictionary-loader").start();
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    try {
+                        entries = loadedRows;
+                        favorites.clear();
+                        favorites.addAll(startupFavorites);
+                        MainActivity.this.loaded = true;
+                        if (startupMenu != null) startupMenu.setEnabled(true);
+                        if (restoreSettings || "settings".equals(getIntent().getStringExtra("destination"))) settingsPage();
+                        else refresh();
+                    } catch (Exception e) { loadError(); }
+                });
+            } catch (Exception e) { runOnUiThread(() -> loadError()); }
+        }, "dictionary-loader").start();
     }
-    private void loadError(){if(isFinishing()||isDestroyed())return;shell();label(UiText.get(this,"词库未能加载。请保留应用数据，检查存储空间后重试。"),20);}
 
+    private void loadError() {
+        if (isFinishing() || isDestroyed()) return;
+        shell();
+        label(tr("词库未能加载。请保留应用数据，检查存储空间后重试。"), 18);
+    }
+
+    private FrameLayout hostFrame;
     private void shell() {
-        searchGeneration++;searchHandler.removeCallbacksAndMessages(null);
-        root=new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(18),dp(18),dp(18),dp(8)); root.setBackgroundColor(Color.rgb(248,247,242));
-        setContentView(root);
-    }
-    private TextView label(String text,int size) {
-        TextView t=new TextView(this); t.setText(text); t.setTextSize(size); t.setTextColor(Color.rgb(25,57,53));
-        t.setTextIsSelectable(true);
-        t.setPadding(0,dp(6),0,dp(6)); root.addView(t); return t;
-    }
-    private void home() {
-        stopAudio();details=false;settingsOpen=false;shell();
-        final LinearLayout landing=new LinearLayout(this);landing.setOrientation(1);root.addView(landing);
-        LinearLayout topBar=new LinearLayout(this);topBar.setGravity(android.view.Gravity.START);landing.addView(topBar);startupMenu=AppNavigation.settings(this,topBar,()->{settingsFromStudy=false;settingsPage();});startupMenu.setEnabled(loaded);
-        HomeWordmark wordmark=new HomeWordmark(this);LinearLayout.LayoutParams wordmarkLayout=new LinearLayout.LayoutParams(-1,dp(110));wordmarkLayout.topMargin=dp(Math.max(16,Math.min(40,getResources().getConfiguration().screenHeightDp/24)));landing.addView(wordmark,wordmarkLayout);
-        TextView title=new TextView(this);title.setText("Monggol Hitad Toli");title.setTextSize(30);title.setTextColor(0xff193d37);title.setGravity(android.view.Gravity.CENTER);title.setTypeface(android.graphics.Typeface.createFromAsset(getAssets(),"fonts/LiberationSerif-Regular.ttf"));title.setPadding(0,dp(12),0,dp(20));landing.addView(title);
-        landing.setVisibility(searching?View.GONE:View.VISIBLE);
-        LinearLayout searchBar=new LinearLayout(this);searchBar.setGravity(android.view.Gravity.CENTER_VERTICAL);searchBar.setBackground(searchSurface(0xffe8eee8,18));searchBar.setPadding(dp(12),0,dp(4),0);root.addView(searchBar);
-        Button back=new Button(this);back.setText("‹");back.setBackgroundColor(Color.TRANSPARENT);back.setContentDescription(UiText.get(this,"返回首页"));searchBar.addView(back,new LinearLayout.LayoutParams(dp(44),dp(52)));back.setVisibility(searching?View.VISIBLE:View.GONE);back.setOnClickListener(v->{hideKeyboard();searching=false;query="";home();});
-        ImageView searchIcon=new ImageView(this);searchIcon.setImageResource(R.drawable.ic_search);searchIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);searchBar.addView(searchIcon,new LinearLayout.LayoutParams(dp(28),dp(48)));
-        search=new EditText(this);search.setSingleLine(true);search.setTextSize(18);search.setBackgroundColor(Color.TRANSPARENT);search.setContentDescription(UiText.get(this,"搜索词条"));search.setText(query);search.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);searchBar.addView(search,new LinearLayout.LayoutParams(0,dp(52),1));
-        Button clear=new Button(this);clear.setText("×");clear.setBackgroundColor(Color.TRANSPARENT);clear.setContentDescription(UiText.get(this,"清空搜索"));searchBar.addView(clear,new LinearLayout.LayoutParams(dp(44),dp(52)));clear.setStateListAnimator(null);clear.setVisibility(query.isEmpty()?View.GONE:View.VISIBLE);clear.setOnClickListener(v->search.setText(""));
-        ImageButton filter=new ImageButton(this);filter.setImageResource(R.drawable.ic_settings_controls);filter.setBackgroundColor(Color.TRANSPARENT);filter.setContentDescription(UiText.get(this,"搜索筛选"));searchBar.addView(filter,new LinearLayout.LayoutParams(dp(48),dp(52)));filter.setOnClickListener(v->filters());
-        LinearLayout tools=new LinearLayout(this);tools.setGravity(android.view.Gravity.CENTER_VERTICAL);root.addView(tools);
-        android.widget.FrameLayout tagTarget=new android.widget.FrameLayout(this);tools.addView(tagTarget,new LinearLayout.LayoutParams(-2,dp(44)));
-        filterTag=new TextView(this);filterTag.setTextSize(12);filterTag.setTextColor(0xff193d37);filterTag.setPadding(dp(9),dp(3),dp(9),dp(3));filterTag.setBackground(searchSurface(0xffe8eee8,8));android.widget.FrameLayout.LayoutParams tagLayout=new android.widget.FrameLayout.LayoutParams(-2,-2,android.view.Gravity.CENTER_VERTICAL);tagTarget.addView(filterTag,tagLayout);tagTarget.setContentDescription(UiText.get(this,"清除搜索范围筛选"));tagTarget.setOnClickListener(v->{scope=0;matchMode=3;saveSearchOptions();refresh();});
-        tools.addView(new View(this),new LinearLayout.LayoutParams(0,1,1));
-        TextView help=new TextView(this);help.setText(UiText.get(this,"输入指南"));help.setTextSize(14);help.setTextColor(0xff193d37);help.setGravity(android.view.Gravity.CENTER);help.setMinHeight(dp(48));tools.addView(help);help.setOnClickListener(v->openInputGuide());
-        count=label("",14);list=new ListView(this);list.setDividerHeight(dp(1));root.addView(list,new LinearLayout.LayoutParams(-1,0,1));
-        list.setOnItemClickListener((parent,view,position,id)->{resultPosition=list.getFirstVisiblePosition();resultTop=list.getChildAt(0)==null?0:list.getChildAt(0).getTop();hideKeyboard();detail(visible.get(position));});
-        list.setOnItemLongClickListener((parent,view,position,id)->{
-            JSONObject e=visible.get(position);
-            new android.app.AlertDialog.Builder(this).setTitle(UiText.get(MainActivity.this,"复制词条"))
-                .setItems(new String[]{UiText.get(MainActivity.this,"蒙古文"),UiText.get(MainActivity.this,"转写"),UiText.get(MainActivity.this,"释义与例句"),UiText.get(MainActivity.this,"整个词条")},(d,w)->{
-                    String value=w==0?field(e,"mongolian"):w==1?field(e,"transliteration"):w==2?field(e,"definition"):field(e,"mongolian")+"\n"+field(e,"transliteration")+"\n"+field(e,"definition");TextCopy.copy(this,value);
-                }).setNegativeButton(UiText.get(MainActivity.this,"取消"),null).show();return true;
-        });
-        LinearLayout bottom=new LinearLayout(this);bottom.setOrientation(1);root.addView(bottom);AppNavigation.bar(this,bottom,0);bottom.setVisibility(searching?View.GONE:View.VISIBLE);
-        search.setOnFocusChangeListener((v,focus)->{if(focus){searching=true;landing.setVisibility(View.GONE);bottom.setVisibility(View.GONE);back.setVisibility(View.VISIBLE);}});
-        root.setFocusableInTouchMode(true);if(!searching)root.requestFocus();
-        search.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int st,int c,int a){}public void afterTextChanged(Editable e){}public void onTextChanged(CharSequence s,int st,int before,int c){query=s.toString();clear.setVisibility(query.isEmpty()?View.GONE:View.VISIBLE);resultPosition=0;resultTop=0;refresh();}});
-        search.setOnEditorActionListener((v,id,event)->{hideKeyboard();return true;});refresh();list.setSelectionFromTop(resultPosition,resultTop);
-    }
-    private void openInputGuide(){hideKeyboard();startActivity(new android.content.Intent(this,InputGuideActivity.class));}
-    private android.graphics.drawable.GradientDrawable searchSurface(int color,int radius){android.graphics.drawable.GradientDrawable bg=new android.graphics.drawable.GradientDrawable();bg.setColor(color);bg.setCornerRadius(dp(radius));return bg;}
-    private void saveSearchOptions(){if(scope==0)matchMode=3;getSharedPreferences("ui",MODE_PRIVATE).edit().putInt("scope",scope).putInt("match",matchMode).putBoolean("ignoreCase",ignoreCase).putBoolean("fuzzyTransliteration",fuzzy).apply();resultPosition=0;resultTop=0;}
-    private android.app.Dialog filters(){
-        hideKeyboard();return SearchFilterSheet.show(this,scope,matchMode,fuzzy,ignoreCase,(field,mode,ambiguous,folded)->{scope=field;matchMode=mode;fuzzy=ambiguous;ignoreCase=folded;saveSearchOptions();refresh();});
-    }
-    private void refresh(){
-        visible.clear();List<String> labels=new ArrayList<>();
-        filterTag.setText((scope==0?"":scopes()[scope])+" ×");((View)filterTag.getParent()).setVisibility(scope==0?View.GONE:View.VISIBLE);
-        final int generation=++searchGeneration;
+        searchGeneration++;
         searchHandler.removeCallbacksAndMessages(null);
-        final String requested=query;final int selectedScope=scope,selectedMode=matchMode;
-        final boolean folded=ignoreCase,ambiguous=fuzzy,starsOnly=onlyFavorites;
-        final Set<String> stars=new HashSet<>(favorites);
-        final List<JSONObject> snapshot=entries;
+        hostFrame = new FrameLayout(this);
+        hostFrame.setBackgroundColor(UiTheme.BG);
+        root = UiTheme.wrapResponsive(this, hostFrame);
+        root.setPadding(dp(18), dp(10), dp(18), dp(10));
+        setContentView(hostFrame);
+    }
+
+    private TextView label(String text, int size) {
+        TextView t = new TextView(this);
+        t.setText(text);
+        t.setTextSize(size);
+        t.setTextColor(UiTheme.INK);
+        t.setTextIsSelectable(true);
+        t.setPadding(0, dp(6), 0, dp(6));
+        root.addView(t);
+        return t;
+    }
+
+    private TextView sectionCaption(LinearLayout parent, String text) {
+        TextView t = new TextView(this);
+        t.setText(text);
+        t.setTextSize(12);
+        t.setLetterSpacing(0.08f);
+        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setTextColor(UiTheme.INK_MUTED);
+        t.setPadding(dp(2), dp(18), dp(2), dp(8));
+        parent.addView(t);
+        return t;
+    }
+
+    private TextView settingsRow(LinearLayout card, String title, String subtitle, Runnable action) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(dp(56));
+        row.setPadding(dp(16), dp(12), dp(14), dp(12));
+        if (action != null) {
+            row.setBackground(UiTheme.ripplePill(this, Color.TRANSPARENT, 0, 0, false));
+            row.setClickable(true);
+            row.setFocusable(true);
+            row.setOnClickListener(v -> action.run());
+        }
+        LinearLayout textCol = new LinearLayout(this);
+        textCol.setOrientation(LinearLayout.VERTICAL);
+        TextView primary = new TextView(this);
+        primary.setText(title);
+        primary.setTextSize(16);
+        primary.setTextColor(UiTheme.INK);
+        textCol.addView(primary);
+        TextView secondary = null;
+        if (subtitle != null && !subtitle.isEmpty()) {
+            secondary = new TextView(this);
+            secondary.setText(subtitle);
+            secondary.setTextSize(13);
+            secondary.setTextColor(UiTheme.INK_MUTED);
+            secondary.setPadding(0, dp(2), 0, 0);
+            textCol.addView(secondary);
+        }
+        row.addView(textCol, new LinearLayout.LayoutParams(0, -2, 1));
+        if (action != null) {
+            TextView chevron = new TextView(this);
+            chevron.setText("›");
+            chevron.setTextSize(20);
+            chevron.setTextColor(UiTheme.INK_MUTED);
+            chevron.setPadding(dp(8), 0, dp(2), 0);
+            row.addView(chevron);
+        }
+        card.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        return secondary != null ? secondary : primary;
+    }
+
+    private LinearLayout cardContainer(LinearLayout parent, int topMarginDp) {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(UiTheme.card(this, UiTheme.SURFACE, UiTheme.BORDER, 14));
+        card.setElevation(dp(1));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.topMargin = dp(topMarginDp);
+        parent.addView(card, lp);
+        return card;
+    }
+
+    private TextView actionPill(String labelText, boolean accent, Runnable onClick) {
+        TextView btn = new TextView(this);
+        btn.setText(labelText);
+        btn.setTextSize(13);
+        btn.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        btn.setTextColor(accent ? UiTheme.AMBER_TEXT : UiTheme.INK_SECONDARY);
+        btn.setGravity(Gravity.CENTER);
+        btn.setMinHeight(dp(40));
+        btn.setPadding(dp(14), dp(8), dp(14), dp(8));
+        btn.setBackground(UiTheme.ripplePill(this, accent ? UiTheme.AMBER_TINT : UiTheme.SURFACE, accent ? UiTheme.AMBER_BORDER : UiTheme.BORDER, 20, accent));
+        btn.setClickable(true);
+        btn.setFocusable(true);
+        btn.setOnClickListener(v -> onClick.run());
+        return btn;
+    }
+
+    private void home() {
+        stopAudio();
+        details = false;
+        settingsOpen = false;
+        shell();
+
+        // Editorial top chrome: settings menu + subtle input guide link
+        LinearLayout topBar = new LinearLayout(this);
+        topBar.setGravity(Gravity.CENTER_VERTICAL);
+        root.addView(topBar, new LinearLayout.LayoutParams(-1, dp(48)));
+        startupMenu = AppNavigation.settings(this, topBar, () -> settingsPage());
+        startupMenu.setEnabled(loaded);
+        topBar.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+        TextView help = new TextView(this);
+        help.setText(tr("输入指南"));
+        help.setTextSize(13);
+        help.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        help.setTextColor(UiTheme.INK_SECONDARY);
+        help.setGravity(Gravity.CENTER);
+        help.setMinHeight(dp(44));
+        help.setPadding(dp(12), 0, dp(4), 0);
+        help.setBackground(UiTheme.ripplePill(this, Color.TRANSPARENT, 0, 10, false));
+        help.setOnClickListener(v -> openInputGuide());
+        topBar.addView(help);
+
+        // Collapsible Western Academic Masthead
+        final LinearLayout landing = new LinearLayout(this);
+        landing.setOrientation(LinearLayout.VERTICAL);
+        landing.setGravity(Gravity.CENTER_HORIZONTAL);
+        root.addView(landing);
+
+        HomeWordmark wordmark = new HomeWordmark(this);
+        LinearLayout.LayoutParams wmLp = new LinearLayout.LayoutParams(-1, dp(96));
+        wmLp.topMargin = dp(Math.max(8, Math.min(26, getResources().getConfiguration().screenHeightDp / 32)));
+        landing.addView(wordmark, wmLp);
+
+        TextView title = new TextView(this);
+        title.setText("Monggol Hitad Toli");
+        title.setTextSize(26);
+        title.setTextColor(UiTheme.INK);
+        title.setGravity(Gravity.CENTER);
+        title.setTypeface(UiTheme.serif(this));
+        title.setPadding(0, dp(8), 0, dp(8));
+        landing.addView(title);
+
+        View accentRule = UiTheme.amberRule(this, 36);
+        LinearLayout.LayoutParams ruleLp = new LinearLayout.LayoutParams(dp(36), dp(2));
+        ruleLp.bottomMargin = dp(20);
+        landing.addView(accentRule, ruleLp);
+        landing.setVisibility(searching ? View.GONE : View.VISIBLE);
+
+        // Elevated Pure White Search Field
+        final LinearLayout searchBar = new LinearLayout(this);
+        searchBar.setGravity(Gravity.CENTER_VERTICAL);
+        searchBar.setBackground(UiTheme.card(this, UiTheme.SURFACE, UiTheme.BORDER, 14));
+        searchBar.setElevation(dp(2));
+        searchBar.setPadding(dp(14), 0, dp(4), 0);
+        LinearLayout.LayoutParams sbLp = new LinearLayout.LayoutParams(-1, dp(54));
+        sbLp.topMargin = dp(4);
+        root.addView(searchBar, sbLp);
+
+        ImageView searchIcon = new ImageView(this);
+        searchIcon.setImageResource(R.drawable.ic_search);
+        searchIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(dp(22), dp(22));
+        iconLp.rightMargin = dp(10);
+        searchBar.addView(searchIcon, iconLp);
+
+        search = new EditText(this);
+        search.setSingleLine(true);
+        search.setTextSize(17);
+        search.setTextColor(UiTheme.INK);
+        search.setHintTextColor(UiTheme.INK_MUTED);
+        search.setHint(tr("搜蒙文、转写或中文"));
+        search.setBackgroundColor(Color.TRANSPARENT);
+        search.setContentDescription(tr("搜索词条"));
+        search.setText(query);
+        search.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        searchBar.addView(search, new LinearLayout.LayoutParams(0, dp(52), 1));
+
+        TextView clear = new TextView(this);
+        clear.setText("×");
+        clear.setTextSize(20);
+        clear.setTextColor(UiTheme.INK_MUTED);
+        clear.setGravity(Gravity.CENTER);
+        clear.setContentDescription(tr("清空搜索"));
+        clear.setVisibility(query.isEmpty() ? View.GONE : View.VISIBLE);
+        clear.setBackground(UiTheme.ripplePill(this, Color.TRANSPARENT, 0, 22, false));
+        clear.setOnClickListener(v -> search.setText(""));
+        searchBar.addView(clear, new LinearLayout.LayoutParams(dp(44), dp(48)));
+
+        ImageButton filter = new ImageButton(this);
+        filter.setImageResource(R.drawable.ic_settings_controls);
+        filter.setBackground(UiTheme.ripplePill(this, Color.TRANSPARENT, 0, 22, false));
+        filter.setContentDescription(tr("搜索筛选"));
+        filter.setOnClickListener(v -> filters());
+        searchBar.addView(filter, new LinearLayout.LayoutParams(dp(48), dp(48)));
+
+        // Subtle Utility Strip: Active Scope Filter + Saved Words Toggle
+        LinearLayout tools = new LinearLayout(this);
+        tools.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams toolsLp = new LinearLayout.LayoutParams(-1, -2);
+        toolsLp.topMargin = dp(10);
+        toolsLp.bottomMargin = dp(4);
+        root.addView(tools, toolsLp);
+
+        FrameLayout tagTarget = new FrameLayout(this);
+        tools.addView(tagTarget, new LinearLayout.LayoutParams(-2, dp(40)));
+        filterTag = new TextView(this);
+        filterTag.setTextSize(12);
+        filterTag.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        filterTag.setTextColor(UiTheme.AMBER_TEXT);
+        filterTag.setPadding(dp(10), dp(6), dp(10), dp(6));
+        filterTag.setBackground(UiTheme.ripplePill(this, UiTheme.AMBER_TINT, UiTheme.AMBER_BORDER, 16, true));
+        FrameLayout.LayoutParams tagLayout = new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER_VERTICAL);
+        tagLayout.rightMargin = dp(8);
+        tagTarget.addView(filterTag, tagLayout);
+        tagTarget.setContentDescription(tr("清除搜索范围筛选"));
+        tagTarget.setOnClickListener(v -> { scope = 0; matchMode = 3; saveSearchOptions(); refresh(); });
+
+        favoritesChip = new TextView(this);
+        favoritesChip.setTextSize(13);
+        favoritesChip.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        favoritesChip.setGravity(Gravity.CENTER);
+        favoritesChip.setMinHeight(dp(36));
+        favoritesChip.setPadding(dp(12), dp(6), dp(12), dp(6));
+        favoritesChip.setClickable(true);
+        favoritesChip.setFocusable(true);
+        tools.addView(favoritesChip, new LinearLayout.LayoutParams(-2, -2));
+        favoritesChip.setOnClickListener(v -> { onlyFavorites = !onlyFavorites; resultPosition = 0; resultTop = 0; searchLimit = PAGE_SIZE; refresh(); });
+
+        // Editorial Section Header Row (Recent / Saved / Result count + Clear History)
+        LinearLayout statusRow = new LinearLayout(this);
+        statusRow.setGravity(Gravity.CENTER_VERTICAL);
+        statusRow.setPadding(dp(2), dp(6), dp(2), dp(6));
+        root.addView(statusRow);
+
+        count = new TextView(this);
+        count.setTextSize(12);
+        count.setLetterSpacing(0.06f);
+        count.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        count.setTextColor(UiTheme.INK_MUTED);
+        statusRow.addView(count, new LinearLayout.LayoutParams(0, -2, 1));
+
+        clearHistoryButton = new TextView(this);
+        clearHistoryButton.setText(tr("清空历史"));
+        clearHistoryButton.setTextSize(12);
+        clearHistoryButton.setTextColor(UiTheme.AMBER_TEXT);
+        clearHistoryButton.setPadding(dp(10), dp(6), dp(4), dp(6));
+        clearHistoryButton.setVisibility(View.GONE);
+        clearHistoryButton.setOnClickListener(v -> clearHistory());
+        statusRow.addView(clearHistoryButton);
+
+        // Card-Styled Entry ListView
+        list = new ListView(this);
+        list.setDivider(new ColorDrawable(Color.TRANSPARENT));
+        list.setDividerHeight(dp(8));
+        list.setSelector(new ColorDrawable(Color.TRANSPARENT));
+        list.setClipToPadding(false);
+        list.setPadding(0, dp(2), 0, dp(12));
+        root.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
+
+        loadMoreButton = new Button(this);
+        loadMoreButton.setAllCaps(false);
+        loadMoreButton.setText(tr("加载更多结果"));
+        loadMoreButton.setTextSize(14);
+        loadMoreButton.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        loadMoreButton.setTextColor(UiTheme.AMBER_TEXT);
+        loadMoreButton.setBackground(UiTheme.ripplePill(this, UiTheme.AMBER_TINT, UiTheme.AMBER_BORDER, 12, true));
+        loadMoreButton.setStateListAnimator(null);
+        loadMoreButton.setVisibility(View.GONE);
+        loadMoreButton.setOnClickListener(v -> {
+            resultPosition = list.getFirstVisiblePosition();
+            resultTop = list.getChildAt(0) == null ? 0 : list.getChildAt(0).getTop();
+            searchLimit += PAGE_SIZE;
+            refresh();
+        });
+        LinearLayout.LayoutParams moreLp = new LinearLayout.LayoutParams(-1, dp(46));
+        moreLp.setMargins(0, dp(6), 0, dp(4));
+        root.addView(loadMoreButton, moreLp);
+
+        list.setOnItemClickListener((parent, view, position, id) -> {
+            resultPosition = list.getFirstVisiblePosition();
+            resultTop = list.getChildAt(0) == null ? 0 : list.getChildAt(0).getTop();
+            hideKeyboard();
+            detail(visible.get(position));
+        });
+        list.setOnItemLongClickListener((parent, view, position, id) -> {
+            showCopyDialog(visible.get(position));
+            return true;
+        });
+
+        search.setOnFocusChangeListener((v, focus) -> {
+            searchBar.setBackground(UiTheme.card(this, UiTheme.SURFACE, focus ? UiTheme.AMBER : UiTheme.BORDER, 14));
+            if (focus) {
+                searching = true;
+                landing.setVisibility(View.GONE);
+            }
+        });
+        root.setFocusableInTouchMode(true);
+        if (!searching) root.requestFocus();
+        search.addTextChangedListener(new TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int st, int c, int a) {}
+            public void afterTextChanged(Editable e) {}
+            public void onTextChanged(CharSequence s, int st, int before, int c) {
+                query = s.toString();
+                clear.setVisibility(query.isEmpty() ? View.GONE : View.VISIBLE);
+                resultPosition = 0;
+                resultTop = 0;
+                searchLimit = PAGE_SIZE;
+                refresh();
+            }
+        });
+        search.setOnEditorActionListener((v, id, event) -> { hideKeyboard(); return true; });
+        refresh();
+        list.setSelectionFromTop(resultPosition, resultTop);
+    }
+
+    private void showCopyDialog(JSONObject e) {
+        new android.app.AlertDialog.Builder(this).setTitle(tr("复制词条"))
+            .setItems(new String[]{tr("蒙古文"), tr("转写"), tr("释义与例句"), tr("整个词条")}, (d, w) -> {
+                String t = TransliterationDisplay.format(this, field(e, "transliteration"));
+                String value = w == 0 ? field(e, "mongolian")
+                        : w == 1 ? t
+                        : w == 2 ? field(e, "definition")
+                        : field(e, "mongolian") + "\n" + t + "\n" + field(e, "definition");
+                TextCopy.copy(this, value);
+            }).setNegativeButton(tr("取消"), null).show();
+    }
+
+    private void openInputGuide() { hideKeyboard(); startActivity(new android.content.Intent(this, InputGuideActivity.class)); }
+
+    private void saveSearchOptions() {
+        if (scope == 0) matchMode = 3;
+        getSharedPreferences("ui", MODE_PRIVATE).edit()
+            .putInt("scope", scope).putInt("match", matchMode)
+            .putBoolean("ignoreCase", ignoreCase).putBoolean("fuzzyTransliteration", fuzzy).apply();
+        resultPosition = 0;
+        resultTop = 0;
+    }
+
+    private android.app.Dialog filters() {
+        hideKeyboard();
+        return SearchFilterSheet.show(this, scope, matchMode, fuzzy, ignoreCase, (field, mode, ambiguous, folded) -> {
+            scope = field; matchMode = mode; fuzzy = ambiguous; ignoreCase = folded;
+            saveSearchOptions();
+            refresh();
+        });
+    }
+
+    private void updateFavoritesChip() {
+        if (favoritesChip == null) return;
+        favoritesChip.setText((onlyFavorites ? "★ " : "☆ ") + tr("收藏生词") + "  " + favorites.size());
+        favoritesChip.setTextColor(onlyFavorites ? UiTheme.AMBER_TEXT : UiTheme.INK_SECONDARY);
+        favoritesChip.setBackground(UiTheme.ripplePill(
+            this,
+            onlyFavorites ? UiTheme.AMBER_TINT : UiTheme.SURFACE,
+            onlyFavorites ? UiTheme.AMBER_BORDER : UiTheme.BORDER,
+            18,
+            onlyFavorites
+        ));
+    }
+
+    private static final class RowItem {
+        final String translit, mongolian, definition;
+        final CharSequence meta;
+        final boolean starred, hasAudio;
+        RowItem(String translit, String mongolian, CharSequence meta, String definition, boolean starred, boolean hasAudio) {
+            this.translit = translit;
+            this.mongolian = mongolian;
+            this.meta = meta;
+            this.definition = definition;
+            this.starred = starred;
+            this.hasAudio = hasAudio;
+        }
+    }
+
+    private RowItem buildRowItem(JSONObject e, Set<String> stars) {
+        String trText = TransliterationDisplay.format(MainActivity.this, field(e, "transliteration"));
+        String mon = field(e, "mongolian");
+        String cyr = field(e, "pronunciation_extra").replace("\n", ", ").trim();
+        String ipa = field(e, "pronunciation").trim();
+        android.text.SpannableStringBuilder meta = new android.text.SpannableStringBuilder();
+        if (!cyr.isEmpty()) meta.append(cyr);
+        if (!ipa.isEmpty()) {
+            if (meta.length() > 0) meta.append("  ·  ");
+            int start = meta.length();
+            meta.append(PronunciationDisplay.format(ipa));
+            meta.setSpan(new android.text.style.TypefaceSpan("serif"), start, meta.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        String def = field(e, "definition").replace("\n", " ").trim();
+        boolean hasAudio = !e.optString("audio_file").trim().isEmpty();
+        return new RowItem(trText, mon, meta, def, stars.contains(key(e)), hasAudio);
+    }
+
+    private static final class RowHolder {
+        TextView headword, star, meta, definition;
+        ImageView audioBtn;
+    }
+
+    private void bindList(List<JSONObject> rows, List<RowItem> items) {
+        visible.clear();
+        visible.addAll(rows);
+        list.setAdapter(new BaseAdapter() {
+            @Override public int getCount() { return items.size(); }
+            @Override public Object getItem(int pos) { return items.get(pos); }
+            @Override public long getItemId(int pos) { return pos; }
+            @Override public View getView(int pos, View convertView, ViewGroup parent) {
+                RowHolder h;
+                if (convertView == null) {
+                    LinearLayout card = new LinearLayout(MainActivity.this);
+                    card.setOrientation(LinearLayout.VERTICAL);
+                    card.setPadding(dp(16), dp(13), dp(14), dp(13));
+                    card.setBackground(UiTheme.rippleCard(MainActivity.this, UiTheme.SURFACE, UiTheme.BORDER, 12, false));
+
+                    LinearLayout topRow = new LinearLayout(MainActivity.this);
+                    topRow.setOrientation(LinearLayout.HORIZONTAL);
+                    topRow.setGravity(Gravity.CENTER_VERTICAL);
+                    card.addView(topRow, new LinearLayout.LayoutParams(-1, -2));
+
+                    h = new RowHolder();
+                    h.headword = new TextView(MainActivity.this);
+                    h.headword.setTextSize(17);
+                    h.headword.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+                    h.headword.setTextColor(UiTheme.INK);
+                    h.headword.setSingleLine(true);
+                    h.headword.setEllipsize(TextUtils.TruncateAt.END);
+                    topRow.addView(h.headword, new LinearLayout.LayoutParams(0, -2, 1));
+
+                    h.star = new TextView(MainActivity.this);
+                    h.star.setText("★");
+                    h.star.setTextSize(15);
+                    h.star.setTextColor(UiTheme.AMBER);
+                    h.star.setPadding(dp(8), 0, dp(4), 0);
+                    topRow.addView(h.star);
+
+                    h.audioBtn = new ImageView(MainActivity.this);
+                    h.audioBtn.setScaleType(ImageView.ScaleType.CENTER);
+                    h.audioBtn.setBackground(UiTheme.ripplePill(MainActivity.this, UiTheme.AMBER_TINT, UiTheme.AMBER_BORDER, 18, true));
+                    h.audioBtn.setContentDescription(tr("朗读词条"));
+                    h.audioBtn.setFocusable(false);
+                    h.audioBtn.setFocusableInTouchMode(false);
+                    h.audioBtn.setClickable(true);
+                    LinearLayout.LayoutParams aLp = new LinearLayout.LayoutParams(dp(36), dp(36));
+                    aLp.leftMargin = dp(6);
+                    topRow.addView(h.audioBtn, aLp);
+
+                    h.meta = new TextView(MainActivity.this);
+                    h.meta.setTextSize(16);
+                    h.meta.setTextColor(UiTheme.INK_SECONDARY);
+                    h.meta.setSingleLine(true);
+                    h.meta.setEllipsize(TextUtils.TruncateAt.END);
+                    h.meta.setPadding(0, dp(4), 0, 0);
+                    card.addView(h.meta);
+
+                    h.definition = new TextView(MainActivity.this);
+                    h.definition.setTextSize(14);
+                    h.definition.setTextColor(UiTheme.INK_SECONDARY);
+                    h.definition.setLineSpacing(0, 1.32f);
+                    h.definition.setMaxLines(2);
+                    h.definition.setEllipsize(TextUtils.TruncateAt.END);
+                    h.definition.setPadding(0, dp(5), 0, 0);
+                    card.addView(h.definition);
+
+                    card.setTag(h);
+                    convertView = card;
+                } else {
+                    h = (RowHolder) convertView.getTag();
+                }
+
+                final JSONObject entry = rows.get(pos);
+                RowItem item = items.get(pos);
+                String headText = item.mongolian.isEmpty() ? item.translit : (item.translit + "   " + item.mongolian);
+                h.headword.setText(DictionaryFont.apply(MainActivity.this, headText));
+
+                h.star.setVisibility(item.starred ? View.VISIBLE : View.GONE);
+
+                if (item.hasAudio) {
+                    boolean playingThis = key(entry).equals(activeAudioEntryId);
+                    h.audioBtn.setImageResource(playingThis ? R.drawable.ic_audio_stop : R.drawable.ic_audio);
+                    h.audioBtn.setVisibility(View.VISIBLE);
+                    h.audioBtn.setOnClickListener(v -> toggleEntryAudio(entry, h.audioBtn, null));
+                } else {
+                    h.audioBtn.setVisibility(View.GONE);
+                    h.audioBtn.setOnClickListener(null);
+                }
+
+                if (item.meta.length() == 0) {
+                    h.meta.setVisibility(View.GONE);
+                } else {
+                    h.meta.setText(item.meta);
+                    h.meta.setVisibility(View.VISIBLE);
+                }
+                h.definition.setText(DictionaryFont.apply(MainActivity.this, item.definition));
+                return convertView;
+            }
+        });
+        list.setSelectionFromTop(resultPosition, resultTop);
+    }
+
+    private void refresh() {
+        visible.clear();
+        updateFavoritesChip();
+        filterTag.setText((scope == 0 ? "" : scopes()[scope]) + "  ×");
+        ((View) filterTag.getParent()).setVisibility(scope == 0 ? View.GONE : View.VISIBLE);
+        if (loadMoreButton != null) loadMoreButton.setVisibility(View.GONE);
+        if (clearHistoryButton != null) clearHistoryButton.setVisibility(View.GONE);
+
+        final int generation = ++searchGeneration;
+        searchHandler.removeCallbacksAndMessages(null);
+        final String requested = query;
+        final int selectedScope = scope, selectedMode = matchMode, limit = searchLimit;
+        final boolean folded = ignoreCase, ambiguous = fuzzy, starsOnly = onlyFavorites;
+        final Set<String> stars = new HashSet<>(favorites);
+        final List<String> recentIds = new ArrayList<>(history);
+        final List<JSONObject> snapshot = entries;
         list.setAdapter(null);
-        count.setText(requested.trim().isEmpty()?"":"…");
-        if(!loaded){count.setText(UiText.get(this,"正在准备离线词库…"));return;}
-        if(requested.trim().isEmpty())return;
-        searchHandler.postDelayed(()->searchWorker.execute(()->{
-            long started=android.os.SystemClock.elapsedRealtime();
-            List<JSONObject> matches=new ArrayList<>();
-            List<JSONObject> candidates=snapshot instanceof IndexedDictionary?((IndexedDictionary)snapshot).search(requested,selectedScope,selectedMode,folded,ambiguous,stars,starsOnly,()->generation!=searchGeneration):snapshot;
-            for(JSONObject e:candidates){
-                if(generation!=searchGeneration||Thread.currentThread().isInterrupted())return;
-                if((!starsOnly||stars.contains(key(e)))&&SearchRules.matches(e,requested,selectedScope,selectedMode,folded,ambiguous)){
-                    matches.add(e);labels.add((stars.contains(key(e))?"★ ":"")+field(e,"transliteration")+"\n"+field(e,"mongolian")+"\n"+field(e,"definition"));
+
+        if (!loaded) { count.setText(tr("正在准备离线词库…")); return; }
+
+        if (requested.trim().isEmpty()) {
+            if (starsOnly) {
+                searchWorker.execute(() -> {
+                    List<JSONObject> favRows = new ArrayList<>();
+                    List<RowItem> items = new ArrayList<>();
+                    Map<String, JSONObject> byId = snapshot instanceof IndexedDictionary ? ((IndexedDictionary) snapshot).byId() : null;
+                    for (String id : stars) {
+                        if (generation != searchGeneration) return;
+                        JSONObject e = byId != null ? byId.get(id) : findById(id);
+                        if (e != null) { favRows.add(e); items.add(buildRowItem(e, stars)); }
+                    }
+                    runOnUiThread(() -> {
+                        if (generation != searchGeneration || isFinishing() || isDestroyed()) return;
+                        count.setText(favRows.isEmpty() ? tr("还没有收藏词条。") : tr("收藏生词：") + favRows.size() + tr(" 条"));
+                        bindList(favRows, items);
+                    });
+                });
+                return;
+            }
+            if (recentIds.isEmpty()) { count.setText(""); return; }
+            searchWorker.execute(() -> {
+                List<JSONObject> histRows = new ArrayList<>();
+                List<RowItem> items = new ArrayList<>();
+                Map<String, JSONObject> byId = snapshot instanceof IndexedDictionary ? ((IndexedDictionary) snapshot).byId() : null;
+                for (String id : recentIds) {
+                    if (generation != searchGeneration) return;
+                    JSONObject e = byId != null ? byId.get(id) : findById(id);
+                    if (e != null) { histRows.add(e); items.add(buildRowItem(e, stars)); }
+                }
+                runOnUiThread(() -> {
+                    if (generation != searchGeneration || isFinishing() || isDestroyed()) return;
+                    count.setText(histRows.isEmpty() ? "" : tr("最近查词"));
+                    if (clearHistoryButton != null) clearHistoryButton.setVisibility(histRows.isEmpty() ? View.GONE : View.VISIBLE);
+                    bindList(histRows, items);
+                });
+            });
+            return;
+        }
+
+        count.setText("…");
+        searchHandler.postDelayed(() -> searchWorker.execute(() -> {
+            long started = android.os.SystemClock.elapsedRealtime();
+            List<JSONObject> matches = new ArrayList<>();
+            List<RowItem> items = new ArrayList<>();
+            boolean hasMore = false;
+            if (snapshot instanceof IndexedDictionary) {
+                IndexedDictionary.SearchPage page = ((IndexedDictionary) snapshot).searchPage(
+                    requested, selectedScope, selectedMode, folded, ambiguous, stars, starsOnly, limit, () -> generation != searchGeneration);
+                hasMore = page.hasMore;
+                for (JSONObject e : page.items) {
+                    if (generation != searchGeneration || Thread.currentThread().isInterrupted()) return;
+                    matches.add(e);
+                    items.add(buildRowItem(e, stars));
+                }
+            } else {
+                for (JSONObject e : snapshot) {
+                    if (generation != searchGeneration || Thread.currentThread().isInterrupted()) return;
+                    if ((!starsOnly || stars.contains(key(e))) && SearchRules.matches(e, requested, selectedScope, selectedMode, folded, ambiguous)) {
+                        if (matches.size() >= limit) { hasMore = true; break; }
+                        matches.add(e);
+                        items.add(buildRowItem(e, stars));
+                    }
                 }
             }
-            android.util.Log.i("DictionaryPerf","search_ms="+(android.os.SystemClock.elapsedRealtime()-started));
-            runOnUiThread(()->{
-                if(generation!=searchGeneration||isFinishing()||isDestroyed())return;
-                visible.clear();visible.addAll(matches);
-        count.setText(requested.trim().isEmpty()?UiText.get(MainActivity.this,"输入关键词开始搜索"):visible.isEmpty()?UiText.get(MainActivity.this,"没有匹配词条。"):visible.size()+UiText.get(MainActivity.this," 条结果"));
-        list.setAdapter(new ArrayAdapter<String>(this,android.R.layout.simple_list_item_1,labels){@Override public View getView(int p,View recycled,android.view.ViewGroup parent){TextView t=(TextView)super.getView(p,recycled,parent);t.setTextSize(17);t.setText(DictionaryFont.apply(MainActivity.this,labels.get(p)));t.setMaxLines(4);t.setEllipsize(android.text.TextUtils.TruncateAt.END);t.setPadding(dp(4),dp(14),dp(4),dp(14));return t;}});
-                list.setSelectionFromTop(resultPosition,resultTop);
+            final boolean more = hasMore;
+            android.util.Log.i("DictionaryPerf", "search_ms=" + (android.os.SystemClock.elapsedRealtime() - started) + " count=" + matches.size() + " more=" + more);
+            runOnUiThread(() -> {
+                if (generation != searchGeneration || isFinishing() || isDestroyed()) return;
+                count.setText(matches.isEmpty() ? tr("没有匹配词条。") : (more ? matches.size() + "+ " : matches.size()) + tr(" 条结果"));
+                if (loadMoreButton != null) loadMoreButton.setVisibility(more ? View.VISIBLE : View.GONE);
+                bindList(matches, items);
             });
-        }),200);
+        }), 120);
     }
 
-    private void settingsPage(){
-        if(!settingsOpen){beforeSettings=root;beforeSettingsLanguage=UiText.language(this);beforeSettingsDetails=details;}
-        stopAudio();details=false;settingsOpen=true;hideKeyboard();shell();
-        LinearLayout heading=new LinearLayout(this);heading.setGravity(android.view.Gravity.CENTER_VERTICAL);root.addView(heading);Button back=new Button(this);back.setText("‹");back.setContentDescription(UiText.get(this,"返回"));back.setBackgroundColor(Color.TRANSPARENT);heading.addView(back,new LinearLayout.LayoutParams(dp(48),dp(48)));back.setOnClickListener(v->closeSettings());TextView title=new TextView(this);title.setText(UiText.get(this,"设置"));title.setTextSize(25);title.setTextColor(0xff193d37);heading.addView(title);
-        ScrollView scroll=new ScrollView(this);LinearLayout content=new LinearLayout(this);content.setOrientation(1);scroll.addView(content);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));LinearLayout container=root;root=content;
-        label(UiText.get(MainActivity.this,"偏好"),16);action(UiText.get(MainActivity.this,"界面语言"),()->languagePicker());action(UiText.get(MainActivity.this,"学习设置"),()->learningSettings());
-        action(UiText.get(this,"输入与转写指南"),()->openInputGuide());
-        label(UiText.get(MainActivity.this,"数据管理"),16);action(UiText.get(MainActivity.this,"导入 / 导出与备份"),()->packages());
-        label(UiText.get(MainActivity.this,"词库信息"),16);label(UiText.get(MainActivity.this,"词条数量：")+entries.size(),18);TextView audioLabel=label(UiText.get(this,"本地语音：")+(audioCount<0?"…":audioCount),18);
-        if(audioCount<0){List<JSONObject> snapshot=entries;new Thread(()->{int n=0;for(JSONObject e:snapshot)if(store.hasAudio(e))n++;final int total=n;runOnUiThread(()->{if(isFinishing()||isDestroyed())return;audioCount=total;audioLabel.setText(UiText.get(this,"本地语音：")+total);});},"audio-count").start();}
-        label(UiText.get(this,"数据来源"),14);
-        final String sourceUrl="http://hkuri.cneas.tohoku.ac.jp/p01/mongol/list?groupId=12";
-        TextView sourceLink=label(sourceUrl,14);
-        sourceLink.setTextIsSelectable(false);
-        sourceLink.setTextColor(Color.rgb(24,100,122));
-        sourceLink.setPaintFlags(sourceLink.getPaintFlags()|android.graphics.Paint.UNDERLINE_TEXT_FLAG);
-        sourceLink.setOnClickListener(v->{
-            try { startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse(sourceUrl))); }
-            catch(android.content.ActivityNotFoundException e){ TextCopy.copy(this,sourceUrl); }
+    private void settingsPage() {
+        if (!settingsOpen) {
+            beforeSettingsView = hostFrame;
+            beforeSettings = root;
+            beforeSettingsLanguage = UiText.language(this);
+            beforeSettingsTranslit = TransliterationDisplay.style(this);
+            beforeSettingsDetails = details;
+        }
+        stopAudio();
+        details = false;
+        settingsOpen = true;
+        hideKeyboard();
+        shell();
+
+        // Editorial Top Bar with Back button
+        LinearLayout topBar = new LinearLayout(this);
+        topBar.setGravity(Gravity.CENTER_VERTICAL);
+        root.addView(topBar, new LinearLayout.LayoutParams(-1, dp(50)));
+
+        TextView back = new TextView(this);
+        back.setText("‹  " + tr("返回"));
+        back.setTextSize(15);
+        back.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        back.setTextColor(UiTheme.AMBER_TEXT);
+        back.setGravity(Gravity.CENTER_VERTICAL);
+        back.setMinHeight(dp(48));
+        back.setPadding(0, 0, dp(16), 0);
+        back.setOnClickListener(v -> closeSettings());
+        topBar.addView(back);
+
+        TextView title = new TextView(this);
+        title.setText(tr("设置"));
+        title.setTextSize(24);
+        title.setTypeface(UiTheme.serif(this));
+        title.setTextColor(UiTheme.INK);
+        title.setPadding(dp(2), dp(6), 0, dp(6));
+        root.addView(title);
+        root.addView(UiTheme.amberRule(this, 32));
+
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setPadding(0, dp(4), 0, dp(24));
+        scroll.addView(content);
+        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+
+        sectionCaption(content, tr("偏好"));
+        LinearLayout prefCard = cardContainer(content, 0);
+        String langSub = UiText.language(this).equals("en") ? "English" : "简体中文";
+        settingsRow(prefCard, tr("界面语言"), langSub, () -> languagePicker());
+        prefCard.addView(UiTheme.hairline(this));
+        String trSub = TransliterationDisplay.STYLE_ASCII.equals(TransliterationDisplay.style(this))
+                ? tr("原始键位转写（qaGan · kereg · mOnggO）")
+                : tr("阿尔泰转写（χaɣan · xereg · mönggö）");
+        settingsRow(prefCard, tr("转写显示"), trSub, () -> transliterationPicker());
+        prefCard.addView(UiTheme.hairline(this));
+        settingsRow(prefCard, tr("输入与转写指南"), null, () -> openInputGuide());
+
+        sectionCaption(content, tr("数据管理"));
+        LinearLayout dataCard = cardContainer(content, 0);
+        settingsRow(dataCard, tr("导入 / 导出与备份"), null, () -> packages());
+
+        sectionCaption(content, tr("词库信息"));
+        LinearLayout infoCard = cardContainer(content, 0);
+        settingsRow(infoCard, tr("词条数量：") + entries.size(), null, null);
+        infoCard.addView(UiTheme.hairline(this));
+        TextView audioLabel = settingsRow(infoCard, tr("本地语音：") + (audioCount < 0 ? "…" : audioCount), null, null);
+        if (audioCount < 0) {
+            List<JSONObject> snapshot = entries;
+            new Thread(() -> {
+                int n = 0;
+                if (snapshot instanceof IndexedDictionary) n = ((IndexedDictionary) snapshot).countAudio();
+                else for (JSONObject e : snapshot) if (store.hasAudio(e)) n++;
+                final int total = n;
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    audioCount = total;
+                    audioLabel.setText(tr("本地语音：") + total);
+                });
+            }, "audio-count").start();
+        }
+        infoCard.addView(UiTheme.hairline(this));
+        final String sourceUrl = "http://hkuri.cneas.tohoku.ac.jp/p01/mongol/list?groupId=12";
+        settingsRow(infoCard, tr("数据来源"), sourceUrl, () -> {
+            try { startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(sourceUrl))); }
+            catch (android.content.ActivityNotFoundException e) { TextCopy.copy(this, sourceUrl); }
         });
-        sourceLink.setOnLongClickListener(v->{TextCopy.copy(this,sourceUrl);return true;});
-        root=container;
     }
-    private void languagePicker(){String[] names={"跟随系统 / System","简体中文","English"};String selected=getSharedPreferences("ui",MODE_PRIVATE).getString("language","zh");int index=selected.equals("zh")?1:selected.equals("en")?2:0;
-        new android.app.AlertDialog.Builder(this).setTitle(UiText.get(MainActivity.this,"界面语言")).setSingleChoiceItems(names,index,(d,w)->{getSharedPreferences("ui",MODE_PRIVATE).edit().putString("language",new String[]{"system","zh","en"}[w]).apply();d.dismiss();settingsPage();}).setNegativeButton(UiText.get(MainActivity.this,"取消"),null).show();
-    }
-    private void learningSettings(){try{
-        StudyStore study=new StudyStore(this);LinearLayout box=new LinearLayout(this);box.setOrientation(1);box.setPadding(dp(20),0,dp(20),0);
-        EditText number=new EditText(this);number.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);number.setText(String.valueOf(study.limit()));number.setHint(UiText.get(MainActivity.this,"每日新词 1—50"));box.addView(number);
-        CheckBox paused=new CheckBox(this);paused.setText(UiText.get(MainActivity.this,"暂停学习新词"));paused.setChecked(study.pauseNew());box.addView(paused);
-        android.app.AlertDialog dialog=new android.app.AlertDialog.Builder(this).setTitle(UiText.get(MainActivity.this,"学习设置")).setView(box).setNegativeButton(UiText.get(MainActivity.this,"取消"),null).setPositiveButton(UiText.get(MainActivity.this,"保存"),null).create();dialog.setOnShowListener(d->dialog.getButton(-1).setOnClickListener(v->{try{study.settings(Integer.parseInt(number.getText().toString()),paused.isChecked());dialog.dismiss();}catch(Exception e){number.setError(UiText.get(MainActivity.this,"请输入 1—50 的整数"));}}));dialog.show();
-    }catch(Exception e){Toast.makeText(this,UiText.get(MainActivity.this,"学习记录未能加载"),Toast.LENGTH_LONG).show();}}
-    private void vertical(String text, int sizeSp, int heightDp) {
-        HorizontalScrollView panel = new HorizontalScrollView(this);
-        panel.setHorizontalScrollBarEnabled(true);
-        panel.addView(new VerticalTextView(this, text, sizeSp, heightDp),
-                new android.view.ViewGroup.LayoutParams(-2, -2));
-        root.addView(panel, new LinearLayout.LayoutParams(-1, -2));
-    }
-    private void detail(JSONObject e) {
-        details=true; shell(); LinearLayout header=new LinearLayout(this);root.addView(header);Button back=new Button(this); back.setText(UiText.get(MainActivity.this,"‹ 返回搜索")); header.addView(back,new LinearLayout.LayoutParams(0,-2,1));back.setOnClickListener(v->home());
-        Button feedback=new Button(this);feedback.setText(UiText.language(this).equals("en")?"Feedback":"反馈");feedback.setAllCaps(false);header.addView(feedback,new LinearLayout.LayoutParams(-2,dp(48)));feedback.setOnClickListener(v->EntryFeedback.show(this,e));
-        ScrollView scroll=new ScrollView(this); LinearLayout content=new LinearLayout(this);content.setOrientation(LinearLayout.VERTICAL);
-        root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));scroll.addView(content);
-        LinearLayout original=root;root=content;
-        label(UiText.get(MainActivity.this,"转写字母：")+field(e,"transliteration"),27);
-        wordAudio=new WordAudioView(this,field(e,"mongolian"),34,160,store.audio(e),null);root.addView(wordAudio);
-        label(UiText.get(MainActivity.this,"国际音标：")+(field(e,"pronunciation").isEmpty()?UiText.get(MainActivity.this,"本条采集记录暂无"):field(e,"pronunciation")),18);
-        label(UiText.get(MainActivity.this,"西里尔蒙古文：")+(field(e,"pronunciation_extra").isEmpty()?UiText.get(MainActivity.this,"本条采集记录暂无"):field(e,"pronunciation_extra")),18);
-        Button star=new Button(this);root.addView(star);setStar(star,e);
-        star.setOnClickListener(v->{String k=key(e);if(!favorites.remove(k))favorites.add(k);prefs.edit().putStringSet("entries",new HashSet<>(favorites)).apply();setStar(star,e);});
-        Button learn=new Button(this);root.addView(learn);
-        try {StudyStore study=new StudyStore(this);learn.setText(study.contains(key(e))?UiText.get(MainActivity.this,"已加入学习 · 查看任务"):UiText.get(MainActivity.this,"＋ 加入学习"));}
-        catch(Exception error){learn.setText(UiText.get(MainActivity.this,"查看学习记录"));}
-        learn.setOnClickListener(v->background(UiText.get(this,"正在准备词组…"),()->{
-            StudyStore study=new StudyStore(this);List<String> group=WordFamilies.expand(Collections.singleton(key(e)),entries);
-            int added=0;for(String id:group)if(!study.contains(id))added++;final int countAdded=added;
-            return ()->{if(countAdded>0){
-                new android.app.AlertDialog.Builder(this).setTitle(UiText.get(MainActivity.this,"连同相关短语加入学习"))
-                    .setMessage(UiText.get(MainActivity.this,"本组共 ")+group.size()+UiText.get(MainActivity.this," 条，将新增 ")+countAdded+UiText.get(MainActivity.this," 条。已加入的词保留进度；每日按新词上限逐步学习。"))
-                    .setNegativeButton(UiText.get(MainActivity.this,"取消"),null).setPositiveButton(UiText.get(MainActivity.this,"加入整组"),(d,w)->{try{study.add(group);learn.setText(UiText.get(MainActivity.this,"已加入学习 · 查看任务"));Toast.makeText(this,UiText.get(MainActivity.this,"已加入整组"),Toast.LENGTH_SHORT).show();}catch(Exception error){Toast.makeText(this,error.getMessage(),Toast.LENGTH_LONG).show();}}).show();}else AppNavigation.open(this,StudyActivity.class,null);};
-        }));
 
-        label(UiText.get(MainActivity.this,"释义与例句 · 向左滑动查看更多"),17);
-        if(e.has("definition_reference"))label((UiText.language(this).equals("en")?"Definition from: ":"释义参见：")+e.optString("definition_reference"),14);
-        vertical(field(e,"definition"),22,360);
-        if(e.optJSONArray("references")!=null && e.optJSONArray("references").length()>0)label(UiText.get(MainActivity.this,"此条含参见词条；目标可能不在本次样本中。"),14);
-        label(UiText.get(MainActivity.this,"来源页／段：")+(field(e,"source_page").isEmpty()?UiText.get(MainActivity.this,"未填写"):field(e,"source_page")),14);
-        root=original;
+    private void languagePicker() {
+        String[] names = {"跟随系统 / System", "简体中文", "English"};
+        String selected = getSharedPreferences("ui", MODE_PRIVATE).getString("language", "zh");
+        int index = selected.equals("zh") ? 1 : selected.equals("en") ? 2 : 0;
+        new android.app.AlertDialog.Builder(this).setTitle(tr("界面语言"))
+            .setSingleChoiceItems(names, index, (d, w) -> {
+                getSharedPreferences("ui", MODE_PRIVATE).edit().putString("language", new String[]{"system", "zh", "en"}[w]).apply();
+                d.dismiss();
+                settingsPage();
+            }).setNegativeButton(tr("取消"), null).show();
     }
+
+    private void transliterationPicker() {
+        String[] names = {tr("阿尔泰转写（χaɣan · xereg · mönggö）"), tr("原始键位转写（qaGan · kereg · mOnggO）")};
+        int index = TransliterationDisplay.STYLE_ASCII.equals(TransliterationDisplay.style(this)) ? 1 : 0;
+        new android.app.AlertDialog.Builder(this).setTitle(tr("转写显示"))
+            .setSingleChoiceItems(names, index, (d, w) -> {
+                getSharedPreferences("ui", MODE_PRIVATE).edit()
+                    .putString(TransliterationDisplay.PREF_KEY, w == 1 ? TransliterationDisplay.STYLE_ASCII : TransliterationDisplay.STYLE_ALTAIC).apply();
+                d.dismiss();
+                settingsPage();
+            }).setNegativeButton(tr("取消"), null).show();
+    }
+
+    private void detail(JSONObject e) {
+        recordHistory(key(e));
+        stopAudio();
+        details = true;
+        shell();
+
+        // Minimal Editorial Top Action Bar
+        LinearLayout header = new LinearLayout(this);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        root.addView(header, new LinearLayout.LayoutParams(-1, dp(50)));
+
+        TextView back = new TextView(this);
+        back.setText("‹  " + tr("返回"));
+        back.setTextSize(15);
+        back.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        back.setTextColor(UiTheme.AMBER_TEXT);
+        back.setGravity(Gravity.CENTER_VERTICAL);
+        back.setMinHeight(dp(48));
+        back.setPadding(0, 0, dp(12), 0);
+        back.setOnClickListener(v -> home());
+        header.addView(back);
+
+        header.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+
+        final TextView starPill = actionPill("", favorites.contains(key(e)), () -> {});
+        updateDetailStar(starPill, e);
+        starPill.setOnClickListener(v -> {
+            String k = key(e);
+            if (!favorites.remove(k)) favorites.add(k);
+            prefs.edit().putStringSet("entries", new HashSet<>(favorites)).apply();
+            updateDetailStar(starPill, e);
+        });
+        LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(-2, -2);
+        pillLp.rightMargin = dp(8);
+        header.addView(starPill, pillLp);
+
+        TextView copyPill = actionPill(tr("复制"), false, () -> showCopyDialog(e));
+        header.addView(copyPill, pillLp);
+
+        TextView feedbackPill = actionPill(UiText.language(this).equals("en") ? "Report" : "反馈", false, () -> EntryFeedback.show(this, e));
+        header.addView(feedbackPill);
+
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setPadding(0, dp(8), 0, dp(24));
+        scroll.addView(content);
+        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+
+        // 1. Oxford-Style Hero Headword Card (Left vertical Mongolian + delicate vertical hairline + Right metadata stack)
+        LinearLayout heroCard = cardContainer(content, 2);
+        heroCard.setOrientation(LinearLayout.HORIZONTAL);
+        heroCard.setBaselineAligned(false);
+        heroCard.setPadding(dp(20), dp(18), dp(20), dp(18));
+        heroCard.setGravity(Gravity.CENTER_VERTICAL);
+
+        HorizontalScrollView monScroll = new HorizontalScrollView(this);
+        monScroll.setHorizontalScrollBarEnabled(false);
+        monScroll.setFillViewport(true);
+        monScroll.setPadding(dp(2), dp(4), dp(2), dp(4));
+        VerticalTextView headMon = new VerticalTextView(this, field(e, "mongolian"), 36, 124, false)
+                .setCenterVertically(true);
+        int desiredMonW = (int) Math.ceil(headMon.getContentWidth()) + dp(4);
+        int monBoxW = Math.max(dp(64), Math.min(dp(148), desiredMonW));
+        boolean monScrolls = desiredMonW > monBoxW;
+        monScroll.addView(headMon, new FrameLayout.LayoutParams(-2, -1, monScrolls ? (Gravity.START | Gravity.CENTER_VERTICAL) : Gravity.CENTER));
+        LinearLayout.LayoutParams monLp = new LinearLayout.LayoutParams(monBoxW, -1);
+        heroCard.addView(monScroll, monLp);
+
+        View vDivider = new View(this);
+        vDivider.setBackgroundColor(UiTheme.HAIRLINE);
+        LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(dp(1), -1);
+        divLp.setMargins(dp(14), dp(8), dp(20), dp(8));
+        heroCard.addView(vDivider, divLp);
+
+        LinearLayout metaCol = new LinearLayout(this);
+        metaCol.setOrientation(LinearLayout.VERTICAL);
+        metaCol.setGravity(Gravity.CENTER_VERTICAL);
+        metaCol.setMinimumHeight((int) Math.ceil(headMon.getContentHeight()) + dp(8));
+        heroCard.addView(metaCol, new LinearLayout.LayoutParams(0, -2, 1));
+
+        TextView headTr = new TextView(this);
+        headTr.setText(TransliterationDisplay.format(this, field(e, "transliteration")));
+        headTr.setTypeface(UiTheme.serif(this));
+        headTr.setTextSize(26);
+        headTr.setTextColor(UiTheme.INK);
+        headTr.setTextIsSelectable(true);
+        metaCol.addView(headTr);
+
+        View heroRule = UiTheme.amberRule(this, 28);
+        LinearLayout.LayoutParams hrLp = new LinearLayout.LayoutParams(dp(28), dp(2));
+        hrLp.setMargins(0, dp(8), 0, dp(8));
+        metaCol.addView(heroRule, hrLp);
+
+        String cyr = field(e, "pronunciation_extra").replace("\n", ", ").trim();
+        if (!cyr.isEmpty()) {
+            TextView cyrView = new TextView(this);
+            cyrView.setText(cyr);
+            cyrView.setTextSize(22);
+            cyrView.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            cyrView.setTextColor(UiTheme.INK);
+            cyrView.setTextIsSelectable(true);
+            cyrView.setPadding(0, 0, 0, dp(4));
+            metaCol.addView(cyrView);
+        }
+
+        String ipaRaw = field(e, "pronunciation").trim();
+        if (!ipaRaw.isEmpty()) {
+            TextView ipaView = new TextView(this);
+            ipaView.setText(PronunciationDisplay.format(ipaRaw));
+            ipaView.setTypeface(Typeface.SERIF);
+            ipaView.setTextSize(22);
+            ipaView.setTextColor(UiTheme.INK_SECONDARY);
+            ipaView.setTextIsSelectable(true);
+            ipaView.setPadding(0, 0, 0, dp(12));
+            metaCol.addView(ipaView);
+        }
+
+        final boolean hasAudio = !e.optString("audio_file").trim().isEmpty();
+        LinearLayout audioPill = new LinearLayout(this);
+        audioPill.setOrientation(LinearLayout.HORIZONTAL);
+        audioPill.setGravity(Gravity.CENTER_VERTICAL);
+        audioPill.setMinimumHeight(dp(40));
+        audioPill.setPadding(dp(14), dp(8), dp(16), dp(8));
+        audioPill.setBackground(UiTheme.ripplePill(this, hasAudio ? UiTheme.AMBER_TINT : UiTheme.SURFACE_SUBTLE, hasAudio ? UiTheme.AMBER_BORDER : UiTheme.BORDER, 20, hasAudio));
+
+        final ImageView audioIcon = new ImageView(this);
+        audioIcon.setImageResource(R.drawable.ic_audio);
+        audioIcon.setAlpha(hasAudio ? 1f : 0.35f);
+        LinearLayout.LayoutParams aiLp = new LinearLayout.LayoutParams(dp(18), dp(18));
+        aiLp.rightMargin = dp(8);
+        audioPill.addView(audioIcon, aiLp);
+
+        final TextView audioText = new TextView(this);
+        audioText.setText(hasAudio ? tr("朗读词条") : tr("暂无录音"));
+        audioText.setTextSize(14);
+        audioText.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        audioText.setTextColor(hasAudio ? UiTheme.AMBER_TEXT : UiTheme.INK_MUTED);
+        audioPill.addView(audioText);
+
+        if (hasAudio) {
+            audioPill.setClickable(true);
+            audioPill.setFocusable(true);
+            audioPill.setOnClickListener(v -> toggleEntryAudio(e, audioIcon, audioText));
+        }
+        metaCol.addView(audioPill, new LinearLayout.LayoutParams(-2, -2));
+
+        // 2. Editorial Definition & Examples Card
+        LinearLayout defCard = cardContainer(content, 14);
+        LinearLayout defHeader = new LinearLayout(this);
+        defHeader.setGravity(Gravity.CENTER_VERTICAL);
+        defHeader.setPadding(dp(18), dp(12), dp(18), dp(10));
+        TextView defTitle = new TextView(this);
+        defTitle.setText(tr("释义与例句"));
+        defTitle.setTextSize(12);
+        defTitle.setLetterSpacing(0.08f);
+        defTitle.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        defTitle.setTextColor(UiTheme.INK_MUTED);
+        defHeader.addView(defTitle, new LinearLayout.LayoutParams(0, -2, 1));
+        final TextView swipeHint = new TextView(this);
+        swipeHint.setText(UiText.language(this).equals("en") ? "Swipe →" : "左右滑动 →");
+        swipeHint.setTextSize(11);
+        swipeHint.setTextColor(UiTheme.INK_MUTED);
+        swipeHint.setVisibility(View.GONE);
+        defHeader.addView(swipeHint);
+        defCard.addView(defHeader);
+        defCard.addView(UiTheme.hairline(this));
+
+        final HorizontalScrollView panel = new HorizontalScrollView(this);
+        panel.setHorizontalScrollBarEnabled(true);
+        panel.setPadding(dp(10), dp(8), dp(10), dp(12));
+        final VerticalTextView defView = new VerticalTextView(this, field(e, "definition"), 22, 340, true).annotate(e);
+        panel.addView(defView, new ViewGroup.LayoutParams(-2, -2));
+        panel.post(() -> {
+            if (defView.getContentWidth() > panel.getWidth() - dp(20)) {
+                swipeHint.setVisibility(View.VISIBLE);
+            }
+        });
+        defCard.addView(panel, new LinearLayout.LayoutParams(-1, -2));
+
+        // 3. Subtle Colophon Metadata
+        String src = field(e, "source_page").trim();
+        TextView colophon = new TextView(this);
+        colophon.setText(tr("来源页／段：") + (src.isEmpty() ? tr("未填写") : src));
+        colophon.setTextSize(12);
+        colophon.setTextColor(UiTheme.INK_MUTED);
+        colophon.setPadding(dp(4), dp(14), dp(4), dp(4));
+        content.addView(colophon);
+    }
+
+    private void updateDetailStar(TextView pill, JSONObject e) {
+        boolean starred = favorites.contains(key(e));
+        pill.setText(starred ? "★" : "☆");
+        pill.setTextSize(16);
+        pill.setContentDescription(starred ? tr("★ 已收藏 · 点击取消") : tr("☆ 收藏词条"));
+        pill.setTextColor(starred ? UiTheme.AMBER : UiTheme.INK_SECONDARY);
+        pill.setBackground(UiTheme.ripplePill(this, starred ? UiTheme.AMBER_TINT : UiTheme.SURFACE, starred ? UiTheme.AMBER_BORDER : UiTheme.BORDER, 20, starred));
+    }
+
     private void packages() {
-        new android.app.AlertDialog.Builder(this).setTitle(UiText.get(MainActivity.this,"词库管理"))
-          .setItems(new String[]{UiText.get(MainActivity.this,"导出词库、语音和学习进度 ZIP"),UiText.get(MainActivity.this,"导入词库 ZIP（先预览）"),UiText.get(MainActivity.this,"从 ZIP 恢复学习进度")},(dialog,which)->{
-            android.content.Intent intent=new android.content.Intent(which==0?android.content.Intent.ACTION_CREATE_DOCUMENT:android.content.Intent.ACTION_OPEN_DOCUMENT);
-            intent.addCategory(android.content.Intent.CATEGORY_OPENABLE);intent.setType("application/zip");
-            if(which==0)intent.putExtra(android.content.Intent.EXTRA_TITLE,"mongol-dictionary.zip");
-            startActivityForResult(intent,which==0?EXPORT:(which==1?IMPORT:RESTORE_STUDY));
-          }).setNegativeButton(UiText.get(MainActivity.this,"返回"),null).show();
+        new android.app.AlertDialog.Builder(this).setTitle(tr("词库管理"))
+            .setItems(new String[]{tr("导出词库、语音和学习进度 ZIP"), tr("导入词库 ZIP（先预览）"), tr("从 ZIP 恢复学习进度")}, (dialog, which) -> {
+                android.content.Intent intent = new android.content.Intent(which == 0 ? android.content.Intent.ACTION_CREATE_DOCUMENT : android.content.Intent.ACTION_OPEN_DOCUMENT);
+                intent.addCategory(android.content.Intent.CATEGORY_OPENABLE);
+                intent.setType("application/zip");
+                if (which == 0) intent.putExtra(android.content.Intent.EXTRA_TITLE, "mongol-dictionary.zip");
+                startActivityForResult(intent, which == 0 ? EXPORT : (which == 1 ? IMPORT : RESTORE_STUDY));
+            }).setNegativeButton(tr("返回"), null).show();
     }
+
     interface Work { Runnable run() throws Exception; }
-    private void background(String title,Work work) {
-        android.app.ProgressDialog progress=new android.app.ProgressDialog(this);progress.setMessage(title);progress.setCancelable(false);progress.show();
-        new Thread(()->{
-            try {Runnable done=work.run();runOnUiThread(()->{if(!isDestroyed()){progress.dismiss();done.run();}});}
-            catch(Exception error){runOnUiThread(()->{if(!isDestroyed()){progress.dismiss();new android.app.AlertDialog.Builder(this).setTitle(UiText.get(MainActivity.this,"未完成"))
-              .setMessage(error.getMessage()==null?UiText.get(MainActivity.this,"文件无法读取，请检查导入格式。"):error.getMessage()).setPositiveButton(UiText.get(MainActivity.this,"知道了"),null).show();}});}
+    private void background(String title, Work work) {
+        android.app.ProgressDialog progress = new android.app.ProgressDialog(this);
+        progress.setMessage(title);
+        progress.setCancelable(false);
+        progress.show();
+        new Thread(() -> {
+            try {
+                Runnable done = work.run();
+                runOnUiThread(() -> { if (!isDestroyed()) { progress.dismiss(); done.run(); } });
+            } catch (Exception error) {
+                runOnUiThread(() -> {
+                    if (!isDestroyed()) {
+                        progress.dismiss();
+                        new android.app.AlertDialog.Builder(this).setTitle(tr("未完成"))
+                            .setMessage(error.getMessage() == null ? tr("文件无法读取，请检查导入格式。") : error.getMessage())
+                            .setPositiveButton(tr("知道了"), null).show();
+                    }
+                });
+            }
         }).start();
     }
-    @Override protected void onActivityResult(int request,int result,android.content.Intent data) {
-        super.onActivityResult(request,result,data);
-        if(result!=RESULT_OK||data==null||data.getData()==null)return;
-        android.net.Uri uri=data.getData();
-        if(request==EXPORT) background(UiText.get(MainActivity.this,"正在导出…"),()->{
-            try(OutputStream out=getContentResolver().openOutputStream(uri,"wt")){if(out==null)throw new IOException(UiText.get(MainActivity.this,"无法写入文件"));store.export(out,entries);}
-            return ()->Toast.makeText(this,UiText.get(MainActivity.this,"词库、语音和学习进度已导出"),Toast.LENGTH_LONG).show();
+
+    @Override protected void onActivityResult(int request, int result, android.content.Intent data) {
+        super.onActivityResult(request, result, data);
+        if (result != RESULT_OK || data == null || data.getData() == null) return;
+        android.net.Uri uri = data.getData();
+        if (request == EXPORT) background(tr("正在导出…"), () -> {
+            try (OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                if (out == null) throw new IOException(tr("无法写入文件"));
+                store.export(out, entries);
+            }
+            return () -> Toast.makeText(this, tr("词库、语音和学习进度已导出"), Toast.LENGTH_LONG).show();
         });
-        if(request==RESTORE_STUDY) background(UiText.get(MainActivity.this,"正在检查学习备份…"),()->{
+        if (request == RESTORE_STUDY) background(tr("正在检查学习备份…"), () -> {
             JSONObject backup;
-            try(InputStream in=getContentResolver().openInputStream(uri)){if(in==null)throw new IOException(UiText.get(MainActivity.this,"无法读取文件"));backup=StudyStore.readBackup(in);}
-            Set<String> available=new HashSet<>();for(JSONObject e:entries)available.add(key(e));
-            for(Iterator<String> i=backup.getJSONObject("cards").keys();i.hasNext();)if(!available.contains(i.next()))throw new IOException(UiText.get(MainActivity.this,"请先导入备份中的词库，再恢复学习进度"));
-            return ()->new android.app.AlertDialog.Builder(this).setTitle(UiText.get(MainActivity.this,"恢复学习进度"))
-                .setMessage(UiText.get(MainActivity.this,"此备份含 ")+backup.optJSONObject("cards").length()+UiText.get(MainActivity.this," 个学习词条。恢复将替换当前学习进度和设置；词库与收藏不变。"))
-                .setNegativeButton(UiText.get(MainActivity.this,"取消"),null).setPositiveButton(UiText.get(MainActivity.this,"恢复"),(d,w)->background(UiText.get(MainActivity.this,"正在恢复…"),()->{
-                    new StudyStore(this).restore(backup,available);return ()->Toast.makeText(this,UiText.get(MainActivity.this,"学习进度已恢复"),Toast.LENGTH_LONG).show();
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+                if (in == null) throw new IOException(tr("无法读取文件"));
+                backup = StudyStore.readBackup(in);
+            }
+            Set<String> available = new HashSet<>();
+            for (JSONObject e : entries) available.add(key(e));
+            for (Iterator<String> i = backup.getJSONObject("cards").keys(); i.hasNext();)
+                if (!available.contains(i.next())) throw new IOException(tr("请先导入备份中的词库，再恢复学习进度"));
+            return () -> new android.app.AlertDialog.Builder(this).setTitle(tr("恢复学习进度"))
+                .setMessage(tr("此备份含 ") + backup.optJSONObject("cards").length() + tr(" 个学习词条。恢复将替换当前学习进度和设置；词库与收藏不变。"))
+                .setNegativeButton(tr("取消"), null)
+                .setPositiveButton(tr("恢复"), (d, w) -> background(tr("正在恢复…"), () -> {
+                    new StudyStore(this).restore(backup, available);
+                    return () -> Toast.makeText(this, tr("学习进度已恢复"), Toast.LENGTH_LONG).show();
                 })).show();
         });
-        if(request==IMPORT) background(UiText.get(MainActivity.this,"正在检查导入包…"),()->{
+        if (request == IMPORT) background(tr("正在检查导入包…"), () -> {
             DictionaryStore.Plan plan;
-            try(InputStream in=getContentResolver().openInputStream(uri)){if(in==null)throw new IOException(UiText.get(MainActivity.this,"无法读取文件"));plan=store.preview(in,entries);}
-            return ()->new android.app.AlertDialog.Builder(this).setTitle(UiText.get(MainActivity.this,"确认导入变更")).setMessage(plan.summary())
-              .setNegativeButton(UiText.get(MainActivity.this,"取消"),null).setPositiveButton(UiText.get(MainActivity.this,"导入"),(dialog,which)->background(UiText.get(MainActivity.this,"正在保存…"),()->{
-                  store.commit(plan);List<JSONObject> imported=store.load();return ()->{audioCount=-1;entries=imported;home();Toast.makeText(this,UiText.get(MainActivity.this,"导入完成"),Toast.LENGTH_LONG).show();};
-              })).show();
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+                if (in == null) throw new IOException(tr("无法读取文件"));
+                plan = store.preview(in, entries);
+            }
+            return () -> new android.app.AlertDialog.Builder(this).setTitle(tr("确认导入变更")).setMessage(plan.summary())
+                .setNegativeButton(tr("取消"), null)
+                .setPositiveButton(tr("导入"), (dialog, which) -> background(tr("正在保存…"), () -> {
+                    store.commit(plan);
+                    List<JSONObject> imported = store.load();
+                    return () -> { audioCount = -1; entries = imported; home(); Toast.makeText(this, tr("导入完成"), Toast.LENGTH_LONG).show(); };
+                })).show();
         });
     }
-    private void playAudio(File file,Button button) {
-        stopAudio();player=new android.media.MediaPlayer();button.setEnabled(false);
-        player.setOnPreparedListener(p->{button.setEnabled(true);p.start();});
-        player.setOnCompletionListener(p->stopAudio());
-        player.setOnErrorListener((p,what,extra)->{button.setEnabled(true);stopAudio();Toast.makeText(this,UiText.get(MainActivity.this,"语音无法播放，请检查音频格式"),Toast.LENGTH_LONG).show();return true;});
-        try {player.setDataSource(file.getAbsolutePath());player.prepareAsync();}
-        catch(Exception error){button.setEnabled(true);stopAudio();Toast.makeText(this,UiText.get(MainActivity.this,"无法读取语音"),Toast.LENGTH_LONG).show();}
+
+    private void toggleEntryAudio(JSONObject entry, ImageView iconView, TextView labelView) {
+        String id = key(entry);
+        if (id.equals(activeAudioEntryId)) {
+            stopAudio();
+            return;
+        }
+        stopAudio();
+        final int gen = ++audioGeneration;
+        activeAudioEntryId = id;
+        activeAudioIcon = iconView;
+        activeAudioLabel = labelView;
+        if (iconView != null) iconView.setImageResource(R.drawable.ic_audio_stop);
+        if (labelView != null) labelView.setText(tr("正在播放"));
+        new Thread(() -> {
+            File file = store.audio(entry);
+            runOnUiThread(() -> {
+                if (gen != audioGeneration || isFinishing() || isDestroyed()) return;
+                if (file == null || !file.isFile()) {
+                    stopAudio();
+                    Toast.makeText(MainActivity.this, tr("无法读取语音"), Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                player = new MediaPlayer();
+                player.setOnPreparedListener(MediaPlayer::start);
+                player.setOnCompletionListener(p -> stopAudio());
+                player.setOnErrorListener((p, what, extra) -> {
+                    stopAudio();
+                    Toast.makeText(MainActivity.this, tr("语音无法播放，请检查音频格式"), Toast.LENGTH_LONG).show();
+                    return true;
+                });
+                try {
+                    player.setDataSource(file.getAbsolutePath());
+                    player.prepareAsync();
+                } catch (Exception error) {
+                    stopAudio();
+                    Toast.makeText(MainActivity.this, tr("无法读取语音"), Toast.LENGTH_SHORT).show();
+                }
+            });
+        }, "audio-load").start();
     }
-    private void stopAudio(){if(wordAudio!=null)wordAudio.stop();if(player!=null){player.release();player=null;}}
-    @Override protected void onDestroy(){searchGeneration++;searchHandler.removeCallbacksAndMessages(null);searchWorker.shutdownNow();super.onDestroy();}
-    @Override protected void onStop(){stopAudio();super.onStop();}
-    private void setStar(Button b,JSONObject e){b.setText(favorites.contains(key(e))?UiText.get(MainActivity.this,"★ 已收藏 · 点击取消"):UiText.get(MainActivity.this,"☆ 收藏词条"));}
-    @Override public void onBackPressed(){if(settingsOpen)closeSettings();else if(details)home();else if(searching){hideKeyboard();searching=false;home();}else moveTaskToBack(true);}
-    @Override public void onSaveInstanceState(Bundle out){out.putBoolean("settingsFromStudy",settingsFromStudy);out.putBoolean("searching",searching);out.putBoolean("settingsOpen",settingsOpen);out.putInt("resultPosition",resultPosition);out.putInt("resultTop",resultTop);out.putString("query",query);out.putBoolean("favorites",onlyFavorites);super.onSaveInstanceState(out);}
+
+    private void stopAudio() {
+        audioGeneration++;
+        if (wordAudio != null) wordAudio.stop();
+        if (player != null) { player.release(); player = null; }
+        activeAudioEntryId = null;
+        if (activeAudioIcon != null) {
+            activeAudioIcon.setImageResource(R.drawable.ic_audio);
+            activeAudioIcon = null;
+        }
+        if (activeAudioLabel != null) {
+            activeAudioLabel.setText(tr("朗读词条"));
+            activeAudioLabel = null;
+        }
+    }
+
+    @Override protected void onDestroy() { searchGeneration++; searchHandler.removeCallbacksAndMessages(null); searchWorker.shutdownNow(); super.onDestroy(); }
+    @Override protected void onStop() { stopAudio(); super.onStop(); }
+    @Override public void onBackPressed() {
+        if (settingsOpen) closeSettings();
+        else if (details) home();
+        else if (searching) { hideKeyboard(); searching = false; home(); }
+        else moveTaskToBack(true);
+    }
+    @Override public void onSaveInstanceState(Bundle out) {
+        out.putBoolean("searching", searching);
+        out.putBoolean("settingsOpen", settingsOpen);
+        out.putInt("resultPosition", resultPosition);
+        out.putInt("resultTop", resultTop);
+        out.putString("query", query);
+        out.putBoolean("favorites", onlyFavorites);
+        super.onSaveInstanceState(out);
+    }
 }

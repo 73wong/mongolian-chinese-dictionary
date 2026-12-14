@@ -27,8 +27,11 @@ final class NavigationChecks {
             i.runOnMainSync(()->{try{Field s=MainActivity.class.getDeclaredField("searching");s.setAccessible(true);s.setBoolean(main,true);call(main,"home");((EditText)field(main,"search")).setText("kereg");}catch(Exception e){throw new RuntimeException(e);}});
             await(i,()->!((java.util.List<?>)field(main,"visible")).isEmpty());
             Object mainRoot=field(main,"root");
+            long firstStart=SystemClock.uptimeMillis();
             i.runOnMainSync(()->AppNavigation.open(main,StudyActivity.class,null));
             await(i,()->resumed[0] instanceof StudyActivity&&field(resumed[0],"study")!=null&&!(Boolean)field(resumed[0],"loading"));
+            long firstLatency=SystemClock.uptimeMillis()-firstStart;
+            if(field(IndexedDictionary.open(i.getTargetContext()),"orderedKeys")!=null)throw new AssertionError("Study startup enumerated the entire dictionary");
             StudyActivity study=(StudyActivity)resumed[0];Object studyRoot=field(study,"root");
             long total=0;
             for(int n=0;n<5;n++){
@@ -42,8 +45,27 @@ final class NavigationChecks {
             if(field(study,"root")!=studyRoot)throw new AssertionError("Settings lost study state");
             i.runOnMainSync(()->AppNavigation.open(study,MainActivity.class,"dictionary"));await(i,()->resumed[0]==main);
             if(field(main,"root")!=mainRoot)throw new AssertionError("Settings lost dictionary state");
+            // Detail -> results must restore the query and list position.
+            i.runOnMainSync(()->{try{android.widget.ListView list=(android.widget.ListView)field(main,"list");list.setSelectionFromTop(2,-8);}catch(Exception e){throw new RuntimeException(e);}});
+            i.waitForIdleSync();
+            int[] position={0},top={0};
+            i.runOnMainSync(()->{try{android.widget.ListView list=(android.widget.ListView)field(main,"list");position[0]=list.getFirstVisiblePosition();top[0]=list.getChildAt(0).getTop();list.performItemClick(list.getChildAt(0),position[0],position[0]);}catch(Exception e){throw new RuntimeException(e);}});
+            i.runOnMainSync(main::onBackPressed);
+            await(i,()->!(Boolean)field(main,"details")&&((android.widget.ListView)field(main,"list")).getFirstVisiblePosition()==position[0]);
+            if(!"kereg".equals(field(main,"query")))throw new AssertionError("Back lost query");
+            i.runOnMainSync(()->{try{android.widget.ListView list=(android.widget.ListView)field(main,"list");if(Math.abs(list.getChildAt(0).getTop()-top[0])>2)throw new AssertionError("Back lost list offset");}catch(Exception e){throw new RuntimeException(e);}});
+            // Exercise system-back pause/resume with isolated study state only.
+            java.io.File testDir=new java.io.File(i.getTargetContext().getCacheDir(),"back-state-"+java.util.UUID.randomUUID());testDir.mkdirs();
+            android.content.Context isolated=new android.content.ContextWrapper(i.getTargetContext()){@Override public java.io.File getFilesDir(){return testDir;}};
+            StudyStore original=(StudyStore)field(study,"study");
+            try{
+                StudyStore testStudy=new StudyStore(isolated);String id=IndexedDictionary.open(i.getTargetContext()).get(0).getString("id");java.util.Set<String> ids=java.util.Collections.singleton(id);testStudy.add(ids);testStudy.rate(id,2,System.currentTimeMillis()-2*StudyStore.DAY,false);testStudy.startRound(ids,System.currentTimeMillis());
+                i.runOnMainSync(()->{try{Field f=StudyActivity.class.getDeclaredField("study");f.setAccessible(true);f.set(study,testStudy);call(study,"next");for(String name:new String[]{"hinted","revealed"}){Field flag=StudyActivity.class.getDeclaredField(name);flag.setAccessible(true);flag.setBoolean(study,true);}call(study,"card");study.onBackPressed();call(study,"next");if(!id.equals(field(study,"current"))||!(Boolean)field(study,"hinted")||!(Boolean)field(study,"revealed"))throw new AssertionError("Back lost active learning card state");}catch(Exception e){throw new RuntimeException(e);}});
+            }finally{
+                i.runOnMainSync(()->{try{Field f=StudyActivity.class.getDeclaredField("study");f.setAccessible(true);f.set(study,original);call(study,"dashboard");}catch(Exception e){throw new RuntimeException(e);}});ImportChecks.delete(testDir);
+            }
             if(studyCreated[0]!=1)throw new AssertionError("Repeated study activity creation: "+studyCreated[0]);
-            return "PASS: 10 warm switches, same activity/view instances, preserved search, settings return; average resume latency="+(total/10)+" ms";
+            return "First study ready="+firstLatency+" ms; PASS: 10 warm switches, same activity/view instances, preserved search, settings return; average resume latency="+(total/10)+" ms";
         }finally{app.unregisterActivityLifecycleCallbacks(callbacks);}
     }
 }

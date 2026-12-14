@@ -6,17 +6,34 @@ import java.util.Locale;
 public final class SearchRules {
     public static final String[] FIELDS={"mongolian","transliteration","pronunciation_extra","definition"};
     public static String prepare(String s,boolean ignoreCase){String n=Normalizer.normalize(s.trim(),Normalizer.Form.NFC);return ignoreCase?n.toLowerCase(Locale.ROOT):n;}
+    // Only a spaced slash denotes alternatives; slash-number homonym labels stay literal.
+    public static String[] variants(String value,int field){
+        if(field==2)return value.split("\\n");
+        if(field==1){
+            java.util.LinkedHashSet<String> forms=new java.util.LinkedHashSet<>();
+            for(String form:value.split(" / ")){
+                forms.add(form);
+                if(form.endsWith("(n)")&&form.length()>3){
+                    String stem=form.substring(0,form.length()-3);forms.add(stem);forms.add(stem+"n");
+                }
+            }
+            return forms.toArray(new String[0]);
+        }
+        return new String[]{value};
+    }
     public static boolean matches(JSONObject row,String query,int scope,int mode,boolean ignoreCase){
         return matches(row,query,scope,mode,ignoreCase,false);
     }
     public static boolean matches(JSONObject row,String query,int scope,int mode,boolean ignoreCase,boolean fuzzy){
         String q=prepare(query,ignoreCase);if(q.isEmpty())return false;
+        String tq=prepare(TransliterationDisplay.toSearchAscii(query),ignoreCase);
         for(int i=0;i<FIELDS.length;i++){
             if(scope!=0&&scope!=i+1)continue;
             String value=prepare(row.optString(FIELDS[i]),ignoreCase);
+            String target=i==1?tq:q;
             // Multiple Cyrillic variants are independent alternatives, not a joined word.
-            String[] variants=i==2?value.split("\\n"):new String[]{value};
-            for(String v:variants)if(fuzzy&&i==1?transliterationMatches(v,q,mode):(mode==0?v.startsWith(q):mode==1?v.equals(q):mode==2?v.endsWith(q):v.contains(q)))return true;
+            String[] variants=variants(value,i);
+            for(String v:variants)if(fuzzy&&i==1?transliterationMatches(v,target,mode):(mode==0?v.startsWith(target):mode==1?v.equals(target):mode==2?v.endsWith(target):v.contains(target)))return true;
         }return false;
     }
     private static char equivalent(char c){

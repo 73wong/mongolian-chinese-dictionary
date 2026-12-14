@@ -9,6 +9,22 @@ import java.util.*;
 public class StudyChecks {
     static void check(boolean value,String message){if(!value)throw new AssertionError(message);}
     public static void run(Context context)throws Exception {
+        JSONArray events=new JSONArray();
+        events.put(new JSONObject().put("id","x").put("time",100).put("day","2026-11-01").put("rating",2));
+        events.put(new JSONObject().put("id","x").put("time",200).put("day","2026-11-01").put("rating",2));
+        events.put(new JSONObject().put("id","x").put("time",300).put("day","2026-11-02").put("rating",0));
+        events.put(new JSONObject().put("id","x").put("time",400).put("day","2026-11-02").put("rating",3));
+        events.put(new JSONObject().put("id","x").put("time",500).put("day","2026-11-03").put("rating",2).put("hinted",true));
+        events.put(new JSONObject().put("id","x").put("time",600).put("day","2026-11-04").put("rating",1));
+        Map<String,StudyStore.DayStats> totals=StudyStore.summarize(events);
+        check(totals.get("2026-11-01").words.size()==1&&totals.get("2026-11-01").repetitions==2,"daily distinct words vs attempts");
+        check(totals.get("2026-11-01").recallAttempts==0,"exclude first learning day");
+        check(totals.get("2026-11-02").recallAttempts==1&&totals.get("2026-11-02").recallSuccesses==0,"first daily recall only");
+        check(totals.get("2026-11-03").recallSuccesses==0,"hinted review is not unaided recall");
+        check(totals.get("2026-11-04").recallSuccesses==1,"hard recall counts as recalled");
+        JSONArray reversed=new JSONArray();for(int i=events.length()-1;i>=0;i--)reversed.put(events.get(i));
+        check(StudyStore.summarize(reversed).get("2026-11-02").recallSuccesses==0,"history order does not change first attempt");
+        check(LocalDate.of(2026,11,1).getDayOfWeek().getValue()%7==0,"Sunday-first month");
         File dir=new File(context.getCacheDir(),"study-check-"+UUID.randomUUID());check(dir.mkdirs(),"test directory");
         Context isolated=new ContextWrapper(context){@Override public File getFilesDir(){return dir;}};
         try {

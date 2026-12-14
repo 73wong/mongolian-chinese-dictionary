@@ -30,7 +30,7 @@ public class RenderingChecks extends LocalImport {
             if(indexedOnly){result.putString("stream",IndexedDictionaryChecks.run(getTargetContext())+"\n");finish(Activity.RESULT_OK,result);return;}
             if(searchUiOnly){result.putString("stream",SearchUiChecks.run(this)+"\n");finish(Activity.RESULT_OK,result);return;}
             if(studyOnly)EntryAliasesChecks.run();
-            if(studyOnly){Throwable[] failure={null};runOnMainSync(()->{try{BracketLayoutChecks.run(getTargetContext());}catch(Throwable e){failure[0]=e;}});if(failure[0]!=null)throw new AssertionError(failure[0]);}
+            if(studyOnly){Throwable[] failure={null};runOnMainSync(()->{try{BracketLayoutChecks.run(getTargetContext());StudyRecordsChecks.run(getTargetContext());}catch(Throwable e){failure[0]=e;}});if(failure[0]!=null)throw new AssertionError(failure[0]);}
             if(navigationOnly){result.putString("stream",NavigationChecks.run(this)+"\n");finish(Activity.RESULT_OK,result);return;}
             if(performanceOnly){result.putString("stream",PerformanceChecks.run(getTargetContext())+"\n");finish(Activity.RESULT_OK,result);return;}
             if(studyOnly){final Throwable[] gestureError={null};runOnMainSync(()->{try{SwipeUndoChecks.run(getTargetContext());}catch(Throwable e){gestureError[0]=e;}});if(gestureError[0]!=null)throw new AssertionError(gestureError[0]);StudyRoundChecks.run(getTargetContext());StudyChecks.run(getTargetContext());result.putString("stream","Study rounds, defer, undo, persistence and existing study checks passed.\n");finish(Activity.RESULT_OK,result);return;}

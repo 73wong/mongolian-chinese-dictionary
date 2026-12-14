@@ -122,22 +122,20 @@ public final class DictionaryStore {
     }
     static boolean same(JSONObject a,JSONObject b) {return a.toString().equals(b.toString());}
     static String hex(byte[] bytes){StringBuilder b=new StringBuilder();for(byte v:bytes)b.append(String.format(Locale.ROOT,"%02x",v&255));return b.toString();}
-    private Set<String> bundledAudio;
     public boolean hasAudio(JSONObject row) {
         String name=row.optString("audio_file");
         if(!name.matches("[a-f0-9]{64}\\.(mp3|wav|m4a|ogg)"))return false;
         if(new File(context.getFilesDir(),"audio/"+name).isFile())return true;
-        if(bundledAudio==null) {
-            try {bundledAudio=new HashSet<>(Arrays.asList(context.getAssets().list("audio")));}
-            catch(IOException e){bundledAudio=Collections.emptySet();}
-        }
-        return bundledAudio.contains(name);
+        // Direct single-entry probe avoids AssetManager.list("audio") O(N^2) scan over 25k+ files.
+        try(InputStream in=context.getAssets().open("audio/"+name)) { return true; }
+        catch(IOException e) { return false; }
     }
     public File audio(JSONObject row) {
-        if(!hasAudio(row))return null;
-        String name=row.optString("audio_file");File target=new File(context.getFilesDir(),"audio/"+name);
+        String name=row.optString("audio_file");
+        if(!name.matches("[a-f0-9]{64}\\.(mp3|wav|m4a|ogg)"))return null;
+        File target=new File(context.getFilesDir(),"audio/"+name);
         if(target.isFile())return target;
-        // Materialize only the requested bundled recording, so startup stays lightweight.
+        // Materialize only the requested bundled recording directly without scanning the assets folder.
         File dir=target.getParentFile();if(!dir.isDirectory()&&!dir.mkdirs())return null;
         AtomicFile file=new AtomicFile(target);FileOutputStream out=null;
         try(InputStream in=context.getAssets().open("audio/"+name)) {
