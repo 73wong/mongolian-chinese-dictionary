@@ -12,6 +12,7 @@ import android.widget.TextView;
 import java.util.List;
 
 public class RenderingChecks extends LocalImport {
+    private boolean voiceOnly;
     private boolean indexedOnly;
     private boolean searchUiOnly;
     private boolean performanceOnly;
@@ -22,11 +23,12 @@ public class RenderingChecks extends LocalImport {
     private boolean storageOnly;
     private boolean searchOnly;
     private boolean navigationOnly;
-    @Override public void onCreate(Bundle arguments) { indexedOnly=arguments!=null&&"true".equals(arguments.getString("indexedOnly")); searchUiOnly=arguments!=null&&"true".equals(arguments.getString("searchUiOnly")); navigationOnly=arguments!=null&&"true".equals(arguments.getString("navigationOnly")); performanceOnly=arguments!=null&&"true".equals(arguments.getString("performanceOnly")); studyOnly=arguments!=null&&"true".equals(arguments.getString("studyOnly")); offlineOnly=arguments!=null&&"true".equals(arguments.getString("offlineOnly")); searchOnly=arguments!=null&&"true".equals(arguments.getString("searchOnly")); storageOnly=arguments!=null&&"true".equals(arguments.getString("storageOnly")); guideOnly=arguments!=null&&"true".equals(arguments.getString("guideOnly")); importMode=arguments!=null&&arguments.containsKey("token"); super.onCreate(arguments==null?new Bundle():arguments); }
+    @Override public void onCreate(Bundle arguments) { voiceOnly=arguments!=null&&"true".equals(arguments.getString("voiceOnly")); indexedOnly=arguments!=null&&"true".equals(arguments.getString("indexedOnly")); searchUiOnly=arguments!=null&&"true".equals(arguments.getString("searchUiOnly")); navigationOnly=arguments!=null&&"true".equals(arguments.getString("navigationOnly")); performanceOnly=arguments!=null&&"true".equals(arguments.getString("performanceOnly")); studyOnly=arguments!=null&&"true".equals(arguments.getString("studyOnly")); offlineOnly=arguments!=null&&"true".equals(arguments.getString("offlineOnly")); searchOnly=arguments!=null&&"true".equals(arguments.getString("searchOnly")); storageOnly=arguments!=null&&"true".equals(arguments.getString("storageOnly")); guideOnly=arguments!=null&&"true".equals(arguments.getString("guideOnly")); importMode=arguments!=null&&arguments.containsKey("token"); super.onCreate(arguments==null?new Bundle():arguments); }
     @Override public void onStart() {
         if(importMode){super.onStart();return;}
         Bundle result = new Bundle();
         try {
+            if(voiceOnly){result.putString("stream",VoicePackChecks.run(getTargetContext())+"\n");finish(Activity.RESULT_OK,result);return;}
             if(indexedOnly){result.putString("stream",IndexedDictionaryChecks.run(getTargetContext())+"\n");finish(Activity.RESULT_OK,result);return;}
             if(searchUiOnly){result.putString("stream",SearchUiChecks.run(this)+"\n");finish(Activity.RESULT_OK,result);return;}
             if(studyOnly)EntryAliasesChecks.run();
@@ -80,14 +82,15 @@ public class RenderingChecks extends LocalImport {
             result.putString("stream", "PASS: expansion 286 entries, 67 recordings decoded, optional-n families, repeated import; long-press exact Unicode copy, unique-word calendar counts, whole-family random selection; study enrollment, daily limits, due priority, hints, undo, pause, persistence and ZIP backup/restore; all 21 downloaded recordings imported by ID and decoded; real source MP3 decoded and playback started; package round trip, stable IDs, partial updates, Unicode CSV, persistence, audio and invalid-package rejection; four contextual forms using source dictionary font match rotated native TextView pixels; suffix/MVS/FVS and mixed text preserved.\n");
             finish(Activity.RESULT_OK, result);
         } catch (Throwable error) {
-            result.putString("stream", "FAIL: " + error + "\n");
+            result.putString("stream", "FAIL: " + android.util.Log.getStackTraceString(error) + "\n");
             finish(Activity.RESULT_CANCELED, result);
         }
     }
     private void checkPixels(String text) {
         TextView nativeText = new TextView(getTargetContext());
         nativeText.setTextSize(34);
-        nativeText.setTextColor(Color.rgb(25,57,53));
+        nativeText.setIncludeFontPadding(false);
+        nativeText.setTextColor(UiTheme.colors(getTargetContext()).INK);
         nativeText.setText(DictionaryFont.apply(getTargetContext(), text));
         int width = (int)Math.ceil(Layout.getDesiredWidth(nativeText.getText(), nativeText.getPaint())) + 1;
         nativeText.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
@@ -101,9 +104,15 @@ public class RenderingChecks extends LocalImport {
         Bitmap expected = Bitmap.createBitmap(actual.getWidth(),actual.getHeight(),Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(expected);
         float inset = 12*getTargetContext().getResources().getDisplayMetrics().density;
-        canvas.translate(inset+nativeText.getLayout().getHeight(), inset);
+        android.graphics.Paint metrics=new android.graphics.Paint(nativeText.getPaint());
+        metrics.setTypeface(DictionaryFont.get(getTargetContext()));
+        android.graphics.Paint.FontMetrics fm=metrics.getFontMetrics();
+        float shift=Math.max(0f,(-fm.ascent-fm.descent)*0.14f);
+        canvas.translate(inset+nativeText.getLayout().getHeight()+shift, inset);
         canvas.rotate(90);
-        nativeText.draw(canvas);
+        // Drawing the view itself clips glyph overhangs at its bottom bound.
+        nativeText.getPaint().setColor(nativeText.getCurrentTextColor());
+        nativeText.getLayout().draw(canvas);
         if (!actual.sameAs(expected)) {
             try {
                 actual.compress(Bitmap.CompressFormat.PNG,100,getTargetContext().openFileOutput("actual.png",0));

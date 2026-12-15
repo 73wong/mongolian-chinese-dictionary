@@ -14,7 +14,8 @@ public final class DictionaryStore {
     static final String[] COLUMNS={"id","mongolian","transliteration","definition","source_page","pronunciation","pronunciation_extra","audio_file","audio_source","family_id","saved_page","references","audio_urls"};
     private final Context context;
     private final AtomicFile database;
-    public DictionaryStore(Context c) { context=c; database=new AtomicFile(new File(c.getFilesDir(),"dictionary-v1.json")); }
+    final VoicePack voice;
+    public DictionaryStore(Context c) { context=c; voice=new VoicePack(c); database=new AtomicFile(new File(c.getFilesDir(),"dictionary-v1.json")); }
     static byte[] read(InputStream in,int limit) throws IOException {
         ByteArrayOutputStream out=new ByteArrayOutputStream(); byte[] b=new byte[8192]; int n;
         while((n=in.read(b))!=-1) { if(out.size()+n>limit) throw new IOException("文件过大");out.write(b,0,n); } return out.toByteArray();
@@ -67,8 +68,51 @@ public final class DictionaryStore {
             default:throw new IOException("Invalid dictionary JSON");
         }
     }
+    /** Retain only edited and appended rows. The indexed base can be much larger than the heap. */
+    private static final class PreviewRows extends AbstractList<JSONObject> {
+        private final List<JSONObject> base;
+        private final Map<Integer,JSONObject> replacements = new HashMap<>();
+        private final Map<String,Integer> positions = new HashMap<>();
+        private final List<JSONObject> additions = new ArrayList<>();
+
+        PreviewRows(List<JSONObject> base) throws JSONException {
+            this.base = base;
+            if (!(base instanceof IndexedDictionary) && !(base instanceof PreviewRows)) {
+                for (int i=0; i<base.size(); i++) positions.put(base.get(i).getString("id"), i);
+            }
+        }
+
+        int position(String id) {
+            Integer pos = positions.get(id);
+            if (pos != null) return pos;
+            if (base instanceof IndexedDictionary) return ((IndexedDictionary)base).positionFor(id);
+            if (base instanceof PreviewRows) return ((PreviewRows)base).position(id);
+            return -1;
+        }
+
+        void put(String id, int pos, JSONObject row) {
+            if (pos < 0) {
+                positions.put(id, size());
+                additions.add(row);
+            } else {
+                replacements.put(pos, row);
+            }
+        }
+
+        @Override public int size() { return base.size() + additions.size(); }
+
+        @Override public JSONObject get(int pos) {
+            if (pos >= base.size()) return additions.get(pos - base.size());
+            JSONObject changed = replacements.get(pos);
+            return changed == null ? base.get(pos) : changed;
+        }
+    }
+
     public static class Plan {
-        final List<JSONObject> rows=new ArrayList<>(); final Map<String,byte[]> audio=new LinkedHashMap<>();
+        final List<JSONObject> rows;
+        final Map<String,byte[]> audio=new LinkedHashMap<>();
+        public Plan() { this(new ArrayList<>()); }
+        private Plan(List<JSONObject> rows) { this.rows = rows; }
         public int added,updated,unchanged,audioAdded,possibleDuplicates;
         final StringBuilder changes=new StringBuilder();
         public String summary(){return "新增 "+added+" 条\n更新 "+updated+" 条\n未变化 "+unchanged+" 条\n附带语音 "+audioAdded+" 个\n疑似同词不同 ID："+possibleDuplicates+" 条\n"+changes+"\n相同 ID 更新已有词条；空白单元格保留旧内容。收藏不受影响。";}
@@ -90,15 +134,15 @@ public final class DictionaryStore {
         List<String> header=table.get(0);if(new HashSet<>(header).size()!=header.size())throw new IOException("表头重复");
         for(String name:header)if(!Arrays.asList(COLUMNS).contains(name))throw new IOException("未知列："+name);
         if(!header.contains("id"))throw new IOException("缺少 id 列");
-        LinkedHashMap<String,JSONObject> merged=new LinkedHashMap<>();
-        for(JSONObject row:current)merged.put(row.getString("id"),row);
-        Plan plan=new Plan();Set<String> seen=new HashSet<>();
+        PreviewRows merged = new PreviewRows(current);
+        Plan plan=new Plan(merged);Set<String> seen=new HashSet<>();
         for(int r=1;r<table.size();r++) {
             List<String> values=table.get(r);if(values.size()==1&&values.get(0).isEmpty())continue;
             if(values.size()!=header.size())throw new IOException("第 "+(r+1)+" 行列数不正确");
             String id=values.get(header.indexOf("id"));
             if(!id.matches("[A-Za-z0-9_-]{1,100}")||!seen.add(id))throw new IOException("第 "+(r+1)+" 行 ID 无效或重复");
-            JSONObject old=merged.get(id), row=old==null?new JSONObject():new JSONObject(old.toString());row.put("id",id);
+            int position = merged.position(id);
+            JSONObject old=position < 0 ? null : merged.get(position), row=old==null?new JSONObject():new JSONObject(old.toString());row.put("id",id);
             for(int c=0;c<header.size();c++) {
                 String name=header.get(c),value=values.get(c);if(value.isEmpty()||name.equals("id"))continue;
                 if(value.length()>100000)throw new IOException("单元格过长");
@@ -111,39 +155,67 @@ public final class DictionaryStore {
                 else row.put(name,value);
             }
             if(row.optString("mongolian").trim().isEmpty()||row.optString("transliteration").trim().isEmpty()||row.optString("definition").trim().isEmpty())throw new IOException("第 "+(r+1)+" 行缺少蒙古文、转写或释义");
+            boolean changed = old == null || !same(old,row);
             if(old==null) {
                 plan.added++;
-                for(JSONObject existing:merged.values())if(existing.optString("mongolian").equals(row.optString("mongolian"))&&existing.optString("transliteration").equals(row.optString("transliteration"))){plan.possibleDuplicates++;break;}
-            } else if(same(old,row))plan.unchanged++;else plan.updated++;
-            if((old==null||!same(old,row))&&plan.added+plan.updated<=8)plan.changes.append("\n").append(old==null?"新增：":"更新：").append(row.optString("transliteration")).append(" · ").append(id);
-            merged.put(id,row);
+                for(JSONObject existing:merged)if(existing.optString("mongolian").equals(row.optString("mongolian"))&&existing.optString("transliteration").equals(row.optString("transliteration"))){plan.possibleDuplicates++;break;}
+            } else if(!changed)plan.unchanged++;else plan.updated++;
+            if(changed&&plan.added+plan.updated<=8)plan.changes.append("\n").append(old==null?"新增：":"更新：").append(row.optString("transliteration")).append(" · ").append(id);
+            if (changed) merged.put(id,position,row);
         }
-        plan.rows.addAll(merged.values());plan.audioAdded=plan.audio.size();return plan;
+        plan.audioAdded=plan.audio.size();return plan;
     }
     static boolean same(JSONObject a,JSONObject b) {return a.toString().equals(b.toString());}
     static String hex(byte[] bytes){StringBuilder b=new StringBuilder();for(byte v:bytes)b.append(String.format(Locale.ROOT,"%02x",v&255));return b.toString();}
+    private static final java.util.regex.Pattern AUDIO_NAME =
+            java.util.regex.Pattern.compile("[a-f0-9]{64}\\.(mp3|wav|m4a|ogg)");
+
+    private File localAudio(String name) { return new File(context.getFilesDir(), "audio/" + name); }
+
     public boolean hasAudio(JSONObject row) {
-        String name=row.optString("audio_file");
-        if(!name.matches("[a-f0-9]{64}\\.(mp3|wav|m4a|ogg)"))return false;
-        if(new File(context.getFilesDir(),"audio/"+name).isFile())return true;
-        // Direct single-entry probe avoids AssetManager.list("audio") O(N^2) scan over 25k+ files.
-        try(InputStream in=context.getAssets().open("audio/"+name)) { return true; }
-        catch(IOException e) { return false; }
+        String name = row.optString("audio_file");
+        if (!AUDIO_NAME.matcher(name).matches()) return false;
+        if (localAudio(name).isFile()) return true;
+        if (BuildConfig.LITE) return voice.installed() && name.endsWith(".mp3");
+        try (InputStream in = context.getAssets().open("audio/" + name)) { return true; }
+        catch (IOException e) { return false; }
     }
-    public File audio(JSONObject row) {
-        String name=row.optString("audio_file");
-        if(!name.matches("[a-f0-9]{64}\\.(mp3|wav|m4a|ogg)"))return null;
-        File target=new File(context.getFilesDir(),"audio/"+name);
-        if(target.isFile())return target;
-        // Materialize only the requested bundled recording directly without scanning the assets folder.
-        File dir=target.getParentFile();if(!dir.isDirectory()&&!dir.mkdirs())return null;
-        AtomicFile file=new AtomicFile(target);FileOutputStream out=null;
-        try(InputStream in=context.getAssets().open("audio/"+name)) {
-            out=file.startWrite();byte[] buffer=new byte[8192];int n;
-            while((n=in.read(buffer))!=-1)out.write(buffer,0,n);
-            file.finishWrite(out);return target;
-        } catch(IOException e){if(out!=null)file.failWrite(out);return null;}
+
+    private InputStream recording(String name, ZipFile pack) throws IOException {
+        if (!AUDIO_NAME.matcher(name).matches()) throw new IOException("Invalid audio name");
+        File local = localAudio(name);
+        if (local.isFile()) return new FileInputStream(local);
+        if (!BuildConfig.LITE) return context.getAssets().open("audio/" + name);
+        ZipEntry entry = pack == null ? null : pack.getEntry("audio/" + name);
+        return entry == null ? null : pack.getInputStream(entry);
     }
+
+    public synchronized File audio(JSONObject row) {
+        String name = row.optString("audio_file");
+        if (!AUDIO_NAME.matcher(name).matches()) return null;
+        File target = localAudio(name);
+        if (target.isFile()) return target;
+        AtomicFile file = new AtomicFile(target);
+        FileOutputStream out = null;
+        try (ZipFile pack = BuildConfig.LITE ? voice.open() : null;
+             InputStream in = recording(name, pack)) {
+            if (in == null) return null;
+            out = file.startWrite();
+            copy(in, out);
+            file.finishWrite(out);
+            return target;
+        } catch (IOException e) {
+            if (out != null) file.failWrite(out);
+            return null;
+        }
+    }
+
+    private static void copy(InputStream in, OutputStream out) throws IOException {
+        byte[] buffer = new byte[16384];
+        int n;
+        while ((n = in.read(buffer)) != -1) out.write(buffer, 0, n);
+    }
+
     public void commit(Plan plan) throws Exception {
         long previousModified=database.getBaseFile().lastModified();
         File dir=new File(context.getFilesDir(),"audio");if(!dir.isDirectory()&&!dir.mkdirs())throw new IOException("无法保存语音");
@@ -164,15 +236,32 @@ public final class DictionaryStore {
         catch(Exception e){if(out!=null)database.failWrite(out);throw e;}
     }
     public void export(OutputStream target,List<JSONObject> rows) throws Exception {
-        try(ZipOutputStream zip=new ZipOutputStream(target,StandardCharsets.UTF_8)) {
+        try(ZipOutputStream zip=new ZipOutputStream(target,StandardCharsets.UTF_8);
+            ZipFile pack=BuildConfig.LITE ? voice.open() : null) {
             StringBuilder csv=new StringBuilder("\ufeff");appendRow(csv,Arrays.asList(COLUMNS));Set<String> audio=new HashSet<>();
             for(JSONObject row:rows) {
                 List<String> values=new ArrayList<>();
-                for(String name:COLUMNS){String value=row.optString(name,"");if(name.equals("audio_file")&&!value.isEmpty()){File file=audio(row);if(file==null||!file.isFile())throw new IOException("词条语音文件缺失");audio.add(value);value="audio/"+value;}values.add(value);}appendRow(csv,values);
+                for(String name:COLUMNS){
+                    String value=row.optString(name,"");
+                    if(name.equals("audio_file")&&!value.isEmpty()){
+                        if(!AUDIO_NAME.matcher(value).matches())throw new IOException("Invalid audio name");
+                        if(BuildConfig.LITE && pack==null && !localAudio(value).isFile())value="";
+                        else {audio.add(value);value="audio/"+value;}
+                    }
+                    values.add(value);
+                }
+                appendRow(csv,values);
             }
             zip.putNextEntry(new ZipEntry("study.json"));zip.write(new StudyStore(context).snapshot().toString().getBytes(StandardCharsets.UTF_8));zip.closeEntry();
             zip.putNextEntry(new ZipEntry("entries.csv"));zip.write(csv.toString().getBytes(StandardCharsets.UTF_8));zip.closeEntry();
-            for(String name:audio){zip.putNextEntry(new ZipEntry("audio/"+name));try(InputStream in=new FileInputStream(new File(context.getFilesDir(),"audio/"+name))){byte[] b=new byte[8192];int n;while((n=in.read(b))!=-1)zip.write(b,0,n);}zip.closeEntry();}
+            for(String name:audio){
+                zip.putNextEntry(new ZipEntry("audio/"+name));
+                try(InputStream in=recording(name,pack)){
+                    if(in==null)throw new IOException("词条语音文件缺失");
+                    copy(in,zip);
+                }
+                zip.closeEntry();
+            }
         }
     }
     static void appendRow(StringBuilder out,List<String> fields){for(int i=0;i<fields.size();i++){if(i>0)out.append(',');out.append('"').append(fields.get(i).replace("\"","\"\"")).append('"');}out.append("\r\n");}

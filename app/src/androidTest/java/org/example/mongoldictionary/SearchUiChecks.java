@@ -19,30 +19,46 @@ final class SearchUiChecks {
     static TextView text(View root,String label){if(root instanceof TextView&&label.contentEquals(((TextView)root).getText()))return (TextView)root;if(root instanceof ViewGroup){ViewGroup g=(ViewGroup)root;for(int n=0;n<g.getChildCount();n++){TextView t=text(g.getChildAt(n),label);if(t!=null)return t;}}return null;}
     static void click(View root,String label){TextView view=text(root,label);check(view!=null,"Missing control: "+label);check(view.performClick(),"Unclickable: "+label);}
     static void screenshot(Activity a,View view,String name)throws Exception{check(view.getWidth()>0&&view.getHeight()>0,"Unlaid-out screenshot");Bitmap image=Bitmap.createBitmap(view.getWidth(),view.getHeight(),Bitmap.Config.ARGB_8888);view.draw(new Canvas(image));try(java.io.FileOutputStream out=a.openFileOutput(name,0)){image.compress(Bitmap.CompressFormat.PNG,100,out);}image.recycle();}
-    static void bounds(View v){if(v.getVisibility()!=View.VISIBLE)return;if(v instanceof Button){TextView t=(TextView)v;check(t.getHeight()>=40*v.getResources().getDisplayMetrics().density,"Small tap target: "+t.getText()+" height="+t.getHeight()+" density="+v.getResources().getDisplayMetrics().density);if(t.getLayout()!=null)check(t.getLayout().getHeight()<=t.getHeight()-t.getCompoundPaddingTop()-t.getCompoundPaddingBottom(),"Clipped button: "+t.getText());}if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int n=0;n<g.getChildCount();n++)bounds(g.getChildAt(n));}}
+    static void bounds(View v){if(v.getVisibility()!=View.VISIBLE)return;if(v instanceof TextView && v.isClickable()){TextView t=(TextView)v;check(t.getHeight()>=40*v.getResources().getDisplayMetrics().density,"Small tap target: "+t.getText()+" height="+t.getHeight()+" density="+v.getResources().getDisplayMetrics().density);if(t.getLayout()!=null)check(t.getLayout().getHeight()<=t.getHeight()-t.getCompoundPaddingTop()-t.getCompoundPaddingBottom(),"Clipped button: "+t.getText());}if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int n=0;n<g.getChildCount();n++)bounds(g.getChildAt(n));}}
     static String run(Instrumentation i)throws Exception{
         SharedPreferences prefs=i.getTargetContext().getSharedPreferences("ui",0);Map<String,?> before=new HashMap<>(prefs.getAll());MainActivity[] host={null};Dialog[] dialog={null};
         try{
             prefs.edit().putString("language","zh").putInt("scope",0).putInt("match",0).commit();
             host[0]=(MainActivity)i.startActivitySync(new Intent(i.getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));MainActivity a=host[0];
-            ui(i,()->{View root=(View)field(a,"root");check(text(root,"Monggol Hitad Toli")!=null,"Home must render before dictionary loading");check(text(root,"蒙汉词典")==null,"Old loading title still visible");((EditText)field(a,"search")).setText("kereg");});
+            ui(i,()->{View root=(View)field(a,"root");check(text(root,"Monggol Hitad Toli")!=null,"Home must render before dictionary loading");check(text(root,"蒙汉词典")==null,"Old loading title still visible");((EditText)field(a.results,"search")).setText("kereg");});
             NavigationChecks.await(i,()->(Boolean)field(a,"loaded"));
-            ui(i,()->{View root=(View)field(a,"root");check(text(root,"Monggol Hitad Toli")!=null,"Title missing");check(text(root,"蒙汉词典")==null,"Redundant heading");check((Integer)field(a,"matchMode")==3,"Legacy settings not normalized");});
-            NavigationChecks.await(i,()->!((List<?>)field(a,"visible")).isEmpty());
-            ui(i,()->{check("kereg".equals(((EditText)field(a,"search")).getText().toString()),"Startup lost pending query");((EditText)field(a,"search")).setText("");});
+            ui(i,()->{View root=(View)field(a,"root");check(text(root,"Monggol Hitad Toli")!=null,"Title missing");check(text(root,"蒙汉词典")==null,"Redundant heading");check((Integer)field(a.results,"matchMode")==3,"Legacy settings not normalized");});
+            NavigationChecks.await(i,()->!((List<?>)field(a.results,"visible")).isEmpty());
+            ui(i,()->{check("kereg".equals(((EditText)field(a.results,"search")).getText().toString()),"Startup lost pending query");((EditText)field(a.results,"search")).setText("");});
             ui(i,()->screenshot(a,a.getWindow().getDecorView(),"search-home-zh.png"));
-            ui(i,()->dialog[0]=(Dialog)call(a,"filters"));
-            ui(i,()->{View root=dialog[0].getWindow().getDecorView();check(text(root,"匹配方式")==null,"Full text exposes incompatible modes");click(root,"转写字母");check((Integer)field(a,"scope")==2,"Scope not applied immediately");check(text(root,"匹配方式")!=null,"Modes missing for limited field");});
-            ui(i,()->{View root=dialog[0].getWindow().getDecorView();click(root,"精确");check((Integer)field(a,"matchMode")==1,"Exact mode not applied");check(prefs.getInt("match",-1)==1,"Mode not persisted");});
+            ui(i,()->dialog[0]=(Dialog)call(a.results,"filters"));
+            ui(i,()->{View root=dialog[0].getWindow().getDecorView();check(text(root,"匹配方式")!=null&&!text(root,"精确").isEnabled()&&!text(root,"精确").performClick(),"Full text must disable modes");click(root,"转写字母");check((Integer)field(a.results,"scope")==2,"Scope not applied immediately");check(text(root,"精确").isEnabled(),"Modes disabled for limited field");});
+            ui(i,()->{View root=dialog[0].getWindow().getDecorView();click(root,"精确");check((Integer)field(a.results,"matchMode")==1,"Exact mode not applied");check(prefs.getInt("match",-1)==1,"Mode not persisted");});
             ui(i,()->{View root=dialog[0].getWindow().getDecorView();screenshot(a,root,"search-filter-zh.png");bounds(root);dialog[0].dismiss();});
-            ui(i,()->{TextView tag=(TextView)field(a,"filterTag");check(tag.getTextSize()/a.getResources().getDisplayMetrics().scaledDensity<=12.1,"Tag text too large");((View)tag.getParent()).performClick();check((Integer)field(a,"scope")==0&&(Integer)field(a,"matchMode")==3,"Tag did not restore full text");check(((View)tag.getParent()).getVisibility()==View.GONE,"Tag not hidden");((EditText)field(a,"search")).requestFocus();((EditText)field(a,"search")).setText("kereg");});
-            NavigationChecks.await(i,()->!((List<?>)field(a,"visible")).isEmpty());
-            ui(i,()->{check((Boolean)field(a,"searching"),"Focus did not enter search");screenshot(a,a.getWindow().getDecorView(),"search-results-zh.png");dialog[0]=(Dialog)call(a,"filters");});
-            ui(i,()->{View root=dialog[0].getWindow().getDecorView();click(root,"中文释义");check(text(root,"转写模糊查询")==null,"Fuzzy control shown for Chinese");click(root,"恢复默认");check((Integer)field(a,"scope")==0&&(Integer)field(a,"matchMode")==3,"Reset lost full-text binding");dialog[0].dismiss();prefs.edit().putString("language","en").commit();dialog[0]=(Dialog)call(a,"filters");});
-            ui(i,()->{View root=dialog[0].getWindow().getDecorView();check(text(root,"Search filters")!=null,"English title missing");click(root,UiText.get(a,"西里尔蒙古文"));click(root,"More options  +");});
-            ui(i,()->{View root=dialog[0].getWindow().getDecorView();bounds(root);screenshot(a,root,"search-filter-en.png");dialog[0].dismiss();});
+            ui(i,()->{TextView tag=(TextView)field(a.results,"filterTag");check(tag.getTextSize()/a.getResources().getDisplayMetrics().scaledDensity<=12.1,"Tag text too large");((View)tag.getParent()).performClick();check((Integer)field(a.results,"scope")==0&&(Integer)field(a.results,"matchMode")==3,"Tag did not restore full text");check(((View)tag.getParent()).getVisibility()==View.GONE,"Tag not hidden");((EditText)field(a.results,"search")).requestFocus();((EditText)field(a.results,"search")).setText("kereg");});
+            NavigationChecks.await(i,()->!((List<?>)field(a.results,"visible")).isEmpty());
+            ui(i,()->{check((Boolean)field(a.results,"searching"),"Focus did not enter search");screenshot(a,a.getWindow().getDecorView(),"search-results-zh.png");dialog[0]=(Dialog)call(a.results,"filters");});
+            ui(i,()->{View root=dialog[0].getWindow().getDecorView();click(root,"中文释义");check(!((View)text(root,"转写模糊查询").getParent().getParent()).isClickable(),"Fuzzy control active for Chinese");click(root,"恢复默认");check((Integer)field(a.results,"scope")==0&&(Integer)field(a.results,"matchMode")==3,"Reset lost full-text binding");dialog[0].dismiss();prefs.edit().putString("language","en").commit();dialog[0]=(Dialog)call(a.results,"filters");});
+            ui(i,()->{View root=dialog[0].getWindow().getDecorView();check(text(root,"Search filters")!=null,"English title missing");click(root,UiText.get(a,"西里尔蒙古文"));check(text(root,UiText.get(a,"不分大小写"))!=null,"Missing inline options");});
+            ui(i,()->{View root=dialog[0].getWindow().getDecorView();bounds(root);screenshot(a,root,"search-filter-en.png");click(root,"Done");check(!dialog[0].isShowing(),"Done did not close sheet");});
+            ui(i,()->{
+                UiTheme.Palette colors=UiTheme.colors(a);
+                boolean night=(a.getResources().getConfiguration().uiMode & 48)==32;
+                check(colors.BG==(night?Color.BLACK:0xfff6f6f6),"Unexpected canvas color");
+                check(text(a.root,"Monggol Hitad Toli").getCurrentTextColor()==colors.INK,"Title contrast");
+                org.json.JSONObject entry=a.entries.get(0);
+                Dialog[] sheets={a.detailScreen.showCopyDialog(entry),a.settings.languagePicker(),
+                        a.settings.transliterationPicker(),a.transfers.packages()};
+                for(Dialog sheet:sheets){
+                    check(sheet.isShowing()&&sheet.getWindow().getAttributes().gravity==Gravity.BOTTOM,"Expected bottom sheet");
+                    click(sheet.getWindow().getDecorView(),UiText.get(a,"取消"));
+                    check(!sheet.isShowing(),"Cancel did not dismiss sheet");
+                }
+                a.detailScreen.detail(entry);
+            });
+            ui(i,()->screenshot(a,a.getWindow().getDecorView(),"entry-detail.png"));
             SearchChecks.run();
-            return "PASS: real activity startup, legacy defaults, immediate scope/mode persistence, full-text binding, compact tag clearing, real kereg results, conditional fuzzy controls, reset, Chinese/English button bounds, existing search rules; four rendered screenshots saved.";
+            return "PASS: real activity startup, legacy defaults, immediate scope/mode persistence, full-text binding, compact tag clearing, real kereg results, conditional fuzzy controls, reset, Chinese/English button bounds, existing search rules; four bottom sheets and detail rendering.";
         }finally{
             if(host[0]!=null)ui(i,()->{if(dialog[0]!=null)dialog[0].dismiss();host[0].finish();});
             SharedPreferences.Editor e=prefs.edit().clear();for(Map.Entry<String,?> item:before.entrySet()){Object value=item.getValue();String key=item.getKey();if(value instanceof String)e.putString(key,(String)value);else if(value instanceof Boolean)e.putBoolean(key,(Boolean)value);else if(value instanceof Integer)e.putInt(key,(Integer)value);else if(value instanceof Long)e.putLong(key,(Long)value);else if(value instanceof Float)e.putFloat(key,(Float)value);else if(value instanceof Set)e.putStringSet(key,(Set<String>)value);}e.commit();

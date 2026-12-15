@@ -55,7 +55,7 @@ public class InputGuideActivity extends Activity {
 
     private void chart(String file, String description) throws Exception {
         FrameLayout frame = new FrameLayout(this);
-        frame.setBackground(UiTheme.card(this, UiTheme.SURFACE, UiTheme.BORDER, UiTheme.RADIUS_CARD));
+        frame.setBackground(UiTheme.card(this, UiTheme.colors(this).SURFACE, UiTheme.colors(this).BORDER, UiTheme.RADIUS_CARD));
         frame.setPadding(dp(8), dp(8), dp(8), dp(8));
         UiTheme.clipRounded(frame, UiTheme.RADIUS_CARD);
 
@@ -104,7 +104,7 @@ public class InputGuideActivity extends Activity {
     private void render() {
         language = UiText.language(this);
         FrameLayout host = new FrameLayout(this);
-        host.setBackgroundColor(UiTheme.BG);
+        host.setBackgroundColor(UiTheme.colors(this).BG);
         LinearLayout root = UiTheme.wrapResponsive(this, host);
         root.setPadding(dp(18), dp(10), dp(18), dp(10));
         setContentView(host);
@@ -121,32 +121,32 @@ public class InputGuideActivity extends Activity {
         scroll.addView(body);
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
-        TextView heading = text(tr("输入与转写指南", "Input & transliteration guide"), 24, UiTheme.INK);
+        TextView heading = text(tr("输入与转写指南", "Input & transliteration guide"), 24, UiTheme.colors(this).INK);
         heading.setTypeface(UiTheme.serif(this));
         heading.setPadding(0, dp(4), 0, dp(10));
 
         try (java.io.InputStream in = getAssets().open("input-guide.json")) {
             JSONObject guide = new JSONObject(new String(DictionaryStore.read(in, 200000), java.nio.charset.StandardCharsets.UTF_8));
-            text(guide.getString("note_" + language), 15, UiTheme.INK_BODY);
+            text(guide.getString("note_" + language), 15, UiTheme.colors(this).INK_BODY);
 
             JSONArray sections = guide.getJSONArray("sections");
             for (int i = 0; i < sections.length(); i++) {
                 JSONObject s = sections.getJSONObject(i);
-                TextView secTitle = text(s.getString("title_" + language), 18, UiTheme.INK);
+                TextView secTitle = text(s.getString("title_" + language), 18, UiTheme.colors(this).INK);
                 secTitle.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
                 secTitle.setPadding(0, dp(16), 0, dp(4));
-                text(s.getString(language), 15, UiTheme.INK_BODY);
+                text(s.getString(language), 15, UiTheme.colors(this).INK_BODY);
             }
 
             chart(chartFile(this), tr("蒙古文字、转写与按键 · 点击放大", "Letters, transliteration and keys · Tap to zoom"));
-            text(guide.getString("fuzzy_" + language), 15, UiTheme.INK_BODY);
+            text(guide.getString("fuzzy_" + language), 15, UiTheme.colors(this).INK_BODY);
 
-            TextView srcHeading = text(tr("原站完整说明", "Full source guide"), 18, UiTheme.INK);
+            TextView srcHeading = text(tr("原站完整说明", "Full source guide"), 18, UiTheme.colors(this).INK);
             srcHeading.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             srcHeading.setPadding(0, dp(16), 0, dp(4));
 
             String url = guide.getString("source");
-            TextView link = text(url, 14, UiTheme.INK);
+            TextView link = text(url, 14, UiTheme.colors(this).INK);
             link.setTextIsSelectable(false);
             link.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             link.setPaintFlags(link.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
@@ -157,9 +157,9 @@ public class InputGuideActivity extends Activity {
                 Toast.makeText(this, tr("链接已复制", "Link copied"), Toast.LENGTH_SHORT).show();
                 return true;
             });
-            text(tr("点击链接用浏览器打开，长按复制链接。", "Tap the link to open it in your browser; long-press to copy."), 13, UiTheme.INK_MUTED);
+            text(tr("点击链接用浏览器打开，长按复制链接。", "Tap the link to open it in your browser; long-press to copy."), 13, UiTheme.colors(this).INK_MUTED);
         } catch (Exception e) {
-            text(tr("指南暂时无法读取。", "Could not load the guide."), 16, UiTheme.INK_SECONDARY);
+            text(tr("指南暂时无法读取。", "Could not load the guide."), 16, UiTheme.colors(this).INK_SECONDARY);
         }
         scroll.post(() -> scroll.scrollTo(0, savedY));
     }

@@ -20,9 +20,19 @@ final class IndexedDictionaryChecks {
   long sqlMs=0,scanMs=0;int cases=0;
   for(int n=0;n<queries.length;n++)for(int variant=0;variant<2;variant++){
    String query=queries[n];int scope=n%5,mode=n%4;boolean folded=variant==1,fuzzy=n%2==0;
-   start=SystemClock.elapsedRealtime();List<JSONObject> actual=indexed.search(query,scope,mode,folded,fuzzy,Collections.emptySet(),false,()->false);sqlMs+=SystemClock.elapsedRealtime()-start;
+   start=SystemClock.elapsedRealtime();List<JSONObject> actual=indexed.searchPage(query,scope,mode,folded,fuzzy,Collections.emptySet(),false,legacy.size(),()->false).items;sqlMs+=SystemClock.elapsedRealtime()-start;
    List<String> expected=new ArrayList<>();start=SystemClock.elapsedRealtime();for(JSONObject row:legacy)if(SearchRules.matches(row,query,scope,mode,folded,fuzzy))expected.add(row.optString("id"));scanMs+=SystemClock.elapsedRealtime()-start;
-   List<String> ids=new ArrayList<>();for(JSONObject row:actual)ids.add(row.optString("id"));if(!ids.equals(expected))throw new AssertionError("Search mismatch "+query+" scope="+scope+" mode="+mode+" expected="+expected.size()+" actual="+ids.size());cases++;
+   List<String> ids=new ArrayList<>();for(JSONObject row:actual)ids.add(row.optString("id"));if(ids.size()!=expected.size()||!new HashSet<>(ids).equals(new HashSet<>(expected)))throw new AssertionError("Search mismatch "+query+" scope="+scope+" mode="+mode+" expected="+expected.size()+" actual="+ids.size());// Results rank exact hits first, then prefixes, then other matches.
+   int previous=-1;
+   for(JSONObject row:actual){
+    int rank=mode!=0&&mode!=3?0:SearchRules.matches(row,query,scope,1,folded,fuzzy)?0:SearchRules.matches(row,query,scope,0,folded,fuzzy)?1:2;
+    if(rank<previous)throw new AssertionError("Search order "+query);
+    previous=rank;
+   }
+   IndexedDictionary.SearchPage page=indexed.searchPage(query,scope,mode,folded,fuzzy,Collections.emptySet(),false,200,()->false);
+   if(page.items.size()!=Math.min(expected.size(),200)||page.hasMore!=(expected.size()>200))throw new AssertionError("Pagination "+query);
+   for(int i=0;i<page.items.size();i++)if(!ids.get(i).equals(page.items.get(i).getString("id")))throw new AssertionError("Unstable page "+query);
+   cases++;
   }
   Map<String,JSONObject> map=indexed.byId();if(map.size()!=legacy.size()||!map.get(legacy.get(0).getString("id")).optString("id").equals(legacy.get(0).getString("id")))throw new AssertionError("Lazy study map mismatch");
   java.io.File dir=new java.io.File(context.getCacheDir(),"indexed-import-"+UUID.randomUUID());dir.mkdirs();

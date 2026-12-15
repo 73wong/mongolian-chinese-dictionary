@@ -9,14 +9,14 @@ public final class OfflineChecks {
   Context isolated=new ContextWrapper(context){@Override public File getFilesDir(){return dir;}};
   try {
    DictionaryStore store=new DictionaryStore(isolated);List<JSONObject> rows=store.load();
-   ImportChecks.require(rows.size()==53412,"bundled dictionary count");
+   ImportChecks.require(rows.size()==52904,"bundled dictionary count");
    int mand=0,mend=0,audio=0;JSONObject sample=null;
    for(JSONObject row:rows){
     if(SearchRules.matches(row,"mand",2,0,false,false))mand++;
     if(SearchRules.matches(row,"mend",2,0,false,false))mend++;
     if(!row.optString("audio_file").isEmpty()){ImportChecks.require(store.hasAudio(row),"missing bundled recording");audio++;if(sample==null)sample=row;}
    }
-   ImportChecks.require(mand==14&&mend==11,"prefix search missing entries");
+   ImportChecks.require(audio==25910&&mand==14&&mend==11,"prefix search missing entries");
    ImportChecks.require(!new File(dir,"audio").exists(),"audio inventory must not copy files");
    File recording=store.audio(sample);ImportChecks.require(recording!=null&&recording.length()>0,"offline audio extraction");
    android.media.MediaPlayer player=new android.media.MediaPlayer();

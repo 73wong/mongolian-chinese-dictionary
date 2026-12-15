@@ -138,7 +138,7 @@ public final class VerticalTextView extends View {
         textSizePx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sizeSp, getResources().getDisplayMetrics());
         paint = new TextPaint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG);
         paint.setTextSize(textSizePx);
-        paint.setColor(UiTheme.INK);
+        paint.setColor(UiTheme.colors(getContext()).INK);
 
         mongolPaint = new TextPaint(paint);
         mongolPaint.setTypeface(DictionaryFont.get(context));
@@ -152,7 +152,7 @@ public final class VerticalTextView extends View {
 
         float density = getResources().getDisplayMetrics().density;
         ipaMarkerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        ipaMarkerPaint.setColor(UiTheme.INK_MUTED);
+        ipaMarkerPaint.setColor(UiTheme.colors(getContext()).INK_MUTED);
         ipaMarkerPaint.setStrokeWidth(density);
         ipaMarkerPaint.setPathEffect(new DashPathEffect(new float[]{5, 4}, 0));
 
@@ -162,17 +162,17 @@ public final class VerticalTextView extends View {
         boolean inPos = false, inDomain = false;
         for (String token : tokens(text)) {
             int cp = token.codePointAt(0);
-            int color = UiTheme.INK;
+            int color = UiTheme.colors(getContext()).INK;
             boolean bold = false;
             if (highlightSyntax) {
                 if (token.equals("〔")) inPos = true;
                 else if (token.equals("〈")) inDomain = true;
 
                 if (cp >= 0x2460 && cp <= 0x2473) {
-                    color = UiTheme.INK;
+                    color = UiTheme.colors(getContext()).INK;
                     bold = true;
                 } else if (inPos || inDomain) {
-                    color = UiTheme.INK_SECONDARY;
+                    color = UiTheme.colors(getContext()).INK_SECONDARY;
                 }
 
                 if (token.equals("〕")) inPos = false;
@@ -255,10 +255,10 @@ public final class VerticalTextView extends View {
         label.setText(PronunciationDisplay.format(piece.ipa));
         label.setTypeface(android.graphics.Typeface.SERIF);
         label.setTextSize(22);
-        label.setTextColor(UiTheme.INK);
+        label.setTextColor(UiTheme.colors(getContext()).INK);
         int pad = (int) (14 * density);
         label.setPadding(pad, pad / 2, pad, pad / 2);
-        android.graphics.drawable.GradientDrawable background = UiTheme.card(getContext(), UiTheme.SURFACE, UiTheme.BORDER_STRONG, 10);
+        android.graphics.drawable.GradientDrawable background = UiTheme.card(getContext(), UiTheme.colors(getContext()).SURFACE, UiTheme.colors(getContext()).BORDER_STRONG, 10);
         label.setBackground(background);
         label.measure(MeasureSpec.UNSPECIFIED, MeasureSpec.UNSPECIFIED);
         pronunciationPopup = new android.widget.PopupWindow(label, -2, -2, true);
@@ -526,6 +526,6 @@ public final class VerticalTextView extends View {
             }
         }
         paint.setFakeBoldText(false);
-        paint.setColor(UiTheme.INK);
+        paint.setColor(UiTheme.colors(getContext()).INK);
     }
 }

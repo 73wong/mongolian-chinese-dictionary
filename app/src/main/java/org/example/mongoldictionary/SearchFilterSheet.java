@@ -6,7 +6,6 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
 import android.view.*;
 import android.widget.*;
 
@@ -23,7 +22,6 @@ final class SearchFilterSheet {
 
     static Dialog show(Activity a, int s, int m, boolean f, boolean c, Changed listener) {
         SearchFilterSheet sheet = new SearchFilterSheet(a, s, m, f, c, listener);
-        sheet.open();
         return sheet.dialog;
     }
 
@@ -35,60 +33,15 @@ final class SearchFilterSheet {
         ignoreCase = c;
         changed = listener;
 
-        dialog = new Dialog(a);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-
-        LinearLayout shell = new LinearLayout(a);
-        shell.setOrientation(LinearLayout.VERTICAL);
-        shell.setBackground(topSheetBackground());
-
-        // Drag handle pill
-        View handle = new View(a);
-        handle.setBackground(UiTheme.rounded(a, 0xFFD0D0D0, 3));
-        LinearLayout.LayoutParams hLp = new LinearLayout.LayoutParams(dp(36), dp(4));
-        hLp.gravity = Gravity.CENTER_HORIZONTAL;
-        hLp.topMargin = dp(10);
-        hLp.bottomMargin = dp(4);
-        shell.addView(handle, hLp);
-
-        ScrollView scroll = new ScrollView(a);
-        scroll.setFillViewport(false);
-        content = new LinearLayout(a);
-        content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(dp(20), dp(8), dp(20), dp(22));
-        scroll.addView(content);
-        shell.addView(scroll, new LinearLayout.LayoutParams(-1, -2));
-
-        dialog.setContentView(shell);
+        BottomSheet sheet = new BottomSheet(a);
+        dialog = sheet.dialog;
+        content = sheet.content;
         render();
+        sheet.open();
     }
 
     private int dp(int value) { return UiTheme.dp(owner, value); }
     private String tr(String value) { return UiText.get(owner, value); }
-
-    private GradientDrawable topSheetBackground() {
-        GradientDrawable d = new GradientDrawable();
-        d.setColor(UiTheme.BG);
-        float r = dp(UiTheme.RADIUS_SHEET);
-        d.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
-        return d;
-    }
-
-    private void open() {
-        dialog.show();
-        Window w = dialog.getWindow();
-        if (w == null) return;
-        w.setBackgroundDrawableResource(android.R.color.transparent);
-        w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
-        WindowManager.LayoutParams p = w.getAttributes();
-        p.gravity = Gravity.BOTTOM;
-        int screenWidthDp = owner.getResources().getConfiguration().screenWidthDp;
-        p.width = screenWidthDp >= 720 ? dp(680) : WindowManager.LayoutParams.MATCH_PARENT;
-        p.height = WindowManager.LayoutParams.WRAP_CONTENT;
-        p.dimAmount = 0.36f;
-        w.setAttributes(p);
-        w.getDecorView().setPadding(0, 0, 0, 0);
-    }
 
     private void notifyChanged() {
         if (scope == 0) mode = 3;
@@ -101,7 +54,7 @@ final class SearchFilterSheet {
         t.setTextSize(12);
         t.setLetterSpacing(0.08f);
         t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        t.setTextColor(UiTheme.INK_MUTED);
+        t.setTextColor(UiTheme.colors(owner).INK_MUTED);
         t.setPadding(dp(2), dp(18), dp(2), dp(10));
         content.addView(t);
         return t;
@@ -112,14 +65,14 @@ final class SearchFilterSheet {
         chip.setText(tr(label));
         chip.setTextSize(14);
         chip.setTypeface(Typeface.create(selected ? "sans-serif-medium" : "sans-serif", Typeface.NORMAL));
-        chip.setTextColor(selected ? UiTheme.SURFACE : UiTheme.INK);
+        chip.setTextColor(selected ? UiTheme.colors(owner).SURFACE : UiTheme.colors(owner).INK);
         chip.setGravity(Gravity.CENTER);
         chip.setMinHeight(dp(44));
         chip.setPadding(dp(12), dp(10), dp(12), dp(10));
         chip.setBackground(UiTheme.ripplePill(
             owner,
-            selected ? UiTheme.SURFACE_ACTIVE : UiTheme.SURFACE,
-            selected ? 0 : UiTheme.BORDER,
+            selected ? UiTheme.colors(owner).SURFACE_ACTIVE : UiTheme.colors(owner).SURFACE,
+            selected ? 0 : UiTheme.colors(owner).BORDER,
             UiTheme.RADIUS_CARD,
             selected
         ));
@@ -173,7 +126,7 @@ final class SearchFilterSheet {
         LinearLayout bar = new LinearLayout(owner);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setPadding(dp(4), dp(4), dp(4), dp(4));
-        bar.setBackground(UiTheme.card(owner, UiTheme.SURFACE, UiTheme.BORDER, UiTheme.RADIUS_CARD));
+        bar.setBackground(UiTheme.card(owner, UiTheme.colors(owner).SURFACE, UiTheme.colors(owner).BORDER, UiTheme.RADIUS_CARD));
         bar.setAlpha(enabled ? 1f : 0.45f);
         content.addView(bar, new LinearLayout.LayoutParams(-1, -2));
 
@@ -186,11 +139,11 @@ final class SearchFilterSheet {
             seg.setText(tr(labels[i]));
             seg.setTextSize(14);
             seg.setTypeface(Typeface.create(selected ? "sans-serif-medium" : "sans-serif", Typeface.NORMAL));
-            seg.setTextColor(selected ? UiTheme.SURFACE : UiTheme.INK_SECONDARY);
+            seg.setTextColor(selected ? UiTheme.colors(owner).SURFACE : UiTheme.colors(owner).INK_SECONDARY);
             seg.setGravity(Gravity.CENTER);
             seg.setMinHeight(dp(40));
             seg.setBackground(selected
-                ? UiTheme.rounded(owner, UiTheme.SURFACE_ACTIVE, 9)
+                ? UiTheme.rounded(owner, UiTheme.colors(owner).SURFACE_ACTIVE, 9)
                 : UiTheme.rippleGhost(owner, 9));
             seg.setEnabled(enabled);
             if (enabled) {
@@ -211,7 +164,7 @@ final class SearchFilterSheet {
             TextView hint = new TextView(owner);
             hint.setText(tr("选择单一字段后可切换匹配方式"));
             hint.setTextSize(12);
-            hint.setTextColor(UiTheme.INK_MUTED);
+            hint.setTextColor(UiTheme.colors(owner).INK_MUTED);
             hint.setPadding(dp(2), dp(6), dp(2), 0);
             content.addView(hint);
         }
@@ -240,12 +193,12 @@ final class SearchFilterSheet {
 
         @Override protected void onDraw(Canvas canvas) {
             float w = getWidth(), h = getHeight(), r = h / 2f;
-            paint.setColor(checked ? UiTheme.SURFACE_ACTIVE : 0xFFD4D4D4);
+            paint.setColor(checked ? UiTheme.colors(owner).SURFACE_ACTIVE : UiTheme.colors(owner).INK_FAINT);
             canvas.drawRoundRect(0, 0, w, h, r, r, paint);
             float pad = dp(3);
             float thumbR = r - pad;
             float cx = checked ? (w - r) : r;
-            paint.setColor(UiTheme.SURFACE);
+            paint.setColor(UiTheme.colors(owner).SURFACE);
             canvas.drawCircle(cx, r, thumbR, paint);
         }
     }
@@ -263,14 +216,14 @@ final class SearchFilterSheet {
         TextView t = new TextView(owner);
         t.setText(tr(title));
         t.setTextSize(15);
-        t.setTextColor(UiTheme.INK);
+        t.setTextColor(UiTheme.colors(owner).INK);
         textCol.addView(t);
 
         if (subtitle != null && !subtitle.isEmpty()) {
             TextView sub = new TextView(owner);
             sub.setText(tr(subtitle));
             sub.setTextSize(12);
-            sub.setTextColor(UiTheme.INK_MUTED);
+            sub.setTextColor(UiTheme.colors(owner).INK_MUTED);
             sub.setPadding(0, dp(2), 0, 0);
             textCol.addView(sub);
         }
@@ -307,14 +260,15 @@ final class SearchFilterSheet {
         title.setText(tr("搜索筛选"));
         title.setTextSize(21);
         title.setTypeface(UiTheme.serif(owner));
-        title.setTextColor(UiTheme.INK);
+        title.setTextColor(UiTheme.colors(owner).INK);
         header.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
 
         ImageView close = new ImageView(owner);
         close.setImageResource(R.drawable.ic_close);
+        close.setColorFilter(UiTheme.colors(owner).INK);
         close.setScaleType(ImageView.ScaleType.CENTER);
         close.setContentDescription(tr("关闭筛选"));
-        close.setBackground(UiTheme.ripplePill(owner, UiTheme.SURFACE_SUBTLE, 0, 18, false));
+        close.setBackground(UiTheme.ripplePill(owner, UiTheme.colors(owner).SURFACE_SUBTLE, 0, 18, false));
         close.setClickable(true);
         close.setFocusable(true);
         close.setOnClickListener(v -> dialog.dismiss());
@@ -334,7 +288,7 @@ final class SearchFilterSheet {
         sectionHeading("搜索选项");
         LinearLayout optCard = new LinearLayout(owner);
         optCard.setOrientation(LinearLayout.VERTICAL);
-        optCard.setBackground(UiTheme.card(owner, UiTheme.SURFACE, UiTheme.BORDER, UiTheme.RADIUS_CARD));
+        optCard.setBackground(UiTheme.card(owner, UiTheme.colors(owner).SURFACE, UiTheme.colors(owner).BORDER, UiTheme.RADIUS_CARD));
         UiTheme.clipRounded(optCard, UiTheme.RADIUS_CARD);
         content.addView(optCard, new LinearLayout.LayoutParams(-1, -2));
 
@@ -360,10 +314,10 @@ final class SearchFilterSheet {
         reset.setText(tr("恢复默认"));
         reset.setTextSize(15);
         reset.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        reset.setTextColor(UiTheme.INK_SECONDARY);
+        reset.setTextColor(UiTheme.colors(owner).INK_SECONDARY);
         reset.setGravity(Gravity.CENTER);
         reset.setMinHeight(dp(48));
-        reset.setBackground(UiTheme.ripplePill(owner, UiTheme.SURFACE, UiTheme.BORDER, UiTheme.RADIUS_CARD, false));
+        reset.setBackground(UiTheme.ripplePill(owner, UiTheme.colors(owner).SURFACE, UiTheme.colors(owner).BORDER, UiTheme.RADIUS_CARD, false));
         reset.setClickable(true);
         reset.setFocusable(true);
         reset.setOnClickListener(v -> {
@@ -382,10 +336,10 @@ final class SearchFilterSheet {
         done.setText(tr("完成"));
         done.setTextSize(15);
         done.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        done.setTextColor(UiTheme.SURFACE);
+        done.setTextColor(UiTheme.colors(owner).SURFACE);
         done.setGravity(Gravity.CENTER);
         done.setMinHeight(dp(48));
-        done.setBackground(UiTheme.ripplePill(owner, UiTheme.SURFACE_ACTIVE, 0, UiTheme.RADIUS_CARD, true));
+        done.setBackground(UiTheme.ripplePill(owner, UiTheme.colors(owner).SURFACE_ACTIVE, 0, UiTheme.RADIUS_CARD, true));
         done.setClickable(true);
         done.setFocusable(true);
         done.setOnClickListener(v -> dialog.dismiss());

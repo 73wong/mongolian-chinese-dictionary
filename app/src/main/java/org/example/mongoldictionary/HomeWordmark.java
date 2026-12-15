@@ -15,7 +15,7 @@ final class HomeWordmark extends View {
     private final float horizontalCenter;
     HomeWordmark(Context context){
         super(context);density=getResources().getDisplayMetrics().density;
-        paint.setTypeface(DictionaryFont.get(context));paint.setTextSize(38*density);paint.setColor(UiTheme.INK);
+        paint.setTypeface(DictionaryFont.get(context));paint.setTextSize(38*density);paint.setColor(UiTheme.colors(context).INK);
         // After a 90-degree rotation, glyph Y bounds become horizontal X bounds.
         // Center the complete visible group while preserving the approved spacing.
         Rect bounds=new Rect();

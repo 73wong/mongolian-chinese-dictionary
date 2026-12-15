@@ -24,7 +24,9 @@ public final class ImportChecks {
         File directory=new File(app.getCacheDir(),"import-check-"+UUID.randomUUID());require(directory.mkdirs(),"test directory");
         Context isolated=new ContextWrapper(app){@Override public File getFilesDir(){return directory;}};
         try {
-            DictionaryStore store=new DictionaryStore(isolated);List<JSONObject> original=store.load();require(original.size()==75,"asset count");
+            DictionaryStore store=new DictionaryStore(isolated);List<JSONObject> all=store.load();require(all.size()==52904,"asset count");
+            // The CSV preview accepts up to 300 files. Exercise a bounded real slice.
+            List<JSONObject> original=new ArrayList<>(all.subList(0,75));
             Set<String> ids=new HashSet<>();for(JSONObject row:original)require(ids.add(row.getString("id")),"unique permanent IDs");
             ByteArrayOutputStream output=new ByteArrayOutputStream();store.export(output,original);
             DictionaryStore.Plan roundtrip=store.preview(new ByteArrayInputStream(output.toByteArray()),original);
@@ -49,7 +51,7 @@ public final class ImportChecks {
             DictionaryStore.Plan audio=store.preview(new ByteArrayInputStream(zip("id,audio_file,audio_source\n"+id+",audio/test.wav,test\n","audio/test.wav",sound)),original);
             require(audio.updated==1&&audio.audioAdded==1,"audio only update");store.commit(audio);
             require(Arrays.equals(sound,java.nio.file.Files.readAllBytes(store.audio(store.load().get(0)).toPath())),"audio persistence");
-            ByteArrayOutputStream backed=new ByteArrayOutputStream();store.export(backed,store.load());
+            ByteArrayOutputStream backed=new ByteArrayOutputStream();store.export(backed,store.load().subList(0,75));
             DictionaryStore.Plan restore=store.preview(new ByteArrayInputStream(backed.toByteArray()),store.load());require(restore.updated==0&&restore.unchanged==75,"audio round trip");
         } finally {delete(directory);}
     }
@@ -59,7 +61,20 @@ public final class ImportChecks {
         try {
             DictionaryStore store=new DictionaryStore(isolated);
             DictionaryStore.Plan plan;
-            try(InputStream in=tests.getAssets().open("sample-audio.zip")){plan=store.preview(in,store.load());}
+            List<JSONObject> missing=new ArrayList<>();
+            Map<String,JSONObject> lookup=((IndexedDictionary)store.load()).byId();
+            try(ZipInputStream zip=new ZipInputStream(tests.getAssets().open("sample-audio.zip"))){
+                ZipEntry entry;
+                while((entry=zip.getNextEntry())!=null)if(entry.getName().equals("entries.csv")){
+                    List<List<String>> csv=DictionaryStore.parseCsv(new String(DictionaryStore.read(zip,100000),StandardCharsets.UTF_8));
+                    for(List<String> row:csv.subList(1,csv.size())){
+                        JSONObject copy=new JSONObject(lookup.get(row.get(0)).toString());
+                        copy.remove("audio_file");
+                        missing.add(copy);
+                    }
+                }
+            }
+            try(InputStream in=tests.getAssets().open("sample-audio.zip")){plan=store.preview(in,missing);}
             require(plan.updated==21&&plan.added==0&&plan.audioAdded==21,"21 recordings mapped to existing IDs");
             store.commit(plan);int count=0;
             for(JSONObject row:store.load()) {
@@ -77,26 +92,34 @@ public final class ImportChecks {
         try {
             DictionaryStore store=new DictionaryStore(isolated);
             DictionaryStore.Plan plan;
-            try(InputStream in=tests.getAssets().open("expansion-batch-01.zip")){plan=store.preview(in,store.load());}
+            try(InputStream in=tests.getAssets().open("expansion-batch-01.zip")){plan=store.preview(in,Collections.emptyList());}
             require(plan.added==286&&plan.updated==0&&plan.audioAdded==67,"expansion counts");
-            store.commit(plan);List<JSONObject> rows=store.load();require(rows.size()==361,"persisted expanded dictionary");
-            int audioCount=0,moriCount=0;String moriId=null;
+            store.commit(plan);
+            List<JSONObject> rows=store.load();
+            List<JSONObject> expected=new ArrayList<>(plan.rows);
+            EntryAliases.apply(expected);
+            Map<String,JSONObject> persisted=((IndexedDictionary)rows).byId();
+            for(JSONObject row:expected)require(persisted.containsKey(row.getString("id")),"persisted expansion");
+            for(String name:plan.audio.keySet())decode(store,new JSONObject().put("audio_file",name));
+            int moriCount=0;String moriId=null;
             for(JSONObject row:rows){
                 String word=row.optString("transliteration");
                 if(word.equals("mori(n)"))moriId=row.getString("id");
                 if(row.optString("family_id").equals("mori"))moriCount++;
-                File file=store.audio(row);if(file==null)continue;
-                android.media.MediaPlayer player=new android.media.MediaPlayer();
-                try {player.setDataSource(file.getAbsolutePath());player.prepare();require(player.getDuration()>0,"empty expansion audio: "+word);audioCount++;}
-                finally {player.release();}
             }
-            require(audioCount==67,"67 expansion audio files decoded");
             require(moriId!=null&&moriCount>30,"optional-n group exists");
             require(WordFamilies.expand(Collections.singleton(moriId),rows).size()==moriCount,"optional-n phrases included");
             try(InputStream in=tests.getAssets().open("expansion-batch-01.zip")){
-                DictionaryStore.Plan again=store.preview(in,rows);require(again.added==0&&again.updated==0&&again.unchanged==286,"repeat import idempotent");
+                DictionaryStore.Plan again=store.preview(in,plan.rows);require(again.added==0&&again.updated==0&&again.unchanged==286,"repeat import idempotent");
             }
         } finally {delete(dir);}
+    }
+    static void decode(DictionaryStore store,JSONObject row) throws Exception {
+        File file=store.audio(row);
+        require(file!=null,"missing imported audio");
+        android.media.MediaPlayer player=new android.media.MediaPlayer();
+        try {player.setDataSource(file.getAbsolutePath());player.prepare();require(player.getDuration()>0,"empty audio");}
+        finally {player.release();}
     }
     static void delete(File file){File[] children=file.listFiles();if(children!=null)for(File child:children)delete(child);file.delete();}
 }

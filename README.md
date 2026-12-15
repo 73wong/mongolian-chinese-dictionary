@@ -14,6 +14,11 @@
 
 > 本文介绍 1.2.0 的功能与构建方式。下载安装包时，请以对应 Release 的说明为准。
 
+## 当前开发分支
+
+- [轻量版、全量版与独立语音包](docs/offline-distribution.md) 提供构建、校验和回归命令。界面跟随系统深色模式，复制、语言、转写和词库管理共用底部弹窗。
+- [词库审校单](data/review/README.md) 和[录音筛查报告](data/review/audio.md) 保存在构建目录之外，候选覆盖层等待人工审校。[听审记录](data/review/listening.md) 列出优先复听项。
+
 ## 主要功能
 
 - **多文字查词**：传统蒙古文竖排、罗马字母转写、国际音标、西里尔蒙古文与汉语释义；字段按来源数据提供。
@@ -119,7 +124,7 @@ adb shell am instrument -w -e indexedOnly true org.example.mongoldictionary.test
 
 该检查覆盖编译词库与旧加载器的逐字段一致性、搜索结果、学习词条映射，以及导入后的索引更新。将 `indexedOnly` 替换为 `searchUiOnly`、`navigationOnly` 或 `studyOnly`，可分别运行搜索界面、导航和学习回归检查。
 
-建议使用独立模拟器或测试设备。部分历史测试仍包含旧版本固定词条数，需随数据版本核对预期值。模拟器调试性能不能替代真机发布版测量。
+建议使用独立模拟器或测试设备。可用 `tools/android_checks.sh` 分组运行全量版回归，切换数据版本时需核对预期词条数。模拟器调试性能不能替代真机发布版测量。
 
 ## 反馈与维护
 

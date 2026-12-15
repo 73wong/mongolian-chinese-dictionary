@@ -6,6 +6,11 @@ import java.util.*;
 import org.json.*;
 
 public final class StorageScaleChecks {
+ private static int supplemental(Context app)throws Exception {
+  try(InputStream in=app.getAssets().open("supplemental-entries.json")){
+   return new JSONArray(new String(DictionaryStore.read(in,1024*1024),StandardCharsets.UTF_8)).length();
+  }
+ }
  public static String run(Context app)throws Exception {
   File dir=new File(app.getCacheDir(),"storage-scale-"+UUID.randomUUID());if(!dir.mkdirs())throw new IOException("test directory");
   Context isolated=new ContextWrapper(app){@Override public File getFilesDir(){return dir;}};
@@ -21,7 +26,7 @@ public final class StorageScaleChecks {
    }
    long bytes=file.length();ImportChecks.require(bytes>20*1024*1024,"fixture must cross old size limit");
    DictionaryStore store=new DictionaryStore(isolated);List<JSONObject> rows=store.load();
-   ImportChecks.require(rows.size()==count,"large load count");
+   ImportChecks.require(rows.size()==count+supplemental(app),"large load count");
    ImportChecks.require(rows.get(count-1).getInt("number")==count-1&&rows.get(0).isNull("nullable"),"JSON types preserved");
    for(int round=0;round<3;round++){
     DictionaryStore.Plan plan=ImportChecks.preview(store,rows,"id,definition\nscale-0,updated-"+round+"\n");
@@ -30,7 +35,7 @@ public final class StorageScaleChecks {
     store.commit(plan);rows=plan.rows;
    }
    rows=null;System.gc();
-   List<JSONObject> reread=store.load();ImportChecks.require(reread.size()==count&&reread.get(0).getString("definition").equals("updated-2"),"large commit reload");
+   List<JSONObject> reread=store.load();ImportChecks.require(reread.size()==count+supplemental(app)&&reread.get(0).getString("definition").equals("updated-2"),"large commit reload");
    ImportChecks.require(reread.get(count-1).getString("definition").equals(definition),"Unicode roundtrip");
    return "70000 rows, "+bytes+" bytes, 3 commits, Unicode preserved, max heap="+Runtime.getRuntime().maxMemory();
   }finally{ImportChecks.delete(dir);}

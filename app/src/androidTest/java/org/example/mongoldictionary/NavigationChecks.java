@@ -24,8 +24,8 @@ final class NavigationChecks {
             MainActivity main=(MainActivity)i.startActivitySync(new android.content.Intent(i.getTargetContext(),MainActivity.class).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
             await(i,()->(Boolean)field(main,"loaded"));
             // A search result tree and its query must survive tab navigation intact.
-            i.runOnMainSync(()->{try{Field s=MainActivity.class.getDeclaredField("searching");s.setAccessible(true);s.setBoolean(main,true);call(main,"home");((EditText)field(main,"search")).setText("kereg");}catch(Exception e){throw new RuntimeException(e);}});
-            await(i,()->!((java.util.List<?>)field(main,"visible")).isEmpty());
+            i.runOnMainSync(()->{try{main.results.searching=true;call(main,"home");((EditText)field(main.results,"search")).setText("kereg");}catch(Exception e){throw new RuntimeException(e);}});
+            await(i,()->!((java.util.List<?>)field(main.results,"visible")).isEmpty());
             Object mainRoot=field(main,"root");
             long firstStart=SystemClock.uptimeMillis();
             i.runOnMainSync(()->AppNavigation.open(main,StudyActivity.class,null));
@@ -36,7 +36,7 @@ final class NavigationChecks {
             long total=0;
             for(int n=0;n<5;n++){
                 long start=SystemClock.uptimeMillis();i.runOnMainSync(()->AppNavigation.open(study,MainActivity.class,"dictionary"));await(i,()->resumed[0]==main);total+=SystemClock.uptimeMillis()-start;
-                if(field(main,"root")!=mainRoot||!"kereg".equals(field(main,"query")))throw new AssertionError("Dictionary state lost");
+                if(field(main,"root")!=mainRoot||!"kereg".equals(field(main.results,"query")))throw new AssertionError("Dictionary state lost");
                 start=SystemClock.uptimeMillis();i.runOnMainSync(()->AppNavigation.open(main,StudyActivity.class,null));await(i,()->resumed[0]==study);total+=SystemClock.uptimeMillis()-start;
                 if(field(study,"root")!=studyRoot)throw new AssertionError("Study tree rebuilt on unchanged tab switch");
             }
@@ -46,14 +46,14 @@ final class NavigationChecks {
             i.runOnMainSync(()->AppNavigation.open(study,MainActivity.class,"dictionary"));await(i,()->resumed[0]==main);
             if(field(main,"root")!=mainRoot)throw new AssertionError("Settings lost dictionary state");
             // Detail -> results must restore the query and list position.
-            i.runOnMainSync(()->{try{android.widget.ListView list=(android.widget.ListView)field(main,"list");list.setSelectionFromTop(2,-8);}catch(Exception e){throw new RuntimeException(e);}});
+            i.runOnMainSync(()->{try{android.widget.ListView list=(android.widget.ListView)field(main.results,"list");list.setSelectionFromTop(2,-8);}catch(Exception e){throw new RuntimeException(e);}});
             i.waitForIdleSync();
             int[] position={0},top={0};
-            i.runOnMainSync(()->{try{android.widget.ListView list=(android.widget.ListView)field(main,"list");position[0]=list.getFirstVisiblePosition();top[0]=list.getChildAt(0).getTop();list.performItemClick(list.getChildAt(0),position[0],position[0]);}catch(Exception e){throw new RuntimeException(e);}});
+            i.runOnMainSync(()->{try{android.widget.ListView list=(android.widget.ListView)field(main.results,"list");position[0]=list.getFirstVisiblePosition();top[0]=list.getChildAt(0).getTop();list.performItemClick(list.getChildAt(0),position[0],position[0]);}catch(Exception e){throw new RuntimeException(e);}});
             i.runOnMainSync(main::onBackPressed);
-            await(i,()->!(Boolean)field(main,"details")&&((android.widget.ListView)field(main,"list")).getFirstVisiblePosition()==position[0]);
-            if(!"kereg".equals(field(main,"query")))throw new AssertionError("Back lost query");
-            i.runOnMainSync(()->{try{android.widget.ListView list=(android.widget.ListView)field(main,"list");if(Math.abs(list.getChildAt(0).getTop()-top[0])>2)throw new AssertionError("Back lost list offset");}catch(Exception e){throw new RuntimeException(e);}});
+            await(i,()->!main.details&&((android.widget.ListView)field(main.results,"list")).getChildCount()>0&&((android.widget.ListView)field(main.results,"list")).getFirstVisiblePosition()==position[0]);
+            if(!"kereg".equals(field(main.results,"query")))throw new AssertionError("Back lost query");
+            i.runOnMainSync(()->{try{android.widget.ListView list=(android.widget.ListView)field(main.results,"list");if(Math.abs(list.getChildAt(0).getTop()-top[0])>2)throw new AssertionError("Back lost list offset");}catch(Exception e){throw new RuntimeException(e);}});
             // Exercise system-back pause/resume with isolated study state only.
             java.io.File testDir=new java.io.File(i.getTargetContext().getCacheDir(),"back-state-"+java.util.UUID.randomUUID());testDir.mkdirs();
             android.content.Context isolated=new android.content.ContextWrapper(i.getTargetContext()){@Override public java.io.File getFilesDir(){return testDir;}};

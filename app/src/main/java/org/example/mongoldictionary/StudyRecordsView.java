@@ -20,16 +20,19 @@ final class StudyRecordsView {
     private YearMonth month;
     private LocalDate selected=LocalDate.now();
     private int range=30;
-    private static final int INK=0xff193d37;
-    private static final int[] COLORS={0xffedf1eb,0xffc3e3d4,0xff8ac7ac,0xff409477,0xff185c48};
+    private final int INK;
+    private final int[] COLORS;
     StudyRecordsView(Context c,LinearLayout parent,Map<String,StudyStore.DayStats> values,Map<String,JSONObject> rows,YearMonth m,Consumer<YearMonth> listener){
+        UiTheme.Palette colors=UiTheme.colors(c);
+        INK=colors.INK;
+        COLORS=new int[]{colors.SURFACE_SUBTLE,colors.BORDER,colors.INK_FAINT,colors.INK_SECONDARY,colors.INK};
         context=c;host=parent;stats=values;entries=rows;month=m;changed=listener;
         if(!YearMonth.from(selected).equals(m))selected=m.atDay(1);
         grid=box(parent);details=box(parent);trends=box(parent);renderMonth();renderDetails();renderTrends();
     }
     private int dp(int n){return Math.round(n*context.getResources().getDisplayMetrics().density);}
     private String label(String zh,String en){return UiText.language(context).equals("en")?en:zh;}
-    private LinearLayout box(LinearLayout parent){LinearLayout v=new LinearLayout(context);v.setOrientation(1);v.setPadding(dp(12),dp(12),dp(12),dp(12));v.setBackground(background(0xfffffefa,16));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.setMargins(0,dp(8),0,dp(8));parent.addView(v,lp);return v;}
+    private LinearLayout box(LinearLayout parent){LinearLayout v=new LinearLayout(context);v.setOrientation(1);v.setPadding(dp(12),dp(12),dp(12),dp(12));v.setBackground(background(UiTheme.colors(context).SURFACE,16));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.setMargins(0,dp(8),0,dp(8));parent.addView(v,lp);return v;}
     private GradientDrawable background(int color,int radius){GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(radius));return d;}
     private TextView text(LinearLayout parent,String value,int size){TextView t=new TextView(context);t.setText(value);t.setTextColor(INK);t.setTextSize(size);t.setPadding(0,dp(6),0,dp(6));parent.addView(t);return t;}
     private LinearLayout row(LinearLayout parent){LinearLayout r=new LinearLayout(context);r.setGravity(Gravity.CENTER_VERTICAL);parent.addView(r,new LinearLayout.LayoutParams(-1,-2));return r;}
@@ -55,7 +58,7 @@ final class StudyRecordsView {
             LocalDate date=month.atDay(day);StudyStore.DayStats value=stats.get(date.toString());int count=value==null?0:value.words.size();boolean future=date.isAfter(LocalDate.now()),chosen=date.equals(selected);
             int level=count==0?0:count<5?1:count<10?2:count<20?3:4;
             GradientDrawable bg=background(chosen?INK:COLORS[level],10);if(date.equals(LocalDate.now())&&!chosen)bg.setStroke(dp(2),INK);
-            tile.setBackground(bg);tile.setTextColor(chosen||level>=3?Color.WHITE:INK);tile.setText(day+"\n"+(future?"":count==0?"—":String.valueOf(count)));tile.setAlpha(future?.3f:1f);
+            tile.setBackground(bg);tile.setTextColor(chosen||level>=3?UiTheme.colors(context).SURFACE:INK);tile.setText(day+"\n"+(future?"":count==0?"—":String.valueOf(count)));tile.setAlpha(future?.3f:1f);
             tile.setContentDescription(date+label("，学习词数 ",", words studied: ")+count);tile.setEnabled(!future);if(!future)tile.setOnClickListener(v->select(date));
         }
         LinearLayout legend=row(grid);text(legend,label("少  ","Less  "),12);for(int color:COLORS){TextView swatch=new TextView(context);swatch.setBackground(background(color,3));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(12),dp(12));lp.setMargins(dp(2),0,dp(2),0);legend.addView(swatch,lp);}text(legend,label("  多 · 描边为今天","  More · Outline: today"),12);
@@ -71,7 +74,7 @@ final class StudyRecordsView {
         if(words.size()>limit){TextView more=text(details,label("查看其余 ","Show remaining ")+(words.size()-limit),15);more.setMinHeight(dp(48));more.setOnClickListener(v->{details.removeView(more);for(int i=limit;i<words.size();i++)text(details,words.get(i),17).setTextIsSelectable(true);});}
     }
     private void renderTrends(){trends.removeAllViews();text(trends,label("学习趋势","Study trends"),20);LinearLayout periods=row(trends);
-        for(int n:new int[]{7,30,90}){TextView t=action(periods,n+label(" 天"," days"),()->{range=n;renderTrends();});if(n==range)t.setBackground(background(0xffe6ede5,10));}
+        for(int n:new int[]{7,30,90}){TextView t=action(periods,n+label(" 天"," days"),()->{range=n;renderTrends();});if(n==range)t.setBackground(background(UiTheme.colors(context).SURFACE_SUBTLE,10));}
         LocalDate end=LocalDate.now(),start=end.minusDays(range-1);float[] daily=new float[range],cumulative=new float[range],recall=new float[range];Arrays.fill(recall,Float.NaN);
         Set<String> learned=new HashSet<>();for(Map.Entry<String,StudyStore.DayStats> e:stats.entrySet())if(e.getKey().compareTo(start.toString())<0)learned.addAll(e.getValue().words);
         int attempts=0,success=0;
@@ -83,13 +86,13 @@ final class StudyRecordsView {
         text(trends,label("回忆比例按跨日复习中每词每天首次评分计算：未用提示且未选“忘记了”。空缺表示无记录，并非 0%。这是自评分记录，不是记忆保持概率。","Recall uses the first review per word per day, after its first learning day: no hint and a rating other than Forgotten. Gaps mean no data, not 0%. This is self-reported recall, not predicted retention."),12);
     }
     private void chart(String title,float[] values,LocalDate start,LocalDate end,boolean percent){text(trends,title,16);trends.addView(new Curve(context,values,percent),new LinearLayout.LayoutParams(-1,dp(128)));text(trends,start+" — "+end,12);}
-    static void preview(Context c,LinearLayout parent,Map<String,StudyStore.DayStats> stats){float[] values=new float[7];for(int i=0;i<7;i++){StudyStore.DayStats d=stats.get(LocalDate.now().minusDays(6-i).toString());values[i]=d==null?0:d.words.size();}TextView title=new TextView(c);title.setText(UiText.language(c).equals("en")?"Last 7 days · words studied":"近 7 天 · 学习词数");title.setTextColor(INK);title.setTextSize(14);parent.addView(title);parent.addView(new Curve(c,values,false),new LinearLayout.LayoutParams(-1,Math.round(90*c.getResources().getDisplayMetrics().density)));}
+    static void preview(Context c,LinearLayout parent,Map<String,StudyStore.DayStats> stats){float[] values=new float[7];for(int i=0;i<7;i++){StudyStore.DayStats d=stats.get(LocalDate.now().minusDays(6-i).toString());values[i]=d==null?0:d.words.size();}TextView title=new TextView(c);title.setText(UiText.language(c).equals("en")?"Last 7 days · words studied":"近 7 天 · 学习词数");title.setTextColor(UiTheme.colors(c).INK);title.setTextSize(14);parent.addView(title);parent.addView(new Curve(c,values,false),new LinearLayout.LayoutParams(-1,Math.round(90*c.getResources().getDisplayMetrics().density)));}
     private static final class Curve extends View {
         private final float[] values;private final boolean percent;private final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
         Curve(Context c,float[] v,boolean pct){super(c);values=v;percent=pct;StringBuilder description=new StringBuilder();for(float n:v)description.append(Float.isNaN(n)?"—":Math.round(n)).append("; ");setContentDescription(description);setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);}
         @Override protected void onDraw(Canvas canvas){super.onDraw(canvas);float density=getResources().getDisplayMetrics().density,left=36*density,top=16*density,bottom=getHeight()-16*density,right=getWidth()-8*density;float max=percent?100:1;for(float v:values)if(!Float.isNaN(v))max=Math.max(max,v);
-            p.setStrokeWidth(density);p.setTextSize(11*getResources().getDisplayMetrics().scaledDensity);for(int i=0;i<3;i++){float y=top+(bottom-top)*i/2;p.setColor(0xffe3e9e2);canvas.drawLine(left,y,right,y,p);p.setColor(0xff526e66);canvas.drawText(String.valueOf(Math.round(max*(2-i)/2))+(percent?"%":""),0,y+3*density,p);}
-            p.setColor(0xff297d65);p.setStrokeWidth(2*density);float previousX=0,previousY=0;boolean previous=false;
+            p.setStrokeWidth(density);p.setTextSize(11*getResources().getDisplayMetrics().scaledDensity);for(int i=0;i<3;i++){float y=top+(bottom-top)*i/2;p.setColor(UiTheme.colors(getContext()).BORDER);canvas.drawLine(left,y,right,y,p);p.setColor(UiTheme.colors(getContext()).INK_SECONDARY);canvas.drawText(String.valueOf(Math.round(max*(2-i)/2))+(percent?"%":""),0,y+3*density,p);}
+            p.setColor(UiTheme.colors(getContext()).INK);p.setStrokeWidth(2*density);float previousX=0,previousY=0;boolean previous=false;
             for(int i=0;i<values.length;i++){if(Float.isNaN(values[i])){previous=false;continue;}float x=left+(right-left)*i/Math.max(1,values.length-1),y=bottom-(bottom-top)*values[i]/max;if(previous)canvas.drawLine(previousX,previousY,x,y,p);canvas.drawCircle(x,y,2*density,p);previousX=x;previousY=y;previous=true;}
         }
     }

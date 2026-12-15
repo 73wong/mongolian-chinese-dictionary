@@ -247,5 +247,10 @@
   "o/u · ö/ü · t/d · g/k 互通": "Treat o/u, ö/ü, t/d, g/k as equivalent",
   "忽略大小写差异": "Ignore uppercase/lowercase differences",
   "选择单一字段后可切换匹配方式": "Select a single field to customize match mode",
-  "完成": "Done"
+  "完成": "Done",
+  "导入离线语音包": "Import voice pack",
+  "选择 toli-voice-v1.zip，需约 800 MB 可用空间": "Select toli-voice-v1.zip. Allow about 800 MB of free space.",
+  "正在校验并安装语音包…": "Verifying and installing voice pack…",
+  "语音包校验失败，请选择完整且版本匹配的语音包。": "Voice pack verification failed. Choose the complete, compatible voice pack.",
+  "离线语音包已安装": "Offline voice pack installed"
 }

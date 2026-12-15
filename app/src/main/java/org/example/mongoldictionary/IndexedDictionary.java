@@ -38,10 +38,22 @@ final class IndexedDictionary extends AbstractList<JSONObject> {
                 byte[] buffer=new byte[65536];int length;while((length=in.read(buffer))!=-1){out.write(buffer,0,length);digest.update(buffer,0,length);}out.getFD().sync();
             }
             if(!DictionaryStore.hex(digest.digest()).equals(version)){temporary.delete();throw new IOException("Dictionary database checksum mismatch");}
+            if(BuildConfig.LITE){
+                try(SQLiteDatabase staged=SQLiteDatabase.openDatabase(temporary.getPath(),null,SQLiteDatabase.OPEN_READWRITE)){
+                    staged.disableWriteAheadLogging();
+                    staged.beginTransaction();
+                    try {createSearchIndexes(staged);staged.setTransactionSuccessful();}
+                    finally {staged.endTransaction();}
+                }
+            }
             if(!temporary.renameTo(target))throw new IOException("Cannot install dictionary database");
         }
         shared=new IndexedDictionary(SQLiteDatabase.openDatabase(target.getPath(),null,SQLiteDatabase.OPEN_READONLY));sharedVersion=identity;return shared;
     }
+    private static void createSearchIndexes(SQLiteDatabase output) {
+        for(String column:new String[]{"n","c","f","fc"})output.execSQL("CREATE INDEX search_"+column+" ON search_values("+column+",field,pos)"+(column.startsWith("f")?" WHERE field=2":""));
+    }
+
     interface Loader { List<JSONObject> load() throws Exception; }
     private static String importedKey;
     private static IndexedDictionary imported;
@@ -72,7 +84,7 @@ final class IndexedDictionary extends AbstractList<JSONObject> {
                             }
                         }
                     }
-                    for(String column:new String[]{"n","c","f","fc"})output.execSQL("CREATE INDEX search_"+column+" ON search_values("+column+",field,pos)"+(column.startsWith("f")?" WHERE field=2":""));
+                    createSearchIndexes(output);
                     output.setTransactionSuccessful();
                 }finally{output.endTransaction();}
             }finally{output.close();}
@@ -204,7 +216,7 @@ final class IndexedDictionary extends AbstractList<JSONObject> {
     private Map<String,JSONObject> idView;
     private final LruCache<String,Integer> idPositions=new LruCache<>(512);
     private Set<String> orderedKeys;
-    private int positionFor(Object key){
+    int positionFor(Object key){
         if(!(key instanceof String))return -1;
         Integer cached=idPositions.get((String)key);if(cached!=null)return cached;
         int position=-1;

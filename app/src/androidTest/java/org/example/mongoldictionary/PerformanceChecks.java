@@ -9,17 +9,18 @@ public final class PerformanceChecks {
   long start=SystemClock.elapsedRealtime();List<JSONObject> first=store.load();long cold=SystemClock.elapsedRealtime()-start;
   start=SystemClock.elapsedRealtime();List<JSONObject> second=new DictionaryStore(context).load();long warm=SystemClock.elapsedRealtime()-start;
   if(first.size()!=second.size()||first.isEmpty()||first.get(0)!=second.get(0))throw new AssertionError("Shared snapshot not reused");
-  second.clear();if(store.load().size()!=first.size())throw new AssertionError("Caller changed cached list");
+  try{second.clear();throw new AssertionError("Mutable index");}catch(UnsupportedOperationException expected){}if(store.load().size()!=first.size())throw new AssertionError("Caller changed cached list");
   JSONObject reference=null;int expanded=0;
-  for(JSONObject row:first){if(row.has("resolved_definition"))expanded++;if(row.optString("id").equals("entry-1b99bb94-7b3d-526b-81b2-9657f0014505"))reference=row;}
-  if(reference==null||!ReferenceDefinitions.text(reference).contains("寺院外围")||!reference.optString("definition").startsWith("⇒")||reference.has("audio_file"))throw new AssertionError("Reference overlay/original/audio");
+  for(JSONObject row:first){if(row.has("resolved_definition"))expanded++;if(row.optString("id").equals("entry-273dfce2-17d2-5da8-bb58-3fe2f03b42be"))reference=row;}
+  if(reference==null||!ReferenceDefinitions.text(reference).contains("弓子")||!reference.optString("definition").startsWith("⇒")||reference.has("audio_file"))throw new AssertionError("Reference overlay/original/audio");
   try(java.io.InputStream in=context.getAssets().open("definition-corrections.json")){
    org.json.JSONArray approved=new org.json.JSONArray(new String(DictionaryStore.read(in,1024*1024),java.nio.charset.StandardCharsets.UTF_8));
    java.util.Map<String,JSONObject> ids=new java.util.HashMap<>();for(JSONObject row:first)if(ids.put(row.optString("id"),row)!=null)throw new AssertionError("Duplicate ID");
-   if(approved.length()!=77)throw new AssertionError("Review count");
+   if(approved.length()!=92)throw new AssertionError("Review count");
+   first=new java.util.ArrayList<>(ids.values());
    for(int pass=0;pass<2;pass++){
     for(int i=0;i<approved.length();i++){JSONObject c=approved.getJSONObject(i),row=ids.get(c.getString("id"));if(row==null||!ReferenceDefinitions.text(row).equals(c.getString("definition")))throw new AssertionError("Review failed: "+c.optInt("review_number"));}
-    ReferenceDefinitions.apply(context,first);
+    if(pass==0)ReferenceDefinitions.apply(context,first);
    }
    if(!ids.get("entry-e735e141-9b6e-5a62-af6e-c14e91cee321").optString("transliteration").equals("tentUr tentUr"))throw new AssertionError("Headword correction");
   }

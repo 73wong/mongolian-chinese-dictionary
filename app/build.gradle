@@ -1,5 +1,12 @@
 plugins { id 'com.android.application' }
+
+def lite = providers.gradleProperty('lite').isPresent()
+def voice = new groovy.json.JsonSlurper().parse(rootProject.file('data/voice-v1.json'))
+if (lite) layout.buildDirectory.set(file('build/lite'))
+
 android {
+    buildFeatures { buildConfig true }
+    if (lite) sourceSets.main.assets.srcDirs = ['build/lite-assets']
     namespace 'org.example.mongoldictionary'
     compileSdk 35
     defaultConfig {
@@ -8,7 +15,11 @@ android {
         minSdk 26
         targetSdk 34
         versionCode 19
-        versionName '1.2.0-offline'
+        versionName lite ? '1.2.0-lite' : '1.2.0-offline'
+        buildConfigField 'boolean', 'LITE', lite.toString()
+        buildConfigField 'String', 'VOICE_SHA256', '"' + voice.sha256 + '"'
+        buildConfigField 'long', 'VOICE_BYTES', voice.bytes.toString() + 'L'
+        buildConfigField 'int', 'VOICE_FILES', voice.files.toString()
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -21,7 +32,7 @@ tasks.register('verifyOfflineData') {
     doLast {
         def dictionary = file('src/main/assets/dictionary.json')
         def audio = file('src/main/assets/audio')
-        if (!dictionary.isFile() || !audio.isDirectory()) {
+        if (!dictionary.isFile() || (!lite && !audio.isDirectory())) {
             throw new GradleException('Offline data missing. Run: python3 tools/restore_data.py /path/to/dictionary-data.zip')
         }
     }
@@ -37,3 +48,21 @@ tasks.register('buildDictionaryDatabase', Exec) {
     outputs.files(file('src/main/assets/dictionary.db'), file('src/main/assets/dictionary-db-version.txt'))
 }
 tasks.named('preBuild').configure { dependsOn('buildDictionaryDatabase') }
+
+if (lite) {
+    tasks.register('stageLiteAssets', Exec) {
+        dependsOn 'buildDictionaryDatabase'
+        workingDir rootProject.projectDir
+        commandLine 'python3', 'tools/build_lite_assets.py'
+        inputs.file(rootProject.file('tools/build_lite_assets.py'))
+        inputs.files(fileTree('src/main/assets') { exclude 'audio/**', 'dictionary.json' })
+        outputs.dir(file('build/lite-assets'))
+    }
+    tasks.named('preBuild').configure { dependsOn 'stageLiteAssets' }
+}
+
+tasks.register('buildVoicePack', Exec) {
+    dependsOn 'buildDictionaryDatabase'
+    workingDir rootProject.projectDir
+    commandLine 'python3', 'tools/build_voice_pack.py'
+}

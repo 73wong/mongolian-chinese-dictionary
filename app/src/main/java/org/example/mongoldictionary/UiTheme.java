@@ -19,27 +19,38 @@ import android.widget.TextView;
 
 /** Swiss International Monochrome design system: calibrated achromatic grays, deep carbon ink, crisp hairlines. */
 final class UiTheme {
-    // Pure achromatic surfaces (R=G=B, zero warm/cool tint clash)
-    static final int BG = 0xFFF6F6F6;
-    static final int SURFACE = 0xFFFFFFFF;
-    static final int SURFACE_SUBTLE = 0xFFEDEDED;
-    static final int SURFACE_ACTIVE = 0xFF111111;
+    static final class Palette {
+        final int BG, SURFACE, SURFACE_SUBTLE, SURFACE_ACTIVE;
+        final int BORDER, BORDER_STRONG, HAIRLINE;
+        final int INK, INK_BODY, INK_SECONDARY, INK_MUTED, INK_FAINT;
+        final int RIPPLE, RIPPLE_ON_DARK;
 
-    // Crisp architectural strokes
-    static final int BORDER = 0xFFE2E2E2;
-    static final int BORDER_STRONG = 0xFF111111;
-    static final int HAIRLINE = 0xFFECECEC;
+        private Palette(boolean dark) {
+            BG = dark ? 0xFF000000 : 0xFFF6F6F6;
+            SURFACE = dark ? 0xFF131313 : 0xFFFFFFFF;
+            SURFACE_SUBTLE = dark ? 0xFF242424 : 0xFFEDEDED;
+            SURFACE_ACTIVE = dark ? 0xFFFFFFFF : 0xFF111111;
+            BORDER = dark ? 0xFF393939 : 0xFFE2E2E2;
+            BORDER_STRONG = dark ? 0xFFFFFFFF : 0xFF111111;
+            HAIRLINE = dark ? 0xFF2D2D2D : 0xFFECECEC;
+            INK = dark ? 0xFFFFFFFF : 0xFF111111;
+            INK_BODY = dark ? 0xFFE3E3E3 : 0xFF333333;
+            INK_SECONDARY = dark ? 0xFFBBBBBB : 0xFF555555;
+            INK_MUTED = dark ? 0xFFA4A4A4 : 0xFF767676;
+            INK_FAINT = dark ? 0xFF888888 : 0xFFA8A8A8;
+            RIPPLE = dark ? 0x29FFFFFF : 0x16000000;
+            RIPPLE_ON_DARK = dark ? 0x26000000 : 0x29FFFFFF;
+        }
+    }
 
-    // Calibrated typographic ink hierarchy (WCAG AA compliant on white)
-    static final int INK = 0xFF111111;
-    static final int INK_BODY = 0xFF333333;
-    static final int INK_SECONDARY = 0xFF555555;
-    static final int INK_MUTED = 0xFF767676;
-    static final int INK_FAINT = 0xFFA8A8A8;
+    private static final Palette DAY = new Palette(false);
+    private static final Palette NIGHT = new Palette(true);
 
-    // Neutral monochrome touch ripples
-    static final int RIPPLE = 0x16000000;
-    static final int RIPPLE_ON_DARK = 0x29FFFFFF;
+    static Palette colors(Context context) {
+        int mode = context.getResources().getConfiguration().uiMode;
+        return (mode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                == android.content.res.Configuration.UI_MODE_NIGHT_YES ? NIGHT : DAY;
+    }
 
     // Unified corner radii
     static final int RADIUS_CARD = 12;
@@ -85,7 +96,7 @@ final class UiTheme {
 
     static Drawable rippleCard(Context context, int fillColor, int strokeColor, int radiusDp, boolean onDark) {
         GradientDrawable content = card(context, fillColor, strokeColor, radiusDp);
-        return new RippleDrawable(ColorStateList.valueOf(onDark ? RIPPLE_ON_DARK : RIPPLE), content, null);
+        return new RippleDrawable(ColorStateList.valueOf(onDark ? colors(context).RIPPLE_ON_DARK : colors(context).RIPPLE), content, null);
     }
 
     static Drawable ripplePill(Context context, int fillColor, int strokeColor, int radiusDp, boolean onDark) {
@@ -93,12 +104,12 @@ final class UiTheme {
                 ? rounded(context, fillColor, radiusDp)
                 : card(context, fillColor, strokeColor, radiusDp);
         GradientDrawable mask = rounded(context, Color.BLACK, radiusDp);
-        return new RippleDrawable(ColorStateList.valueOf(onDark ? RIPPLE_ON_DARK : RIPPLE), content, mask);
+        return new RippleDrawable(ColorStateList.valueOf(onDark ? colors(context).RIPPLE_ON_DARK : colors(context).RIPPLE), content, mask);
     }
 
     static Drawable rippleGhost(Context context, int radiusDp) {
         GradientDrawable mask = rounded(context, Color.BLACK, radiusDp);
-        return new RippleDrawable(ColorStateList.valueOf(RIPPLE), null, mask);
+        return new RippleDrawable(ColorStateList.valueOf(colors(context).RIPPLE), null, mask);
     }
 
     /** Clips child ripples cleanly to rounded card corners. */
@@ -114,7 +125,7 @@ final class UiTheme {
 
     static View hairline(Context context) {
         View line = new View(context);
-        line.setBackgroundColor(HAIRLINE);
+        line.setBackgroundColor(colors(context).HAIRLINE);
         line.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(context, 1))));
         return line;
     }
@@ -133,6 +144,7 @@ final class UiTheme {
 
         ImageView icon = new ImageView(context);
         icon.setImageResource(R.drawable.ic_back);
+        icon.setColorFilter(UiTheme.colors(context).INK);
         icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         LinearLayout.LayoutParams iLp = new LinearLayout.LayoutParams(dp(context, 20), dp(context, 20));
         iLp.rightMargin = dp(context, 4);
@@ -142,7 +154,7 @@ final class UiTheme {
         text.setText(label);
         text.setTextSize(15);
         text.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        text.setTextColor(INK);
+        text.setTextColor(colors(context).INK);
         btn.addView(text);
 
         return btn;
@@ -152,6 +164,7 @@ final class UiTheme {
     static ImageView headerIcon(Context context, int drawableRes, String description, Runnable onClick) {
         ImageView btn = new ImageView(context);
         btn.setImageResource(drawableRes);
+        btn.setColorFilter(UiTheme.colors(context).INK);
         btn.setScaleType(ImageView.ScaleType.CENTER);
         btn.setContentDescription(description);
         btn.setTooltipText(description);
