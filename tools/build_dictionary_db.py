@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'app/src/main/assets'
 SOURCES=['dictionary.json','supplemental-entries.json','headword-corrections.json','pronunciation-corrections.json','cyrillic-additions.json','reference-resolutions.json','definition-corrections.json']
+LEGACY_ALIASES = [('entry-1b99bb94-7b3d-526b-81b2-9657f0014505','entry-7a0b1cc0-12ee-5b61-a9c7-da654c9c8eee'),('entry-34f37f2a-a4d8-5577-bdf5-79dd1684271c','entry-f655db43-3670-55ae-b3f6-3307a1a9dee7'),('entry-e39f1ec0-3c3a-5489-a60b-daf9597936eb','entry-822c4bce-32e8-50c8-93b5-800c3d0bb1db')]
 def read(name): return json.loads((ASSETS/name).read_text())
 def prepare(s): return unicodedata.normalize('NFC',s.strip(''.join(map(chr,range(33)))))
 def fuzzy(s): return s.translate(str.maketrans({'u':'o','U':'O','d':'t','g':'k'}))
@@ -42,7 +43,7 @@ def build():
         r=byid.get(c['id'])
         if r and r.get('transliteration')==c['transliteration'] and r.get('definition')==c['original']:
             r['resolved_definition']=c['definition']
-    for old,keep in [('entry-1b99bb94-7b3d-526b-81b2-9657f0014505','entry-7a0b1cc0-12ee-5b61-a9c7-da654c9c8eee'),('entry-34f37f2a-a4d8-5577-bdf5-79dd1684271c','entry-f655db43-3670-55ae-b3f6-3307a1a9dee7'),('entry-e39f1ec0-3c3a-5489-a60b-daf9597936eb','entry-822c4bce-32e8-50c8-93b5-800c3d0bb1db')]:
+    for old,keep in LEGACY_ALIASES:
         if keep in byid:rows=[r for r in rows if r['id']!=old]
     optional_pairs=read('optional-n-aliases.json')
     removed={old for old,keep in optional_pairs if keep in byid}
