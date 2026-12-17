@@ -8,8 +8,8 @@
 
 本页介绍 **v1.3.0**，实际可下载的版本和文件请以 [Releases](https://github.com/73wong/mongolian-chinese-dictionary/releases) 为准。
 
-- **轻量版**可离线查词。需要读音时下载 `toli-voice-v2.zip`，在「设置 → 数据管理 → 导入离线语音包」中选择该文件，无需解压。
-- **全量版**内置原始录音，装好即可播放，无需另装语音包。
+- **轻量版**（19.6 MB）可离线查词。需要读音时下载 `toli-voice-v2.zip`，在「设置 → 数据管理 → 导入离线语音包」中选择该文件，无需解压。
+- **全量版**（256.8 MB）内置 v2 优化录音，装好即可离线播放，无需另装语音包。
 
 两个版本共用应用 ID，选择一个安装即可。更新时请直接覆盖安装。卸载会删除设备上的收藏和已导入的数据。词库 ZIP 不含收藏和旧版学习进度。
 
@@ -72,6 +72,8 @@ python3 tools/restore_data.py /path/to/dictionary-data.zip
 
 ### 2. 构建安装包
 
+全量版需要经过校验的 v2 语音包。可先下载 `toli-voice-v2.zip` 并设置 `export TOLI_VOICE_V2=/path/to/toli-voice-v2.zip`，无需解压。已有构建缓存可直接复用。没有预制包时，见[本地编码步骤](docs/offline-distribution.md#语音包-v2)。只构建轻量版可运行 `./gradlew -Plite assembleDebug`。
+
 在 Android Studio 中配置 SDK / JDK，或在终端中配置 `ANDROID_HOME`，然后执行：
 
 ```sh
@@ -94,7 +96,7 @@ app/build/outputs/apk/debug/app-debug.apk
 | 文件 | 用途 |
 | --- | --- |
 | `toli-lite.apk` | 轻量版，按需安装语音包 |
-| `toli-full.apk` | 全量版，内置原始录音 |
+| `toli-full.apk` | 全量版，内置 v2 优化录音 |
 | `toli-voice-v2.zip` | 轻量版可选的离线语音包 |
 | `dictionary-data.zip` | 开发者恢复构建数据，可由多个版本复用 |
 | `release-manifest.json` | 发布信息清单（如该版本提供） |
@@ -159,7 +161,7 @@ v1.2.0 使用调试签名。后续维护者构建支持签名轮换，Android 13
 
 ### Download
 
-See [Releases](https://github.com/73wong/mongolian-chinese-dictionary/releases) for available downloads. The [v1.3.0 release notes](docs/releases/v1.3.0.md) cover both editions. Choose `toli-full.apk` for built-in recordings or `toli-lite.apk` for offline lookup with optional audio. In the lite edition, open Settings and import `toli-voice-v2.zip` directly.
+See [Releases](https://github.com/73wong/mongolian-chinese-dictionary/releases) for available downloads. The [v1.3.0 release notes](docs/releases/v1.3.0.md) cover both editions. Choose `toli-full.apk` for built-in v2 recordings or `toli-lite.apk` for offline lookup with optional audio. In the lite edition, open Settings and import `toli-voice-v2.zip` directly.
 
 ### Features and data
 
@@ -172,7 +174,7 @@ Missing recordings have not been replaced with similar-word recordings or synthe
 
 ### Build
 
-Requirements: JDK 21, Android SDK Platform 35 and Python 3.9+. Download the [original data archive](https://github.com/73wong/mongolian-chinese-dictionary/releases/download/v1.1.0/dictionary-data.zip), then run from the repository root:
+Requirements: JDK 21, Android SDK Platform 35 and Python 3.9+. Download the [original data archive](https://github.com/73wong/mongolian-chinese-dictionary/releases/download/v1.1.0/dictionary-data.zip), then run from the repository root. For a full build, set `TOLI_VOICE_V2` to the path of the verified `toli-voice-v2.zip` before running Gradle, or follow the [local encoding guide](docs/offline-distribution.md). Use `./gradlew -Plite assembleDebug` to build without audio.
 
 ```sh
 python3 tools/restore_data.py /path/to/dictionary-data.zip

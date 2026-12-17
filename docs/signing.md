@@ -11,13 +11,15 @@ v1.2.0 的 APK 由 Android Debug 证书签名。后续本地 Release 构建使�
 
 ## 维护者本地构建
 
-准备 JDK 21、Android SDK Build Tools 36.0.0、Python 3.9+ 和已恢复的全量数据。在已配置密钥的 Mac 上从项目根目录运行以下命令。依赖已缓存时可加 `--offline`。
+准备 JDK 21、Android SDK Build Tools 36.0.0、Python 3.9+ 和已恢复的全量数据。按[全量版构建说明](offline-distribution.md#语音包-v2)准备 v2 包，在已配置密钥的 Mac 上从项目根目录运行以下命令。依赖已缓存时可加 `--offline`。
 
 ```sh
 python3 tools/build_signed_release.py
 ```
 
-脚本构建两个非调试 Release APK，从 macOS 钥匙串读取密码并经标准输入交给 apksigner。仅在两个 APK 都通过签名验证和指纹检查后才替换 `release/signed-local/` 下的 `toli-full.apk`、`toli-lite.apk` 和 `SHA256SUMS`。脚本不会改版本、生成语音包或上传文件。正式发新版前同步更新两个版本的 versionName，使用高于上次发布的 versionCode，核实分发授权并测试覆盖升级。
+脚本构建两个非调试 Release APK，从 macOS 钥匙串读取密码并经标准输入交给 apksigner。签名后，脚本核对两套证书指纹、v2 包的 SHA-256 和词库引用，逐个比对全量 APK 与独立语音包中的录音，并检查轻量版不含录音。混入旧版 MP3 库、重复内嵌语音包或缺少录音都会中止构建。
+
+全部检查通过后，脚本在 `release/signed-local/` 下生成四个发布附件，分别为 `toli-full.apk`、`toli-lite.apk`、`toli-voice-v2.zip` 和覆盖前三个文件的 `SHA256SUMS`。脚本不会改版本或上传文件，缺少预制包时全量构建将调用本地编码工具。正式发新版前同步更新两个版本的 versionName，使用高于上次发布的 versionCode，核实分发授权并测试覆盖升级。
 
 独立核验可使用以下命令。SHA256SUMS 校验文件内容，apksigner 输出用于比对上表中的证书指纹。
 

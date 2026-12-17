@@ -22,7 +22,7 @@ final class VoicePackChecks {
         }
     }
 
-    private static void play(File clip, String extension) throws Exception {
+    static void play(File clip, String extension) throws Exception {
         require(clip != null && clip.getName().endsWith(extension), "Wrong format " + clip);
         MediaPlayer player = new MediaPlayer();
         CountDownLatch end = new CountDownLatch(1);

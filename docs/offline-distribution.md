@@ -6,12 +6,12 @@
 
 | 文件 | 内容 | 使用方法 |
 | --- | --- | --- |
-| `toli-full.apk` | 词库、搜索索引和录音 | 一次安装即可查词、播放 |
+| `toli-full.apk` | 词库、搜索索引和 v2 优化录音 | 一次安装即可查词、播放 |
 | `toli-lite.apk` | 同版词库、字体和指南 | 离线查词，首次打开时后台创建搜索索引 |
 | `toli-voice-v2.zip` | 推荐，单声道 Opus 和少量原始 MP3 | 轻量版打开「设置 → 数据管理 → 导入离线语音包」，直接选择 ZIP |
 | `toli-voice-v1.zip` | 原始 MP3 语音包 | 也可在「离线语音包已安装」中切换版本 |
 
-两个 APK 使用相同的应用 ID。同签名、符合版本要求时可覆盖安装，收藏、学习记录和已导入的语音包随应用数据保留。由全量版切到轻量版后，原 APK 中尚未缓存的录音需另装语音包。清除应用数据或卸载会删除私有语音包。下载到手机的 ZIP 和导入后的私有副本各约 219 MB（v1 各约 832 MB），另需为数据库和播放缓存留空间。导入成功后可自行移走下载副本。
+两个 APK 使用相同的应用 ID。同签名、符合版本要求时可覆盖安装，收藏、学习记录和已导入的语音包随应用数据保留。由全量版切到轻量版后，若未安装独立语音包，需要另行导入才能使用全部录音。清除应用数据或卸载会删除私有语音包。下载到手机的 ZIP 和导入后的私有副本各约 219 MB（v1 各约 832 MB），另需为数据库和播放缓存留空间。导入成功后可自行移走下载副本。
 
 语音包使用独立的文件选择入口。普通词库 ZIP 导入仍有 300 个文件和 64 MiB 解压限制，不能用来恢复数万段录音的完整导出包。轻量版未安装语音包时，仅导出可访问的本地语音。导入词库与导入语音包是两个独立操作。
 
@@ -20,12 +20,12 @@
 恢复 README 中的原始数据并配置 JDK 21、Android 35 和 Python 3.9+。项目根目录运行以下命令，已有本地 Gradle 缓存时可以加 `--offline`。
 
 ```sh
-# 仅制作 v2 包需要这些 Python 库及带 libopus 的 FFmpeg 7.1
-python3 -m pip install -r tools/requirements-voice.txt
+# 已下载官方 v2 包时指定其路径，使用绝对路径，无需解压
+export TOLI_VOICE_V2=/path/to/toli-voice-v2.zip
 tools/build_distributions.sh
 ```
 
-四个产物及 `SHA256SUMS` 位于 `release/local-audit/`，重复运行会替换该目录中同名的测试产物。脚本检查两种 APK 内的录音数量、原始 JSON 取舍和 SQLite 文件。单独构建时使用以下命令，独立的 Gradle 缓存防止跨版本清理输出。
+四个产物及 `SHA256SUMS` 位于 `release/local-audit/`，重复运行会替换该目录中同名的测试产物。脚本逐项比对全量版与 v2 包的录音路径、字节数、CRC，并检查两种 APK 的原始 JSON 和 SQLite 文件。单独构建时使用以下命令，独立的 Gradle 缓存防止跨版本清理输出。
 
 ```sh
 ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
@@ -40,8 +40,10 @@ tools/build_distributions.sh
 
 ## 语音包 v2
 
-v2 仅用于支持它的新版轻量 APK。全量版仍附带原始录音。安装新版 APK 后，原来的 v1 包继续可用。更换时先留出新包所需空间，校验完成后才替换应用私有副本。下载目录中的源 ZIP 和用户导入的录音不受影响。
+全量版直接内置 v2 录音，轻量版按需导入同一份 ZIP。安装新版 APK 后，原来的 v1 包继续可用。更换时先留出新包所需空间，校验完成后才替换应用私有副本。下载目录中的源 ZIP 和用户导入的录音不受影响。
 
+- 全量构建优先读取环境变量 `TOLI_VOICE_V2` 指定的 ZIP，未设置时使用 `app/build/outputs/voice/toli-voice-v2.zip`。构建脚本校验整包 SHA-256、文件数和词库引用后，在 `app/build/full-assets/` 中展开录音。APK 没有额外内嵌一份 ZIP，首次启动也无需复制整包。源目录中的原始 MP3 保持不变。
+- 未指定外部包且缓存为空时，构建脚本会尝试从母版自动编码。仅此方式需要运行 `python3 -m pip install -r tools/requirements-voice.txt` 并准备带 libopus 的 FFmpeg 7.1。跨平台编码结果若与固定摘要不符，请使用官方 v2 包。
 - 原始 MP3 的 SHA-256 仍是词库引用。新包优先查找同名的 `.ogg`，保留原音的条目继续用 `.mp3`。Opus 缓存独立于旧版及用户导入目录。词库导出时使用实际音频扩展名。
 - 仅对左右声道相同的标准录音转码。10 毫秒一帧，以 −55 dBFS 检测首尾，尽量保留前 120 和后 180 毫秒。过短或裁剪比例过大的片段保留完整时长。采用 24 kHz 单声道输入和 48 kbps 可变码率 Opus，不加降噪或均衡。待复核、格式特殊或转码峰值越界的录音保留原始字节。
 - `python3 tools/voice_pilot.py --pilot 240` 可先试压。正式构建默认复用已通过 SHA-256 和文件名校验的 v2 ZIP。单独重编码可运行 `python3 tools/build_voice_v2.py --rebuild`。环境变量 `FFMPEG` 可为 Gradle 任务指定编码器路径，直接运行 Python 则使用 `--ffmpeg`。

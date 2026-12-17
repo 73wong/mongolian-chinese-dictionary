@@ -149,6 +149,7 @@ public final class DictionaryStore {
                 if(name.equals("audio_file")) {
                     if(!value.matches("audio/[A-Za-z0-9_.-]+\\.(mp3|wav|m4a|ogg)"))throw new IOException("语音路径须为 audio/文件名.mp3、wav、m4a 或 ogg");
                     byte[] bytes=files.get(value);if(bytes==null||bytes.length==0)throw new IOException("缺少语音文件："+value);
+                    if (sameBundledOpus(old, value, bytes)) continue;
                     String local=hex(MessageDigest.getInstance("SHA-256").digest(bytes))+value.substring(value.lastIndexOf('.'));
                     plan.audio.put(local,bytes);row.put("audio_file",local);
                 } else if(name.equals("references")||name.equals("audio_urls"))row.put(name,new JSONArray(value));
@@ -170,6 +171,19 @@ public final class DictionaryStore {
     private static final java.util.regex.Pattern AUDIO_NAME =
             java.util.regex.Pattern.compile("[a-f0-9]{64}\\.(mp3|wav|m4a|ogg)");
 
+    // A v2 export uses the source hash with an .ogg suffix. Only preserve the
+    // existing MP3 reference if the actual imported bytes match the bundled clip.
+    private boolean sameBundledOpus(JSONObject old, String path, byte[] bytes) throws IOException {
+        if (BuildConfig.LITE || old == null || !path.endsWith(".ogg")) return false;
+        String source = old.optString("audio_file");
+        if (!source.endsWith(".mp3") || !AUDIO_NAME.matcher(source).matches()) return false;
+        String actual = voice.resolve(null, source);
+        if (!path.equals("audio/" + actual)) return false;
+        try (InputStream in = context.getAssets().open(path)) {
+            return Arrays.equals(bytes, read(in, 20 * 1024 * 1024));
+        }
+    }
+
     private File localAudio(String name) { return new File(context.getFilesDir(), "audio/" + name); }
 
     public boolean hasAudio(JSONObject row) {
@@ -177,8 +191,7 @@ public final class DictionaryStore {
         if (!AUDIO_NAME.matcher(name).matches()) return false;
         if (localAudio(name).isFile()) return true;
         if (BuildConfig.LITE) return voice.installed() && name.endsWith(".mp3");
-        try (InputStream in = context.getAssets().open("audio/" + name)) { return true; }
-        catch (IOException e) { return false; }
+        return !voice.resolve(null, name).equals(name) || voice.bundled(name);
     }
 
     private InputStream recording(String name, ZipFile pack) throws IOException {
@@ -194,7 +207,7 @@ public final class DictionaryStore {
         String name = row.optString("audio_file");
         if (!AUDIO_NAME.matcher(name).matches()) return null;
         try (ZipFile pack = BuildConfig.LITE ? voice.open() : null) {
-            String actual = VoicePack.resolve(pack, name);
+            String actual = voice.resolve(pack, name);
             // A cached v1 MP3 must never shadow its v2 Opus recording. Keep
             // derived bytes out of the content-addressed user import directory.
             File target = actual.equals(name) ? localAudio(name)
@@ -255,7 +268,7 @@ public final class DictionaryStore {
                         if(!AUDIO_NAME.matcher(value).matches())throw new IOException("Invalid audio name");
                         if(BuildConfig.LITE && pack==null && !localAudio(value).isFile())value="";
                         else {
-                            value=VoicePack.resolve(pack,value);
+                            value=voice.resolve(pack,value);
                             audio.add(value);
                             value="audio/"+value;
                         }

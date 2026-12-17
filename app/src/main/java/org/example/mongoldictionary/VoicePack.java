@@ -39,13 +39,22 @@ final class VoicePack {
         }
     }
 
-    // Dictionary IDs remain source MP3 hashes. Protected recordings retain their extension.
-    static String resolve(ZipFile pack, String name) {
-        if (pack != null && name.endsWith(".mp3")) {
-            String opus = name.substring(0, name.length() - 4) + ".ogg";
-            if (pack.getEntry("audio/" + opus) != null) return opus;
+    // Both editions keep the original MP3 hash as the stable dictionary ID.
+    String resolve(ZipFile pack, String name) {
+        if (!name.endsWith(".mp3")) return name;
+        String opus = name.substring(0, name.length() - 4) + ".ogg";
+        boolean available = BuildConfig.LITE
+                ? pack != null && pack.getEntry("audio/" + opus) != null
+                : bundled(opus);
+        return available ? opus : name;
+    }
+
+    boolean bundled(String name) {
+        try (InputStream ignored = context.getAssets().open("audio/" + name)) {
+            return true;
+        } catch (IOException missing) {
+            return false;
         }
-        return name;
     }
 
     void install(InputStream source) throws Exception {

@@ -2,10 +2,15 @@
 """Build both release APKs and apply the maintainer's Android 13 key rotation."""
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
+from zipfile import ZipFile
+
+from build_full_assets import ASSETS, DEFAULT_PACK, verify_pack
 
 ROOT = Path(__file__).resolve().parents[1]
 KEYS = Path.home() / '.android/toli-signing'
@@ -14,6 +19,37 @@ SIGNER = SDK / 'build-tools/36.0.0/apksigner'
 OUT = ROOT / 'release/signed-local'
 OLD = '9e6d94a013d323e9a30df9a282bc38c173de98b3ca38a489f6715c743ef912bf'
 NEW = 'd32d03244a4cc2f6f48647c0dd2e06c4719a501e6c3a33b58dafe103959b4a0e'
+VOICE = 'toli-voice-v2.zip'
+
+
+def check_audio(apk, pack, *, lite):
+    """Check final APK contents, even when Gradle reuses a cached build."""
+    with ZipFile(apk) as archive:
+        names = archive.namelist()
+        audio = [n for n in names if n.startswith('assets/audio/')
+                 or n.lower().endswith(('.mp3', '.ogg', '.wav', '.m4a', '.zip'))]
+        expected = [] if lite else ['assets/' + n for n in pack.namelist()]
+        if sorted(audio) != sorted(expected):
+            raise ValueError(f'Wrong audio inventory in {apk.name}')
+        for name in expected:
+            if archive.read(name) != pack.read(name[len('assets/'):]):
+                raise ValueError(f'Audio mismatch in {apk.name}: {name}')
+
+
+def prepare_assets(directory, voice):
+    pin = json.loads((ROOT / 'data/voice-v2.json').read_text())
+    shutil.copyfile(voice, directory / VOICE)
+    with (directory / VOICE).open('rb') as stream:
+        verify_pack(stream, pin, ASSETS / 'dictionary.db')
+        with ZipFile(stream) as pack:
+            sums = []
+            for variant in ('full', 'lite'):
+                apk = directory / f'toli-{variant}.apk'
+                sums.append(verify(apk))
+                check_audio(apk, pack, lite=variant == 'lite')
+                print(f'{apk.name}: {apk.stat().st_size / 1e6:.1f} MB, audio verified')
+    sums.append(f"{pin['sha256']}  {VOICE}\n")
+    (directory / 'SHA256SUMS').write_text(''.join(sums), encoding='ascii')
 
 
 def sign(unsigned, signed):
@@ -67,15 +103,14 @@ def main():
                     '-Plite', ':app:assembleRelease'], cwd=ROOT, check=True)
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=OUT) as temp:
-        sums = []
         for variant, folder in [('full', 'app/build'), ('lite', 'app/build/lite')]:
             signed = Path(temp) / f'toli-{variant}.apk'
             sign(ROOT / folder / 'outputs/apk/release/app-release-unsigned.apk', signed)
-            sums.append(verify(signed))
-        (Path(temp) / 'SHA256SUMS').write_text(''.join(sums), encoding='ascii')
-        for name in ('toli-full.apk', 'toli-lite.apk', 'SHA256SUMS'):
+        voice = Path(os.environ.get('TOLI_VOICE_V2', DEFAULT_PACK)).expanduser()
+        prepare_assets(Path(temp), ROOT / voice)
+        for name in ('toli-full.apk', 'toli-lite.apk', VOICE, 'SHA256SUMS'):
             (Path(temp) / name).replace(OUT / name)
-    print(f'Verified APKs in {OUT}')
+    print(f'Verified release assets in {OUT}')
 
 
 if __name__ == '__main__':

@@ -7,7 +7,7 @@ if (lite) layout.buildDirectory.set(file('build/lite'))
 
 android {
     buildFeatures { buildConfig true }
-    if (lite) sourceSets.main.assets.srcDirs = ['build/lite-assets']
+    sourceSets.main.assets.srcDirs = [lite ? 'build/lite-assets' : 'build/full-assets']
     namespace 'org.example.mongoldictionary'
     compileSdk 35
     defaultConfig {
@@ -35,8 +35,7 @@ android {
 tasks.register('verifyOfflineData') {
     doLast {
         def dictionary = file('src/main/assets/dictionary.json')
-        def audio = file('src/main/assets/audio')
-        if (!dictionary.isFile() || (!lite && !audio.isDirectory())) {
+        if (!dictionary.isFile()) {
             throw new GradleException('Offline data missing. Run: python3 tools/restore_data.py /path/to/dictionary-data.zip')
         }
     }
@@ -63,6 +62,20 @@ if (lite) {
         outputs.dir(file('build/lite-assets'))
     }
     tasks.named('preBuild').configure { dependsOn 'stageLiteAssets' }
+} else {
+    tasks.register('stageFullAssets', Exec) {
+        dependsOn 'buildDictionaryDatabase'
+        mustRunAfter 'buildVoicePackV2'
+        workingDir rootProject.projectDir
+        commandLine 'python3', 'tools/build_full_assets.py'
+        def pack = System.getenv('TOLI_VOICE_V2') ?: 'app/build/outputs/voice/toli-voice-v2.zip'
+        inputs.files(rootProject.file('tools/build_full_assets.py'), rootProject.file('data/voice-v2.json'))
+        inputs.property('packPath', pack)
+        inputs.files(rootProject.file(pack))
+        inputs.files(fileTree('src/main/assets') { exclude 'audio/**' })
+        outputs.dir(file('build/full-assets'))
+    }
+    tasks.named('preBuild').configure { dependsOn 'stageFullAssets' }
 }
 
 tasks.register('buildVoicePack', Exec) {
