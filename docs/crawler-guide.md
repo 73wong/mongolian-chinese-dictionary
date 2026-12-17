@@ -1,5 +1,7 @@
 # 爬虫维护
 
+西里尔拼写比对使用独立的[本地词典校验与定向补查流程](lexicon-validation.md)，无需连接设备。下文仅适用于原词典数据采集和导入。
+
 普通使用 App 无需爬虫。维护者先按 README 恢复数据、构建安装 App，再执行 `./gradlew assembleDebugAndroidTest` 生成导入辅助 APK。
 
 当前脚本默认使用 macOS 的 `~/Library/Android/sdk/platform-tools/adb`。其他系统需调整 ADB 路径。连接一个测试设备；多个设备时在 `tools/crawler-config.json` 的 serial 字段指定目标。

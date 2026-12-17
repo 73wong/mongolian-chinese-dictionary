@@ -22,6 +22,7 @@ This document captures the established design, linguistic, typographic, and engi
 
 ## 2. Vertical Typography & IPA Rendering (`VerticalTextView.java`)
 
+- **Text selection**. Preserve whole-word shaping while the selection changes. `VerticalTextRange` maps caret stops in the existing layout to offsets in the original string, including whitespace between columns. `VerticalSelection` draws the highlight behind the glyphs and opens Android's floating action mode. Vertical and horizontal text share square corners with 44 dp touch targets. The corners sit 2 dp outside the selection and measure 12 × 5 dp for vertical text and 5 × 12 dp for horizontal text. Only the Copy action writes to the clipboard.
 - **Punctuation**:
   - `，、。` use native vertical upper-right forms (`︐︑︒`).
   - `：；！？` stay **strictly upright** and visually centered via `Paint.getTextBounds()` (never rotated sideways into horizontal `..` or tilted `;`).
@@ -45,7 +46,15 @@ This document captures the established design, linguistic, typographic, and engi
 - **Chahar IPA vs. Khalkha Cyrillic**:
   - The dictionary's IPA reflects **Chahar** pronunciation (`tʃ/dʒ`, `æː/œː`, `b`, vowel contraction), whereas Cyrillic spellings follow **Khalkha** (Mongolia standard: `ц/з`, `ай/ой`, `в`, etc.).
   - Never filter or reject Khalkha Cyrillic additions via naive character comparison against Chahar IPA; always anchor matching on normalized Traditional Mongolian script + semantic/syllable-structure verification.
+- **Regional usage**: Use the full country name `〈蒙古国〉` in definitions and review records. Keep additional labels separate, as in `〈蒙古国〉〈口〉`, `〈蒙古国〉〈体〉` and `〈蒙古国〉〈转〉`.
+  - For distinct senses within one part of speech, retain existing senses and examples first, as in `〔名〕①梨 ②〈蒙古国〉苹果。`. Start a separate block for a different part of speech. Keep alternate local names for the same referent in a parenthetical note. See [review 003](../data/review/definition-senses-003.md).
+  - Regional definitions are searchable by original text, displayed text and short Chinese glosses. Keep Python's `search_variants` and Java's `SearchRules.fieldVariants` aligned.
 - **Traditional Mongolian Unicode**: Maintain strict Unicode consistency with the dictionary's standard Traditional Mongolian orthography.
+- **Optional n**. Preserve the original headword and ID. Show two separately shaped words on the detail screen and index both under the same entry. Both forms share one recording and definition. A tap leaves the page unchanged. Long-press either spelling to select it.
+  - Require a final `(᠊ᠨ)` in the headword, or an exact redirect to that same marked headword plus `(n)` in the transliteration. Never infer the pair from Cyrillic alone.
+  - Keep `with_n` in `tools/build_dictionary_db.py` and `OptionalNForms.apply` in sync. Recompute the derived spelling on import. For example, keep the vowel separator in `ᠠᠯᠢᠮ᠎ᠠ` and omit it in `ᠠᠯᠢᠮᠠᠨ`.
+  - Record verified exceptions in [optional-n-forms.json](../app/src/main/assets/optional-n-forms.json). Check the sense of the supporting example before adding a connecting vowel. Keep the original notation for `ᠵᠢᠷᠢᠮ` (马鞍吊带), `ᠰᠤᠷ` (熟皮条) and `ᠭᠤᠳᠤᠰ` (小垫褥) until the full forms are verified.
+  - The reviewed headword `ᠦᠩᠬᠦᠯᠴᠡᠭ` (心包) takes no optional n. See the [pending correction](../data/review/optional-n.md).
 - **In-Place Synonym/Redirect Resolution** (`tools/resolve_references.py`, `reference-resolutions.json`):
   - Redirect entries are expanded **in-place** as `（同 目标词）释义` rather than requiring tap-to-jump buttons.
 
@@ -55,7 +64,7 @@ This document captures the established design, linguistic, typographic, and engi
 - **Strictly Additive Data Overlays**:
   - **Never** mutate raw `app/src/main/assets/dictionary.json` or `app/src/main/assets/audio/`.
   - All corrections and additions live in audited JSON overlays under `app/src/main/assets/`:
-    - `cyrillic-additions.json` (197 verified Khalkha Cyrillic additions)
+    - `cyrillic-additions.json` (3,768 verified Khalkha Cyrillic additions)
     - `headword-corrections.json`
     - `pronunciation-corrections.json`
     - `definition-corrections.json`

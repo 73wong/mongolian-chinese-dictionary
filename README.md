@@ -1,18 +1,17 @@
 # 蒙汉词典 · Mongolian–Chinese Dictionary
 
-面向 Android 的传统蒙古文—汉语离线词典，支持查词、真人录音播放、收藏与单词复习。适用于 **Android 8.0（API 26）及以上版本**，提供中文和英文界面。
+面向 Android 的传统蒙古文—汉语离线词典，支持查词、真人录音播放和收藏。适用于 **Android 8.0（API 26）及以上版本**，提供中文和英文界面。
 
 [下载安装](https://github.com/73wong/mongolian-chinese-dictionary/releases) · [问题反馈](https://github.com/73wong/mongolian-chinese-dictionary/issues) · [English](#english)
 
 ## 下载与使用
 
-在 [Releases](https://github.com/73wong/mongolian-chinese-dictionary/releases) 中选择一个发布版本，下载 `mongolian-chinese-dictionary.apk` 并安装。
+本页介绍 **v1.3.0**，实际可下载的版本和文件请以 [Releases](https://github.com/73wong/mongolian-chinese-dictionary/releases) 为准。
 
-**APK 内置词库和已有语音，安装后即可离线使用。** 普通用户无需下载开发数据包，也不需要运行爬虫。
+- **轻量版**可离线查词。需要读音时下载 `toli-voice-v2.zip`，在「设置 → 数据管理 → 导入离线语音包」中选择该文件，无需解压。
+- **全量版**内置原始录音，装好即可播放，无需另装语音包。
 
-收藏和学习记录保存在设备中，不会通过 GitHub 自动同步。更新前可在 App 的数据管理中备份；覆盖安装需要保持应用签名一致。
-
-> 本文介绍 1.2.0 的功能与构建方式。下载安装包时，请以对应 Release 的说明为准。
+两个版本共用应用 ID，选择一个安装即可。更新时请直接覆盖安装。卸载会删除设备上的收藏和已导入的数据。词库 ZIP 不含收藏和旧版学习进度。
 
 ## 当前开发分支
 
@@ -24,28 +23,26 @@
 - **多文字查词**：传统蒙古文竖排、罗马字母转写、国际音标、西里尔蒙古文与汉语释义；字段按来源数据提供。
 - **搜索与筛选**：支持全部字段搜索，以及前段、完全、后段和部分匹配；全文范围使用部分匹配。转写可开启模糊查询。
 - **离线语音**：有录音的词条可直接播放，播放按钮位于蒙古文旁边。
-- **收藏与学习**：学习计划、分轮复习、暂停继续、评分撤销、日历统计和相关短语分组。
-- **完整阅读**：学习答案按传统蒙古文、转写、音标、西里尔蒙古文、释义与例句的顺序展示。
-- **导入与备份**：支持词库导入导出；文字可长按复制，包括传统蒙古文。
+- **收藏与最近查词**可从首页快速查看。
+- **词库导入与导出**：导入前可预览变更，导出包含词条和可用的本地语音。竖排蒙古文可长按选词、拖动手柄调整范围，再通过系统菜单复制原文。
 - **双语支持**：中文、英文界面及对应的输入指南。
 - **词条纠错**：在 App 中填写并预览反馈，再前往 GitHub Issues 提交；支持本地草稿。
 
 转写模糊查询仅合并 `o/u`、`O/U`、`t/d`、`k/g`，不合并 `a/e`。它与系统输入法的键位布局是不同概念。
 
-## 1.2.0 更新内容
+## 1.3.0 更新内容
 
-- **瑞士黑白极简 UI 重做**：纯中性灰阶配色、统一矢量图标，重构词条详情页顶栏、Hero 词头排版与短释义自适应高度，优化筛选面板对称网格与高对比黑白开关。
-- **全新矢量图标与短名**：采用 `MongolianUniversalWhite.ttf` 精准矢量轮廓的深黑「ᠲᠣᠯᠢ」自适应图标（含 Android 13+ 单色主题图层），英文桌面名称精简为 `Toli`。
-- **竖排与音标精修**：完善竖排标点、直立冒号感叹号、避头避尾禁则及全站 `NotoSerif` IPA 渲染。
-- **阿尔泰转写与词库扩充**：默认显示统一阿尔泰转写（支持设置切换原始键位转写及双模式搜索）；新增 197 条核验喀尔喀西里尔补全、7,143 条参见词条原地展开、960 组隐性 n 词条合并与多项词头/音标/释义纠错。
+- 提供轻量版、全量版和独立语音包。v2 语音包从 832.0 MB 缩至 218.7 MB，仍支持全部 25,910 条带录音词条。
+- 带西里尔蒙古文的词条从 26,679 条增至 40,731 条。部分词头可对照查看隐性 n 的两种词形。
+- 界面跟随系统深色模式。长按竖排蒙古文可拖动选区并复制，词库导入与导出菜单仅保留两项操作。
 
-版本字段为 `1.2.0-offline`（versionCode `19`）。完整变更见 [v1.2.0 发布说明](docs/releases/v1.2.0.md)，历史版本见 [Releases](https://github.com/73wong/mongolian-chinese-dictionary/releases)。
+版本码为 `20`，轻量版为 `1.3.0-lite`，全量版为 `1.3.0-offline`。详见 [v1.3.0 更新说明](docs/releases/v1.3.0.md)。
 
 ## 词库与语音
 
 | 项目 | 数量 / 说明 |
 | --- | --- |
-| 当前源码应用修正与合并规则后的词条 | 52,904 条（含 25,910 条带语音、26,679 条带西里尔） |
+| 当前源码应用修正与合并规则后的词条 | 52,904 条（含 25,910 条带语音、40,731 条带西里尔） |
 | 原始数据包中的词条 | 53,412 条 |
 | 原始数据清单中带离线语音的词条 | 25,911 条 |
 | 原始数据清单中的音频文件 | 25,903 个，部分词条共用录音 |
@@ -95,7 +92,9 @@ app/build/outputs/apk/debug/app-debug.apk
 
 | 文件 | 用途 |
 | --- | --- |
-| `mongolian-chinese-dictionary.apk` | 普通用户安装使用 |
+| `toli-lite.apk` | 轻量版，按需安装语音包 |
+| `toli-full.apk` | 全量版，内置原始录音 |
+| `toli-voice-v2.zip` | 轻量版可选的离线语音包 |
 | `dictionary-data.zip` | 开发者恢复构建数据，可由多个版本复用 |
 | `release-manifest.json` | 发布信息清单（如该版本提供） |
 | `SHA256SUMS` | 下载文件校验值（如该版本提供） |
@@ -132,7 +131,7 @@ adb shell am instrument -w -e indexedOnly true org.example.mongoldictionary.test
 
 请尽量提供词条转写、错误内容、建议更正、应用版本；显示或操作问题可附截图与复现步骤。
 
-- [学习功能](docs/study-guide.md)
+- [旧版学习功能说明](docs/study-guide.md)
 - [词库导入格式](docs/import-guide.md) · [CSV 模板](examples/new-entries-template.csv)
 - [爬虫维护说明](docs/crawler-guide.md)
 - [运行时数据库](docs/runtime-database.md)
@@ -151,26 +150,24 @@ adb shell am instrument -w -e indexedOnly true org.example.mongoldictionary.test
 
 应用源码的整体许可证尚未指定。词条、释义、语音、字体和指南图片等第三方资料的权利归各自权利人所有；公开下载、来源标注与致谢不等于再分发授权。完整词库与语音的再分发授权尚未确认，相关说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-现有发布说明中的 APK 使用调试签名。长期发布应妥善管理签名密钥，覆盖升级需要保持签名一致。密钥、密码及其他凭据不要提交到仓库。
+v1.2.0 使用调试签名。后续维护者构建支持签名轮换，Android 13 及以上使用专用发布证书，更早的系统沿用旧证书。详见[证书指纹、签名与备份说明](docs/signing.md)。自行编译请使用自己的密钥，切勿向仓库提交私钥或密码。
 
 ## English
 
-**Mongolian–Chinese Dictionary** is an offline dictionary and vocabulary study app for Android 8.0 or later, with Chinese and English interfaces.
+**Mongolian–Chinese Dictionary** is an offline dictionary for Android 8.0 or later, with Chinese and English interfaces.
 
 ### Download
 
-Get `mongolian-chinese-dictionary.apk` from [Releases](https://github.com/73wong/mongolian-chinese-dictionary/releases). The APK includes dictionary data and available recordings; regular users do not need the data archive or crawler tools.
-
-This README describes version 1.2.0 (`Toli` / `蒙汉词典`). Refer to [v1.2.0 release notes](docs/releases/v1.2.0.md) and each Release for included changes.
+See [Releases](https://github.com/73wong/mongolian-chinese-dictionary/releases) for available downloads. The [v1.3.0 release notes](docs/releases/v1.3.0.md) cover both editions. Choose `toli-full.apk` for built-in recordings or `toli-lite.apk` for offline lookup with optional audio. In the lite edition, open Settings and import `toli-voice-v2.zip` directly.
 
 ### Features and data
 
 - Swiss Monochrome UI with pure vector **ᠲᠣᠯᠢ** adaptive launcher icon (`Toli`), vertical traditional Mongolian, unified Altaic / ASCII Roman transliteration, IPA, Cyrillic Mongolian, and in-place cross-reference definitions.
 - Search filters, fuzzy transliteration search, offline audio playback, favorites, recent lookups, and background SQLite indexing.
-- Dictionary import/export, long-press text copying, bilingual input guides, and entry feedback through GitHub Issues.
-- The current compiled dictionary has **52,904 entries** after audited corrections, supplemental entries, and optional-n duplicate merging (25,910 with offline audio; 26,679 with Cyrillic Mongolian). The original archive contains 53,412 entries, with audio references for 25,911 entries across 25,903 audio files.
+- Dictionary import/export, draggable text selection in vertical Mongolian, bilingual input guides, and entry feedback through GitHub Issues.
+- The current compiled dictionary has **52,904 entries** after audited corrections, supplemental entries, and optional-n duplicate merging (25,910 with offline audio; 40,731 with Cyrillic Mongolian). The original archive contains 53,412 entries, with audio references for 25,911 entries across 25,903 audio files.
 
-Missing recordings have not been replaced with similar-word recordings or synthetic speech. Favorites and study progress stay on the device and are not automatically synchronized.
+Missing recordings have not been replaced with similar-word recordings or synthetic speech. Favorites and older study records stay on the device and are excluded from dictionary exports.
 
 ### Build
 
