@@ -23,6 +23,9 @@ app/src/main/assets/dictionary.json
 # Signing credentials and local secrets
 *.jks
 *.keystore
+*.p12
+*.pfx
+lineage.bin
 key.properties
 signing.properties
 .env

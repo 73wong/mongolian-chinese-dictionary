@@ -48,13 +48,14 @@ def write_csv(name, header, records):
         writer.writerows(records)
 
 
-def candidates_for(heads, batch, number_id, counts=None):
+def candidates_for(heads, batch, number_id, counts=None, allow_applied=False):
     candidates, lines = [], []
     for head, sense, spelling, number in batch:
         if len(heads[head]) != 1:
             raise ValueError('Missing or ambiguous traditional head: ' + head)
         r = heads[head][0]
-        if r.get('pronunciation_extra') or not r['definition'].startswith(sense):
+        cur_cyr = r.get('pronunciation_extra') or ''
+        if (cur_cyr and (not allow_applied or cur_cyr != spelling)) or not r['definition'].startswith(sense):
             raise ValueError('Review changed entry: ' + r['id'])
         if len(head.split()) != len(spelling.split()):
             raise ValueError('Check word boundaries: ' + head)
@@ -110,6 +111,7 @@ def audit():
                                *(r.get(k, '') for k in columns), r['definition'][:85].rstrip()])
     write_csv('homographs.csv', ['reason', *columns, 'definition_excerpt'], duplicates)
     checks = {'cyrillic-additions': ('pronunciation_extra', 'cyrillic'),
+              'cyrillic-corrections': ('pronunciation_extra', 'to'),
               'headword-corrections': ('mongolian', 'mongolian'),
               'pronunciation-corrections': ('pronunciation', 'to'),
               'definition-corrections': ('resolved_definition', 'definition'),
@@ -141,11 +143,11 @@ def audit():
         for span in re.findall(r'[ᠠ-ᡂ᠋-᠎ ]+', row['definition']):
             words = span.split()
             counts.update(a+' '+b for a,b in zip(words, words[1:]))
-    lines = candidates_for(heads, BATCH, '001')
-    frequent = candidates_for(heads, FREQUENT, '002', counts)
+    lines = candidates_for(heads, BATCH, '001', allow_applied=True)
+    frequent = candidates_for(heads, FREQUENT, '002', counts, allow_applied=True)
     (OUT/'review-002.md').write_text(f"""# 第二批审校单 · 释义中常见的双词搭配
 
-[候选 JSON](cyrillic-002.json) 尚未应用。用原始释义和例句中相邻的两个传统蒙古文单元统计次数，包含词条自己的例句。数值仅衡量本词库的复现频度。按完整传统词头和释义定位，逐词核对现有西里尔拼写，再对照链接中的整词用例。
+[候选 JSON](cyrillic-002.json) 已合并至[第 015 批](review-015.md)正式拼写覆盖层。用原始释义和例句中相邻的两个传统蒙古文单元统计次数，包含词条自己的例句。数值仅衡量本词库的复现频度。按完整传统词头和释义定位，逐词核对现有西里尔拼写，再对照链接中的整词用例。
 
 | 次数 | 传统蒙古文 | 转写 | 义项摘录 | 候选及来源 | 原页段 |
 | ---: | --- | --- | --- | --- | --- |
@@ -158,9 +160,13 @@ def audit():
 
 共 {len(data):,} 条，含西里尔字母 {len(data)-len(missing):,} 条。缺项 {len(missing):,} 条，其中按空白切分仅一个单元的有 {sum(len(r['mongolian'].split())==1 for r in missing)} 条。多词词头及带窄不换行空格的后缀均可能被分开。没有用户查词频率记录，本批按日常场景选词。
 
+[两地用法审校 003](definition-senses-003.md)按「梨、苹果」的例子整理了 30 条已有补充记录。[第 007 批审校结果](review-007.md)涉及 41 条已补入的拼写，其中 7 条也补了蒙古国用法。[第 009 批](review-009.md)–[第 032 批](review-032.md)已处理 001–004 审校单、Tier 1A/1B 高频无格双词搭配（累计 1,188 条）与 Tier 2 唯一精确命中无格双词搭配（第 024–027、029–031 批累计 2,076 条）及集中义项审校，共新增 3,428 条西里尔拼写、147 条蒙古国及补充义项与 1 条音标订正（`qoyar`）。
+
+[第 033 批](review-033.md)补查原表中的 150 条双词记录，补入 100 条拼写，另有 [50 条待核](held-033.json)。
+
 ## 西里尔补全候选
 
-[增量 JSON](cyrillic-001.json) 仅供审校。按 NFC 传统蒙古文唯一词头、空目标字段、中文义项和分词拼写核对。保留原词序及 Unicode 控制符。点击候选查看《蒙古语大详解词典》的词条或搭配。请逐项确认词义和正字法，尤其注意“天气”与“气候”的义域差别，以及“去年”在来源中作为同义释文出现。未用察哈尔音标反推拼写。审校前不写入正式覆盖层。
+[增量 JSON](cyrillic-001.json) 已核验并合并至[第 015 批](review-015.md)正式覆盖层。按 NFC 传统蒙古文唯一词头、空目标字段、中文义项和分词拼写核对。保留原词序及 Unicode 控制符。点击候选查看《蒙古语大详解词典》的词条或搭配。未用察哈尔音标反推拼写。
 
 | 传统蒙古文 | 原转写 | 原释义 | 候选及来源 | 原页段 |
 | --- | --- | --- | --- | --- |

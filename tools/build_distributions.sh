@@ -4,9 +4,9 @@ set -eu
 cd "$(dirname "$0")/.."
 out=release/local-audit
 mkdir -p "$out"
-./gradlew :app:assembleDebug :app:buildVoicePack "$@"
+./gradlew :app:assembleDebug :app:buildVoicePack :app:buildVoicePackV2 "$@"
 cp app/build/outputs/apk/debug/app-debug.apk "$out/toli-full.apk"
-cp app/build/outputs/voice/toli-voice-v1.zip "$out/"
+cp app/build/outputs/voice/toli-voice-v1.zip app/build/outputs/voice/toli-voice-v2.zip "$out/"
 ./gradlew --project-cache-dir .gradle/lite-project -Plite :app:assembleDebug "$@"
 cp app/build/lite/outputs/apk/debug/app-debug.apk "$out/toli-lite.apk"
 cd "$out"
@@ -16,7 +16,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 with Path('SHA256SUMS').open('w') as output:
-    for name in ('toli-full.apk', 'toli-lite.apk', 'toli-voice-v1.zip'):
+    for name in ('toli-full.apk', 'toli-lite.apk', 'toli-voice-v1.zip', 'toli-voice-v2.zip'):
         with ZipFile(name) as archive:
             if name.endswith('.apk'):
                 lite = name == 'toli-lite.apk'
