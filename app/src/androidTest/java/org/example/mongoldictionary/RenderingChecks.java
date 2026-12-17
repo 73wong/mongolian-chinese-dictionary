@@ -12,6 +12,7 @@ import android.widget.TextView;
 import java.util.List;
 
 public class RenderingChecks extends LocalImport {
+    private boolean transfersOnly;
     private boolean voiceOnly;
     private boolean indexedOnly;
     private boolean searchUiOnly;
@@ -23,11 +24,19 @@ public class RenderingChecks extends LocalImport {
     private boolean storageOnly;
     private boolean searchOnly;
     private boolean navigationOnly;
-    @Override public void onCreate(Bundle arguments) { voiceOnly=arguments!=null&&"true".equals(arguments.getString("voiceOnly")); indexedOnly=arguments!=null&&"true".equals(arguments.getString("indexedOnly")); searchUiOnly=arguments!=null&&"true".equals(arguments.getString("searchUiOnly")); navigationOnly=arguments!=null&&"true".equals(arguments.getString("navigationOnly")); performanceOnly=arguments!=null&&"true".equals(arguments.getString("performanceOnly")); studyOnly=arguments!=null&&"true".equals(arguments.getString("studyOnly")); offlineOnly=arguments!=null&&"true".equals(arguments.getString("offlineOnly")); searchOnly=arguments!=null&&"true".equals(arguments.getString("searchOnly")); storageOnly=arguments!=null&&"true".equals(arguments.getString("storageOnly")); guideOnly=arguments!=null&&"true".equals(arguments.getString("guideOnly")); importMode=arguments!=null&&arguments.containsKey("token"); super.onCreate(arguments==null?new Bundle():arguments); }
+    @Override public void onCreate(Bundle arguments) {
+        transfersOnly = arguments != null && "true".equals(arguments.getString("transfersOnly"));
+        voiceOnly=arguments!=null&&"true".equals(arguments.getString("voiceOnly")); indexedOnly=arguments!=null&&"true".equals(arguments.getString("indexedOnly")); searchUiOnly=arguments!=null&&"true".equals(arguments.getString("searchUiOnly")); navigationOnly=arguments!=null&&"true".equals(arguments.getString("navigationOnly")); performanceOnly=arguments!=null&&"true".equals(arguments.getString("performanceOnly")); studyOnly=arguments!=null&&"true".equals(arguments.getString("studyOnly")); offlineOnly=arguments!=null&&"true".equals(arguments.getString("offlineOnly")); searchOnly=arguments!=null&&"true".equals(arguments.getString("searchOnly")); storageOnly=arguments!=null&&"true".equals(arguments.getString("storageOnly")); guideOnly=arguments!=null&&"true".equals(arguments.getString("guideOnly")); importMode=arguments!=null&&arguments.containsKey("token"); super.onCreate(arguments==null?new Bundle():arguments); }
     @Override public void onStart() {
         if(importMode){super.onStart();return;}
         Bundle result = new Bundle();
         try {
+            if (transfersOnly) {
+                ImportChecks.run(getTargetContext());
+                result.putString("stream", "PASS: dictionary ZIP export, legacy preview, audio round trip and invalid packages\n");
+                finish(Activity.RESULT_OK, result);
+                return;
+            }
             if(voiceOnly){result.putString("stream",VoicePackChecks.run(getTargetContext())+"\n");finish(Activity.RESULT_OK,result);return;}
             if(indexedOnly){result.putString("stream",IndexedDictionaryChecks.run(getTargetContext())+"\n");finish(Activity.RESULT_OK,result);return;}
             if(searchUiOnly){result.putString("stream",SearchUiChecks.run(this)+"\n");finish(Activity.RESULT_OK,result);return;}
@@ -63,9 +72,7 @@ public class RenderingChecks extends LocalImport {
                 try {
                 String original="〔名〕①ᠬᠡᠷᠡᠭ\u202fᠢᠶᠡᠨ ᠷ\u180eᠡ";
                 VerticalTextView copyView=new VerticalTextView(copyHost,original,22,200);
-                if(!copyView.performLongClick())throw new AssertionError("Long press not handled");
-                android.content.ClipboardManager clipboard=(android.content.ClipboardManager)copyHost.getSystemService(android.content.Context.CLIPBOARD_SERVICE);
-                if(!original.contentEquals(clipboard.getPrimaryClip().getItemAt(0).getText()))throw new AssertionError("Copy changed original Unicode");
+                SelectionChecks.unicode(copyView);
                 String[] samples = {"ᠬᠡᠷᠡᠭ\u202fᠢᠶᠡᠨ","ᠬᠡᠷᠡᠭ\u202fᠦᠨ", "ᠶᠠᠭᠤᠮ\u180eᠠ", "ᠳ\u180bᠡ"};
                 for (String sample : samples) {
                     List<String> tokens = VerticalTextView.tokens(sample);
@@ -79,7 +86,7 @@ public class RenderingChecks extends LocalImport {
                 } catch (Throwable error) { failure[0] = error; }
             });
             if (failure[0] != null) throw new AssertionError(failure[0]);
-            result.putString("stream", "PASS: expansion 286 entries, 67 recordings decoded, optional-n families, repeated import; long-press exact Unicode copy, unique-word calendar counts, whole-family random selection; study enrollment, daily limits, due priority, hints, undo, pause, persistence and ZIP backup/restore; all 21 downloaded recordings imported by ID and decoded; real source MP3 decoded and playback started; package round trip, stable IDs, partial updates, Unicode CSV, persistence, audio and invalid-package rejection; four contextual forms using source dictionary font match rotated native TextView pixels; suffix/MVS/FVS and mixed text preserved.\n");
+            result.putString("stream", "PASS: expansion 286 entries, 67 recordings decoded, optional-n families, repeated import; exact Unicode selection ranges, unique-word calendar counts, whole-family random selection; study enrollment, daily limits, due priority, hints, undo, pause, persistence and ZIP backup/restore; all 21 downloaded recordings imported by ID and decoded; real source MP3 decoded and playback started; package round trip, stable IDs, partial updates, Unicode CSV, persistence, audio and invalid-package rejection; four contextual forms using source dictionary font match rotated native TextView pixels; suffix/MVS/FVS and mixed text preserved.\n");
             finish(Activity.RESULT_OK, result);
         } catch (Throwable error) {
             result.putString("stream", "FAIL: " + android.util.Log.getStackTraceString(error) + "\n");

@@ -1,30 +1,36 @@
 package org.example.mongoldictionary;
 
-import android.widget.*;
+import android.content.Intent;
+import android.widget.Toast;
 import java.io.*;
-import java.util.*;
+import java.util.List;
 import org.json.*;
 
 final class DictionaryTransfers extends DictionaryScreen {
     DictionaryTransfers(MainActivity host) { super(host); }
 
-    private static final int IMPORT = 41, EXPORT = 42, RESTORE_STUDY = 43, VOICE = 44;
+    private static final int IMPORT = 41, EXPORT = 42, VOICE = 44;
+
     android.app.Dialog packages() {
-        return BottomSheet.choices(host, tr("词库管理"),
-            new String[]{tr("导出词库、语音和学习进度 ZIP"), tr("导入词库 ZIP（先预览）"), tr("从 ZIP 恢复学习进度")}, -1, which -> {
-                android.content.Intent intent = new android.content.Intent(which == 0 ? android.content.Intent.ACTION_CREATE_DOCUMENT : android.content.Intent.ACTION_OPEN_DOCUMENT);
-                intent.addCategory(android.content.Intent.CATEGORY_OPENABLE);
-                intent.setType("application/zip");
-                if (which == 0) intent.putExtra(android.content.Intent.EXTRA_TITLE, "mongol-dictionary.zip");
-                host.startActivityForResult(intent, which == 0 ? EXPORT : (which == 1 ? IMPORT : RESTORE_STUDY));
-            });
+        BottomSheet sheet = new BottomSheet(host, tr("词库导入与导出"));
+        sheet.action(tr("导入词库 ZIP（先预览）"), false, () -> chooseZip(IMPORT));
+        sheet.action(tr("导出词库与本地语音 ZIP"), false, () -> chooseZip(EXPORT));
+        sheet.cancel();
+        sheet.open();
+        return sheet.dialog;
     }
 
     void chooseVoicePack() {
-        android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT);
-        intent.addCategory(android.content.Intent.CATEGORY_OPENABLE);
+        chooseZip(VOICE);
+    }
+
+    private void chooseZip(int request) {
+        boolean writing = request == EXPORT;
+        Intent intent = new Intent(writing ? Intent.ACTION_CREATE_DOCUMENT : Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType("application/zip");
-        host.startActivityForResult(intent, VOICE);
+        if (writing) intent.putExtra(Intent.EXTRA_TITLE, "mongol-dictionary.zip");
+        host.startActivityForResult(intent, request);
     }
 
     interface Work { Runnable run() throws Exception; }
@@ -56,7 +62,7 @@ final class DictionaryTransfers extends DictionaryScreen {
         }, "dictionary-transfer").start();
     }
 
-    void accept(int request, int result, android.content.Intent data) {
+    void accept(int request, int result, Intent data) {
         if (result != host.RESULT_OK || data == null || data.getData() == null) return;
         android.net.Uri uri = data.getData();
         if (request == VOICE && BuildConfig.LITE) background(tr("正在校验并安装语音包…"), () -> {
@@ -77,24 +83,7 @@ final class DictionaryTransfers extends DictionaryScreen {
                 if (out == null) throw new IOException(tr("无法写入文件"));
                 host.store.export(out, host.entries);
             }
-            return () -> Toast.makeText(host, tr("词库、语音和学习进度已导出"), Toast.LENGTH_LONG).show();
-        });
-        if (request == RESTORE_STUDY) background(tr("正在检查学习备份…"), () -> {
-            JSONObject backup;
-            try (InputStream in = host.getContentResolver().openInputStream(uri)) {
-                if (in == null) throw new IOException(tr("无法读取文件"));
-                backup = StudyStore.readBackup(in);
-            }
-            Set<String> available = new HashSet<>();
-            for (JSONObject e : host.entries) available.add(key(e));
-            for (Iterator<String> i = backup.getJSONObject("cards").keys(); i.hasNext();)
-                if (!available.contains(i.next())) throw new IOException(tr("请先导入备份中的词库，再恢复学习进度"));
-            return () -> BottomSheet.message(host, tr("恢复学习进度"),
-                tr("此备份含 ") + backup.optJSONObject("cards").length() + tr(" 个学习词条。恢复将替换当前学习进度和设置；词库与收藏不变。"),
-                tr("恢复"), () -> background(tr("正在恢复…"), () -> {
-                    new StudyStore(host).restore(backup, available);
-                    return () -> Toast.makeText(host, tr("学习进度已恢复"), Toast.LENGTH_LONG).show();
-                }));
+            return () -> Toast.makeText(host, tr("词库 ZIP 已导出"), Toast.LENGTH_LONG).show();
         });
         if (request == IMPORT) background(tr("正在检查导入包…"), () -> {
             DictionaryStore.Plan plan;

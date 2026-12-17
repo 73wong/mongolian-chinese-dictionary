@@ -4,8 +4,8 @@
     {
       "title_zh": "阿尔泰转写显示与双模式搜索",
       "title_en": "Altaic display & dual search",
-      "zh": "词条默认按阿尔泰拉丁转写显示（ö、ü、ɣ、χ、x、š、č、ǰ，外来音 ē、k、c、ł、ẑ、ĉ，保留 _ 与 -），可在“设置 → 转写显示”中切换回原始键位。搜索框同时支持输入原始按键（如 qaGan、mOnggO、lhasa）或阿尔泰转写（如 χaɣan、mönggö、łasa）。",
-      "en": "Entries display in Altaic transliteration by default (ö, ü, ɣ, χ, x, š, č, ǰ; foreign ē, k, c, ł, ẑ, ĉ; preserving _ and -). You can switch to raw ASCII keys in Settings → Transliteration display. Search accepts both ASCII keys (qaGan, mOnggO, lhasa) and Altaic symbols (χaɣan, mönggö, łasa)."
+      "zh": "词条默认按阿尔泰拉丁转写显示（ö、ü、ɣ、χ、x、š、č、ǰ，外来音 ē、k、c、ł、ẑ、ĉ，保留 _ 与 -），可在“设置 → 转写显示”中切换为栗林均转写。搜索框同时支持输入栗林均转写（如 qaGan、mOnggO、lhasa）或阿尔泰转写（如 χaɣan、mönggö、łasa）。",
+      "en": "Entries display in Altaic transliteration by default (ö, ü, ɣ, χ, x, š, č, ǰ; foreign ē, k, c, ł, ẑ, ĉ; preserving _ and -). You can switch to Kuribayashi transliteration in Settings → Transliteration display. Search accepts both Kuribayashi transliteration (qaGan, mOnggO, lhasa) and Altaic symbols (χaɣan, mönggö, łasa)."
     },
     {
       "title_zh": "转写模糊查询",

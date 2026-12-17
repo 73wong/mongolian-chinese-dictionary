@@ -28,13 +28,27 @@ final class ReferenceDefinitions {
     }
    }
   }
-  try(InputStream in=context.getAssets().open("cyrillic-additions.json")){
-   JSONArray cyrillics=new JSONArray(new String(DictionaryStore.read(in,1024*1024),StandardCharsets.UTF_8));
+  // Read the growing bundled spelling list one entry at a time, including on re-import.
+  try(InputStream in=context.getAssets().open("cyrillic-additions.json");
+      android.util.JsonReader reader=new android.util.JsonReader(new java.io.InputStreamReader(in,StandardCharsets.UTF_8))){
    Map<String,JSONObject> byIdCyr=new HashMap<>();for(JSONObject row:rows)byIdCyr.put(row.optString("id"),row);
-   for(int i=0;i<cyrillics.length();i++){
-    JSONObject c=cyrillics.getJSONObject(i),row=byIdCyr.get(c.getString("id"));
+   reader.beginArray();
+   while(reader.hasNext()){
+    JSONObject c=(JSONObject)DictionaryStore.readValue(reader),row=byIdCyr.get(c.getString("id"));
     if(row!=null&&row.optString("transliteration").equals(c.getString("transliteration"))&&row.optString("pronunciation_extra").trim().isEmpty()){
      row.put("pronunciation_extra",c.getString("cyrillic"));
+    }
+   }
+   reader.endArray();
+   if(reader.peek()!=android.util.JsonToken.END_DOCUMENT)throw new java.io.IOException("Trailing spelling data");
+  }
+  try(InputStream in=context.getAssets().open("cyrillic-corrections.json")){
+   JSONArray corrections=new JSONArray(new String(DictionaryStore.read(in,1024*1024),StandardCharsets.UTF_8));
+   Map<String,JSONObject> byIdCorr=new HashMap<>();for(JSONObject row:rows)byIdCorr.put(row.optString("id"),row);
+   for(int i=0;i<corrections.length();i++){
+    JSONObject c=corrections.getJSONObject(i),row=byIdCorr.get(c.getString("id"));
+    if(row!=null&&row.optString("transliteration").equals(c.getString("transliteration"))&&row.optString("pronunciation_extra").equals(c.getString("from"))){
+     row.put("pronunciation_extra",c.getString("to"));
     }
    }
   }
@@ -61,5 +75,6 @@ final class ReferenceDefinitions {
    }
   }
   EntryAliases.apply(rows);
+  OptionalNForms.apply(context,rows);
  }
 }

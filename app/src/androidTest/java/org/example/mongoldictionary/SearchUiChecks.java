@@ -49,6 +49,11 @@ final class SearchUiChecks {
                 org.json.JSONObject entry=a.entries.get(0);
                 Dialog[] sheets={a.detailScreen.showCopyDialog(entry),a.settings.languagePicker(),
                         a.settings.transliterationPicker(),a.transfers.packages()};
+                View transfers = sheets[sheets.length-1].getWindow().getDecorView();
+                check(text(transfers, UiText.get(a,"导入词库 ZIP（先预览）"))!=null
+                        && text(transfers, UiText.get(a,"导出词库与本地语音 ZIP"))!=null
+                        && text(transfers, "从 ZIP 恢复学习进度")==null
+                        && text(transfers, "Restore study progress from ZIP")==null, "Unexpected dictionary actions");
                 for(Dialog sheet:sheets){
                     check(sheet.isShowing()&&sheet.getWindow().getAttributes().gravity==Gravity.BOTTOM,"Expected bottom sheet");
                     click(sheet.getWindow().getDecorView(),UiText.get(a,"取消"));
@@ -57,8 +62,10 @@ final class SearchUiChecks {
                 a.detailScreen.detail(entry);
             });
             ui(i,()->screenshot(a,a.getWindow().getDecorView(),"entry-detail.png"));
+            prefs.edit().putString("language","zh").commit();
+            OptionalNChecks.run(i,a);
             SearchChecks.run();
-            return "PASS: real activity startup, legacy defaults, immediate scope/mode persistence, full-text binding, compact tag clearing, real kereg results, conditional fuzzy controls, reset, Chinese/English button bounds, existing search rules; four bottom sheets and detail rendering.";
+            return "PASS: real activity startup, legacy defaults, immediate scope/mode persistence, full-text binding, compact tag clearing, real kereg results, conditional fuzzy controls, reset, Chinese/English button bounds, existing search rules; four bottom sheets, detail rendering and optional-n search, alignment, vertical and horizontal selection handles, system toolbar, cross-column Unicode copy, scrolling and study gestures.";
         }finally{
             if(host[0]!=null)ui(i,()->{if(dialog[0]!=null)dialog[0].dismiss();host[0].finish();});
             SharedPreferences.Editor e=prefs.edit().clear();for(Map.Entry<String,?> item:before.entrySet()){Object value=item.getValue();String key=item.getKey();if(value instanceof String)e.putString(key,(String)value);else if(value instanceof Boolean)e.putBoolean(key,(Boolean)value);else if(value instanceof Integer)e.putInt(key,(Integer)value);else if(value instanceof Long)e.putLong(key,(Long)value);else if(value instanceof Float)e.putFloat(key,(Float)value);else if(value instanceof Set)e.putStringSet(key,(Set<String>)value);}e.commit();

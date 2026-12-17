@@ -80,7 +80,7 @@ final class BottomSheet {
         return view;
     }
 
-    private void action(String title, boolean selected, Runnable onClick) {
+    TextView action(String title, boolean selected, Runnable onClick) {
         TextView view = label(title, 16);
         view.setMinHeight(dp(52));
         view.setSelected(selected);
@@ -93,9 +93,10 @@ final class BottomSheet {
             dialog.dismiss();
             onClick.run();
         });
+        return view;
     }
 
-    private BottomSheet(Activity owner, String title) {
+    BottomSheet(Activity owner, String title) {
         this(owner);
         TextView heading = label(title, 21);
         heading.setTypeface(UiTheme.serif(owner));
@@ -114,7 +115,16 @@ final class BottomSheet {
         return sheet.dialog;
     }
 
-    private void cancel() {
+    void copyAction(String label, String value) {
+        TextView row = action(label, false, () -> TextCopy.copy(owner, value));
+        row.setText(DictionaryFont.apply(owner, value + "    " + label));
+        android.graphics.drawable.Drawable icon = owner.getDrawable(R.drawable.ic_copy).mutate();
+        icon.setTint(UiTheme.colors(owner).INK_MUTED);
+        row.setCompoundDrawablePadding(dp(8));
+        row.setCompoundDrawablesWithIntrinsicBounds(null, null, icon, null);
+    }
+
+    void cancel() {
         TextView cancel = label(UiText.get(owner, "取消"), 15);
         cancel.setGravity(Gravity.CENTER);
         cancel.setMinimumHeight(dp(48));

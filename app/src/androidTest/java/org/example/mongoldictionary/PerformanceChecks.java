@@ -16,12 +16,23 @@ public final class PerformanceChecks {
   try(java.io.InputStream in=context.getAssets().open("definition-corrections.json")){
    org.json.JSONArray approved=new org.json.JSONArray(new String(DictionaryStore.read(in,1024*1024),java.nio.charset.StandardCharsets.UTF_8));
    java.util.Map<String,JSONObject> ids=new java.util.HashMap<>();for(JSONObject row:first)if(ids.put(row.optString("id"),row)!=null)throw new AssertionError("Duplicate ID");
-   if(approved.length()!=92)throw new AssertionError("Review count");
+   if(approved.length()!=587)throw new AssertionError("Review count: "+approved.length());
+   String apple="entry-2ed02c3e-eafd-5984-9c14-15c81b94d9fd";
+   for(String term:new String[]{"梨","苹果"}){
+    if(!SearchRules.matches(ids.get(apple),term,4,1,false)
+      ||!((IndexedDictionary)first).search(term,4,1,false,false,java.util.Collections.emptySet(),false,()->false).stream().anyMatch(r->apple.equals(r.optString("id"))))
+      throw new AssertionError("Regional sense missing: "+term);
+   }
+   String lastId="entry-b97b1614-0fc7-5135-ad90-d88414011dc4";
+   JSONObject restored=new JSONObject(ids.get(lastId).toString());
+   restored.remove("pronunciation_extra");
+   ids.put(lastId,restored);
    first=new java.util.ArrayList<>(ids.values());
    for(int pass=0;pass<2;pass++){
     for(int i=0;i<approved.length();i++){JSONObject c=approved.getJSONObject(i),row=ids.get(c.getString("id"));if(row==null||!ReferenceDefinitions.text(row).equals(c.getString("definition")))throw new AssertionError("Review failed: "+c.optInt("review_number"));}
     if(pass==0)ReferenceDefinitions.apply(context,first);
    }
+   if(!"өөх тос".equals(restored.optString("pronunciation_extra")))throw new AssertionError("Spelling overlay on import");
    if(!ids.get("entry-e735e141-9b6e-5a62-af6e-c14e91cee321").optString("transliteration").equals("tentUr tentUr"))throw new AssertionError("Headword correction");
   }
   SearchChecks.run();

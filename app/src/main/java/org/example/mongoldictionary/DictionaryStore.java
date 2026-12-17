@@ -52,7 +52,7 @@ public final class DictionaryStore {
             if(c!=null&&c.getString("transliteration").equals(row.optString("transliteration"))&&c.getString("from").equals(row.optString("pronunciation")))row.put("pronunciation",c.getString("to"));
         }
     }
-    private static Object readValue(android.util.JsonReader reader)throws Exception {
+    static Object readValue(android.util.JsonReader reader)throws Exception {
         switch(reader.peek()) {
             case BEGIN_OBJECT:
                 JSONObject object=new JSONObject();reader.beginObject();
@@ -193,19 +193,27 @@ public final class DictionaryStore {
     public synchronized File audio(JSONObject row) {
         String name = row.optString("audio_file");
         if (!AUDIO_NAME.matcher(name).matches()) return null;
-        File target = localAudio(name);
-        if (target.isFile()) return target;
-        AtomicFile file = new AtomicFile(target);
-        FileOutputStream out = null;
-        try (ZipFile pack = BuildConfig.LITE ? voice.open() : null;
-             InputStream in = recording(name, pack)) {
-            if (in == null) return null;
-            out = file.startWrite();
-            copy(in, out);
-            file.finishWrite(out);
-            return target;
+        try (ZipFile pack = BuildConfig.LITE ? voice.open() : null) {
+            String actual = VoicePack.resolve(pack, name);
+            // A cached v1 MP3 must never shadow its v2 Opus recording. Keep
+            // derived bytes out of the content-addressed user import directory.
+            File target = actual.equals(name) ? localAudio(name)
+                    : new File(context.getCacheDir(), "voice-v2/" + actual);
+            if (target.isFile()) return target;
+            AtomicFile file = new AtomicFile(target);
+            try (InputStream in = recording(actual, pack)) {
+                if (in == null) return null;
+                FileOutputStream out = file.startWrite();
+                try {
+                    copy(in, out);
+                    file.finishWrite(out);
+                    return target;
+                } catch (IOException e) {
+                    file.failWrite(out);
+                    throw e;
+                }
+            }
         } catch (IOException e) {
-            if (out != null) file.failWrite(out);
             return null;
         }
     }
@@ -246,13 +254,16 @@ public final class DictionaryStore {
                     if(name.equals("audio_file")&&!value.isEmpty()){
                         if(!AUDIO_NAME.matcher(value).matches())throw new IOException("Invalid audio name");
                         if(BuildConfig.LITE && pack==null && !localAudio(value).isFile())value="";
-                        else {audio.add(value);value="audio/"+value;}
+                        else {
+                            value=VoicePack.resolve(pack,value);
+                            audio.add(value);
+                            value="audio/"+value;
+                        }
                     }
                     values.add(value);
                 }
                 appendRow(csv,values);
             }
-            zip.putNextEntry(new ZipEntry("study.json"));zip.write(new StudyStore(context).snapshot().toString().getBytes(StandardCharsets.UTF_8));zip.closeEntry();
             zip.putNextEntry(new ZipEntry("entries.csv"));zip.write(csv.toString().getBytes(StandardCharsets.UTF_8));zip.closeEntry();
             for(String name:audio){
                 zip.putNextEntry(new ZipEntry("audio/"+name));

@@ -21,6 +21,31 @@ public final class SearchRules {
         }
         return new String[]{value};
     }
+    // Keep in sync with search_variants in tools/build_dictionary_db.py.
+    static String[] fieldVariants(JSONObject row,int field,boolean ignoreCase){
+        String original=prepare(row.optString(FIELDS[field]),ignoreCase);
+        if(field==0){
+            OptionalNForms forms=OptionalNForms.get(row);
+            if(forms!=null)return original.equals(forms.plain)
+                    ?new String[]{original,forms.nasal}
+                    :new String[]{original,forms.plain,forms.nasal};
+        }
+        if(field!=3)return variants(original,field);
+        String display=row.optString("resolved_definition");
+        if(display.isEmpty())return variants(original,field);
+        String preparedDisplay=prepare(display,ignoreCase);
+        boolean isRedirect=original.indexOf('⇒')>=0||original.indexOf('→')>=0||original.indexOf('＝')>=0;
+        if(!display.contains("〈蒙古国〉")&&(isRedirect||preparedDisplay.equals(original)))return variants(original,field);
+        display=preparedDisplay;
+        java.util.LinkedHashSet<String> forms=new java.util.LinkedHashSet<>();
+        forms.add(original);
+        forms.add(display);
+        for(String sense:display.split("[①-⑳]|〔[^〕]+〕")){
+            String gloss=sense.replaceAll("〈[^〉]+〉|\\([^)]*\\)","").split("[：。；（]",2)[0];
+            for(String term:gloss.split("，"))if(!term.trim().isEmpty())forms.add(term.trim());
+        }
+        return forms.toArray(new String[0]);
+    }
     public static boolean matches(JSONObject row,String query,int scope,int mode,boolean ignoreCase){
         return matches(row,query,scope,mode,ignoreCase,false);
     }
@@ -29,10 +54,9 @@ public final class SearchRules {
         String tq=prepare(TransliterationDisplay.toSearchAscii(query),ignoreCase);
         for(int i=0;i<FIELDS.length;i++){
             if(scope!=0&&scope!=i+1)continue;
-            String value=prepare(row.optString(FIELDS[i]),ignoreCase);
             String target=i==1?tq:q;
             // Multiple Cyrillic variants are independent alternatives, not a joined word.
-            String[] variants=variants(value,i);
+            String[] variants=fieldVariants(row,i,ignoreCase);
             for(String v:variants)if(fuzzy&&i==1?transliterationMatches(v,target,mode):(mode==0?v.startsWith(target):mode==1?v.equals(target):mode==2?v.endsWith(target):v.contains(target)))return true;
         }return false;
     }

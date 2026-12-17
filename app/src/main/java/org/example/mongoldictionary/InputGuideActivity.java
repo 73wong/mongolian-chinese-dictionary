@@ -146,7 +146,9 @@ public class InputGuideActivity extends Activity {
             srcHeading.setPadding(0, dp(16), 0, dp(4));
 
             String url = guide.getString("source");
-            TextView link = text(url, 14, UiTheme.colors(this).INK);
+            String sourceLabel = tr("栗林均在线《蒙汉词典（增订本）》检索与转写说明",
+                    "Kuribayashi Online Mongolian–Chinese Dictionary (Rev. Ed.) — Transliteration Guide");
+            TextView link = text(sourceLabel, 15, UiTheme.colors(this).INK);
             link.setTextIsSelectable(false);
             link.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             link.setPaintFlags(link.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
@@ -157,7 +159,7 @@ public class InputGuideActivity extends Activity {
                 Toast.makeText(this, tr("链接已复制", "Link copied"), Toast.LENGTH_SHORT).show();
                 return true;
             });
-            text(tr("点击链接用浏览器打开，长按复制链接。", "Tap the link to open it in your browser; long-press to copy."), 13, UiTheme.colors(this).INK_MUTED);
+            text(tr("点击上方标题用浏览器打开，长按复制链接。", "Tap the title above to open it in your browser; long-press to copy the link."), 13, UiTheme.colors(this).INK_MUTED);
         } catch (Exception e) {
             text(tr("指南暂时无法读取。", "Could not load the guide."), 16, UiTheme.colors(this).INK_SECONDARY);
         }

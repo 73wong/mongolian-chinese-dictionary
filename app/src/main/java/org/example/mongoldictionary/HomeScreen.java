@@ -400,7 +400,7 @@ final class HomeScreen extends DictionaryScreen {
 
                     h = new RowHolder();
                     h.headword = new TextView(host);
-                    h.headword.setTextSize(17);
+                    h.headword.setTextSize(16);
                     h.headword.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
                     h.headword.setTextColor(UiTheme.colors(host).INK);
                     h.headword.setSingleLine(true);
@@ -425,7 +425,7 @@ final class HomeScreen extends DictionaryScreen {
                     topRow.addView(h.audioBtn, aLp);
 
                     h.meta = new TextView(host);
-                    h.meta.setTextSize(14);
+                    h.meta.setTextSize(16);
                     h.meta.setTextColor(UiTheme.colors(host).INK_MUTED);
                     h.meta.setSingleLine(true);
                     h.meta.setEllipsize(TextUtils.TruncateAt.END);

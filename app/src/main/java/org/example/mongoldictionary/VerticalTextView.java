@@ -11,6 +11,7 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.util.TypedValue;
 import android.view.View;
+import android.view.MotionEvent;
 import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.List;
@@ -33,7 +34,11 @@ public final class VerticalTextView extends View {
     private final float textSizePx;
     private final float baselineOffset;
     private final float uprightHeight;
-    private final List<Piece> pieces = new ArrayList<>();
+    final String source;
+    private float downX, downY;
+    private boolean dismissing;
+    private VerticalSelection selection;
+    final List<Piece> pieces = new ArrayList<>();
     private final float inset, gap;
     private float contentWidth, contentHeight;
     private float maxColumnBottom;
@@ -51,6 +56,7 @@ public final class VerticalTextView extends View {
         final int color;
         final boolean bold;
         float x, y;
+        int start;
         String ipa;
 
         Piece(Context context, String text, boolean sideways, TextPaint paint, TextPaint mongolPaint,
@@ -135,6 +141,7 @@ public final class VerticalTextView extends View {
     public VerticalTextView(Context context, String text, int sizeSp, int heightDp, boolean highlightSyntax) {
         super(context);
         this.highlightSyntax = highlightSyntax;
+        source = text;
         textSizePx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sizeSp, getResources().getDisplayMetrics());
         paint = new TextPaint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG);
         paint.setTextSize(textSizePx);
@@ -160,6 +167,7 @@ public final class VerticalTextView extends View {
         gap = 10 * density;
 
         boolean inPos = false, inDomain = false;
+        int offset = 0;
         for (String token : tokens(text)) {
             int cp = token.codePointAt(0);
             int color = UiTheme.colors(getContext()).INK;
@@ -178,7 +186,10 @@ public final class VerticalTextView extends View {
                 if (token.equals("〕")) inPos = false;
                 else if (token.equals("〉")) inDomain = false;
             }
-            pieces.add(new Piece(context, token, isSideways(cp), paint, mongolPaint, uprightHeight, baselineOffset, textSizePx, color, bold, useVertPunct));
+            Piece piece = new Piece(context, token, isSideways(cp), paint, mongolPaint, uprightHeight, baselineOffset, textSizePx, color, bold, useVertPunct);
+            piece.start = offset;
+            offset += token.length();
+            pieces.add(piece);
         }
 
         contentHeight = heightDp * density;
@@ -191,7 +202,7 @@ public final class VerticalTextView extends View {
             i = end;
         }
         arrange();
-        setOnLongClickListener(v -> { TextCopy.copy(context, text); return true; });
+        setOnLongClickListener(v -> selectWord(downX, downY));
         setContentDescription(text);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
     }
@@ -217,6 +228,39 @@ public final class VerticalTextView extends View {
         return Math.max(maxColumnBottom + inset, contentHeight);
     }
 
+    float spineShift(Piece p) { return p.sideways && mongolian(p.display) ? mongolSpineShift : 0f; }
+
+    float offsetX() { return centerVertically ? Math.max(0f, (getWidth() - contentWidth) / 2f) : 0f; }
+    float offsetY() { return centerVertically ? Math.max(0f, (getHeight() - maxColumnBottom - inset) / 2f) : 0f; }
+
+    boolean selectWord(float x, float y) {
+        if (!isAttachedToWindow()) return false;
+        if (pronunciationPopup != null) pronunciationPopup.dismiss();
+        if (selection == null) selection = new VerticalSelection(this);
+        return selection.selectWord(x, y);
+    }
+
+    boolean selecting() { return selection != null && selection.active(); }
+
+    @Override public void onInitializeAccessibilityNodeInfo(android.view.accessibility.AccessibilityNodeInfo info) {
+        super.onInitializeAccessibilityNodeInfo(info);
+        info.setText(source);
+        info.addAction(android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_SELECTION);
+        if (selecting()) selection.describe(info);
+    }
+
+    @Override public boolean performAccessibilityAction(int action, android.os.Bundle args) {
+        if (action == android.view.accessibility.AccessibilityNodeInfo.ACTION_COPY && selecting()) {
+            selection.copy();
+            return true;
+        }
+        if (action == android.view.accessibility.AccessibilityNodeInfo.ACTION_SET_SELECTION && isAttachedToWindow()) {
+            if (selection == null) selection = new VerticalSelection(this);
+            return selection.accessibleRange(args);
+        }
+        return super.performAccessibilityAction(action, args);
+    }
+
     private Piece tapped;
     private android.widget.PopupWindow pronunciationPopup;
     public VerticalTextView annotate(org.json.JSONObject row) {
@@ -231,12 +275,15 @@ public final class VerticalTextView extends View {
         return this;
     }
 
-    @Override public boolean onTouchEvent(android.view.MotionEvent event) {
-        if (event.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) {
+    @Override public boolean onTouchEvent(MotionEvent event) {
+        if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+            dismissing = selecting();
+            downX = event.getX();
+            downY = event.getY();
             tapped = null;
             float padding = 8 * getResources().getDisplayMetrics().density;
-            float dx = centerVertically ? Math.max(0f, (getWidth() - contentWidth) / 2f) : 0f;
-            float dy = centerVertically ? Math.max(0f, (getHeight() - (maxColumnBottom + inset)) / 2f) : 0f;
+            float dx = offsetX();
+            float dy = offsetY();
             for (Piece p : pieces) {
                 float px = p.x + dx, py = p.y + dy;
                 if (p.ipa != null && event.getX() >= px - padding && event.getX() <= px + p.breadth + padding
@@ -244,6 +291,15 @@ public final class VerticalTextView extends View {
                     tapped = p;
                 }
             }
+        }
+        if (dismissing && event.getActionMasked() == MotionEvent.ACTION_UP) {
+            // Dismiss a previous selection without also opening the copy sheet or IPA popup.
+            MotionEvent cancel = MotionEvent.obtain(event);
+            cancel.setAction(MotionEvent.ACTION_CANCEL);
+            super.onTouchEvent(cancel);
+            cancel.recycle();
+            dismissing = false;
+            return true;
         }
         return super.onTouchEvent(event);
     }
@@ -276,6 +332,7 @@ public final class VerticalTextView extends View {
 
     @Override protected void onDetachedFromWindow() {
         if (pronunciationPopup != null) pronunciationPopup.dismiss();
+        if (selection != null) selection.finish();
         super.onDetachedFromWindow();
     }
 
@@ -497,9 +554,10 @@ public final class VerticalTextView extends View {
 
     @Override protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
+        if (selecting()) selection.draw(canvas);
         boolean clipped = canvas.getClipBounds(drawClip);
-        float dx = centerVertically ? Math.max(0f, (getWidth() - contentWidth) / 2f) : 0f;
-        float dy = centerVertically ? Math.max(0f, (getHeight() - (maxColumnBottom + inset)) / 2f) : 0f;
+        float dx = offsetX();
+        float dy = offsetY();
         for (Piece piece : pieces) {
             if (piece.text.trim().isEmpty()) continue;
             float px = piece.x + dx;
@@ -508,7 +566,7 @@ public final class VerticalTextView extends View {
             if (piece.layout != null) {
                 canvas.save();
                 if (piece.sideways) {
-                    float spineDx = mongolian(piece.display) ? mongolSpineShift : 0f;
+                    float spineDx = spineShift(piece);
                     canvas.translate(px + piece.breadth + spineDx, py);
                     canvas.rotate(90);
                 } else {

@@ -225,7 +225,13 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
     @Override protected void onStop() { audio.stopAudio(); super.onStop(); }
+    @Override public boolean dispatchTouchEvent(android.view.MotionEvent event) {
+        VerticalSelection.observeTouch(this, event);
+        return super.dispatchTouchEvent(event);
+    }
+
     @Override public void onBackPressed() {
+        if (VerticalSelection.dismiss(this)) return;
         if (settingsOpen) closeSettings();
         else if (details) home();
         else if (results.searching) { hideKeyboard(); results.searching = false; home(); }

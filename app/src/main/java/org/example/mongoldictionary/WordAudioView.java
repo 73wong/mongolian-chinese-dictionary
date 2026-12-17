@@ -18,7 +18,7 @@ final class WordAudioView extends HorizontalScrollView {
  private VerticalTextView wordView;
  private Runnable undoSwipe;
  private float downX,downY;
- private boolean tracking,dragging,copied;
+ private boolean tracking,dragging;
  void setUndoSwipe(Runnable action){undoSwipe=action;}
  void centerHeadword(){
   setFillViewport(true);LinearLayout row=(LinearLayout)getChildAt(0);row.setGravity(Gravity.TOP|Gravity.CENTER_HORIZONTAL);
@@ -29,13 +29,13 @@ final class WordAudioView extends HorizontalScrollView {
   if(undoSwipe==null)return super.dispatchTouchEvent(e);
   int action=e.getActionMasked();
   if(action==MotionEvent.ACTION_DOWN){
-   downX=e.getX();downY=e.getY();dragging=false;copied=false;
+   downX=e.getX();downY=e.getY();dragging=false;
    int[] pos=new int[2];wordView.getLocationOnScreen(pos);
    tracking=e.getRawX()>=pos[0]&&e.getRawX()<pos[0]+wordView.getWidth()&&e.getRawY()>=pos[1]&&e.getRawY()<pos[1]+wordView.getHeight()
      &&e.getRawX()>dp(24)&&e.getRawX()<getResources().getDisplayMetrics().widthPixels-dp(24);
   }
   float dx=e.getX()-downX,dy=e.getY()-downY;
-  if(action==MotionEvent.ACTION_POINTER_DOWN||copied)tracking=false;
+  if(action==MotionEvent.ACTION_POINTER_DOWN||wordView.selecting())tracking=false;
   if(action==MotionEvent.ACTION_MOVE&&tracking){
    int slop=ViewConfiguration.get(getContext()).getScaledTouchSlop();
    if(!dragging&&Math.abs(dy)>slop&&Math.abs(dy)>=Math.abs(dx)){tracking=false;}
@@ -46,7 +46,7 @@ final class WordAudioView extends HorizontalScrollView {
   }
   if(action==MotionEvent.ACTION_UP||action==MotionEvent.ACTION_CANCEL){
    boolean consumed=dragging;
-   boolean trigger=action==MotionEvent.ACTION_UP&&tracking&&!copied&&dragging&&dx>=dp(64)&&dx>Math.abs(dy)*1.5f;
+   boolean trigger=action==MotionEvent.ACTION_UP&&tracking&&dragging&&dx>=dp(64)&&dx>Math.abs(dy)*1.5f;
    tracking=false;dragging=false;getParent().requestDisallowInterceptTouchEvent(false);
    if(trigger){undoSwipe.run();return true;}
    if(consumed)return true;
@@ -58,7 +58,6 @@ final class WordAudioView extends HorizontalScrollView {
   super(c);audio=file;onListen=listen;setHorizontalScrollBarEnabled(false);
   LinearLayout row=new LinearLayout(c);row.setGravity(Gravity.TOP);addView(row);
   wordView=new VerticalTextView(c,word,size,height);row.addView(wordView);
-  wordView.setOnLongClickListener(v->{copied=true;tracking=false;TextCopy.copy(c,word);return true;});
   button=new Speaker(c);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(48),dp(48));lp.setMargins(dp(12),dp(8),dp(8),0);row.addView(button,lp);
   button.setOnClickListener(v->{if(audio==null||!audio.isFile()){Toast.makeText(c,en()?"No recording":"暂无录音",Toast.LENGTH_SHORT).show();return;}if(active){stop();return;}if(onListen!=null)onListen.run();start();});
   update();

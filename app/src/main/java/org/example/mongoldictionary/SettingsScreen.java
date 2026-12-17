@@ -94,7 +94,7 @@ final class SettingsScreen extends DictionaryScreen {
         settingsRow(prefCard, tr("界面语言"), langSub, () -> languagePicker());
         prefCard.addView(UiTheme.hairline(host));
         String trSub = TransliterationDisplay.STYLE_ASCII.equals(TransliterationDisplay.style(host))
-                ? tr("原始键位转写（qaGan · kereg · mOnggO）")
+                ? tr("栗林均转写（qaGan · kereg · mOnggO）")
                 : tr("阿尔泰转写（χaɣan · xereg · mönggö）");
         settingsRow(prefCard, tr("转写显示"), trSub, () -> transliterationPicker());
         prefCard.addView(UiTheme.hairline(host));
@@ -102,16 +102,15 @@ final class SettingsScreen extends DictionaryScreen {
 
         sectionCaption(content, tr("数据管理"));
         LinearLayout dataCard = host.cardContainer(content, 0);
-        settingsRow(dataCard, tr("导入 / 导出与备份"), null, () -> host.transfers.packages());
+        settingsRow(dataCard, tr("词库导入与导出"), null, host.transfers::packages);
 
         if (BuildConfig.LITE) {
             dataCard.addView(UiTheme.hairline(host));
-            if (host.store.voice.installed()) {
-                settingsRow(dataCard, tr("离线语音包已安装"), "toli-voice-v1.zip", null);
-            } else {
-                settingsRow(dataCard, tr("导入离线语音包"), tr("选择 toli-voice-v1.zip，需约 800 MB 可用空间"),
-                        host.transfers::chooseVoicePack);
-            }
+            int version = host.store.voice.version();
+            String hint = version == 0 ? tr("选择 toli-voice-v2.zip，兼容 v1")
+                    : "toli-voice-v" + version + ".zip · " + tr("点击更换");
+            settingsRow(dataCard, tr(version == 0 ? "导入离线语音包" : "离线语音包已安装"),
+                    hint, host.transfers::chooseVoicePack);
         }
 
         sectionCaption(content, tr("词库信息"));
@@ -137,10 +136,41 @@ final class SettingsScreen extends DictionaryScreen {
             }, "audio-count").start();
         }
         infoCard.addView(UiTheme.hairline(host));
-        final String sourceUrl = "http://hkuri.cneas.tohoku.ac.jp/p01/mongol/list?groupId=12";
-        settingsRow(infoCard, tr("数据来源"), sourceUrl, () -> {
-            try { host.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(sourceUrl))); }
-            catch (android.content.ActivityNotFoundException e) { TextCopy.copy(host, sourceUrl); }
+        settingsRow(infoCard, tr("应用版本：") + BuildConfig.VERSION_NAME, null, null);
+        sectionCaption(content, tr("数据来源"));
+        LinearLayout sourceCard = host.cardContainer(content, 0);
+        addSourceRow(
+                sourceCard,
+                tr("栗林均在线《蒙汉词典（增订本）》（内蒙古大学出版社，1999 年）"),
+                tr("主体词库、传统蒙古文词头、转写、察哈尔音标与语音"),
+                "http://hkuri.cneas.tohoku.ac.jp/p01/mongol/list?groupId=12");
+        sourceCard.addView(UiTheme.hairline(host));
+        addSourceRow(
+                sourceCard,
+                tr("《蒙古语大详解词典》（蒙古国科学院语言文学研究所）"),
+                tr("喀尔喀西里尔蒙古文补全与蒙古国义项核对"),
+                "https://mongoltoli.mn/");
+        sourceCard.addView(UiTheme.hairline(host));
+        addSourceRow(
+                sourceCard,
+                tr("《水晶词典》（Bolor Toli，Bolorsoft）"),
+                tr("现代蒙古语多语词义对照与蒙古国用法复核"),
+                "https://bolor-toli.com/");
+        sourceCard.addView(UiTheme.hairline(host));
+        addSourceRow(
+                sourceCard,
+                tr("维基词典（蒙古语词条）"),
+                tr("西里尔拼写交叉核验与词义补充参考"),
+                "https://mn.wiktionary.org/");
+    }
+
+    private void addSourceRow(LinearLayout card, String title, String subtitle, final String url) {
+        settingsRow(card, title, subtitle, () -> {
+            try {
+                host.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+            } catch (android.content.ActivityNotFoundException e) {
+                TextCopy.copy(host, url);
+            }
         });
     }
 
@@ -155,7 +185,7 @@ final class SettingsScreen extends DictionaryScreen {
     }
 
     android.app.Dialog transliterationPicker() {
-        String[] names = {tr("阿尔泰转写（χaɣan · xereg · mönggö）"), tr("原始键位转写（qaGan · kereg · mOnggO）")};
+        String[] names = {tr("阿尔泰转写（χaɣan · xereg · mönggö）"), tr("栗林均转写（qaGan · kereg · mOnggO）")};
         int index = TransliterationDisplay.STYLE_ASCII.equals(TransliterationDisplay.style(host)) ? 1 : 0;
         return BottomSheet.choices(host, tr("转写显示"), names, index, w -> {
                 host.getSharedPreferences("ui", host.MODE_PRIVATE).edit()

@@ -77,8 +77,7 @@ final class IndexedDictionary extends AbstractList<JSONObject> {
                     for(int pos=0;pos<rows.size();pos++){
                         JSONObject row=rows.get(pos);entry.bindLong(1,pos);entry.bindString(2,row.getString("id"));entry.bindString(3,row.toString());entry.executeInsert();
                         for(int field=0;field<SearchRules.FIELDS.length;field++){
-                            String n=SearchRules.prepare(row.optString(SearchRules.FIELDS[field]),false);
-                            for(String variant:SearchRules.variants(n,field)){
+                            for(String variant:SearchRules.fieldVariants(row,field,false)){
                                 String folded=variant.toLowerCase(java.util.Locale.ROOT);value.clearBindings();value.bindLong(1,pos);value.bindLong(2,field+1);value.bindString(3,variant);value.bindString(4,folded);
                                 if(field==1){value.bindString(5,fuzzy(variant));value.bindString(6,fuzzy(folded));}value.executeInsert();
                             }

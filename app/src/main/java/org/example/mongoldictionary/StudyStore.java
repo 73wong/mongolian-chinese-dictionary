@@ -7,7 +7,6 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.time.*;
 import java.util.*;
-import java.util.zip.*;
 
 /** Local reading-recall schedule. Ratings are independent of dictionary text and favorites. */
 public final class StudyStore {
@@ -155,10 +154,5 @@ public final class StudyStore {
         JSONObject valid=parse(backup.toString());EntryAliases.migrate(valid);JSONObject cs=valid.getJSONObject("cards");
         for(Iterator<String> i=cs.keys();i.hasNext();)if(!available.contains(i.next()))throw new IOException("备份含当前词库没有的词条，请先导入对应词库");
         save(valid);
-    }
-    public static JSONObject readBackup(InputStream input) throws Exception {
-        byte[] found=null;int total=0,count=0;
-        try(ZipInputStream zip=new ZipInputStream(input,StandardCharsets.UTF_8)){ZipEntry e;while((e=zip.getNextEntry())!=null){if(e.isDirectory())continue;if(++count>300)throw new IOException("备份文件过多");byte[] bytes=DictionaryStore.read(zip,20*1024*1024);total+=bytes.length;if(total>64*1024*1024)throw new IOException("备份过大");if(e.getName().equals("study.json")){if(found!=null)throw new IOException("重复学习记录");found=bytes;}}}
-        if(found==null)throw new IOException("此 ZIP 不含学习进度，请使用新版完整导出包");return parse(new String(found,StandardCharsets.UTF_8));
     }
 }

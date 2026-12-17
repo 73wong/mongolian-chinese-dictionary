@@ -182,7 +182,14 @@ public class StudyActivity extends Activity {
     private void undo(){if(undo==null)return;if(change(()->study.restore(undo,entries.keySet()))){current=undoId;undo=null;revealed=false;hinted=false;roundOpen=true;if(current!=null)card();else dashboard();}}
     private void play(File file){stop();player=new android.media.MediaPlayer();player.setOnPreparedListener(p->p.start());player.setOnCompletionListener(p->stop());player.setOnErrorListener((p,w,e)->{stop();Toast.makeText(this,UiText.get(StudyActivity.this,"语音无法播放"),Toast.LENGTH_LONG).show();return true;});try{player.setDataSource(file.getAbsolutePath());player.prepareAsync();}catch(Exception e){stop();Toast.makeText(this,UiText.get(StudyActivity.this,"语音无法读取"),Toast.LENGTH_LONG).show();}}
     private void stop(){if(wordAudio!=null)wordAudio.stop();if(player!=null){player.release();player=null;}}
-    @Override public void onBackPressed(){if(current!=null||calendarOpen||roundOpen){if(current!=null){pausedCard=current;pausedRevealed=revealed;pausedHinted=hinted;pausedScroll=pageScroll.getScrollY();}dashboard();}else AppNavigation.open(this,MainActivity.class,"dictionary");}
+    @Override public boolean dispatchTouchEvent(android.view.MotionEvent event) {
+        VerticalSelection.observeTouch(this, event);
+        return super.dispatchTouchEvent(event);
+    }
+
+    @Override public void onBackPressed() {
+        if (VerticalSelection.dismiss(this)) return;
+        if(current!=null||calendarOpen||roundOpen){if(current!=null){pausedCard=current;pausedRevealed=revealed;pausedHinted=hinted;pausedScroll=pageScroll.getScrollY();}dashboard();}else AppNavigation.open(this,MainActivity.class,"dictionary");}
     @Override protected void onStop(){stop();if(!loading)dataStamp=stamp();super.onStop();}
     @Override protected void onSaveInstanceState(Bundle out){out.putString("pausedCard",pausedCard);out.putBoolean("pausedRevealed",pausedRevealed);out.putBoolean("pausedHinted",pausedHinted);out.putInt("pausedScroll",pausedScroll);out.putString("card",current);out.putBoolean("revealed",revealed);out.putBoolean("hinted",hinted);super.onSaveInstanceState(out);}
 }

@@ -29,6 +29,11 @@ public final class ImportChecks {
             List<JSONObject> original=new ArrayList<>(all.subList(0,75));
             Set<String> ids=new HashSet<>();for(JSONObject row:original)require(ids.add(row.getString("id")),"unique permanent IDs");
             ByteArrayOutputStream output=new ByteArrayOutputStream();store.export(output,original);
+            try (ZipInputStream zip = new ZipInputStream(new ByteArrayInputStream(output.toByteArray()))) {
+                for (ZipEntry entry; (entry = zip.getNextEntry()) != null; )
+                    require(entry.getName().equals("entries.csv") || entry.getName().startsWith("audio/"),
+                            "Unexpected personal data in dictionary export: " + entry.getName());
+            }
             DictionaryStore.Plan roundtrip=store.preview(new ByteArrayInputStream(output.toByteArray()),original);
             require(roundtrip.added==0&&roundtrip.updated==0&&roundtrip.unchanged==75,"export/import identity");
             JSONObject target=original.get(0);String id=target.getString("id");
@@ -38,6 +43,9 @@ public final class ImportChecks {
             require(change.rows.get(0).getString("mongolian").equals(target.getString("mongolian")),"partial update retains source");
             require(change.rows.get(0).getString("id").equals(id),"update keeps ID");
             store.commit(change);require(new DictionaryStore(isolated).load().get(0).getString("definition").equals(definition),"durable Unicode/multiline update");
+            DictionaryStore.Plan legacy=store.preview(new ByteArrayInputStream(zip("id,definition\n"+id+",legacy\n",
+                    "study.json", "ignored".getBytes(StandardCharsets.UTF_8))),original);
+            require(legacy.updated==1,"Legacy ZIP must allow dictionary-only preview");
             DictionaryStore.Plan blank=preview(store,change.rows,"id,definition\n"+id+",\n");require(blank.unchanged==1,"blank preserves value");
             reject(store,original,zip("id,definition\n"+id+",x\n"+id+",y\n",null,null));
             reject(store,original,zip("id,mongolian\nnew,abc\n",null,null));
