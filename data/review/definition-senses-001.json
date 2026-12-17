@@ -1,0 +1,65 @@
+[
+  {
+    "id": "entry-0f7c8715-99ad-5f1d-87e1-b2dd21e1c7c4",
+    "mongolian": "ᠠᠨᠳᠠᠰᠢ ᠦᠭᠡᠢ",
+    "transliteration": "andasi Ugei",
+    "original": "不出一点差错，一丝不苟。",
+    "definition": "①不出一点差错，一丝不苟 ②〈蒙古国〉明显可辨，不会认错。",
+    "review_status": "applied",
+    "cyrillic_candidate": "андашгүй",
+    "sources": [
+      "https://mongoltoli.mn/dictionary/detail/5802",
+      "https://mn.wiktionary.org/wiki/андашгүй"
+    ]
+  },
+  {
+    "id": "entry-f90572f8-d4e9-5e1b-b2dd-8c8383bfaa9c",
+    "mongolian": "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ",
+    "transliteration": "ner_e Ugei",
+    "original": "无名的，不出名的：ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠪᠠᠭᠠᠲᠤᠷ 无名英雄。",
+    "definition": "①无名的，不出名的：ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠪᠠᠭᠠᠲᠤᠷ 无名英雄 ②〈蒙古国〉〈转〉名声不好的，失去声望的。",
+    "review_status": "applied",
+    "cyrillic_candidate": "нэргүй",
+    "sources": [
+      "https://mongoltoli.mn/dictionary/detail/65533"
+    ]
+  },
+  {
+    "id": "entry-789c3602-4035-5347-bc35-fee2385980a6",
+    "mongolian": "ᠠᠮᠠᠷ ᠦᠭᠡᠢ",
+    "transliteration": "amar Ugei",
+    "original": "不简单的，了不起的：ᠡᠨᠡ ᠬᠥᠮᠦᠨ ᠦᠨᠡᠬᠡᠷ ᠠᠮᠠᠷ ᠦᠭᠡᠢ ᠳ᠋ᠡ! 这个人真不简单哪！",
+    "definition": "①不简单的，了不起的：ᠡᠨᠡ ᠬᠥᠮᠦᠨ ᠦᠨᠡᠬᠡᠷ ᠠᠮᠠᠷ ᠦᠭᠡᠢ ᠳ᠋ᠡ! 这个人真不简单哪！ ②〈蒙古国〉困难的，不容易的。",
+    "review_status": "applied",
+    "cyrillic_candidate": "амаргүй",
+    "sources": [
+      "https://mongoltoli.mn/search.php?opt=1&ug_id=4584&word=АМАРГҮЙ"
+    ]
+  },
+  {
+    "id": "entry-54555620-6f67-5469-a6d0-9953ca65978a",
+    "mongolian": "ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ",
+    "transliteration": "Un_e Ugei",
+    "original": "①没有价值的 ②无价的：ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ ᠡᠷᠳᠡᠨᠢ 无价之宝 ③不贵的。",
+    "definition": "①没有价值的 ②无价的：ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ ᠡᠷᠳᠡᠨᠢ 无价之宝 ③不贵的 ④〈蒙古国〉免费的，不收钱的。",
+    "review_status": "applied",
+    "cyrillic_candidate": "үнэгүй",
+    "sources": [
+      "https://education.nsw.gov.au/content/dam/main-education/teaching-and-learning/curriculum/multicultural-education/eald/eald-bilingual-dictionary-mongolian.pdf#page=34",
+      "https://nmns.gov.mn/faq/index.html"
+    ]
+  },
+  {
+    "id": "entry-383ebb8a-8c27-54dd-a39d-6526e410fc40",
+    "mongolian": "ᠤᠪᠠᠢ ᠦᠭᠡᠢ",
+    "transliteration": "ubai Ugei",
+    "original": "不注意的，不留心的，不留神的，没提防的。",
+    "definition": "①不注意的，不留心的，不留神的，没提防的 ②〈蒙古国〉(斥责人时)不知羞耻的。",
+    "review_status": "pending",
+    "cyrillic_candidate": "увайгүй",
+    "sources": [
+      "https://mongoltoli.mn/dictionary/detail/94286",
+      "https://mn.wiktionary.org/wiki/увайгүй"
+    ]
+  }
+]

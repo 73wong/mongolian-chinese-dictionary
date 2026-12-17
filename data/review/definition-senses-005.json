@@ -1,0 +1,29 @@
+[
+  {
+    "id": "entry-d5e89b5d-eaff-5f79-be94-39e7b3bf5736",
+    "transliteration": "qamiy_a Ugei",
+    "mongolian": "ᠬᠠᠮᠢᠶ᠎ᠠ ᠦᠭᠡᠢ",
+    "original": "①无关的，没有关系的，不妨的，不相干的：ᠲᠠ ᠭᠠᠭᠴᠠᠭᠠᠷ ᠢᠶᠠᠨ ᠶᠠᠪᠤᠭᠰᠠᠨ ᠴᠦ ᠬᠠᠮᠢᠶ᠎ᠠ ᠦᠭᠡᠢ 你一个人走也没有关系；ᠨᠠᠳᠠ ᠳᠤ ᠬᠠᠮᠢᠶ᠎ᠠ ᠦᠭᠡᠢ 与我无关 ②随便的，随意的：ᠬᠠᠮᠢᠶ᠎ᠠ ᠦᠭᠡᠢ ᠪᠢᠲᠡᠭᠡᠢ ᠣᠷᠣ 不能随便进去 ③不要紧的。",
+    "definition": "①无关的，没有关系的，不妨的，不相干的：ᠲᠠ ᠭᠠᠭᠴᠠᠭᠠᠷ ᠢᠶᠠᠨ ᠶᠠᠪᠤᠭᠰᠠᠨ ᠴᠦ ᠬᠠᠮᠢᠶ᠎ᠠ ᠦᠭᠡᠢ 你一个人走也没有关系；ᠨᠠᠳᠠ ᠳᠤ ᠬᠠᠮᠢᠶ᠎ᠠ ᠦᠭᠡᠢ 与我无关 ②随便的，随意的：ᠬᠠᠮᠢᠶ᠎ᠠ ᠦᠭᠡᠢ ᠪᠢᠲᠡᠭᠡᠢ ᠣᠷᠣ 不能随便进去 ③不要紧的 ④〈蒙古国〉〈口〉(用于比较)……得多。",
+    "review_status": "applied",
+    "cyrillic_candidate": "хамаагүй",
+    "sources": [
+      "https://mongoltoli.mn/dictionary/detail/104999",
+      "https://mongoltoli.mn/dictionary/detail/102908",
+      "https://mongoltoli.mn/dictionary/detail/110087",
+      "https://mongoltoli.mn/dictionary/detail/82443"
+    ]
+  },
+  {
+    "id": "entry-383ebb8a-8c27-54dd-a39d-6526e410fc40",
+    "transliteration": "ubai Ugei",
+    "mongolian": "ᠤᠪᠠᠢ ᠦᠭᠡᠢ",
+    "original": "不注意的，不留心的，不留神的，没提防的。",
+    "definition": "①不注意的，不留心的，不留神的，没提防的 ②〈蒙古国〉(斥责人时)不知羞耻的，无耻的。",
+    "review_status": "applied",
+    "cyrillic_candidate": "увайгүй",
+    "sources": [
+      "https://mongoltoli.mn/dictionary/detail/94286"
+    ]
+  }
+]

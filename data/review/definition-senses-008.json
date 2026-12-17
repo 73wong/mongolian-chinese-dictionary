@@ -1,0 +1,75 @@
+[
+  {
+    "id": "entry-68e91b3b-8fc8-58de-a42a-225998b8bd7f",
+    "transliteration": "alba Ugei",
+    "mongolian": "ᠠᠯᠪᠠ ᠦᠭᠡᠢ",
+    "original": "①不承担官差的 ②没有进贡义务的 ③并不是非……不可：ᠵᠠᠪᠠᠯ ᠬᠢᠬᠦ ᠠᠯᠪᠠ ᠦᠭᠡᠢ 并不是非做不可。",
+    "definition": "①不承担官差的 ②没有进贡义务的 ③并不是非……不可：ᠵᠠᠪᠠᠯ ᠬᠢᠬᠦ ᠠᠯᠪᠠ ᠦᠭᠡᠢ 并不是非做不可 ④〈蒙古国〉没有工作的，无公职的。",
+    "review_status": "applied",
+    "cyrillic_candidate": "албагүй",
+    "sources": [
+      "https://mongoltoli.mn/dictionary/detail/3273"
+    ]
+  },
+  {
+    "id": "entry-e218116e-fc71-5520-af1c-b0f5e6448577",
+    "transliteration": "medege Ugei",
+    "mongolian": "ᠮᠡᠳᠡᠭᠡ ᠦᠭᠡᠢ",
+    "original": "①不懂事的，不通情理的 ②失去知觉的，不省人事的。",
+    "definition": "①不懂事的，不通情理的 ②失去知觉的，不省人事的 ③〈蒙古国〉没有消息的，杳无音信的。",
+    "review_status": "applied",
+    "cyrillic_candidate": "мэдээгүй",
+    "sources": [
+      "https://mongoltoli.mn/dictionary/detail/59611"
+    ]
+  },
+  {
+    "id": "entry-e1236e12-4afe-5526-b3bf-f4a26a35c96f",
+    "transliteration": "kele Ugei",
+    "mongolian": "ᠬᠡᠯᠡ ᠦᠭᠡᠢ",
+    "original": "①哑的，不会说话的 ②没有消息的。",
+    "definition": "①哑的，不会说话的 ②没有消息的 ③〈蒙古国〉不懂当地语言的，语言不通的。",
+    "review_status": "applied",
+    "cyrillic_candidate": "хэлгүй",
+    "sources": [
+      "https://mongoltoli.mn/dictionary/detail/119728"
+    ]
+  },
+  {
+    "id": "entry-26094210-07d2-592a-b2fa-1de07fe45a13",
+    "transliteration": "dUrsU Ugei",
+    "mongolian": "ᠳᠦᠷᠰᠦ ᠦᠭᠡᠢ",
+    "original": "不肖的，不象样的，胡闹的：ᠳᠦᠷᠰᠦ ᠦᠭᠡᠢ ᠠᠭᠠᠰᠢᠯᠠᠬᠤ 胡闹。",
+    "definition": "①不肖的，不象样的，胡闹的：ᠳᠦᠷᠰᠦ ᠦᠭᠡᠢ ᠠᠭᠠᠰᠢᠯᠠᠬᠤ 胡闹 ②〈蒙古国〉无固定形状的 ③〈蒙古国〉〈转〉顽皮的，淘气的，调皮的。",
+    "review_status": "applied",
+    "cyrillic_candidate": "дүрсгүй",
+    "sources": [
+      "https://mongoltoli.mn/dictionary/detail/36848"
+    ]
+  },
+  {
+    "id": "entry-c2aff612-0f56-531a-b99e-724ba096ebc9",
+    "transliteration": "taba Ugei",
+    "mongolian": "ᠲᠠᠪᠠ ᠦᠭᠡᠢ",
+    "original": "不称心的，不如意的，不愿意的，不高兴的。",
+    "definition": "①不称心的，不如意的，不愿意的，不高兴的 ②〈蒙古国〉不舒适的，不安逸的 ③〈蒙古国〉身体不适的，欠安的。",
+    "review_status": "applied",
+    "cyrillic_candidate": "тавгүй",
+    "sources": [
+      "https://mn.wiktionary.org/wiki/тавгүй",
+      "https://mongoltoli.mn/dictionary/detail/6904"
+    ]
+  },
+  {
+    "id": "entry-abe940c8-0c55-5fba-abee-5493c33403e3",
+    "transliteration": "aGali Ugei",
+    "mongolian": "ᠠᠭᠠᠯᠢ ᠦᠭᠡᠢ",
+    "original": "品行不端的。",
+    "definition": "①品行不端的 ②〈蒙古国〉轻浮的，爱卖弄风情的，爱撒娇卖俏的。",
+    "review_status": "applied",
+    "cyrillic_candidate": "аальгүй",
+    "sources": [
+      "https://mongoltoli.mn/dictionary/detail/363"
+    ]
+  }
+]
