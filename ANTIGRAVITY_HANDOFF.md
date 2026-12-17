@@ -1,6 +1,6 @@
-# 蒙汉词典交接 · 2026-12-18
+# 蒙汉词典交接 · 2026-12-18（交接给 Astra）
 
-请在本机原项目目录 `/Users/mac/Documents/mongolian-chinese-dictionary` 接手。当前分支为 `codex/v1.2-audit-and-offline`（基线 HEAD `25ab60a`），工作区包含大量未提交、未跟踪的词典审校成果（约 286 项变更）以及被 `.gitignore` 忽略的本地词库、录音、SQLite 索引和核验日志。**仅拉取 Git 远端会丢失全部未提交工作——请先运行 `git status --short --branch`，严禁清理、重置或覆盖现有未提交改动。**
+请在本机原项目目录 `/Users/mac/Documents/mongolian-chinese-dictionary` 接手。当前分支为 `codex/v1.2-audit-and-offline`（基线 `25ab60a` 之上已整理为 5 个模块化本地提交 `144fe3e` → `32cc929` → `f15184c` → `8232dd1` → `f5746d0`，尚未 `git push`）。本地仍有被 `.gitignore` 忽略的全量数据（`dictionary.json`、`audio/`、`dictionary.db`）、离线 SQLite 词库索引（`collection/`）及未跟踪宣传素材目录 `promo/`（约 10 MB 音视频，未纳入 Git）。**请先运行 `git status --short --branch` 与 `git log -n 6 --oneline`，严禁清理、重置或覆盖本机离线数据与密钥。**
 
 ---
 
@@ -38,7 +38,7 @@
 - **锚点与保守原则**：严格以传统蒙古文、词条 ID、**区分大小写的栗林均转写**（严禁对转写 `.lower()`，否则 `U/u`、`O/o`、`G/g`、`S/s` 音位塌缩）、原义和例句为锚。西里尔采用蒙古国《Журамласан толь》喀尔喀标准正字法，宁缺毋滥。保留变体选择符（`U+180E`）、窄不间断空格（`U+202F`）、隐性 `n` 和同形词号。
 - **叠加层安全红线**：
   - 正式覆盖层位于 `app/src/main/assets/`（`cyrillic-additions.json`、`cyrillic-corrections.json`、`definition-corrections.json`、`pronunciation-corrections.json`、`headword-corrections.json`），保持原始 `dictionary.json`、音频及原释义不变。
-  - 新增西里尔词条前必须校验：① 不在 [held-033.json](data/review/held-033.json) 与 `tools/test_review.py` 全部显式排除 ID 集合中；② 与原始 `dictionary.json` 的 `mongolian` / `transliteration` 完全一致（避免在 `overlay-differences.csv` 引入新增 warning）；③ 严禁将 `Ugei` 拆成独立 `үгүй`；④ 核对连写词冲突（`solid in toli_words`）、`uqaGan → ухаан` 末位 `-н` 及专名大小写。
+  - 新增西里尔词条前必须校验：① 不在 [held-033.json](data/review/held-033.json) 与 `tools/test_review.py` 全部显式排除 ID 集合中；② 与**原始 `dictionary.json`** 的 `mongolian` / `transliteration` 完全一致（若该词条同时存在于 `headword-corrections.json`，`cyrillic-additions.json` 仍须保留原始 `dictionary.json` 词头，否则 `build_dictionary_db.py` 不会命中）；③ 严禁将 `Ugei` 拆成独立 `үгүй`；④ 核对连写词冲突（`solid in toli_words`）、同辅音间不掉元音、`uqaGan → ухаан` 末位 `-н` 及专名大小写。
 - **释义差异标注规则**：
   - 同一词性下保留内蒙古原义和例句在前；仅在存在实质语义差别时新增义项。
   - 明显可由原义直接引申、内蒙古也能自然理解的现代通用义或引申义（如“共枕→结为夫妻”、“网络”、“视频”、“广场”）**不加地域标签**；相近义项合并在同一编号下。
@@ -65,11 +65,52 @@
 
 ---
 
-## 下一步建议
+## 交接给 Astra 的优先事项（签名打包与发版）
 
-1. **高优先级 — 释义差异审校（Batch 088+）**：全库西里尔文已达 **96.37%**（非带格 **96.41%**、带格 **96.14%**），全库仅余 `1,919` 条高噪声尾项（重定向/参见、拟声叠词、内蒙古汉语借词、方言古语）；当前收益最高的方向是继续推进高频词与常用短语的 `〈蒙古国〉` / 现代通用新义补全，将 `definition-corrections.json` 从 **587 条推进至 700–800+ 条**（记得同步更新 `app/src/androidTest/java/org/example/mongoldictionary/PerformanceChecks.java` 中的总数断言）。
-2. **中优先级 — 分批梳理提交 Git**：当前分支累积了大量已充分测试的成果（Batch 001–087、格变引擎、UI 优化、Bolor Toli 署名），可按「工具与测试 / 拼写覆盖层 / 释义覆盖层 / Android UI」逻辑清晰地分批提交（提交前再次核对 `.gitignore`，确保本地大索引与日志不被误提交）。
-3. **可选精修 — 剩余 1,919 条缺失西里尔文尾项**：包含 `1,647` 条非带格 + `272` 条带格（多为重定向条目、方言、拟声叠词、汉语借词与罕见古语），坚持宁缺毋滥。
+当前 5 个模块化提交已在本地就绪（`144fe3e` 工具与测试、`32cc929` Android UI 与双语署名、`f15184c` 西里尔与音标覆盖层、`8232dd1` 587 条释义与审校记录、`f5746d0` 文档与交接）。版本配置位于 [app/build.gradle](app/build.gradle)（当前 `versionCode = 20`，`versionName = 1.3.0-lite / 1.3.0-offline`）。
+
+### 1. 刷新发布说明 [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md)
+- 当前文档中仍停留在旧数字（`40,731` 条 / `+14,052` 条），请同步更新为当前实测数据：
+  - 全库西里尔文覆盖：**`50,985 / 52,904`（`96.37%`）**，较 v1.2.0（`26,679` 条）净增 **`+24,306` 条**；含带格短语补全（`96.14%`）与《Журамласан толь》正字法修正（`156` 条）。
+  - 释义差异审校：**`587` 条**（`363` 条 `〈蒙古国〉` 地域差异义项 + `224` 条现代通用/引申义）。
+  - UI 与归属更新：传统蒙文区宽度智能自适应、转写/西里尔文/IPA 字号统一、旧转写规范命名为「栗林均转写」、中英双语数据来源署名（新增《水晶词典》Bolor Toli）。
+- 签名构建完成后，将文档中的 `toli-lite.apk` 和 `toli-full.apk` 体积更新为最新实测大小。
+
+### 2. 签名构建与轮换指纹校验（密钥在 Astra 手里）
+参考 [docs/signing.md](docs/signing.md) 与 [tools/build_signed_release.py](tools/build_signed_release.py)：
+1. 确认本机密钥目录 `~/.android/toli-signing/` 存在 `legacy.p12`、`release.p12`、`lineage.bin`，且 macOS 钥匙串存在 `org.example.mongoldictionary.release` / `toli-signing`。
+2. 确认发版版本号（`versionCode` 须高于已发布的旧版；若需升版同步修改 [app/build.gradle](app/build.gradle)）。
+3. 从项目根目录构建双版本签名 Release APK：
+   ```sh
+   python3 -B tools/build_dictionary_db.py
+   python3 -B tools/review_dictionary.py
+   python3 -B -m unittest discover -s tools
+   python3 -B tools/build_signed_release.py --offline
+   ```
+4. 校验 `release/signed-local/` 下的 `toli-full.apk`、`toli-lite.apk` 与 `SHA256SUMS`：
+   ```sh
+   cd release/signed-local
+   shasum -a 256 -c SHA256SUMS
+   for apk in toli-full.apk toli-lite.apk; do
+     "${ANDROID_HOME:-$HOME/Library/Android/sdk}/build-tools/36.0.0/apksigner" verify --print-certs "$apk"
+   done
+   ```
+   确认两枚证书 SHA-256 指纹完全匹配：
+   - `minSdkVersion=24..32`（Android Debug）：`9e6d94a013d323e9a30df9a282bc38c173de98b3ca38a489f6715c743ef912bf`
+   - `minSdkVersion=33+`（Toli Android Release）：`d32d03244a4cc2f6f48647c0dd2e06c4719a501e6c3a33b58dafe103959b4a0e`
+5. 真机 / 模拟器实测：从 v1.2.0 覆盖安装验证签名轮换与收藏数据保留；检查详情页自适应蒙文宽度、统一字号、设置页中英双语数据来源（含 Bolor Toli）以及轻量版导入 `toli-voice-v2.zip`。
+
+### 3. 推送与发布归档
+- 提交更新后的 `docs/releases/v1.3.0.md` 并推送分支（严禁提交任何 `.p12`、`lineage.bin`、`release/`、`collection/` 或密钥文件）。
+- 视需要决定是否将未跟踪目录 `promo/` 加入 `.gitignore` 或另行归档。
+- 合并至 `main` 并发布 Release，上传 `toli-lite.apk`、`toli-full.apk`、`toli-voice-v2.zip`（核对 [data/voice-v2.json](data/voice-v2.json) 哈希）及合并后的 `SHA256SUMS`。
+
+---
+
+## 后续迭代建议（Batch 088+）
+
+1. **高优先级 — 释义差异审校（Batch 088+）**：全库西里尔文已达 **96.37%**（非带格 **96.41%**、带格 **96.14%**），全库仅余 `1,919` 条高噪声尾项（重定向/参见、拟声叠词、内蒙古汉语借词、方言古语）；当前收益最高的方向是继续推进高频词与常用短语的 `〈蒙古国〉` / 现代通用新义补全，用 [tools/mine_sense_gaps.py](tools/mine_sense_gaps.py) 与 [tools/review_workstation.py](tools/review_workstation.py) 将 `definition-corrections.json` 从 **587 条推进至 700–800+ 条**（同步更新 [PerformanceChecks.java](app/src/androidTest/java/org/example/mongoldictionary/PerformanceChecks.java) 总数断言）。
+2. **可选精修 — 剩余 1,919 条缺失西里尔文尾项**：包含 `1,647` 条非带格 + `272` 条带格（多为重定向条目、方言、拟声叠词、汉语借词与罕见古语），坚持宁缺毋滥。
 
 ---
 
