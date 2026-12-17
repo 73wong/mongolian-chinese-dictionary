@@ -229,5 +229,61 @@
     "from": "kuŋdz2ː",
     "to": "kuŋdzɿː",
     "reason": "Fix corrupted apical vowel U+027F (ɿ) encoded as '2' in Chinese loanword IPA, 2026-12-14"
+  },
+  {
+    "id": "entry-e03717ac-2945-519d-bb56-7456e7198480",
+    "transliteration": "qoyar",
+    "from": "xɔjɪr",
+    "to": "xɔjɔ̆r",
+    "reason": "Fix second-syllable Chahar IPA vowel to weak ɔ̆ (U+0254 U+0306) per user review, 2026-12-17"
+  },
+  {
+    "id": "entry-74dfec07-5b10-5530-9676-ccc2589b89e8",
+    "transliteration": "numu(n)～nomo(n)",
+    "from": "nʊm～",
+    "to": "nʊm～nɔm",
+    "reason": "Restore second variant IPA reading leaked onto first line of pronunciation_extra, 2026-12-17"
+  },
+  {
+    "id": "entry-1f58405f-66ed-5d4e-adc7-69df855a51b1",
+    "transliteration": "numubci～nomobci",
+    "from": "nʊmɑ̆btʃ～",
+    "to": "nʊmɑ̆btʃ～nɔmɔ̆btʃ",
+    "reason": "Restore second variant IPA reading leaked onto first line of pronunciation_extra, 2026-12-17"
+  },
+  {
+    "id": "entry-2b1e6043-3af1-593f-890a-0723bdaa2724",
+    "transliteration": "numulaqu～nomolaqu",
+    "from": "nʊmlɑ̆x～",
+    "to": "nʊmlɑ̆x～nɔmlɔ̆x",
+    "reason": "Restore second variant IPA reading leaked onto first line of pronunciation_extra, 2026-12-17"
+  },
+  {
+    "id": "entry-33868f3f-eeba-5609-afdf-5f593c56d4d7",
+    "transliteration": "numuljin～nomoljin",
+    "from": "nʊmɑ̆ldʒɪn～",
+    "to": "nʊmɑ̆ldʒɪn～nɔmɔ̆ldʒɪn",
+    "reason": "Restore second variant IPA reading leaked onto first line of pronunciation_extra, 2026-12-17"
+  },
+  {
+    "id": "entry-2e85ce93-4d2b-5218-82f2-6b6e8fa5eb11",
+    "transliteration": "numudaqu～nomodaqu",
+    "from": "nʊmdɑ̆x～",
+    "to": "nʊmdɑ̆x～nɔmdɔ̆x",
+    "reason": "Restore second variant IPA reading leaked onto first line of pronunciation_extra, 2026-12-17"
+  },
+  {
+    "id": "entry-0fc6ca38-00a2-50a6-95c5-c894364ef41e",
+    "transliteration": "numudaGur～nomodaGur",
+    "from": "nʊmdʊːr～",
+    "to": "nʊmdʊːr～nɔmdʊːr",
+    "reason": "Restore second variant IPA reading leaked onto first line of pronunciation_extra, 2026-12-17"
+  },
+  {
+    "id": "entry-e4be2f3e-bf2d-5bd1-9d9a-462e886db266",
+    "transliteration": "numuci～nomoci",
+    "from": "nʊmtʃ～",
+    "to": "nʊmtʃ～nɔmtʃ",
+    "reason": "Restore second variant IPA reading leaked onto first line of pronunciation_extra, 2026-12-17"
   }
 ]

@@ -1,0 +1,639 @@
+[
+  {
+    "id": "entry-8cf16fa6-c724-5128-9464-276184f29aa9",
+    "transliteration": "sonirqal Ugei",
+    "mongolian": "ᠰᠣᠨᠢᠷᠬᠠᠯ ᠦᠭᠡᠢ",
+    "cyrillic": "сонирхолгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/78158"
+  },
+  {
+    "id": "entry-b52f95e5-6ee2-5f3a-a834-0b5bcc721b6d",
+    "transliteration": "joGsolta Ugei",
+    "mongolian": "ᠵᠣᠭᠰᠣᠯᠲᠠ ᠦᠭᠡᠢ",
+    "cyrillic": "зогсолтгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/47539"
+  },
+  {
+    "id": "entry-6a99aaea-f43d-596d-9b78-81e42d072dd5",
+    "transliteration": "marGuGan Ugei",
+    "mongolian": "ᠮᠠᠷᠭᠤᠭᠠᠨ ᠦᠭᠡᠢ",
+    "cyrillic": "маргаангүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/56417"
+  },
+  {
+    "id": "entry-aa00cb02-147e-5037-b496-7ab58c5e32f6",
+    "transliteration": "ucir Ugei",
+    "mongolian": "ᠤᠴᠢᠷ ᠦᠭᠡᠢ",
+    "cyrillic": "учиргүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/98772"
+  },
+  {
+    "id": "entry-0998ef5f-266b-591a-866b-72fc87085ab0",
+    "transliteration": "eb Ugei",
+    "mongolian": "ᠡᠪ ᠦᠭᠡᠢ",
+    "cyrillic": "эвгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/135164"
+  },
+  {
+    "id": "entry-eada789e-d035-5973-a5b6-aba1fb531eaa",
+    "transliteration": "cinar Ugei",
+    "mongolian": "ᠴᠢᠨᠠᠷ ᠦᠭᠡᠢ",
+    "cyrillic": "чанаргүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/127065"
+  },
+  {
+    "id": "entry-741d3d38-f99f-50cf-bac6-77f77af1cea8",
+    "transliteration": "taGalamji Ugei",
+    "mongolian": "ᠲᠠᠭᠠᠯᠠᠮᠵᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "тааламжгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/3176"
+  },
+  {
+    "id": "entry-db2a348b-6c0f-5dd1-9fa9-3a50bd23fb3f",
+    "transliteration": "qaram Ugei",
+    "mongolian": "ᠬᠠᠷᠠᠮ ᠦᠭᠡᠢ",
+    "cyrillic": "харамгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/106278"
+  },
+  {
+    "id": "entry-f98d56dd-1ba6-5285-b7f7-e6b8040389e5",
+    "transliteration": "oilaGamji Ugei",
+    "mongolian": "ᠣᠢᠯᠠᠭᠠᠮᠵᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "ойлгомжгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/67069"
+  },
+  {
+    "id": "entry-21f014ec-e002-5162-acf7-5cdc86fd2cc5",
+    "transliteration": "damjiG Ugei",
+    "mongolian": "ᠳᠠᠮᠵᠢᠭ ᠦᠭᠡᠢ",
+    "cyrillic": "дамжиггүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/31446"
+  },
+  {
+    "id": "entry-aada40e5-534e-5539-a392-e17d7cc8a6ce",
+    "transliteration": "qaiqurumji Ugei",
+    "mongolian": "ᠬᠠᠢᠬᠤᠷᠤᠮᠵᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "хайхрамжгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/104047"
+  },
+  {
+    "id": "entry-e862b87a-cb43-5915-b8ee-a1467800657c",
+    "transliteration": "nair Ugei",
+    "mongolian": "ᠨᠠᠢᠷ ᠦᠭᠡᠢ",
+    "cyrillic": "найргүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/61111"
+  },
+  {
+    "id": "entry-71eaa82f-812a-5421-ad7d-5eae0e0ee2c4",
+    "transliteration": "aja Ugei",
+    "mongolian": "ᠠᠵᠠ ᠦᠭᠡᠢ",
+    "cyrillic": "азгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/2652"
+  },
+  {
+    "id": "entry-bba75e5c-9ab7-54cd-82db-37c26bd5b853",
+    "transliteration": "jabsar Ugei",
+    "mongolian": "ᠵᠠᠪᠰᠠᠷ ᠦᠭᠡᠢ",
+    "cyrillic": "завсаргүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/44693"
+  },
+  {
+    "id": "entry-8e5ad236-00dd-5adb-b62e-a96d3fd8557b",
+    "transliteration": "jol Ugei",
+    "mongolian": "ᠵᠣᠯ ᠦᠭᠡᠢ",
+    "cyrillic": "золгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/47715"
+  },
+  {
+    "id": "entry-57a0c556-cbad-5efa-9a4e-f9e61bbb1468",
+    "transliteration": "kOl Ugei",
+    "mongolian": "ᠬᠥᠯ ᠦᠭᠡᠢ",
+    "cyrillic": "хөлгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/112506"
+  },
+  {
+    "id": "entry-1aa3ee44-53b1-51f9-ab1f-8a8fd1f7a534",
+    "transliteration": "itegel Ugei",
+    "mongolian": "ᠢᠲᠡᠭᠡᠯ ᠦᠭᠡᠢ",
+    "cyrillic": "итгэлгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/52952"
+  },
+  {
+    "id": "entry-3d995632-cded-5fa5-a5fb-a47dca0abc39",
+    "transliteration": "toimo Ugei",
+    "mongolian": "ᠲᠣᠢᠮᠣ ᠦᠭᠡᠢ",
+    "cyrillic": "тоймгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/63674"
+  },
+  {
+    "id": "entry-e195e155-c147-5a62-9dde-dde76efe8783",
+    "transliteration": "sim_e Ugei",
+    "mongolian": "ᠰᠢᠮ᠎ᠡ ᠦᠭᠡᠢ",
+    "cyrillic": "шимгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/132067"
+  },
+  {
+    "id": "entry-49dcae88-322e-5206-9dd3-4b1a62e52b57",
+    "transliteration": "niGur Ugei",
+    "mongolian": "ᠨᠢᠭᠤᠷ ᠦᠭᠡᠢ",
+    "cyrillic": "нүүргүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/64805"
+  },
+  {
+    "id": "entry-4fd702ec-8528-552a-82d1-cf2d88355f11",
+    "transliteration": "taGaramji Ugei",
+    "mongolian": "ᠲᠠᠭᠠᠷᠠᠮᠵᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "таарамжгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/48075"
+  },
+  {
+    "id": "entry-bc68475b-3eb0-534a-bbfa-fcea69a00db1",
+    "transliteration": "uqamsar Ugei",
+    "mongolian": "ᠤᠬᠠᠮᠰᠠᠷ ᠦᠭᠡᠢ",
+    "cyrillic": "ухамсаргүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/98559"
+  },
+  {
+    "id": "entry-0943d028-a941-545e-ab3f-eb1c171dc955",
+    "transliteration": "sinji Ugei",
+    "mongolian": "ᠰᠢᠨᠵᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "шинжгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/132280"
+  },
+  {
+    "id": "entry-db39b06f-f2b0-5e1a-a7fd-aacf0b4243a9",
+    "transliteration": "bar_a Ugei",
+    "mongolian": "ᠪᠠᠷ᠎ᠠ ᠦᠭᠡᠢ",
+    "cyrillic": "бараагүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/11649"
+  },
+  {
+    "id": "entry-d23f5add-0b42-5186-bea6-540cefd78e68",
+    "transliteration": "jUi Ugei",
+    "mongolian": "ᠵᠦᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "зүйгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/49875"
+  },
+  {
+    "id": "entry-014263b2-4504-5762-8afc-ad6123e3ba75",
+    "transliteration": "cucalta Ugei",
+    "mongolian": "ᠴᠤᠴᠠᠯᠲᠠ ᠦᠭᠡᠢ",
+    "cyrillic": "цуцалтгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/125521"
+  },
+  {
+    "id": "entry-54156656-7916-5469-9b14-661db0620c75",
+    "transliteration": "Ogede Ugei",
+    "mongolian": "ᠥᠭᠡᠳᠡ ᠦᠭᠡᠢ",
+    "cyrillic": "өөдгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/72461"
+  },
+  {
+    "id": "entry-32c789de-f9d1-5c3a-9b0b-7bb06ae93dea",
+    "transliteration": "kUrUlcege Ugei",
+    "mongolian": "ᠬᠦᠷᠦᠯᠴᠡᠭᠡ ᠦᠭᠡᠢ",
+    "cyrillic": "хүрэлцээгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/118209"
+  },
+  {
+    "id": "entry-caee61c5-9102-5f12-8934-3b63a61d0db8",
+    "transliteration": "bolGomji Ugei",
+    "mongolian": "ᠪᠣᠯᠭᠣᠮᠵᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "болгоомжгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/14387"
+  },
+  {
+    "id": "entry-967707a9-16af-5556-9e9a-d0e87c260e83",
+    "transliteration": "dig Ugei",
+    "mongolian": "ᠳᠢᠭ ᠦᠭᠡᠢ",
+    "cyrillic": "дэггүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/37573"
+  },
+  {
+    "id": "entry-6e0084f2-a8a3-5530-841b-61a5fa9b30e9",
+    "transliteration": "nOkOcel Ugei",
+    "mongolian": "ᠨᠥᠬᠥᠴᠡᠯ ᠦᠭᠡᠢ",
+    "cyrillic": "нөхцөлгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/63671"
+  },
+  {
+    "id": "entry-3424a278-224b-5c2a-86d5-37fa90b2b61b",
+    "transliteration": "yabuGuri Ugei",
+    "mongolian": "ᠶᠠᠪᠤᠭᠤᠷᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "явуургүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/138432"
+  },
+  {
+    "id": "entry-1a9b4664-e276-5a42-bf44-f35efe2ae7b7",
+    "transliteration": "bicig Ugei",
+    "mongolian": "ᠪᠢᠴᠢᠭ᠌ ᠦᠭᠡᠢ",
+    "cyrillic": "бичиггүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/13702"
+  },
+  {
+    "id": "entry-3a983c08-7376-5e23-95fd-949e41269699",
+    "transliteration": "kelberilte Ugei",
+    "mongolian": "ᠬᠡᠯᠪᠡᠷᠢᠯᠲᠡ ᠦᠭᠡᠢ",
+    "cyrillic": "хэлбэрэлтгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/119698"
+  },
+  {
+    "id": "entry-8d4e56a9-48a4-51ba-a578-6470fcff6c86",
+    "transliteration": "Gam Ugei",
+    "mongolian": "ᠭᠠᠮ ᠦᠭᠡᠢ",
+    "cyrillic": "гамгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/22555"
+  },
+  {
+    "id": "entry-b6abee97-24c5-529c-84de-d985699b2782",
+    "transliteration": "neice Ugei",
+    "mongolian": "ᠨᠡᠢᠴᠡ ᠦᠭᠡᠢ",
+    "cyrillic": "нийцгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/62410"
+  },
+  {
+    "id": "entry-97a6a96b-b355-535e-8bee-b733be377023",
+    "transliteration": "olom Ugei",
+    "mongolian": "ᠣᠯᠣᠮ ᠦᠭᠡᠢ",
+    "cyrillic": "оломгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/67596"
+  },
+  {
+    "id": "entry-7cfac3e2-df04-513d-88a9-912e68dfbdbf",
+    "transliteration": "tomoG_a Ugei",
+    "mongolian": "ᠲᠣᠮᠣᠭ᠎ᠠ ᠦᠭᠡᠢ",
+    "cyrillic": "томоогүй",
+    "source": "https://mn.wiktionary.org/wiki/томоогүй"
+  },
+  {
+    "id": "entry-1a34b701-97b6-54bb-b4fb-3a49c2460dc9",
+    "transliteration": "tusa Ugei",
+    "mongolian": "ᠲᠤᠰᠠ ᠦᠭᠡᠢ",
+    "cyrillic": "тусгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/90174"
+  },
+  {
+    "id": "entry-ae10fc59-9705-5fdd-be79-01b9e4f59f45",
+    "transliteration": "bUtUmji Ugei",
+    "mongolian": "ᠪᠦᠲᠦᠮᠵᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "бүтэмжгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/19604"
+  },
+  {
+    "id": "entry-696685a8-38d5-54bd-b160-cec3895e777e",
+    "transliteration": "jabdul Ugei",
+    "mongolian": "ᠵᠠᠪᠳᠤᠯ ᠦᠭᠡᠢ",
+    "cyrillic": "завдалгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/44624"
+  },
+  {
+    "id": "entry-941472f6-f013-585e-b419-94b455c47b65",
+    "transliteration": "jUg Ugei",
+    "mongolian": "ᠵᠦᠭ ᠦᠭᠡᠢ",
+    "cyrillic": "зүггүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/49740"
+  },
+  {
+    "id": "entry-4084fa4f-1e2f-58b9-8a02-65871484d74e",
+    "transliteration": "icigUri Ugei",
+    "mongolian": "ᠢᠴᠢᠭᠦᠷᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "ичгүүргүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/53235"
+  },
+  {
+    "id": "entry-4923b67b-40ba-5dc4-a6c6-f66092131bf0",
+    "transliteration": "nom Ugei",
+    "mongolian": "ᠨᠣᠮ ᠦᠭᠡᠢ",
+    "cyrillic": "номгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/62978"
+  },
+  {
+    "id": "entry-fc05aacd-017d-581c-8b45-e930b6262aa3",
+    "transliteration": "sekege Ugei",
+    "mongolian": "ᠰᠡᠬᠡᠭᠡ ᠦᠭᠡᠢ",
+    "cyrillic": "сэхээгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/82717"
+  },
+  {
+    "id": "entry-21dfa031-b3bd-5b92-9167-d3d0a05a0d1b",
+    "transliteration": "tuq_a Ugei",
+    "mongolian": "ᠲᠤᠬ᠎ᠠ ᠦᠭᠡᠢ",
+    "cyrillic": "тухгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/90552"
+  },
+  {
+    "id": "entry-7ea30edd-642d-557c-8809-0870c3c07718",
+    "transliteration": "tesbUri Ugei",
+    "mongolian": "ᠲᠡᠰᠪᠦᠷᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "тэсвэргүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/93864"
+  },
+  {
+    "id": "entry-38f03527-0850-5dce-be4e-739c04fadd9b",
+    "transliteration": "gkir Ugei",
+    "mongolian": "ᠭᠬᠢᠷ ᠦᠭᠡᠢ",
+    "cyrillic": "хиргүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/108732"
+  },
+  {
+    "id": "entry-7a089e01-506b-59db-bcac-1b39b914312b",
+    "transliteration": "qauli Ugei",
+    "mongolian": "ᠬᠠᠤᠯᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "хуульгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/116661"
+  },
+  {
+    "id": "entry-804a70f2-af5a-56e2-93d2-2ea6d8af05fd",
+    "transliteration": "ajiG Ugei",
+    "mongolian": "ᠠᠵᠢᠭ ᠦᠭᠡᠢ",
+    "cyrillic": "ажиггүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/2350"
+  },
+  {
+    "id": "entry-44a9e57a-aac8-5c65-8bd0-d4a019e912d5",
+    "transliteration": "dooja Ugei",
+    "mongolian": "ᠳᠣᠣᠵᠠ ᠦᠭᠡᠢ",
+    "cyrillic": "доожоогүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/33952"
+  },
+  {
+    "id": "entry-29b319af-d7c8-5fa0-b43f-348afec5ca65",
+    "transliteration": "surGaGuli Ugei",
+    "mongolian": "ᠰᠤᠷᠭᠠᠭᠤᠯᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "сургуульгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/79926"
+  },
+  {
+    "id": "entry-4ba8e81f-a33b-5374-a60b-fd6735826aec",
+    "transliteration": "sejig Ugei",
+    "mongolian": "ᠰᠡᠵᠢᠭ ᠦᠭᠡᠢ",
+    "cyrillic": "сэжиггүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/81572"
+  },
+  {
+    "id": "entry-ed838efa-b10a-58d9-995a-e7bdef8c973d",
+    "transliteration": "tOs Ugei",
+    "mongolian": "ᠲᠥᠰ ᠦᠭᠡᠢ",
+    "cyrillic": "төсгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/88934"
+  },
+  {
+    "id": "entry-8cb953b0-a9b2-5471-9f60-9373df177756",
+    "transliteration": "uruGsi Ugei",
+    "mongolian": "ᠤᠷᠤᠭᠰᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "урагшгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/96451"
+  },
+  {
+    "id": "entry-d4384a6a-20fe-500f-b433-7bd5e91f26c3",
+    "transliteration": "kUrtegel Ugei",
+    "mongolian": "ᠬᠦᠷᠲᠡᠭᠡᠯ ᠦᠭᠡᠢ",
+    "cyrillic": "хүртээлгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/118147"
+  },
+  {
+    "id": "entry-86c6223b-7a04-5fad-9f87-5a228fc5dab2",
+    "transliteration": "kUrtegemji Ugei",
+    "mongolian": "ᠬᠦᠷᠲᠡᠭᠡᠮᠵᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "хүртээмжгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/118155"
+  },
+  {
+    "id": "entry-76a89865-95d8-5f51-8e26-b53b1ba63232",
+    "transliteration": "cOkOrelte Ugei",
+    "mongolian": "ᠴᠥᠬᠥᠷᠡᠯᠲᠡ ᠦᠭᠡᠢ",
+    "cyrillic": "цөхрөлтгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/124896"
+  },
+  {
+    "id": "entry-1b73e978-d525-5203-9d7c-80b19b406a67",
+    "transliteration": "Ujemji Ugei",
+    "mongolian": "ᠦᠵᠡᠮᠵᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "үзэмжгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/99771"
+  },
+  {
+    "id": "entry-64a5e70c-7d47-565f-bfb1-9ea088d69a0b",
+    "transliteration": "amaral Ugei",
+    "mongolian": "ᠠᠮᠠᠷᠠᠯ ᠦᠭᠡᠢ",
+    "cyrillic": "амралгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/4860"
+  },
+  {
+    "id": "entry-cee4e307-410b-59a0-9840-78d4fe149618",
+    "transliteration": "amisqul Ugei",
+    "mongolian": "ᠠᠮᠢᠰᠬᠤᠯ ᠦᠭᠡᠢ",
+    "cyrillic": "амьсгалгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/5383"
+  },
+  {
+    "id": "entry-615743b5-a7fe-5e2d-b939-12316efb22c4",
+    "transliteration": "bUtUgemji Ugei",
+    "mongolian": "ᠪᠦᠲᠦᠭᠡᠮᠵᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "бүтээмжгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/19708"
+  },
+  {
+    "id": "entry-f99fbbc1-36f6-51d0-a82f-4b6b4f4e5199",
+    "transliteration": "Gori Ugei",
+    "mongolian": "ᠭᠣᠷᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "горьгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/25317"
+  },
+  {
+    "id": "entry-9b5936ab-5275-574a-b4b0-e7b839c40746",
+    "transliteration": "dUi Ugei",
+    "mongolian": "ᠳᠦᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "дүйгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/36493"
+  },
+  {
+    "id": "entry-6f463dce-1f10-5521-8b4c-a63d0bdd508c",
+    "transliteration": "judaG Ugei",
+    "mongolian": "ᠵᠤᠳᠠᠭ ᠦᠭᠡᠢ",
+    "cyrillic": "жудаггүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/43948"
+  },
+  {
+    "id": "entry-12c7d05a-10fa-56ca-9043-a977d28f031f",
+    "transliteration": "joriG Ugei",
+    "mongolian": "ᠵᠣᠷᠢᠭ ᠦᠭᠡᠢ",
+    "cyrillic": "зориггүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/47947"
+  },
+  {
+    "id": "entry-775b69a9-21fa-5c99-aecf-7438d3ae26ca",
+    "transliteration": "mayiG Ugei",
+    "mongolian": "ᠮᠠᠶᠢᠭ ᠦᠭᠡᠢ",
+    "cyrillic": "маяггүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/56920"
+  },
+  {
+    "id": "entry-c16d00e8-27ff-5ee0-9cd4-a27d3724e9b8",
+    "transliteration": "nasi Ugei",
+    "mongolian": "ᠨᠠᠰᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "наашгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/60568"
+  },
+  {
+    "id": "entry-15d01b14-13be-528b-b60f-5a63a75fea6d",
+    "transliteration": "neilemji Ugei",
+    "mongolian": "ᠨᠡᠢᠯᠡᠮᠵᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "нийлэмжгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/62303"
+  },
+  {
+    "id": "entry-43ec73e1-8450-581e-81ad-5a56fc539cbc",
+    "transliteration": "seremji Ugei",
+    "mongolian": "ᠰᠡᠷᠡᠮᠵᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "сэрэмжгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/82365"
+  },
+  {
+    "id": "entry-78dcb4d4-8265-53ba-90a6-ad9b5b09f10f",
+    "transliteration": "tOlOb Ugei",
+    "mongolian": "ᠲᠥᠯᠥᠪ ᠦᠭᠡᠢ",
+    "cyrillic": "төлөвгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/64140"
+  },
+  {
+    "id": "entry-92b2be6e-69b2-523f-86fa-fcc7ddfd8250",
+    "transliteration": "urm_a Ugei",
+    "mongolian": "ᠤᠷᠮ᠎ᠠ ᠦᠭᠡᠢ",
+    "cyrillic": "урамгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/96534"
+  },
+  {
+    "id": "entry-7d559a56-f69a-5939-b0df-81779332bf96",
+    "transliteration": "qanul Ugei",
+    "mongolian": "ᠬᠠᠨᠤᠯ ᠦᠭᠡᠢ",
+    "cyrillic": "ханалгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/105383"
+  },
+  {
+    "id": "entry-5d2e4ba4-ea9f-54a6-8f79-449e146a6ddd",
+    "transliteration": "qubi Ugei",
+    "mongolian": "ᠬᠤᠪᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "хувьгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/114523"
+  },
+  {
+    "id": "entry-5386505d-ca3e-5d9b-931f-c1f0d6d3d84b",
+    "transliteration": "qungsi Ugei",
+    "mongolian": "ᠬᠤᠩᠰᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "хуншгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/115588"
+  },
+  {
+    "id": "entry-382ed8b0-c3be-55c5-8241-d685acb7c113",
+    "transliteration": "yabuca Ugei",
+    "mongolian": "ᠶᠠᠪᠤᠴᠠ ᠦᠭᠡᠢ",
+    "cyrillic": "явцгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/138436"
+  },
+  {
+    "id": "entry-c4dd823f-c2e0-5da7-a818-fd327916e196",
+    "transliteration": "olkiy_a Ugei",
+    "mongolian": "ᠣᠯᠬᠢᠶ᠎ᠠ ᠦᠭᠡᠢ",
+    "cyrillic": "олхиогүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/67767"
+  },
+  {
+    "id": "entry-acc95c05-ae22-5178-8c31-bb42f9a97a26",
+    "transliteration": "qar_a Ugei",
+    "mongolian": "ᠬᠠᠷ᠎ᠠ ᠦᠭᠡᠢ",
+    "cyrillic": "харгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/106633"
+  },
+  {
+    "id": "entry-d7db8c63-74e0-5b87-8088-fb72d9bb5926",
+    "transliteration": "aljasi Ugei",
+    "mongolian": "ᠠᠯᠵᠠᠰᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "алзашгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/3772"
+  },
+  {
+    "id": "entry-fd7bf51c-e656-5d5d-97c5-7bb8549937ff",
+    "transliteration": "arbi Ugei",
+    "mongolian": "ᠠᠷᠪᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "арвигүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/6490"
+  },
+  {
+    "id": "entry-88e96f2c-563f-5968-94f7-fc66c090ef18",
+    "transliteration": "ayaG Ugei",
+    "mongolian": "ᠠᠶᠠᠭ ᠦᠭᠡᠢ",
+    "cyrillic": "аяггүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/9007"
+  },
+  {
+    "id": "entry-8234a49d-a3e8-5cb2-ae6e-dcb834e0e3c8",
+    "transliteration": "boda Ugei",
+    "mongolian": "ᠪᠣᠳᠠ ᠦᠭᠡᠢ",
+    "cyrillic": "бодгүй",
+    "source": "https://mn.wiktionary.org/wiki/бодгүй"
+  },
+  {
+    "id": "entry-4f651812-f63c-5ead-9eb7-46d246524da9",
+    "transliteration": "Guibilta Ugei",
+    "mongolian": "ᠭᠤᠢᠪᠢᠯᠲᠠ ᠦᠭᠡᠢ",
+    "cyrillic": "гуйвалтгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/26015"
+  },
+  {
+    "id": "entry-28dcbc5f-8d50-5a44-bd05-2687f6a7d9cd",
+    "transliteration": "tamtuG Ugei",
+    "mongolian": "ᠲᠠᠮᠲᠤᠭ ᠦᠭᠡᠢ",
+    "cyrillic": "тамтаггүй",
+    "source": "https://mn.wiktionary.org/wiki/тамтаггүй"
+  },
+  {
+    "id": "entry-7f6524d3-acd3-52ca-b7ce-46cc540012a1",
+    "transliteration": "tuuS Ugei",
+    "mongolian": "ᠲᠤᠤᠱ ᠦᠭᠡᠢ",
+    "cyrillic": "туушгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/90493"
+  },
+  {
+    "id": "entry-da715c6d-a21d-5894-b645-e99c9a26060a",
+    "transliteration": "teskel Ugei",
+    "mongolian": "ᠲᠡᠰᠬᠡᠯ ᠦᠭᠡᠢ",
+    "cyrillic": "тэсгэлгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/93900"
+  },
+  {
+    "id": "entry-35e9cc8b-6537-53e6-943d-ffdfc1fc0a00",
+    "transliteration": "qungq_a Ugei",
+    "mongolian": "ᠬᠤᠩᠬ᠎ᠠ ᠦᠭᠡᠢ",
+    "cyrillic": "хунхгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/115572"
+  },
+  {
+    "id": "entry-3311b0ce-b319-52f1-8725-5b2d235ece5f",
+    "transliteration": "sijiyer Ugei",
+    "mongolian": "ᠰᠢᠵᠢᠶᠡᠷ ᠦᠭᠡᠢ",
+    "cyrillic": "шижээргүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/131648"
+  },
+  {
+    "id": "entry-23a045c6-a232-5e5d-b33c-53fe64fda840",
+    "transliteration": "erege Ugei",
+    "mongolian": "ᠡᠷᠡᠭᠡ ᠦᠭᠡᠢ",
+    "cyrillic": "эрээгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/137407"
+  },
+  {
+    "id": "entry-2d0929fe-0ebd-511e-8c77-84d0dca1d180",
+    "transliteration": "ibai Ugei",
+    "mongolian": "ᠢᠪᠠᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "явайгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/138271"
+  },
+  {
+    "id": "entry-70a11844-de43-543e-9adc-07ff29db4756",
+    "transliteration": "yooja Ugei",
+    "mongolian": "ᠶᠣᠣᠵᠠ ᠦᠭᠡᠢ",
+    "cyrillic": "ёозгүй",
+    "source": "https://mongoltoli.mn/dictionary/detail/40294"
+  }
+]

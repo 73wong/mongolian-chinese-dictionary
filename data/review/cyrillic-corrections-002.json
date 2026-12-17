@@ -1,0 +1,342 @@
+[
+  {
+    "id": "entry-65277176-fce8-59e8-9d58-75643a965657",
+    "mongolian": "ᠴᠥᠪᠥᠩ",
+    "transliteration": "cObOng",
+    "from": "цөвдөл",
+    "to": "цөвөн",
+    "category": "loanword_misalignment",
+    "reason": "cObOng '〈口〉厨房' mapped to цөвдөл; transcribe per Traditional ᠴᠥᠪᠥᠩ",
+    "source": "user_approved_phonographic_2026-12-17"
+  },
+  {
+    "id": "entry-8cee93bc-acb8-5067-bf66-0e4c0e342571",
+    "mongolian": "ᠴᠢᠱᠦ᠋ᠢ",
+    "transliteration": "ciSU'i",
+    "from": "чадвар",
+    "to": "чишүй",
+    "category": "loanword_misalignment",
+    "reason": "ciSU'i '〈方〉汽水' mapped to чадвар; transcribe per Traditional ᠴᠢᠱᠦ᠋ᠢ & IPA tʃiːʂui",
+    "source": "user_approved_phonographic_2026-12-17"
+  },
+  {
+    "id": "entry-57a7cb6f-b097-5188-848a-83172926d663",
+    "mongolian": "ᠴᠢᠴᠧ",
+    "transliteration": "cicE",
+    "from": "чичих",
+    "to": "чичээ",
+    "category": "loanword_misalignment",
+    "reason": "cicE '〈口〉汽车' mapped to verb чичих; transcribe per Traditional ᠴᠢᠴᠧ & IPA tʃiːtʃəː",
+    "source": "user_approved_phonographic_2026-12-17"
+  },
+  {
+    "id": "entry-9a4ef510-c220-5cc8-8acd-41ed724ee63c",
+    "mongolian": "ᠵᠧᠦ",
+    "transliteration": "jEU",
+    "from": "зэнзийхэн",
+    "to": "жөү",
+    "category": "loanword_misalignment",
+    "reason": "jEU '州' mapped to зэнзийхэн; transcribe per Traditional ᠵᠧᠦ & IPA dʐou",
+    "source": "user_approved_phonographic_2026-12-17"
+  },
+  {
+    "id": "entry-ccd392e4-2b0a-5209-92f7-d4457a6366c1",
+    "mongolian": "ᠵᠠᠩᠵᠤ",
+    "transliteration": "jangju",
+    "from": "жанжин",
+    "to": "Жанжу",
+    "category": "loanword_misalignment",
+    "reason": "jangju '〈地〉漳州' mapped to жанжин; transcribe & capitalize per Traditional ᠵᠠᠩᠵᠤ",
+    "source": "user_approved_phonographic_2026-12-17"
+  },
+  {
+    "id": "entry-cc01f217-77bc-50c2-9c7a-1071d044da48",
+    "mongolian": "ᠼᠠᠨᠳᠧᠦ",
+    "transliteration": "CandEU",
+    "from": "хандуй",
+    "to": "цандуй",
+    "category": "loanword_misalignment",
+    "reason": "CandEU '蚕豆' mapped to хандуй (init c->х bug); parallel to wandEU -> вандуй",
+    "source": "user_approved_phonographic_2026-12-17"
+  },
+  {
+    "id": "entry-c60d0666-5812-59a3-a4a5-a126f7f9cc93",
+    "mongolian": "ᠵᠦᠱᠠ",
+    "transliteration": "jUSa",
+    "from": "зүдэнгэ",
+    "to": "жүшаа",
+    "category": "loanword_misalignment",
+    "reason": "jUSa '〈口〉朱砂' mapped to зүдэнгэ; transcribe per Traditional ᠵᠦᠱᠠ & IPA dʒuːʃɑː",
+    "source": "user_approved_phonographic_2026-12-17"
+  },
+  {
+    "id": "entry-70fe9ee4-0d62-52af-b4a9-d11d930f4ab4",
+    "mongolian": "ᠵᠠᠺᠧ",
+    "transliteration": "jaKE",
+    "from": "жаацай",
+    "to": "жакэ",
+    "category": "loanword_misalignment",
+    "reason": "jaKE '夹克' mapped to жаацай; transcribe per Traditional ᠵᠠᠺᠧ",
+    "source": "user_approved_phonographic_2026-12-17"
+  },
+  {
+    "id": "entry-df5bdfc0-4878-50c1-b343-456a6190c1b6",
+    "mongolian": "ᠴᠤᠸᠠᠩ",
+    "transliteration": "cuwang",
+    "from": "цөн(г)",
+    "to": "чуан",
+    "category": "loanword_misalignment",
+    "reason": "cuwang '〈口〉床' mapped to цөн(г); transcribe per Traditional ᠴᠤᠸᠠᠩ & IPA tʃʊɑŋ",
+    "source": "user_approved_phonographic_2026-12-17"
+  },
+  {
+    "id": "entry-a9717afe-2fdb-5cf7-9e28-41b10fde45dc",
+    "mongolian": "ᠳᠤᠸᠠᠩ",
+    "transliteration": "duwang",
+    "from": "ду",
+    "to": "дуан",
+    "category": "loanword_misalignment",
+    "reason": "duwang '当当' truncated to ду; transcribe per Traditional ᠳᠤᠸᠠᠩ & IPA dʊɑŋ",
+    "source": "user_approved_phonographic_2026-12-17"
+  },
+  {
+    "id": "entry-f71fd1e6-a494-5c4b-a331-b781c250c09f",
+    "mongolian": "ᠳ᠋ᠦᠢᠰᠢᠶᠠᠩ",
+    "transliteration": "DUisiyang",
+    "from": "дүншин",
+    "to": "дүйшян",
+    "category": "loanword_misalignment",
+    "reason": "DUisiyang '对象' mapped to дүншин; transcribe per Traditional ᠳ᠋ᠦᠢᠰᠢᠶᠠᠩ & IPA duiʃiɑŋ",
+    "source": "user_approved_phonographic_2026-12-17"
+  },
+  {
+    "id": "entry-a9dd2857-3415-52d3-aa7a-4784943aa05e",
+    "mongolian": "ᠳ᠋ᠦᠩᠰᠡ",
+    "transliteration": "DUngse",
+    "from": "дүншүүр",
+    "to": "дүнс",
+    "category": "loanword_misalignment",
+    "reason": "DUngse '(木)墩子' mapped to дүншүүр; transcribe per Traditional ᠳ᠋ᠦᠩᠰᠡ & IPA duns",
+    "source": "user_approved_phonographic_2026-12-17"
+  },
+  {
+    "id": "entry-58610081-e025-548f-bb28-49a1961790a8",
+    "mongolian": "ᠳ᠋ᠢᠶᠠᠨᠶᠢᠩ",
+    "transliteration": "Diyanying",
+    "from": "диэнжин",
+    "to": "дяньин",
+    "category": "loanword_misalignment",
+    "reason": "Diyanying '〈口〉电影' mapped to диэнжин; transcribe per Traditional ᠳ᠋ᠢᠶᠠᠨᠶᠢᠩ & IPA diɛnjiŋ",
+    "source": "user_approved_phonographic_2026-12-17"
+  },
+  {
+    "id": "entry-3b333e12-ef11-52a4-bc90-9799a1814bc6",
+    "mongolian": "ᠲᠦᠢᠪᠧᠩ",
+    "transliteration": "tUibEng",
+    "from": "түйдэн",
+    "to": "түйбэн",
+    "category": "loanword_misalignment",
+    "reason": "tUibEng '裹腿' mapped to түйдэн (б->д typo); transcribe per Traditional ᠲᠦᠢᠪᠧᠩ & IPA tuibəŋ",
+    "source": "user_approved_phonographic_2026-12-17"
+  },
+  {
+    "id": "entry-1931f112-264f-530b-86e5-41a8028fc3d2",
+    "mongolian": "ᠴᠦᠭᠦᠷᠰᠦ(᠊ᠨ)",
+    "transliteration": "cUgUrsU(n)",
+    "from": "цүгдийх",
+    "to": "цүүрс",
+    "category": "upstream_misalignment",
+    "reason": "cUgUrsU(n) '杉木' mapped to verb цүгдийх; exact Toli headword цүүрс (IPA tʃuːrs)",
+    "source": "mongoltoli.mn:цүүрс"
+  },
+  {
+    "id": "entry-9c068e09-6091-5d0a-a857-f65dbffbdac1",
+    "mongolian": "ᠳ᠋ᠤ",
+    "transliteration": "Du",
+    "from": "дуугарах",
+    "to": "дуу",
+    "category": "upstream_misalignment",
+    "reason": "Du '柄圈(刀/矛)' mapped to verb дуугарах; restore noun дуу per IPA dʊː",
+    "source": "user_approved_stem_2026-12-17"
+  },
+  {
+    "id": "entry-0a383124-674b-5984-8beb-ce7acd1ef0f1",
+    "mongolian": "ᠴᠡᠭᠡᠯᠡᠪᠦᠷᠢ",
+    "transliteration": "cegelebUri",
+    "from": "цээлэх",
+    "to": "цээлбэр",
+    "category": "upstream_misalignment",
+    "reason": "cegelebUri '〈口〉禁忌' mapped to verb цээлэх; restore noun цээлбэр per IPA tʃəːlbə̆r",
+    "source": "user_approved_stem_2026-12-17"
+  },
+  {
+    "id": "entry-fc048e9c-1816-5591-925f-3336f9294c48",
+    "mongolian": "ᠴᠡᠭᠡᠯᠡᠭᠡ",
+    "transliteration": "cegelege",
+    "from": "цээлхэн",
+    "to": "цээлээ",
+    "category": "upstream_misalignment",
+    "reason": "cegelege '〈口〉＝ ᠴᠡᠭᠡᠯᠡᠪᠦᠷᠢ' mapped to цээлхэн; restore цээлээ per IPA tʃəːləː",
+    "source": "user_approved_stem_2026-12-17"
+  },
+  {
+    "id": "entry-1b2aaff1-db91-50aa-855a-734d5b48cab4",
+    "mongolian": "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯᠭᠡ",
+    "transliteration": "jObsiyerelge",
+    "from": "зөвтэй",
+    "to": "зөвшөөрлөг",
+    "category": "upstream_misalignment",
+    "reason": "jObsiyerelge '＝ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ' mapped to зөвтэй; restore зөвшөөрлөг per IPA dʒobʃoːrlŏg",
+    "source": "user_approved_stem_2026-12-17"
+  },
+  {
+    "id": "entry-cba4128f-9715-51bf-be82-eddfab6b4c97",
+    "mongolian": "ᠵᠦᠢᠴᠢᠯᠡᠯᠲᠡ",
+    "transliteration": "jUicilelte",
+    "from": "зүйр",
+    "to": "зүйчлэлт",
+    "category": "upstream_misalignment",
+    "reason": "jUicilelte '＝ ᠵᠦᠢᠴᠢᠯᠡᠯ' mapped to зүйр; restore зүйчлэлт per IPA dʒuitʃlə̆lt",
+    "source": "user_approved_stem_2026-12-17"
+  },
+  {
+    "id": "entry-43682be5-b501-5ac9-8073-6b6a78451d37",
+    "mongolian": "ᠶᠠᠪᠤᠯᠭ᠎ᠠ(᠊ᠨ)",
+    "transliteration": "yabulG_a(n)",
+    "from": "явалдах",
+    "to": "явлага",
+    "category": "upstream_misalignment",
+    "reason": "yabulG_a(n) '走/途中' mapped to verb явалдах; restore noun явлага per IPA jɑblɑ̆g",
+    "source": "user_approved_stem_2026-12-17"
+  },
+  {
+    "id": "entry-47a27b9d-9c50-5684-9ea5-779f4cf555b9",
+    "mongolian": "ᠳᠥᠵᠢᠷᠡᠭᠡ",
+    "transliteration": "dOjirege",
+    "from": "дөжирлөх",
+    "to": "дөжрөө",
+    "category": "upstream_misalignment",
+    "reason": "dOjirege '疲塌/麻木' mapped to verb дөжирлөх; restore noun дөжрөө per IPA dodʒroː",
+    "source": "user_approved_stem_2026-12-17"
+  },
+  {
+    "id": "entry-86118906-6633-5e6a-b50d-903afa8a5dc6",
+    "mongolian": "ᠵᠣᠷᠢ",
+    "transliteration": "jori",
+    "from": "зорих",
+    "to": "зорь",
+    "category": "upstream_misalignment",
+    "reason": "jori '目标/准头' mapped to verb зорих; restore noun зорь per IPA dʒœr",
+    "source": "user_approved_stem_2026-12-17"
+  },
+  {
+    "id": "entry-46dcc6a0-b33f-511d-b5a0-2e9b7446d96e",
+    "mongolian": "ᠶᠠᠩᠨᠠᠯᠭ᠎ᠠ(᠊ᠨ)",
+    "transliteration": "yangnalG_a(n)",
+    "from": "ямба",
+    "to": "янналга",
+    "category": "upstream_misalignment",
+    "reason": "yangnalG_a(n) '〈口〉让' mapped to ямба; restore янналга per Traditional ᠶᠠᠩᠨᠠᠯᠭ᠎ᠠ",
+    "source": "user_approved_stem_2026-12-17"
+  },
+  {
+    "id": "entry-5d663990-1dd4-590e-a8e1-41b4b465dd9c",
+    "mongolian": "ᠴᠢᠭᠯᠡᠳᠡᠰᠦ",
+    "transliteration": "cigledesU",
+    "from": "чиглэрэх",
+    "to": "чиглэдэс",
+    "category": "upstream_misalignment",
+    "reason": "cigledesU '→ ᠴᠢᠭᠵᠢᠶᠡᠰᠦ' mapped to verb чиглэрэх; restore noun чиглэдэс per IPA tʃiglə̆də̆s",
+    "source": "user_approved_stem_2026-12-17"
+  },
+  {
+    "id": "entry-e6809be9-ff5e-50ca-951e-e4a3ee99bfcd",
+    "mongolian": "ᠴᠦᠭᠳᠦᠰ",
+    "transliteration": "cUgdUs",
+    "from": "цүгцрэг",
+    "to": "цүгдэс",
+    "category": "upstream_misalignment",
+    "reason": "cUgdUs '猛一拱背' mapped to цүгцрэг; restore цүгдэс per IPA tʃugdə̆s",
+    "source": "user_approved_stem_2026-12-17"
+  },
+  {
+    "id": "entry-a32c5a4f-a0a6-5b14-abfd-b8752ceb11f4",
+    "mongolian": "ᠴᠥᠯᠡᠭᠡ(᠊ᠨ)",
+    "transliteration": "cOlege(n)",
+    "from": "цөлөгдөгч",
+    "to": "цөлөө",
+    "category": "upstream_misalignment",
+    "reason": "cOlege(n) '→ ᠴᠥᠯᠡᠯᠭᠡ' mapped to цөлөгдөгч; restore цөлөө per IPA tʃoloː",
+    "source": "user_approved_stem_2026-12-17"
+  },
+  {
+    "id": "entry-20c27417-7ab6-5436-8903-6ec062522402",
+    "mongolian": "ᠴᠢᠩᠬᠦ",
+    "transliteration": "cingkU",
+    "from": "чинхүү",
+    "to": "чинэх",
+    "category": "upstream_misalignment",
+    "reason": "cingkU '→ ᠴᠢᠨᠦᠬᠦ' mapped to adverb чинхүү; restore verb чинэх per IPA tʃinə̆x",
+    "source": "mongoltoli.mn:чинэх"
+  },
+  {
+    "id": "entry-8492fdce-16e2-5bf8-ae57-b210381fa46d",
+    "mongolian": "ᠴᠣᠴᠢᠭᠠᠮ᠎ᠠ",
+    "transliteration": "cociGam_a",
+    "from": "цочгор",
+    "to": "цочоом",
+    "category": "upstream_misalignment",
+    "reason": "cociGam_a '→ ᠰᠣᠴᠢᠭᠠᠮ᠎ᠠ' mapped to цочгор; restore цочоом per IPA tʃœtʃɔːm & sociGam_a",
+    "source": "user_approved_stem_2026-12-17"
+  },
+  {
+    "id": "entry-3cd86981-7017-54e2-b57c-41902ad246bf",
+    "mongolian": "ᠵᠢᠯᠭ᠎ᠠ",
+    "transliteration": "jilG_a",
+    "from": "жалх",
+    "to": "жилга",
+    "category": "upstream_misalignment",
+    "reason": "jilG_a '眼神/神采' mapped to жалх; restore жилга per Traditional ᠵᠢᠯᠭ᠎ᠠ & IPA dʒɪlɑ̆g",
+    "source": "user_approved_stem_2026-12-17"
+  },
+  {
+    "id": "entry-30f50b2b-c897-522f-ab34-c9d6bad7b5db",
+    "mongolian": "ᠶᠠᠢᠪᠠᠩ",
+    "transliteration": "yaibang",
+    "from": "яйвганах",
+    "to": "яйван",
+    "category": "upstream_misalignment",
+    "reason": "yaibang '＝ ᠶᠠᠢᠪᠠᠭᠠᠷ' mapped to verb яйвганах; restore adj яйван per IPA jæːbɑ̆ŋ",
+    "source": "user_approved_stem_2026-12-17"
+  },
+  {
+    "id": "entry-0db9243b-d625-543e-955b-4b82714f13ba",
+    "mongolian": "ᠶᠠᠩᠵᠤᠷᠬᠠᠤ",
+    "transliteration": "yangjurqau",
+    "from": "янзархах",
+    "to": "янзархуу",
+    "category": "upstream_misalignment",
+    "reason": "yangjurqau '＝ ᠶᠠᠩᠵᠤᠷᠬᠠᠭ' mapped to verb янзархах; restore adj янзархуу per IPA jɑndʒɪrxʊː",
+    "source": "user_approved_stem_2026-12-17"
+  },
+  {
+    "id": "entry-770844bd-41f8-5ca5-997d-d721c2af8b05",
+    "mongolian": "ᠵᠤᠩᠭᠠᠭᠷᠠᠬᠤ",
+    "transliteration": "jungGaGraqu",
+    "from": "зунших",
+    "to": "зунгааграх",
+    "category": "upstream_misalignment",
+    "reason": "jungGaGraqu '→ ᠵᠤᠩᠭᠠᠭᠲᠤᠬᠤ' mapped to зунших; restore зунгааграх per IPA dʒʊŋgɑ̆grɑ̆x",
+    "source": "user_approved_stem_2026-12-17"
+  },
+  {
+    "id": "entry-177de62c-08f7-554c-8d35-6406f567b7eb",
+    "mongolian": "ᠳᠣᠭᠣᠯᠠᠩᠲᠤᠬᠤ",
+    "transliteration": "doGolangtuqu",
+    "from": "доголох",
+    "to": "доголонтох",
+    "category": "upstream_misalignment",
+    "reason": "doGolangtuqu '变跛子' truncated to доголох; restore доголонтох per IPA dɔɡlɔ̆ŋtɔ̆x",
+    "source": "user_approved_stem_2026-12-17"
+  }
+]

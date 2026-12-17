@@ -1,0 +1,807 @@
+[
+  {
+    "id": "entry-22a38d2c-6478-5a24-b424-92e7d99d30fc",
+    "mongolian": "ᠭᠠᠷ ᠤᠨ ᠠᠶ᠎ᠠ ᠳᠠᠭᠠᠭᠠᠬᠤ ᠦᠭᠡᠢ",
+    "transliteration": "Gar-un ay_a daGaGaqu Ugei",
+    "cyrillic": "гарын ая даахгүй",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-984e4fe3-09b9-5ac0-88ee-8e66884d3904",
+    "mongolian": "ᠭᠤᠸᠠᠩᠰᠢ ᠶᠢᠨ ᠵᠤᠸᠠᠩ ᠦᠨᠳᠦᠰᠦᠲᠡᠨ ᠦ ᠥᠪᠡᠷᠲᠡᠭᠡᠨ ᠵᠠᠰᠠᠬᠤ ᠣᠷᠣᠨ",
+    "transliteration": "Guwangsi-yin juwang UndUsUten-U Obertegen jasaqu oron",
+    "cyrillic": "Гуаншигийн Жуан үндэстний өөртөө засах орон",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-8d8e7311-b706-5d84-bea8-65a753297502",
+    "mongolian": "ᠺᠦᠩᠽᠢ ᠮᠧᠩᠽᠢ ᠶᠢᠨ ᠶᠣᠰᠣ",
+    "transliteration": "KUngzi mEngzi-yin yoso",
+    "cyrillic": "Күнз Мэнзийн ёс",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-e3d47af6-6edc-5412-b0ba-b386af483bdd",
+    "mongolian": "ᠥᠩᠭᠡ ᠶᠢᠨ ᠬᠣᠷᠢᠴᠠᠯ",
+    "transliteration": "Ongge-yin qorical",
+    "cyrillic": "өнгөний хурьцал",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-23d25250-805f-502b-96f2-b412acc53307",
+    "mongolian": "ᠱᠠᠨᠳᠦ᠋ᠩ ᠤᠨ ᠬᠣᠢᠭ",
+    "transliteration": "SandU'ng-un qoiG",
+    "cyrillic": "Шаньдуны хойг",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-42fccdb1-33a2-5e94-b0f7-ba3770276d97",
+    "mongolian": "ᠦᠢᠯᠡᠳᠪᠦᠷᠢᠯᠡᠯ ᠦᠨ ᠭᠡᠷᠡᠭᠰᠡᠯ ᠦᠨ ᠥᠮᠴᠢᠯᠡᠯ",
+    "transliteration": "UiledbUrilel-Un geregsel-Un Omcilel",
+    "cyrillic": "үйлдвэрлэлийн хэрэгслийн өмчлөл",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-83b63ecc-f55e-5e67-b248-a31e86d72f55",
+    "mongolian": "ᠦᠨᠳᠦᠰᠦᠲᠡᠨ ᠦ ᠺᠠᠲᠷ",
+    "transliteration": "UndUsUten-U Katr",
+    "cyrillic": "үндэстний кадр",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-c76244d9-daf2-51d1-b9b2-1449df37e4a1",
+    "mongolian": "ᠦᠩᠬᠦᠯᠴᠡᠭ ᠢᠶᠡᠨ ᠬᠠᠭᠠᠷᠲᠠᠯ᠎ᠠ ᠠᠶᠤᠬᠤ",
+    "transliteration": "UngkUlceg-iyen qaGartal_a ayuqu",
+    "cyrillic": "үнхэлцгээ хагартал айх",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-11812022-9f18-51f0-a595-188264e4cd97",
+    "mongolian": "ᠦᠰᠦᠭ ᠦᠨ ᠲᠢᠲᠠᠮ",
+    "transliteration": "UsUg-Un titam",
+    "cyrillic": "үсгийн титэм",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-1e4885c8-2043-5ad3-ab92-144704fd6611",
+    "mongolian": "ᠦᠰᠦᠨ ᠦ ᠲᠤᠩᠭᠤᠷᠠᠭ",
+    "transliteration": "UsUn-U tungGuraG",
+    "cyrillic": "үсний тонгорог",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-83cfbedd-291c-5fdc-a489-8a40163470be",
+    "mongolian": "ᠠᠭᠠᠷ ᠤᠨ ᠪᠠᠭᠤᠯᠭᠠᠯᠲᠠ",
+    "transliteration": "aGar-un baGulGalta",
+    "cyrillic": "агаарын буулгалт",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-26945e6f-bb72-52af-bf5c-5f62b417c7f9",
+    "mongolian": "ᠠᠪᠢᠶᠠᠨ ᠤ ᠵᠥᠭᠡᠯᠡᠷᠡᠯ",
+    "transliteration": "abiyan-u jOgelerel",
+    "cyrillic": "авианы зөөлрөл",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-b679717a-949c-5b66-8a79-065ab18d0651",
+    "mongolian": "ᠠᠪᠢᠶᠠᠨ ᠤ ᠲᠣᠩᠭᠣᠷᠣᠯ",
+    "transliteration": "abiyan-u tongGorol",
+    "cyrillic": "авианы тонгорол",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-6aa4febc-ce62-5697-b756-9893859d5da9",
+    "mongolian": "ᠠᠵᠢᠯ ᠤᠨ ᠮᠤᠷᠠᠯ",
+    "transliteration": "ajil-un mural",
+    "cyrillic": "ажлын мораль",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-0af393cc-aa3f-534a-b834-091aa6526d3e",
+    "mongolian": "ᠠᠷᠠᠳ ᠤᠨ ᠤᠷᠠᠨ ᠰᠠᠢᠬᠠᠨᠴᠢ",
+    "transliteration": "arad-un uran saiqanci",
+    "cyrillic": "ардын уран сайханч",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-5e31138b-bb38-5f46-9c8f-8868624fe872",
+    "mongolian": "ᠠᠷᠪᠠᠨ ᠰᠠᠨᠠᠭᠠᠨ ᠳᠤ ᠦᠭᠡᠢ",
+    "transliteration": "arban sanaGan-du Ugei",
+    "cyrillic": "арван санаандгүй",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-2874629b-6404-5ebe-bae5-fe91468a7461",
+    "mongolian": "ᠪᠠᠷᠢᠵᠤ ᠲᠠᠯᠪᠢᠬᠤ ᠪᠠᠨ ᠣᠯᠬᠤ ᠦᠭᠡᠢ",
+    "transliteration": "bariju talbiqu-ban olqu Ugei",
+    "cyrillic": "барьж тавихаа олохгүй",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-520cd1c8-061a-52b4-8e2b-5bfed5164003",
+    "mongolian": "ᠪᠢᠴᠢᠭ᠌ ᠦᠨ ᠬᠠᠪᠴᠢᠭᠤᠯᠭ᠎ᠠ",
+    "transliteration": "bicig-Un qabciGulG_a",
+    "cyrillic": "бичгийн хавчуулга",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-faf2fcbd-3fc0-53ff-8621-6e107e520385",
+    "mongolian": "ᠴᠠᠬᠢᠯᠭᠠᠨ ᠤ ᠳᠣᠯᠭᠢᠶ᠎ᠠ",
+    "transliteration": "cakilGan-u dolgiy_a",
+    "cyrillic": "цахилгааны долгио",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-8c323d22-85a8-59c0-9e45-b0afe82d740e",
+    "mongolian": "ᠴᠡᠭᠡᠵᠢᠨ ᠦ ᠬᠡᠩᠭᠡᠷᠴᠡᠭ",
+    "transliteration": "cegejin-U kenggerceg",
+    "cyrillic": "цээжний хэнхэрцэг",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-44d203b9-dde2-5447-a307-d3520b0898ba",
+    "mongolian": "ᠴᠡᠭᠡᠵᠢᠨ ᠦ ᠰᠡᠯᠢᠬᠦᠷ",
+    "transliteration": "cegejin-U selikUr",
+    "cyrillic": "цээжний сэлүүр",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-73a71a42-f586-57ba-a7ab-312e50f07855",
+    "mongolian": "ᠴᠡᠷᠢᠭ ᠡᠴᠡ ᠪᠠᠭᠤᠭᠰᠠᠳ",
+    "transliteration": "cerig-ece baGuGsad",
+    "cyrillic": "цэргээс буугсад",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-a080bc4b-cf77-55a6-bba9-bd5f19b5ef95",
+    "mongolian": "ᠴᠡᠷᠢᠭ ᠡᠴᠡ ᠰᠢᠯᠵᠢᠭᠰᠡᠳ",
+    "transliteration": "cerig-ece siljigsed",
+    "cyrillic": "цэргээс шилжигсэд",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-e220496e-7891-5ea6-9d4e-05dd0743c270",
+    "mongolian": "ᠴᠢᠳᠠᠯ ᠢᠶᠠᠨ ᠮᠡᠳᠡᠬᠦ ᠦᠭᠡᠢ",
+    "transliteration": "cidal-iyan medekU Ugei",
+    "cyrillic": "чадлаа мэдэхгүй",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-59a003ab-8d20-55be-891a-9e36b83db257",
+    "mongolian": "ᠴᠢᠰᠤᠨ ᠤ ᠪᠦᠯᠦᠩᠨᠡᠯ",
+    "transliteration": "cisun-u bUlUngnel",
+    "cyrillic": "цусны бүлэгнэл",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-987fb249-c796-5d58-8c3e-564de040c851",
+    "mongolian": "ᠴᠣᠩᠬᠣᠨ ᠤ ᠰᠡᠷᠡᠯᠵᠢ",
+    "transliteration": "congqon-u serelji",
+    "cyrillic": "цонхны сэрээлж",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-021d7ca2-ad57-5d9e-a587-c719d684d6c7",
+    "mongolian": "ᠳᠠᠭᠠᠳᠬᠠᠯ ᠤᠨ ᠨᠥᠬᠡᠴᠡ",
+    "transliteration": "daGadqal-un nOkece",
+    "cyrillic": "даатгалын нөөц",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-981f430e-a6ee-5646-8214-617e499a7a22",
+    "mongolian": "ᠳᠠᠢᠰᠤᠨ ᠤ ᠡᠵᠡᠯᠡᠭᠰᠡᠨ ᠣᠷᠣᠨ",
+    "transliteration": "daisun-u ejelegsen oron",
+    "cyrillic": "дайсны эзэлсэн орон",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-e6c59350-a94c-5442-be05-b36b4fcbc95e",
+    "mongolian": "ᠳᠠᠯᠠᠢ ᠶᠢᠨ ᠵᠠᠯᠠᠬᠠᠭ",
+    "transliteration": "dalai-yin jalaqaG",
+    "cyrillic": "далайн залхаг",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-bd698a82-c322-5c9c-8891-06324e3e724a",
+    "mongolian": "ᠳᠡᠯᠡᠬᠡᠢ ᠶᠢᠨ ᠰᠤᠷᠢᠨᠵᠢᠨ ᠪᠦᠰᠡᠯᠡᠭᠦᠷ",
+    "transliteration": "delekei-yin surinjin bUselegUr",
+    "cyrillic": "дэлхийн соронзон бүслүүр",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-ca63bd8f-659d-5e8d-a7a9-77b66f185b1d",
+    "mongolian": "ᠳᠣᠷᠣᠨᠠᠳᠠᠬᠢᠨ ᠤ ᠰᠤᠳᠤᠯᠤᠯ",
+    "transliteration": "doronadakin-u sudulul",
+    "cyrillic": "дорно дахины судлал",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-039112a2-0623-52a0-8f6b-87dc1ea41234",
+    "mongolian": "ᠳᠣᠲᠣᠷ᠎ᠠ ᠪᠠᠨ ᠲᠣᠭ᠎ᠠ ᠎ᠲᠠᠢ",
+    "transliteration": "dotor_a-ban toG_a_tai",
+    "cyrillic": "дотроо тоотой",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-14847bab-be63-5292-a87c-407bf9d08568",
+    "mongolian": "ᠡᠯᠢᠭᠡ ᠪᠡᠨ ᠬᠥᠰᠢᠲᠡᠯ᠎ᠡ ᠢᠨᠢᠶᠡᠬᠦ",
+    "transliteration": "elige-ben kOsitel_e iniyekU",
+    "cyrillic": "элгээ хөштөл инээх",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-b67027e1-8acf-53ac-9d1b-3082569e2ace",
+    "mongolian": "ᠡᠩᠭᠡᠷ ᠦᠨ ᠵᠡᠭᠦᠳᠡᠯ",
+    "transliteration": "engger-Un jegUdel",
+    "cyrillic": "энгэрийн зүүдэл",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-265b7339-f432-5952-90e2-c40aca112aff",
+    "mongolian": "ᠹᠧᠣᠳᠠᠯ ᠤᠨ ᠬᠡᠰᠡᠭᠯᠡᠯ",
+    "transliteration": "fEodal-un keseglel",
+    "cyrillic": "феодалын хэсэглэл",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-0018b84d-715e-53ca-b87d-d6ef3b9a07a3",
+    "mongolian": "ᠹᠧᠣᠳᠠᠯ ᠤᠨ ᠮᠣᠬᠣᠷ ᠰᠦᠰᠦᠭ",
+    "transliteration": "fEodal-un moqor sUsUg",
+    "cyrillic": "феодалын мухар сүсэг",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-335ce70b-a486-56a5-ad10-959a34fdb199",
+    "mongolian": "ᠭᠡᠷᠡᠯ ᠦᠨ ᠵᠠᠳᠠᠯᠤᠭᠤᠷ",
+    "transliteration": "gerel-Un jadaluGur",
+    "cyrillic": "гэрлийн задлуур",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-91c15d4a-2c1d-551d-8e34-b11bb5efb5bc",
+    "mongolian": "ᠵᠠᠪᠰᠠᠷ ᠤᠨ ᠮᠦᠯᠵᠢᠭᠴᠢ",
+    "transliteration": "jabsar-un mUljigci",
+    "cyrillic": "завсрын мөлжигч",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-ca60e83e-2330-5ba4-8225-e33999178e3c",
+    "mongolian": "ᠵᠠᠮ ᠳᠤ ᠶᠠᠪᠤᠬᠤ ᠦᠭᠡᠢ",
+    "transliteration": "jam-du yabuqu Ugei",
+    "cyrillic": "замд явахгүй",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-dfbad23f-5041-5a1e-b2c3-964961a1aa0f",
+    "mongolian": "ᠵᠠᠮ ᠤᠨ ᠭᠤᠲᠤᠰ",
+    "transliteration": "jam-un Gutus",
+    "cyrillic": "замын гудас",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-f627502a-252e-5ecb-bd89-941a992b4640",
+    "mongolian": "ᠵᠠᠬ᠎ᠠ ᠳᠡᠯᠭᠡᠭᠦᠷ ᠦᠨ ᠥᠷᠢᠰᠥᠯᠳᠥᠭᠡᠨ",
+    "transliteration": "jaq_a delgegUr-Un OrisOldOgen",
+    "cyrillic": "зах дэлгүүрийн өрсөлдөөн",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-bd29a783-fc53-5992-a1db-d7eb7fcdb413",
+    "mongolian": "ᠬᠥᠮᠦᠨ ᠠᠮᠠ ᠶᠢᠨ ᠨᠢᠭᠲᠠᠴᠠ",
+    "transliteration": "kOmUn ama-yin nigtaca",
+    "cyrillic": "хүн амын нягтац",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-8fcfb003-3f09-5951-a1a6-eac5f498d670",
+    "mongolian": "ᠬᠥᠷᠥᠰᠥᠨ ᠦ ᠦᠭᠢᠷᠡᠰᠢᠯ",
+    "transliteration": "kOrOsOn-U Ugiresil",
+    "cyrillic": "хөрсний өгөршил",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-209d7f0a-64e6-5d35-a9f1-acb854d5cee4",
+    "mongolian": "ᠬᠥᠷᠥᠰᠥᠨ ᠦ ᠢᠯᠵᠠᠮᠠᠭ",
+    "transliteration": "kOrOsOn-U iljamaG",
+    "cyrillic": "хөрсний ялзмаг",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-810335a5-ea72-5eda-8161-9a005641cd29",
+    "mongolian": "ᠬᠦᠢᠰᠦᠨ ᠦ ᠴᠦᠩᠭᠦᠷᠦᠭ",
+    "transliteration": "kUisUn-U cUnggUrUg",
+    "cyrillic": "хүйсний цөнгөрөг",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-0db221e3-3381-5ec2-a6e0-53e73158d119",
+    "mongolian": "ᠬᠦᠢᠰᠦᠨ ᠦ ᠲᠡᠲᠡᠷᠡᠩ ᠡᠪᠡᠳᠴᠢᠨ",
+    "transliteration": "kUisUn-U tetereng ebedcin",
+    "cyrillic": "хүйсний татран өвчин",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-d6b84968-e10d-5105-97e4-abb774253770",
+    "mongolian": "ᠬᠦᠷᠭᠡᠨ ᠦ ᠳᠠᠭᠠᠭᠤᠯ",
+    "transliteration": "kUrgen-U daGaGul",
+    "cyrillic": "хүргэний дагуул",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-3ea36ebd-0e83-5fea-ac16-c90f710458ea",
+    "mongolian": "ᠬᠡᠪ ᠢᠶᠡᠨ ᠮᠡᠳᠡᠬᠦ ᠦᠭᠡᠢ",
+    "transliteration": "keb-iyen medekU Ugei",
+    "cyrillic": "хэвээ мэдэхгүй",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-8e58a3d8-6ea1-57cb-bce9-e2e65a56e025",
+    "mongolian": "ᠬᠡᠯᠡᠬᠦ ᠶᠢᠨ ᠭᠠᠵᠠᠷ ᠦᠭᠡᠢ",
+    "transliteration": "kelekU-yin Gajar Ugei",
+    "cyrillic": "хэлэхийн газаргүй",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-62306124-cc96-5ddc-bdd1-f5e0ce2510ec",
+    "mongolian": "ᠬᠡᠯᠡᠨ ᠦ ᠵᠦᠢᠴᠢ",
+    "transliteration": "kelen-U jUici",
+    "cyrillic": "хэлний зүйч",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-dfabfcf8-c64f-52f9-8918-f50115614981",
+    "mongolian": "ᠬᠡᠯᠡᠨ ᠦ ᠰᠢᠨᠵᠢᠯᠡᠯᠲᠡᠨ",
+    "transliteration": "kelen-U sinjilelten",
+    "cyrillic": "хэлний шинжлэлтэн",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-ebd17707-0072-5738-8aa9-bc7926d6ded6",
+    "mongolian": "ᠬᠡᠯᠡᠨ ᠦ ᠤᠷᠲᠤᠭᠤᠷᠬᠢ ᠡᠭᠡᠰᠢᠭ",
+    "transliteration": "kelen-U urtuGurki egesig",
+    "cyrillic": "хэлний урдуурх эгшиг",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-f0d611b6-f199-532f-ae43-0e67146dc347",
+    "mongolian": "ᠬᠡᠯᠡᠨ ᠦ ᠤᠷᠲᠤᠭᠤᠷᠬᠢ ᠭᠡᠢᠭᠦᠯᠦᠭᠴᠢ",
+    "transliteration": "kelen-U urtuGurki geigUlUgci",
+    "cyrillic": "хэлний урдуурх гийгүүлэгч",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-f41608e0-984d-5a47-995c-eef52ce9361e",
+    "mongolian": "ᠬᠢᠴᠢᠶᠡᠯ ᠦᠨ ᠴᠠᠭ ᠤᠨ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ",
+    "transliteration": "kiciyel-Un caG-un yarilcalG_a",
+    "cyrillic": "хичээлийн цагийн ярилцлага",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-c88ac0ac-840d-54b1-9325-670cd3b5adec",
+    "mongolian": "ᠬᠢᠯᠢ ᠶᠢᠨ ᠬᠣᠷᠢᠭᠠᠲᠤ ᠣᠷᠣᠨ",
+    "transliteration": "kili-yin qoriGatu oron",
+    "cyrillic": "хилийн хоригт орон",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-74775196-f52e-5826-9dce-5613fb06fc4f",
+    "mongolian": "ᠬᠢᠷᠢ ᠪᠡᠨ ᠮᠡᠳᠡᠬᠦ ᠦᠭᠡᠢ",
+    "transliteration": "kiri-ben medekU Ugei",
+    "cyrillic": "хирээ мэдэхгүй",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-d14e6d99-1b9a-5b3a-8741-994c96a8755e",
+    "mongolian": "ᠬᠢᠲᠠᠳ ᠡᠮ ᠦᠨ ᠵᠤᠷ",
+    "transliteration": "kitad em-Un jur",
+    "cyrillic": "хятад эмийн жор",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-caf6b3e3-3124-5e36-a608-5bd0a8d39bbd",
+    "mongolian": "ᠮᠠᠨᠵᠤ ᠲᠦᠩᠭᠦᠰ ᠲᠥᠷᠥᠯ ᠦᠨ ᠬᠡᠯᠡ",
+    "transliteration": "manju tUnggUs tOrOl-Un kele",
+    "cyrillic": "манж тунгус төрлийн хэл",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-1711ecf0-abfc-5bbf-a4cf-0ab555a49fdf",
+    "mongolian": "ᠮᠠᠤ ᠽᠧ ᠳ᠋ᠥᠩ ᠦᠨ ᠦᠵᠡᠯ ᠰᠠᠨᠠᠭ᠎ᠠ",
+    "transliteration": "mau zE DOng-Un Ujel sanaG_a",
+    "cyrillic": "Мао Зэдуны үзэл санаа",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-770323d3-b78e-537b-8e8f-9745e98a32d4",
+    "mongolian": "ᠮᠠᠤ ᠽᠧ ᠳ᠋ᠥᠩ ᠦᠨ ᠵᠣᠬᠢᠶᠠᠯ ᠤᠨ ᠲᠡᠭᠦᠪᠦᠷᠢ",
+    "transliteration": "mau zE DOng-Un jokiyal-un tegUbUri",
+    "cyrillic": "Мао Зэдуны зохиолын түүвэр",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-75e099d5-0cda-56e2-b111-6baefbadb5e4",
+    "mongolian": "ᠮᠠᠤ ᠽᠧ ᠳ᠋ᠥᠩ ᠦᠨ ᠰᠣᠩᠭᠣᠮᠠᠯ ᠵᠣᠬᠢᠶᠠᠯ",
+    "transliteration": "mau zE DOng-Un songGomal jokiyal",
+    "cyrillic": "Мао Зэдуны сонгомол зохиол",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-1e186129-196d-5bbd-b60b-760c51fb3700",
+    "mongolian": "ᠮᠡᠷᠭᠡᠵᠢᠯ ᠦᠨ ᠯᠠᠪᠯᠠᠭ᠎ᠠ",
+    "transliteration": "mergejil-Un lablaG_a",
+    "cyrillic": "мэргэжлийн лавлагаа",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-306001d2-e01c-5cf7-a4f7-845857124953",
+    "mongolian": "ᠮᠡᠷᠭᠡᠵᠢᠯ ᠦᠨ ᠰᠢᠯᠵᠢᠭᠦᠯᠭᠡ",
+    "transliteration": "mergejil-Un siljigUlge",
+    "cyrillic": "мэргэжлийн шилжүүлэг",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-1c4a2409-1ab0-5568-b1c2-25842bdd04c1",
+    "mongolian": "ᠨᠥᠭᠥᠭᠡᠳᠦᠷ ᠦᠨ ᠴᠢᠨᠠᠲᠤ ᠡᠳᠦᠷ",
+    "transliteration": "nOgOgedUr-Un cinatu edUr",
+    "cyrillic": "нөгөөдрийн цаад өдөр",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-755013fd-9fe5-55dd-b4f3-d5571bcb2bc1",
+    "mongolian": "ᠨᠥᠭᠴᠢᠭᠰᠡᠨ ᠪᠠᠭᠠᠲᠤᠷ ᠤᠨ ᠬᠥᠰᠢᠶ᠎ᠡ",
+    "transliteration": "nOgcigsen baGatur-un kOsiy_e",
+    "cyrillic": "нөгчсөн баатрын хөшөө",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-3acb4ca4-6350-5978-b470-50568f832bf9",
+    "mongolian": "ᠨᠠᠢ᠍ᠮᠠᠴᠠ ᠶᠢᠨ ᠠᠶ᠎ᠠ",
+    "transliteration": "naimaca-yin ay_a",
+    "cyrillic": "наймцын ая",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-2cda8a1d-4741-52fb-82b1-c8d7d7148a3f",
+    "mongolian": "ᠨᠠᠢ᠍ᠮᠠᠴᠠ ᠶᠢᠨ ᠢᠯᠭᠠᠴᠠ",
+    "transliteration": "naimaca-yin ilGaca",
+    "cyrillic": "наймцын ялгац",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-b8c9fef5-e82d-5220-8502-cf3da27c0ae8",
+    "mongolian": "ᠨᠠᠮᠤᠷ ᠤᠨ ᠲᠠᠷᠢᠭᠤᠨ ᠰᠠᠷ᠎ᠠ",
+    "transliteration": "namur-un tariGun sar_a",
+    "cyrillic": "намрын тэргүүн сар",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-182fab76-e778-57ee-8873-7d601827c1ac",
+    "mongolian": "ᠨᠠᠷᠠᠰᠤᠨ ᠤ ᠪᠤᠷᠭᠤᠴᠠᠢ",
+    "transliteration": "narasun-u burGucai",
+    "cyrillic": "нарсны боргоцой",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-222293f9-2ff2-59db-987c-6181a823bac2",
+    "mongolian": "ᠨᠠᠷᠠᠰᠤᠨ ᠤ ᠲᠠᠪᠠᠷᠬᠠᠢ",
+    "transliteration": "narasun-u tabarqai",
+    "cyrillic": "нарсны давирхай",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-329172aa-1dc8-5296-8f01-3d33ee1d6875",
+    "mongolian": "ᠨᠠᠷᠠᠰᠤᠨ ᠤ ᠲᠤᠷᠳᠤᠭ",
+    "transliteration": "narasun-u turduG",
+    "cyrillic": "нарсны тортог",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-1f325644-9a2e-5155-b92f-2929b0f99521",
+    "mongolian": "ᠨᠡᠢᠭᠡᠮ ᠦᠨ ᠱᠤᠸᠢᠨ ᠦᠵᠡᠯ",
+    "transliteration": "neigem-Un Suwin Ujel",
+    "cyrillic": "нийгмийн шовин үзэл",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-eba038fb-a3d9-521b-b082-99a21bda24fd",
+    "mongolian": "ᠨᠡᠢᠲᠡ ᠶᠢᠨ ᠤᠨ ᠲᠣᠭᠠᠯᠠᠯ",
+    "transliteration": "neite-yin un toGalal",
+    "cyrillic": "нийтийн он тоолол",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-e4f27379-8e03-5c49-8f23-c24043bf4ee8",
+    "mongolian": "ᠨᠢᠳᠦᠨ ᠳᠡᠭᠡᠨ ᠬᠠᠪᠴᠢᠬᠤ ᠦᠭᠡᠢ",
+    "transliteration": "nidUn-degen qabciqu Ugei",
+    "cyrillic": "нүдэндээ хавчихгүй",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-44edcd0a-a193-53d9-b321-3e6b2aacd5d8",
+    "mongolian": "ᠣᠢ ᠶᠢᠨ ᠭᠦᠵᠡᠭᠡᠯᠵᠡᠭᠡᠨ᠎ᠡ",
+    "transliteration": "oi-yin gUjegeljegen_e",
+    "cyrillic": "ойн гүзээлзгэнэ",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-a63887a3-3899-5a6c-9e7d-d36d3ea6aaf8",
+    "mongolian": "ᠣᠯᠠᠨ ᠡᠳᠡᠭᠡᠳ ᠦᠨ ᠬᠡᠯᠡᠯᠴᠡᠭᠡᠷ",
+    "transliteration": "olan edeged-Un kelelceger",
+    "cyrillic": "олон этгээдийн хэлэлцээр",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-da5bdfcb-519f-575f-a02f-c6a32da6242f",
+    "mongolian": "ᠣᠯᠠᠨ ᠢᠶᠠᠷ ᠦᠢᠯᠡᠳᠴᠡᠭᠡᠬᠦ ᠬᠡᠪ",
+    "transliteration": "olan-iyar UiledcegekU keb",
+    "cyrillic": "олноор үйлдцгээх хэв",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-d29cd496-4242-5ce2-9035-fee2be7e8476",
+    "mongolian": "ᠣᠯᠣᠭᠠᠢ ᠶᠢᠨ ᠮᠣᠬᠣᠷ",
+    "transliteration": "oloGai-yin moqor",
+    "cyrillic": "олгойн мухар",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-d4e553c5-25b0-58bc-abaa-82a5661fbfc0",
+    "mongolian": "ᠣᠩᠭᠣᠴᠠᠨ ᠤ ᠵᠠᠯᠠᠭᠤᠷᠴᠢ",
+    "transliteration": "ongGocan-u jalaGurci",
+    "cyrillic": "онгоцны залуурч",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-4191cf47-1d57-508a-835c-b98f7b1c889b",
+    "mongolian": "ᠬᠣᠳᠣᠭᠣᠳᠣᠨ ᠤ ᠮᠣᠬᠣᠷ",
+    "transliteration": "qodoGodon-u moqor",
+    "cyrillic": "ходоодны мухар",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-2f386817-72b9-5437-a5c8-bbe6c9f6fd48",
+    "mongolian": "ᠬᠣᠳᠣᠭᠣᠳᠣᠨ ᠤ ᠨᠤᠭᠤᠯᠤᠷ",
+    "transliteration": "qodoGodon-u nuGulur",
+    "cyrillic": "ходоодны нугалуур",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-3ec7668a-b056-5532-828d-176dbaa4226d",
+    "mongolian": "ᠬᠣᠷᠢᠭᠯᠠᠯᠲᠠ ᠶᠢᠨ ᠪᠠᠬᠢᠯᠠᠯᠲᠠ",
+    "transliteration": "qoriGlalta-yin bakilalta",
+    "cyrillic": "хориглолтын бэхлэлт",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-ec27845d-6c71-5ac3-b3f1-a4e67cc02d49",
+    "mongolian": "ᠬᠤᠪᠢᠰᠬᠠᠯ ᠤᠨ ᠵᠡᠪᠰᠡᠭᠲᠤ ᠬᠦᠴᠦᠨ",
+    "transliteration": "qubisqal-un jebsegtu kUcUn",
+    "cyrillic": "хувьсгалын зэвсэгт хүчин",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-35f40354-25d8-5a1e-b7e2-2829f11342d7",
+    "mongolian": "ᠰᠦᠬᠡᠨ ᠦ ᠣᠩᠬᠢ",
+    "transliteration": "sUken-U ongki",
+    "cyrillic": "сүхний онги",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-c47a7a79-3ea5-5d4e-b9f2-77655f008897",
+    "mongolian": "ᠰᠦᠨ ᠦ ᠰᠣᠷᠣᠭᠣᠯ",
+    "transliteration": "sUn-U soroGol",
+    "cyrillic": "сүүний соруул",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-1de6f3df-6148-587d-ae43-754a8e899cb9",
+    "mongolian": "ᠰᠠᠢᠳ ᠨᠠᠷ ᠤᠨ ᠵᠥᠪᠯᠡᠯ",
+    "transliteration": "said nar-un jOblel",
+    "cyrillic": "сайд нарын зөвлөл",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-d7444e26-e753-574c-b662-cf161559afd6",
+    "mongolian": "ᠰᠠᠯᠬᠢᠨ ᠤ ᠴᠡᠬᠢᠷᠮ᠎ᠡ ᠴᠡᠴᠡᠭ",
+    "transliteration": "salkin-u cekirm_e ceceg",
+    "cyrillic": "салхины цахирмаа цэцэг",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-9607b70d-4533-507a-85a6-077f1310b8d8",
+    "mongolian": "ᠰᠡᠳᠬᠢᠯ ᠢ ᠲᠠᠲᠠᠮ᠎ᠠ",
+    "transliteration": "sedkil-i tatam_a",
+    "cyrillic": "сэтгэлийг татам",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-83c0c5e0-bf8e-584c-ace2-7b1fb9270593",
+    "mongolian": "ᠰᠢᠳᠦᠨ ᠦ ᠪᠦᠷᠻᠦᠪᠴᠢ",
+    "transliteration": "sidUn-U bUrxUbci",
+    "cyrillic": "шүдний бүрхэвч",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-1322914e-d140-5c14-a3de-169224e5eb73",
+    "mongolian": "ᠰᠢᠬᠢᠷ ᠦᠨ ᠵᠢᠭᠤᠷᠮᠠᠭ",
+    "transliteration": "sikir-Un jiGurmaG",
+    "cyrillic": "чихрийн зуурмаг",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-818a0e80-0f4a-52d1-95fa-0d4deecdd0c8",
+    "mongolian": "ᠰᠢᠨᠵᠢᠯᠡᠬᠦ ᠤᠬᠠᠭᠠᠨ ᠤ ᠨᠣᠲᠠᠯᠠᠭ᠎ᠠ",
+    "transliteration": "sinjilekU uqaGan-u notalaG_a",
+    "cyrillic": "шинжлэх ухааны нотолгоо",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-0932cb03-8e84-5665-90ba-eac1055d66c4",
+    "mongolian": "ᠰᠢᠷ᠎ᠠ ᠠᠯᠴᠢᠭᠤᠷᠲᠠᠨ ᠤ ᠪᠣᠰᠣᠯᠭ᠎ᠠ",
+    "transliteration": "sir_a alciGurtan-u bosolG_a",
+    "cyrillic": "шар алчууртны бослого",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-9eb3cabb-9515-57c5-a1d9-5d574a3b2333",
+    "mongolian": "ᠰᠣᠷᠢᠨᠵᠢᠨ ᠤ ᠳᠣᠭᠰᠢᠷᠠᠯ",
+    "transliteration": "sorinjin-u doGsiral",
+    "cyrillic": "соронзонгийн догшрол",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-ff83a581-a39b-50f8-a4f4-2e233c5e92d8",
+    "mongolian": "ᠲᠥᠪ ᠢ ᠰᠠᠬᠢᠭᠤᠯᠬᠤ",
+    "transliteration": "tOb-i sakiGulqu",
+    "cyrillic": "төвийг сахиулах",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-6b49ab36-2b54-5983-85c0-7feeb3709469",
+    "mongolian": "ᠲᠥᠪᠡᠳ ᠡᠮ ᠦᠨ ᠵᠤᠷ",
+    "transliteration": "tObed em-Un jur",
+    "cyrillic": "Төвд эмийн жор",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-8cf555b1-d5c4-5885-b56a-2efff87e0181",
+    "mongolian": "ᠲᠠ ᠨᠤᠭᠤᠳ",
+    "transliteration": "ta-nuGud",
+    "cyrillic": "танууд",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-f9038ef7-235e-58af-a215-16e147f2f33d",
+    "mongolian": "ᠲᠠᠨᠢᠨ ᠮᠡᠳᠡᠬᠦᠢ ᠶᠢᠨ ᠣᠨᠣᠯ",
+    "transliteration": "tanin medekUi-yin onol",
+    "cyrillic": "танин мэдэхүйн онол",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-889236c2-0b57-5e79-af06-6e250436bea4",
+    "mongolian": "ᠲᠡᠢᠮᠦ ᠴᠦ ᠤᠴᠢᠷ ᠠᠴᠠ",
+    "transliteration": "teimU cU ucir-aca",
+    "cyrillic": "тийм ч учраас",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-0e3362ec-45f5-5abd-aa1a-b6c7f3ba1572",
+    "mongolian": "ᠲᠡᠩᠨᠡᠭᠦᠷ ᠦᠨ ᠲᠡᠩᠴᠡᠭᠦᠯ",
+    "transliteration": "tengnegUr-Un tengcegUl",
+    "cyrillic": "тэгнүүрийн тэнцүүл",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-4d02d6bb-fbdd-5ec3-b950-7bbb1f88f831",
+    "mongolian": "ᠲᠡᠷᠭᠡᠨ ᠦ ᠮᠦᠭᠡᠷ",
+    "transliteration": "tergen-U mUger",
+    "cyrillic": "тэрэгний мөөр",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-3e0f0308-3e34-54e4-989c-dd4bcce0312d",
+    "mongolian": "ᠲᠡᠷᠢᠭᠦᠨ ᠨᠡᠷ ᠦᠨ ᠬᠤᠷᠠᠯᠳᠤᠭᠠᠨ",
+    "transliteration": "terigUn ner-Un quralduGan",
+    "cyrillic": "тэргүүн нарын хуралдаан",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-0e044612-31bc-55f5-9da9-7ad198cd7d35",
+    "mongolian": "ᠲᠩᠷᠢ ᠶᠢᠨ ᠳᠣᠣᠷᠠᠬᠢᠨ",
+    "transliteration": "tngri-yin doorakin",
+    "cyrillic": "тэнгэрийн доорх",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-2ea0109f-1bf1-5c32-aed3-80381f449a56",
+    "mongolian": "ᠲᠣᠭᠠᠨ ᠤ ᠺᠣᠮᠫᠢᠦᠲ᠋ᠧᠷ",
+    "transliteration": "toGan-u KompiUTEr",
+    "cyrillic": "тооны компьютер",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-6407138c-66b7-5811-a27b-df684fb53383",
+    "mongolian": "ᠲᠣᠭᠠᠨ ᠤ ᠤᠬᠠᠭᠠᠨᠳᠠᠨ",
+    "transliteration": "toGan-u uqaGandan",
+    "cyrillic": "тооны ухаантан",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-cee57d6f-d237-5f12-bc89-187580d46ab4",
+    "mongolian": "ᠲᠣᠭᠣᠨᠣ ᠶᠢᠨ ᠲᠠᠷᠠᠮ᠎ᠠ",
+    "transliteration": "toGono-yin taram_a",
+    "cyrillic": "тоононы тарам",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-be6a34e0-b0f6-5f10-a564-3cd668ecf127",
+    "mongolian": "ᠲᠣᠨ   ᠺᠢᠯᠣᠮᠧᠲ᠋ᠷ",
+    "transliteration": "ton - KilomETr",
+    "cyrillic": "тонн-километр",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-d0599490-54ba-5dff-9542-34a83d1d87f5",
+    "mongolian": "ᠲᠤᠰᠢᠶᠠᠯ ᠢᠶᠠᠨ ᠣᠰᠣᠯᠳᠠᠭᠤᠯᠬᠤ",
+    "transliteration": "tusiyal-iyan osoldaGulqu",
+    "cyrillic": "тушаалаа осолдуулах",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-a8cdd9c6-1f7c-512b-b31c-563c43870602",
+    "mongolian": "ᠤᠯᠤᠰ ᠢᠶᠠᠨ ᠬᠠᠢᠷᠠᠯᠠᠭᠴᠢᠳ",
+    "transliteration": "ulus-iyan qairalaGcid",
+    "cyrillic": "улсаа хайрлагчид",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-f6eaf306-c6c9-5c65-a4da-1b72236a2e53",
+    "mongolian": "ᠤᠯᠤᠰ ᠤᠨ ᠣᠷᠣᠰᠢᠭᠤᠯᠭ᠎ᠠ",
+    "transliteration": "ulus-un orosiGulG_a",
+    "cyrillic": "улсын оршуулга",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-204f2b56-09a5-5699-a858-54c7058c0c85",
+    "mongolian": "ᠤᠮ ᠬᠤᠮ ᠢᠶᠠᠨ ᠠᠯᠳᠠᠬᠤ",
+    "transliteration": "um qum-iyan aldaqu",
+    "cyrillic": "ум хумаа алдах",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-c3ca0ac8-ef15-5b03-839a-f2c13010f212",
+    "mongolian": "ᠤᠷᠭᠤᠮᠠᠯ ᠤᠨ ᠵᠠᠳᠠᠯᠬᠤᠢ ᠤᠬᠠᠭᠠᠨ",
+    "transliteration": "urGumal-un jadalqui uqaGan",
+    "cyrillic": "ургамлын задлахуй ухаан",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-54d7bbe0-d18e-5f69-a6ef-fc67a32344ef",
+    "mongolian": "ᠤᠷᠢᠳᠴᠢᠯᠠᠨ ᠰᠡᠷᠭᠡᠢᠯᠡᠬᠦ ᠲᠠᠷᠢᠯᠭ ᠠ",
+    "transliteration": "uridcilan sergeilekU tarilg-a",
+    "cyrillic": "урьдчилан сэргийлэх тарилга",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-ae53099c-5c19-5461-b37f-885746b9d52e",
+    "mongolian": "ᠶᠠᠭᠤᠮᠠᠨ ᠳᠤ ᠦᠵᠡᠬᠦ ᠦᠭᠡᠢ",
+    "transliteration": "yaGuman-du UjekU Ugei",
+    "cyrillic": "юманд үзэхгүй",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-431a8dd5-8429-5cd9-abea-71ab3755709e",
+    "mongolian": "ᠶᠡᠷᠦᠩᠬᠡᠢ ᠺᠣᠨᠰᠦᠯ ᠦᠨ ᠭᠠᠵᠠᠷ",
+    "transliteration": "yerUngkei KonsUl-Un Gajar",
+    "cyrillic": "ерөнхий консулын газар",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-6ab8099a-0cd6-5948-885e-719bf63dcf8c",
+    "mongolian": "ᠶᠣᠰᠣᠯᠠᠯ ᠵᠣᠴᠢᠯᠠᠯ ᠤᠨ ᠲᠣᠪᠴᠢᠶ᠎ᠠ",
+    "transliteration": "yosolal jocilal-un tobciy_a",
+    "cyrillic": "ёслол зочлолын товчоо",
+    "source": "Batch 087 (tail-case-curated-gems)"
+  }
+]

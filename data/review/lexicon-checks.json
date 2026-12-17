@@ -1,0 +1,62 @@
+[
+  {
+    "id": "entry-1a9b4664-e276-5a42-bf44-f35efe2ae7b7",
+    "mongolian": "ᠪᠢᠴᠢᠭ᠌ ᠦᠭᠡᠢ",
+    "cyrillic": "бичиггүй",
+    "date": "2026-12-16",
+    "dictionary": "mongoltoli.mn",
+    "status": "unresolved",
+    "url": "",
+    "note": "只有相关检索记录，未核实无文字及没文化两义。"
+  },
+  {
+    "id": "entry-c3ef7984-25d7-556a-83aa-89faa107a25e",
+    "mongolian": "ᠰᠠᠭᠤᠳᠠᠯ ᠦᠭᠡᠢ",
+    "cyrillic": "суудалгүй",
+    "date": "2026-12-16",
+    "dictionary": "mongoltoli.mn",
+    "status": "unresolved",
+    "url": "",
+    "note": "未核实坐不住的用法。"
+  },
+  {
+    "id": "entry-d4384a6a-20fe-500f-b433-7bd5e91f26c3",
+    "mongolian": "ᠬᠦᠷᠲᠡᠭᠡᠯ ᠦᠭᠡᠢ",
+    "cyrillic": "хүртээлгүй",
+    "date": "2026-12-16",
+    "dictionary": "mongoltoli.mn",
+    "status": "partial",
+    "url": "https://mongoltoli.mn/dictionary/detail/105001",
+    "note": "搭配支持无关义，不足以确认分配不够。"
+  },
+  {
+    "id": "entry-86c6223b-7a04-5fad-9f87-5a228fc5dab2",
+    "mongolian": "ᠬᠦᠷᠲᠡᠭᠡᠮᠵᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "хүртээмжгүй",
+    "date": "2026-12-16",
+    "dictionary": "mongoltoli.mn",
+    "status": "unresolved",
+    "url": "",
+    "note": "尚缺分配不足与没有福分的直接例证。"
+  },
+  {
+    "id": "entry-615743b5-a7fe-5e2d-b939-12316efb22c4",
+    "mongolian": "ᠪᠦᠲᠦᠭᠡᠮᠵᠢ ᠦᠭᠡᠢ",
+    "cyrillic": "бүтээмжгүй",
+    "date": "2026-12-16",
+    "dictionary": "mongoltoli.mn",
+    "status": "unresolved",
+    "url": "",
+    "note": "尚缺能力差、办不成与效率低的直接例证。"
+  },
+  {
+    "id": "entry-775b69a9-21fa-5c99-aecf-7438d3ae26ca",
+    "mongolian": "ᠮᠠᠶᠢᠭ ᠦᠭᠡᠢ",
+    "cyrillic": "маяггүй",
+    "date": "2026-12-16",
+    "dictionary": "mongoltoli.mn",
+    "status": "partial",
+    "url": "https://www.mongoltoli.mn/search.php?opt=1&ug_id=56920",
+    "note": "详解第一义支持特别、非常，未确认不像样。"
+  }
+]

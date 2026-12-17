@@ -1,0 +1,1556 @@
+[
+  {
+    "id": "entry-e3cad82d-7771-5a48-8c45-0075e9b0920d",
+    "transliteration": "narin todorqai",
+    "mongolian": "ᠨᠠᠷᠢᠨ ᠲᠣᠳᠣᠷᠬᠠᠢ",
+    "cyrillic": "нарийн тодорхой",
+    "source": "https://mongoltoli.mn/dictionary/detail/61819"
+  },
+  {
+    "id": "entry-4ada882c-cd2c-5268-b24c-721f4852d01a",
+    "transliteration": "nasu akiqu",
+    "mongolian": "ᠨᠠᠰᠤ ᠠᠬᠢᠬᠤ",
+    "cyrillic": "нас ахих",
+    "source": "https://mongoltoli.mn/dictionary/detail/8316"
+  },
+  {
+    "id": "entry-3ca5f93f-996c-5661-9ffb-459eec67caa8",
+    "transliteration": "nasu gUicekU",
+    "mongolian": "ᠨᠠᠰᠤ ᠭᠦᠢᠴᠡᠬᠦ",
+    "cyrillic": "нас гүйцэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/27319"
+  },
+  {
+    "id": "entry-7fc10a79-7199-5403-88ff-b990b7b74b7c",
+    "transliteration": "noGoG_a daruqu",
+    "mongolian": "ᠨᠣᠭᠣᠭ᠎ᠠ ᠳᠠᠷᠤᠬᠤ",
+    "cyrillic": "ногоо дарах",
+    "source": "https://mongoltoli.mn/dictionary/detail/32084"
+  },
+  {
+    "id": "entry-91a197c6-735f-5453-8117-ff9a1aa4e7e4",
+    "transliteration": "noir quljiqu",
+    "mongolian": "ᠨᠣᠢᠷ ᠬᠤᠯᠵᠢᠬᠤ",
+    "cyrillic": "нойр хулжих",
+    "source": "https://mongoltoli.mn/dictionary/detail/62807"
+  },
+  {
+    "id": "entry-fa392087-14f4-5363-9212-6d7232c0c058",
+    "transliteration": "noir kUrkU",
+    "mongolian": "ᠨᠣᠢᠷ ᠬᠦᠷᠬᠦ",
+    "cyrillic": "нойр хүрэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/62803"
+  },
+  {
+    "id": "entry-158193b3-c6d4-5a12-b6f2-578666e425c2",
+    "transliteration": "nilbusu unaGaqu",
+    "mongolian": "ᠨᠢᠯᠪᠤᠰᠤ ᠤᠨᠠᠭᠠᠬᠤ",
+    "cyrillic": "нулимс унагах",
+    "source": "https://mongoltoli.mn/dictionary/detail/63922"
+  },
+  {
+    "id": "entry-dfc6a1a6-1692-5f4d-8e6d-a09720f599e1",
+    "transliteration": "nebterkei toli",
+    "mongolian": "ᠨᠡᠪᠲᠡᠷᠬᠡᠢ ᠲᠣᠯᠢ",
+    "cyrillic": "нэвтэрхий толь",
+    "source": "https://mongoltoli.mn/dictionary/detail/65002"
+  },
+  {
+    "id": "entry-eecb4753-4459-510b-839e-38050cde71bb",
+    "transliteration": "nemegUU Orteg",
+    "mongolian": "ᠨᠡᠮᠡᠭᠦᠦ ᠥᠷᠲᠡᠭ",
+    "cyrillic": "нэмүү өртөг",
+    "source": "https://mongoltoli.mn/dictionary/detail/65339"
+  },
+  {
+    "id": "entry-7153fe9d-95d4-534e-9473-f182c1c8b742",
+    "transliteration": "ner_e aldarsiqu",
+    "mongolian": "ᠨᠡᠷ᠎ᠡ ᠠᠯᠳᠠᠷᠰᠢᠬᠤ",
+    "cyrillic": "нэр алдарших",
+    "source": "https://mongoltoli.mn/dictionary/detail/3573"
+  },
+  {
+    "id": "entry-d6cb0eaf-9de4-5bf6-b5a2-106c501d6ea6",
+    "transliteration": "nilq_a niljarai",
+    "mongolian": "ᠨᠢᠯᠬ᠎ᠠ ᠨᠢᠯᠵᠠᠷᠠᠢ",
+    "cyrillic": "нялх нялзрай",
+    "source": "https://mongoltoli.mn/dictionary/detail/65923"
+  },
+  {
+    "id": "entry-d2337e16-fc57-5ee9-b24a-762ed3673ba0",
+    "transliteration": "nidU aldaqu",
+    "mongolian": "ᠨᠢᠳᠦ ᠠᠯᠳᠠᠬᠤ",
+    "cyrillic": "нүд алдах",
+    "source": "https://mongoltoli.mn/dictionary/detail/3647"
+  },
+  {
+    "id": "entry-11e0cb46-f7f9-5cb7-9707-1c6509e62de7",
+    "transliteration": "nidU talbiqu",
+    "mongolian": "ᠨᠢᠳᠦ ᠲᠠᠯᠪᠢᠬᠤ",
+    "cyrillic": "нүд тавих",
+    "source": "https://mongoltoli.mn/dictionary/detail/64529"
+  },
+  {
+    "id": "entry-f7eb2101-fb0d-563c-8de4-caeeedd4cc5e",
+    "transliteration": "nidU ulaiqu",
+    "mongolian": "ᠨᠢᠳᠦ ᠤᠯᠠᠢᠬᠤ",
+    "cyrillic": "нүд улайх",
+    "source": "https://mongoltoli.mn/dictionary/detail/64501"
+  },
+  {
+    "id": "entry-00ace132-8c49-5d3b-9a8a-65d5e09323b4",
+    "transliteration": "nicUgUn Saldang",
+    "mongolian": "ᠨᠢᠴᠦᠭᠦᠨ ᠱᠠᠯᠳᠠᠩ",
+    "cyrillic": "нүцгэн шалдан",
+    "source": "https://mongoltoli.mn/dictionary/detail/64913"
+  },
+  {
+    "id": "entry-4b737f15-39a3-5295-85b3-5fd672f461e5",
+    "transliteration": "nOkOgesU talbiqu",
+    "mongolian": "ᠨᠥᠬᠥᠭᠡᠰᠦ ᠲᠠᠯᠪᠢᠬᠤ",
+    "cyrillic": "нөхөөс тавих",
+    "source": "https://mongoltoli.mn/dictionary/detail/63592"
+  },
+  {
+    "id": "entry-41521ee6-e2f9-5c41-99b0-7ef24c036b15",
+    "transliteration": "ob meke",
+    "mongolian": "ᠣᠪ ᠮᠡᠬᠡ",
+    "cyrillic": "ов мэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/60063"
+  },
+  {
+    "id": "entry-3fad5bb3-19a8-5616-9ea3-d335bc0e3f14",
+    "transliteration": "ob yabuGulG_a",
+    "mongolian": "ᠣᠪ ᠶᠠᠪᠤᠭᠤᠯᠭ᠎ᠠ",
+    "cyrillic": "ов явуулга",
+    "source": "https://mongoltoli.mn/dictionary/detail/66199"
+  },
+  {
+    "id": "entry-279e13bb-dbbb-5339-b3b5-7e791f3bb1dc",
+    "transliteration": "oi modo",
+    "mongolian": "ᠣᠢ ᠮᠣᠳᠣ",
+    "cyrillic": "ой мод",
+    "source": "https://mongoltoli.mn/dictionary/detail/57231"
+  },
+  {
+    "id": "entry-a66c78cf-5557-5cef-bfc9-8838b45f5dd5",
+    "transliteration": "ongGod caliG",
+    "mongolian": "ᠣᠩᠭᠣᠳ ᠴᠠᠯᠢᠭ",
+    "cyrillic": "онгод цалиг",
+    "source": "https://mongoltoli.mn/dictionary/detail/67996"
+  },
+  {
+    "id": "entry-50e962ba-c0f3-50b1-bef7-60d0969bbba0",
+    "transliteration": "ongGon del",
+    "mongolian": "ᠣᠩᠭᠣᠨ ᠳᠡᠯ",
+    "cyrillic": "онгон дэл",
+    "source": "https://mongoltoli.mn/dictionary/detail/37860"
+  },
+  {
+    "id": "entry-09b3f137-c106-5cd7-938d-36df033497c5",
+    "transliteration": "ongqo daruqu",
+    "mongolian": "ᠣᠩᠬᠣ ᠳᠠᠷᠤᠬᠤ",
+    "cyrillic": "онх дарах",
+    "source": "https://mongoltoli.mn/dictionary/detail/32061"
+  },
+  {
+    "id": "entry-53040756-2c33-5b39-8f5a-f5c5d72a7b4a",
+    "transliteration": "sain maGu",
+    "mongolian": "ᠰᠠᠢᠨ ᠮᠠᠭᠤ",
+    "cyrillic": "сайн муу",
+    "source": "https://mongoltoli.mn/dictionary/detail/59025"
+  },
+  {
+    "id": "entry-b71dc851-95f1-52ab-9c5a-4a16ab0c8cc7",
+    "transliteration": "sain nOkOr",
+    "mongolian": "ᠰᠠᠢᠨ ᠨᠥᠬᠥᠷ",
+    "cyrillic": "сайн нөхөр",
+    "source": "https://mongoltoli.mn/dictionary/detail/63608"
+  },
+  {
+    "id": "entry-36ea4388-b292-5ae4-9794-255053a37ae0",
+    "transliteration": "salaG_a mOcir",
+    "mongolian": "ᠰᠠᠯᠠᠭ᠎ᠠ ᠮᠥᠴᠢᠷ",
+    "cyrillic": "салаа мөчир",
+    "source": "https://mongoltoli.mn/dictionary/detail/58582"
+  },
+  {
+    "id": "entry-3cd6d918-97e8-5370-8020-71bfb5823419",
+    "transliteration": "salki kOdelkU",
+    "mongolian": "ᠰᠠᠯᠬᠢ ᠬᠥᠳᠡᠯᠬᠦ",
+    "cyrillic": "салхи хөдлөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/75999"
+  },
+  {
+    "id": "entry-80f6e9bd-ef6c-5929-8abc-c59ef45f8c43",
+    "transliteration": "salki cokiqu",
+    "mongolian": "ᠰᠠᠯᠬᠢ ᠴᠣᠬᠢᠬᠤ",
+    "cyrillic": "салхи цохих",
+    "source": "https://mongoltoli.mn/dictionary/detail/76029"
+  },
+  {
+    "id": "entry-7a307c87-c715-5bdb-9535-f55573734ea8",
+    "transliteration": "sanaG_a abqu",
+    "mongolian": "ᠰᠠᠨᠠᠭ᠎ᠠ ᠠᠪᠬᠤ",
+    "cyrillic": "санаа авах",
+    "source": "https://mongoltoli.mn/dictionary/detail/822"
+  },
+  {
+    "id": "entry-40322659-1da6-54ad-ae64-14b229552c12",
+    "transliteration": "sanaG_a aldaqu",
+    "mongolian": "ᠰᠠᠨᠠᠭ᠎ᠠ ᠠᠯᠳᠠᠬᠤ",
+    "cyrillic": "санаа алдах",
+    "source": "https://mongoltoli.mn/dictionary/detail/3648"
+  },
+  {
+    "id": "entry-c5d9bb54-5e5e-51d8-8f9a-ca3f987dcd11",
+    "transliteration": "sanal oroGulqu",
+    "mongolian": "ᠰᠠᠨᠠᠯ ᠣᠷᠣᠭᠤᠯᠬᠤ",
+    "cyrillic": "санал оруулах",
+    "source": "https://mongoltoli.mn/dictionary/detail/69555"
+  },
+  {
+    "id": "entry-f8305335-c472-5cfc-b63e-e90f55a6c7ad",
+    "transliteration": "sanal quriyaqu",
+    "mongolian": "ᠰᠠᠨᠠᠯ ᠬᠤᠷᠢᠶᠠᠬᠤ",
+    "cyrillic": "санал хураах",
+    "source": "https://mongoltoli.mn/dictionary/detail/76546"
+  },
+  {
+    "id": "entry-de88c7b2-82db-59fb-9fa4-a096b0925e41",
+    "transliteration": "sara gkirtUkU",
+    "mongolian": "ᠰᠠᠷᠠ ᠭᠬᠢᠷᠲᠦᠬᠦ",
+    "cyrillic": "сар хиртэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/76820"
+  },
+  {
+    "id": "entry-366ae8d2-b68a-5970-8250-ae11ce0747a6",
+    "transliteration": "saqal talbiqu",
+    "mongolian": "ᠰᠠᠬᠠᠯ ᠲᠠᠯᠪᠢᠬᠤ",
+    "cyrillic": "сахал тавих",
+    "source": "https://mongoltoli.mn/dictionary/detail/77238"
+  },
+  {
+    "id": "entry-ac18ce8d-e0c1-5504-a67d-9987262baa7a",
+    "transliteration": "solongG_a tataqu",
+    "mongolian": "ᠰᠣᠯᠣᠩᠭ᠎ᠠ ᠲᠠᠲᠠᠬᠤ",
+    "cyrillic": "солонго татах",
+    "source": "https://mongoltoli.mn/dictionary/detail/78003"
+  },
+  {
+    "id": "entry-c91d7edc-aa6d-506a-a61a-c033a97eb292",
+    "transliteration": "sonin sedkUl",
+    "mongolian": "ᠰᠣᠨᠢᠨ ᠰᠡᠳᠬᠦᠯ",
+    "cyrillic": "сонин сэтгүүл",
+    "source": "https://mongoltoli.mn/dictionary/detail/78132"
+  },
+  {
+    "id": "entry-3fad9748-3549-53f4-8d3f-1836c7342b4a",
+    "transliteration": "soyol bolbasural",
+    "mongolian": "ᠰᠣᠶᠣᠯ ᠪᠣᠯᠪᠠᠰᠤᠷᠠᠯ",
+    "cyrillic": "соёл боловсрол",
+    "source": "https://mongoltoli.mn/dictionary/detail/14544"
+  },
+  {
+    "id": "entry-a471166f-15d5-5642-b341-c9488c226f2d",
+    "transliteration": "subaG tataqu",
+    "mongolian": "ᠰᠤᠪᠠᠭ ᠲᠠᠲᠠᠬᠤ",
+    "cyrillic": "суваг татах",
+    "source": "https://mongoltoli.mn/dictionary/detail/78924"
+  },
+  {
+    "id": "entry-88dcd202-6ea5-5c2b-b3ed-a843504b7f44",
+    "transliteration": "saGurin Gajar",
+    "mongolian": "ᠰᠠᠭᠤᠷᠢᠨ ᠭᠠᠵᠠᠷ",
+    "cyrillic": "суурин газар",
+    "source": "https://mongoltoli.mn/dictionary/detail/21960"
+  },
+  {
+    "id": "entry-1cf7e188-441a-5cb3-8b78-73ed497311c7",
+    "transliteration": "sejig abqu",
+    "mongolian": "ᠰᠡᠵᠢᠭ ᠠᠪᠬᠤ",
+    "cyrillic": "сэжиг авах",
+    "source": "https://mongoltoli.mn/dictionary/detail/823"
+  },
+  {
+    "id": "entry-f7bfb362-20a3-5bff-a61b-7ddfc606641f",
+    "transliteration": "sejig tOrOkU",
+    "mongolian": "ᠰᠡᠵᠢᠭ ᠲᠥᠷᠥᠬᠦ",
+    "cyrillic": "сэжиг төрөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/81562"
+  },
+  {
+    "id": "entry-102cf2bf-5985-54d3-8990-329d955c8bec",
+    "transliteration": "sedkil dUgUreng",
+    "mongolian": "ᠰᠡᠳᠬᠢᠯ ᠳᠦᠭᠦᠷᠡᠩ",
+    "cyrillic": "сэтгэл дүүрэн",
+    "source": "https://mongoltoli.mn/dictionary/detail/37124"
+  },
+  {
+    "id": "entry-53b42f57-f43f-5e4e-9d89-b27ac926bc05",
+    "transliteration": "sedkil qangqu",
+    "mongolian": "ᠰᠡᠳᠬᠢᠯ ᠬᠠᠩᠬᠤ",
+    "cyrillic": "сэтгэл ханах",
+    "source": "https://mongoltoli.mn/dictionary/detail/82504"
+  },
+  {
+    "id": "entry-8b3e47fa-d335-5bb5-9feb-d081dafe2351",
+    "transliteration": "sedkil qubiyaGdaqu",
+    "mongolian": "ᠰᠡᠳᠬᠢᠯ ᠬᠤᠪᠢᠶᠠᠭᠳᠠᠬᠤ",
+    "cyrillic": "сэтгэл хуваагдах",
+    "source": "https://mongoltoli.mn/dictionary/detail/82514"
+  },
+  {
+    "id": "entry-06c79f88-fb1e-5ee2-9e91-b8785f210ad9",
+    "transliteration": "segUl bariqu",
+    "mongolian": "ᠰᠡᠭᠦᠯ ᠪᠠᠷᠢᠬᠤ",
+    "cyrillic": "сүүл барих",
+    "source": "https://mongoltoli.mn/dictionary/detail/12232"
+  },
+  {
+    "id": "entry-b7b63ce9-1b1d-5faf-9acc-6ba4cd9f719c",
+    "transliteration": "taba toki",
+    "mongolian": "ᠲᠠᠪᠠ ᠲᠣᠬᠢ",
+    "cyrillic": "тав тохь",
+    "source": "https://mongoltoli.mn/dictionary/detail/82996"
+  },
+  {
+    "id": "entry-afb6152b-d312-59f4-b126-80c63d45763e",
+    "transliteration": "tamaG_a daruqu",
+    "mongolian": "ᠲᠠᠮᠠᠭ᠎ᠠ ᠳᠠᠷᠤᠬᠤ",
+    "cyrillic": "тамга дарах",
+    "source": "https://mongoltoli.mn/dictionary/detail/32063"
+  },
+  {
+    "id": "entry-a9a7ee4b-4b90-5415-8450-77da7100366d",
+    "transliteration": "taraG SoGSoqu",
+    "mongolian": "ᠲᠠᠷᠠᠭ ᠱᠣᠭᠱᠣᠬᠤ",
+    "cyrillic": "тараг шогших",
+    "source": "https://mongoltoli.mn/dictionary/detail/84600"
+  },
+  {
+    "id": "entry-63be4028-f48b-547e-94f9-a7b1a50d2f55",
+    "transliteration": "tarGu abqu",
+    "mongolian": "ᠲᠠᠷᠭᠤ ᠠᠪᠬᠤ",
+    "cyrillic": "тарга авах",
+    "source": "https://mongoltoli.mn/dictionary/detail/784"
+  },
+  {
+    "id": "entry-46854c4f-3cdc-5dcb-ac65-b861fb9c3e17",
+    "transliteration": "tarGu saGuqu",
+    "mongolian": "ᠲᠠᠷᠭᠤ ᠰᠠᠭᠤᠬᠤ",
+    "cyrillic": "тарга суух",
+    "source": "https://mongoltoli.mn/dictionary/detail/80251"
+  },
+  {
+    "id": "entry-24c3406f-c1a8-58e3-b495-8ab6d5b151af",
+    "transliteration": "toGlaGam toqoGu",
+    "mongolian": "ᠲᠣᠭᠯᠠᠭᠠᠮ ᠲᠣᠬᠣᠭᠤ",
+    "cyrillic": "тоглоом тохуу",
+    "source": "https://mongoltoli.mn/dictionary/detail/86296"
+  },
+  {
+    "id": "entry-d359a4d7-b008-56e5-a68f-51d8486a2307",
+    "transliteration": "toGoG_a bariqu",
+    "mongolian": "ᠲᠣᠭᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠬᠤ",
+    "cyrillic": "тогоо барих",
+    "source": "https://mongoltoli.mn/dictionary/detail/12253"
+  },
+  {
+    "id": "entry-f8c0f8d8-fcb8-505b-bec2-dca5d0779eca",
+    "transliteration": "toGoG_a nerekU",
+    "mongolian": "ᠲᠣᠭᠣᠭ᠎ᠠ ᠨᠡᠷᠡᠬᠦ",
+    "cyrillic": "тогоо нэрэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/65612"
+  },
+  {
+    "id": "entry-77e3703c-1d6e-5e5b-b0e2-ee11f815e1fe",
+    "transliteration": "toloGai medekU",
+    "mongolian": "ᠲᠣᠯᠣᠭᠠᠢ ᠮᠡᠳᠡᠬᠦ",
+    "cyrillic": "толгой мэдэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/59577"
+  },
+  {
+    "id": "entry-346a7d2c-9403-501c-9274-eef57ff812ec",
+    "transliteration": "toloGai ergikU",
+    "mongolian": "ᠲᠣᠯᠣᠭᠠᠢ ᠡᠷᠭᠢᠬᠦ",
+    "cyrillic": "толгой эргэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/86833"
+  },
+  {
+    "id": "entry-0696948b-c686-59cf-9803-44bc794a235b",
+    "transliteration": "tortoG saGuqu",
+    "mongolian": "ᠲᠣᠷᠲᠣᠭ ᠰᠠᠭᠤᠬᠤ",
+    "cyrillic": "тортог суух",
+    "source": "https://mongoltoli.mn/dictionary/detail/80276"
+  },
+  {
+    "id": "entry-0a3f7bbd-ab9d-59be-befe-65c9a3faa183",
+    "transliteration": "tusalamji UjegUlkU",
+    "mongolian": "ᠲᠤᠰᠠᠯᠠᠮᠵᠢ ᠦᠵᠡᠭᠦᠯᠬᠦ",
+    "cyrillic": "тусламж үзүүлэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/90205"
+  },
+  {
+    "id": "entry-0421c20b-e0c6-561c-8b9a-659b9e64ea1d",
+    "transliteration": "temdeg talbiqu",
+    "mongolian": "ᠲᠡᠮᠳᠡᠭ ᠲᠠᠯᠪᠢᠬᠤ",
+    "cyrillic": "тэмдэг тавих",
+    "source": "https://mongoltoli.mn/dictionary/detail/83240"
+  },
+  {
+    "id": "entry-4ba02930-5b58-5b08-a7eb-ecccea43ff7b",
+    "transliteration": "tngri bUUdeikU",
+    "mongolian": "ᠲᠩᠷᠢ ᠪᠦᠦᠳᠡᠢᠬᠦ",
+    "cyrillic": "тэнгэр бүүдийх",
+    "source": "https://mongoltoli.mn/dictionary/detail/19754"
+  },
+  {
+    "id": "entry-a6a49c1c-5807-5952-bf2c-16796bea7e7a",
+    "transliteration": "tngri geikU",
+    "mongolian": "ᠲᠩᠷᠢ ᠭᠡᠢᠬᠦ",
+    "cyrillic": "тэнгэр гийх",
+    "source": "https://mongoltoli.mn/dictionary/detail/23875"
+  },
+  {
+    "id": "entry-d9c2f9ee-a87d-5eb2-8c45-26db03d8b201",
+    "transliteration": "tngri jokiraqu",
+    "mongolian": "ᠲᠩᠷᠢ ᠵᠣᠬᠢᠷᠠᠬᠤ",
+    "cyrillic": "тэнгэр зохирох",
+    "source": "https://mongoltoli.mn/dictionary/detail/48159"
+  },
+  {
+    "id": "entry-f560379e-d15c-5439-8e01-25ec47fdfc5f",
+    "transliteration": "tngri celmekU",
+    "mongolian": "ᠲᠩᠷᠢ ᠴᠡᠯᠮᠡᠬᠦ",
+    "cyrillic": "тэнгэр цэлмэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/93118"
+  },
+  {
+    "id": "entry-506565aa-25aa-5f4a-ae48-20f04db7071c",
+    "transliteration": "tUmen amitan",
+    "mongolian": "ᠲᠦᠮᠡᠨ ᠠᠮᠢᠲᠠᠨ",
+    "cyrillic": "түмэн амьтан",
+    "source": "https://mongoltoli.mn/dictionary/detail/5415"
+  },
+  {
+    "id": "entry-c35b1415-533f-5d0b-976d-2d31cff0145d",
+    "transliteration": "tUsig tulGaGur",
+    "mongolian": "ᠲᠦᠰᠢᠭ ᠲᠤᠯᠭᠠᠭᠤᠷ",
+    "cyrillic": "түшиг тулгуур",
+    "source": "https://mongoltoli.mn/dictionary/detail/89530"
+  },
+  {
+    "id": "entry-27f5bcc3-67c6-5b98-bcbe-15c76233fa81",
+    "transliteration": "tOrOl araljiqu",
+    "mongolian": "ᠲᠥᠷᠥᠯ ᠠᠷᠠᠯᠵᠢᠬᠤ",
+    "cyrillic": "төрөл арилжих",
+    "source": "https://mongoltoli.mn/dictionary/detail/7040"
+  },
+  {
+    "id": "entry-435e2bcc-186b-5b54-a446-d01f5ce069ce",
+    "transliteration": "tOgen_e talbiqu",
+    "mongolian": "ᠲᠥᠭᠡᠨ᠎ᠡ ᠲᠠᠯᠪᠢᠬᠤ",
+    "cyrillic": "төөнө тавих",
+    "source": "https://mongoltoli.mn/dictionary/detail/83164"
+  },
+  {
+    "id": "entry-7ba1c078-0c6e-5f87-99f5-a64f90b15b80",
+    "transliteration": "uG ijaGur",
+    "mongolian": "ᠤᠭ ᠢᠵᠠᠭᠤᠷ",
+    "cyrillic": "уг язгуур",
+    "source": "https://mongoltoli.mn/dictionary/detail/94331"
+  },
+  {
+    "id": "entry-c8691d52-5630-50e5-96e6-7aed650b5718",
+    "transliteration": "ui GasiGu",
+    "mongolian": "ᠤᠢ ᠭᠠᠰᠢᠭᠤ",
+    "cyrillic": "уй гашуу",
+    "source": "https://mongoltoli.mn/dictionary/detail/23739"
+  },
+  {
+    "id": "entry-1d990070-fd53-5491-b758-65fc696a3dcf",
+    "transliteration": "unaGan daGu",
+    "mongolian": "ᠤᠨᠠᠭᠠᠨ ᠳᠠᠭᠤ",
+    "cyrillic": "унаган дуу",
+    "source": "https://mongoltoli.mn/dictionary/detail/95859"
+  },
+  {
+    "id": "entry-9d3b9ab3-66c1-52a6-babe-f9cc3a780d01",
+    "transliteration": "urm_a quGuraqu",
+    "mongolian": "ᠤᠷᠮ᠎ᠠ ᠬᠤᠭᠤᠷᠠᠬᠤ",
+    "cyrillic": "урам хугарах",
+    "source": "https://mongoltoli.mn/dictionary/detail/96524"
+  },
+  {
+    "id": "entry-494d6c5b-9e10-5777-a6f8-cc9e52e0f0e2",
+    "transliteration": "uran jokiyal",
+    "mongolian": "ᠤᠷᠠᠨ ᠵᠣᠬᠢᠶᠠᠯ",
+    "cyrillic": "уран зохиол",
+    "source": "https://mongoltoli.mn/dictionary/detail/48099"
+  },
+  {
+    "id": "entry-b7452f78-0777-5645-a26a-f35b085608fb",
+    "transliteration": "urin jOgelen",
+    "mongolian": "ᠤᠷᠢᠨ ᠵᠥᠭᠡᠯᠡᠨ",
+    "cyrillic": "урин зөөлөн",
+    "source": "https://mongoltoli.mn/dictionary/detail/48512"
+  },
+  {
+    "id": "entry-9366b58e-618b-5eaf-b08f-77402e003b33",
+    "transliteration": "usu tataraqu",
+    "mongolian": "ᠤᠰᠤ ᠲᠠᠲᠠᠷᠠᠬᠤ",
+    "cyrillic": "ус татрах",
+    "source": "https://mongoltoli.mn/dictionary/detail/85488"
+  },
+  {
+    "id": "entry-9b37e778-d6b1-59ff-ba0a-8595138042a9",
+    "transliteration": "aGularqaG Gajar",
+    "mongolian": "ᠠᠭᠤᠯᠠᠷᠬᠠᠭ ᠭᠠᠵᠠᠷ",
+    "cyrillic": "уулархаг газар",
+    "source": "https://mongoltoli.mn/dictionary/detail/21961"
+  },
+  {
+    "id": "entry-509a4479-fef4-5a95-8916-05d20d5f500e",
+    "transliteration": "aGur kUrkU",
+    "mongolian": "ᠠᠭᠤᠷ ᠬᠦᠷᠬᠦ",
+    "cyrillic": "уур хүрэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/98079"
+  },
+  {
+    "id": "entry-98e44b0f-0cdf-5e5e-b239-d7b854e09d25",
+    "transliteration": "qabung qariqu",
+    "mongolian": "ᠬᠠᠪᠤᠩ ᠬᠠᠷᠢᠬᠤ",
+    "cyrillic": "хаван харих",
+    "source": "https://mongoltoli.mn/dictionary/detail/102388"
+  },
+  {
+    "id": "entry-4456687c-015b-56f2-97ad-a4e91d74fb72",
+    "transliteration": "qada cilaGu",
+    "mongolian": "ᠬᠠᠳᠠ ᠴᠢᠯᠠᠭᠤ",
+    "cyrillic": "хад чулуу",
+    "source": "https://mongoltoli.mn/dictionary/detail/103219"
+  },
+  {
+    "id": "entry-8aa4dd37-778b-5837-9f01-417d9b13dbf6",
+    "transliteration": "qalaGun orgiqu",
+    "mongolian": "ᠬᠠᠯᠠᠭᠤᠨ ᠣᠷᠭᠢᠬᠤ",
+    "cyrillic": "халуун оргих",
+    "source": "https://mongoltoli.mn/dictionary/detail/104743"
+  },
+  {
+    "id": "entry-2dd59f5c-48f9-5524-a23f-c6a253ae1095",
+    "transliteration": "qar_a Gajar",
+    "mongolian": "ᠬᠠᠷ᠎ᠠ ᠭᠠᠵᠠᠷ",
+    "cyrillic": "хар газар",
+    "source": "https://mongoltoli.mn/dictionary/detail/21923"
+  },
+  {
+    "id": "entry-714dba73-29e4-5e35-b15d-fc8c383b16a2",
+    "transliteration": "qar_a modo",
+    "mongolian": "ᠬᠠᠷ᠎ᠠ ᠮᠣᠳᠣ",
+    "cyrillic": "хар мод",
+    "source": "https://mongoltoli.mn/dictionary/detail/57242"
+  },
+  {
+    "id": "entry-cda10e5c-d7ba-511b-af51-b964347ce3cb",
+    "transliteration": "qar_a usu",
+    "mongolian": "ᠬᠠᠷ᠎ᠠ ᠤᠰᠤ",
+    "cyrillic": "хар ус",
+    "source": "https://mongoltoli.mn/dictionary/detail/105954"
+  },
+  {
+    "id": "entry-e58b8b47-45e3-58ec-bb86-59fbc3315b21",
+    "transliteration": "qariyal jUkel",
+    "mongolian": "ᠬᠠᠷᠢᠶᠠᠯ ᠵᠦᠬᠡᠯ",
+    "cyrillic": "хараал зүхэл",
+    "source": "https://mongoltoli.mn/dictionary/detail/50399"
+  },
+  {
+    "id": "entry-b8370463-3555-5f6a-bb77-44f6183ddbb6",
+    "transliteration": "qariyal talbiqu",
+    "mongolian": "ᠬᠠᠷᠢᠶᠠᠯ ᠲᠠᠯᠪᠢᠬᠤ",
+    "cyrillic": "хараал тавих",
+    "source": "https://mongoltoli.mn/dictionary/detail/83197"
+  },
+  {
+    "id": "entry-87c9a6c9-50ef-5080-876d-e22c1fb1f3a7",
+    "transliteration": "qarGui jam",
+    "mongolian": "ᠬᠠᠷᠭᠤᠢ ᠵᠠᠮ",
+    "cyrillic": "харгуй зам",
+    "source": "https://mongoltoli.mn/dictionary/detail/46061"
+  },
+  {
+    "id": "entry-a2392b92-bbc7-554f-a188-9676746397f7",
+    "transliteration": "qariGu OgkU",
+    "mongolian": "ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ",
+    "cyrillic": "хариу өгөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/70844"
+  },
+  {
+    "id": "entry-9c2388c7-7315-51cb-a372-f1c154b8d2d4",
+    "transliteration": "qataGu tangnai",
+    "mongolian": "ᠬᠠᠲᠠᠭᠤ ᠲᠠᠩᠨᠠᠢ",
+    "cyrillic": "хатуу тагнай",
+    "source": "https://mongoltoli.mn/dictionary/detail/83494"
+  },
+  {
+    "id": "entry-a30a26dd-7a9f-5e56-89ab-7c068aa9bd24",
+    "transliteration": "qasiy_a bariqu",
+    "mongolian": "ᠬᠠᠰᠢᠶ᠎ᠠ ᠪᠠᠷᠢᠬᠤ",
+    "cyrillic": "хашаа барих",
+    "source": "https://mongoltoli.mn/dictionary/detail/12250"
+  },
+  {
+    "id": "entry-2177b1bc-197d-5130-844c-e55d9b4cb973",
+    "transliteration": "qasiy_a sarabci",
+    "mongolian": "ᠬᠠᠰᠢᠶ᠎ᠠ ᠰᠠᠷᠠᠪᠴᠢ",
+    "cyrillic": "хашаа саравч",
+    "source": "https://mongoltoli.mn/dictionary/detail/76930"
+  },
+  {
+    "id": "entry-89940781-531b-5e2a-9c0a-73d45282f6db",
+    "transliteration": "kilis kereg",
+    "mongolian": "ᠬᠢᠯᠢᠰ ᠬᠡᠷᠡᠭ",
+    "cyrillic": "хилс хэрэг",
+    "source": "https://mongoltoli.mn/dictionary/detail/108615"
+  },
+  {
+    "id": "entry-d05a43ad-8dca-578c-baaf-911ac99d39f5",
+    "transliteration": "kiciyel jiGaqu",
+    "mongolian": "ᠬᠢᠴᠢᠶᠡᠯ ᠵᠢᠭᠠᠬᠤ",
+    "cyrillic": "хичээл заах",
+    "source": "https://mongoltoli.mn/dictionary/detail/44537"
+  },
+  {
+    "id": "entry-3e33a64a-40c1-5ae1-94e6-369f021acf4a",
+    "transliteration": "qob jOgegekU",
+    "mongolian": "ᠬᠣᠪ ᠵᠥᠭᠡᠭᠡᠬᠦ",
+    "cyrillic": "хов зөөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/48568"
+  },
+  {
+    "id": "entry-70eba1a7-6269-5253-a6e0-006338315fb7",
+    "transliteration": "qoici Uy_e",
+    "mongolian": "ᠬᠣᠢᠴᠢ ᠦᠶ᠎ᠡ",
+    "cyrillic": "хойч үе",
+    "source": "https://mongoltoli.mn/dictionary/detail/99425"
+  },
+  {
+    "id": "entry-94862513-81c6-5433-a6da-41f62c9464c1",
+    "transliteration": "qormoi siGuqu",
+    "mongolian": "ᠬᠣᠷᠮᠣᠢ ᠰᠢᠭᠤᠬᠤ",
+    "cyrillic": "хормой шуух",
+    "source": "https://mongoltoli.mn/dictionary/detail/110907"
+  },
+  {
+    "id": "entry-41f31287-fea3-5bf6-abbb-4bc240ca61b3",
+    "transliteration": "qoroqai sibaji",
+    "mongolian": "ᠬᠣᠷᠣᠬᠠᠢ ᠰᠢᠪᠠᠵᠢ",
+    "cyrillic": "хорхой шавж",
+    "source": "https://mongoltoli.mn/dictionary/detail/111119"
+  },
+  {
+    "id": "entry-c4dc910b-491b-5c2d-857c-87c5ec00a377",
+    "transliteration": "qota ail",
+    "mongolian": "ᠬᠣᠲᠠ ᠠᠢᠯ",
+    "cyrillic": "хот айл",
+    "source": "https://mongoltoli.mn/dictionary/detail/2789"
+  },
+  {
+    "id": "entry-cfcf4f14-d9ac-53e4-bcc2-4aa9f7029b3c",
+    "transliteration": "qoyar tal_a",
+    "mongolian": "ᠬᠣᠶᠠᠷ ᠲᠠᠯ᠎ᠠ",
+    "cyrillic": "хоёр тал",
+    "source": "https://mongoltoli.mn/dictionary/detail/83906"
+  },
+  {
+    "id": "entry-5e979889-18c2-5abe-917c-118ec1e34233",
+    "transliteration": "qubi irOgel",
+    "mongolian": "ᠬᠤᠪᠢ ᠢᠷᠥᠭᠡᠯ",
+    "cyrillic": "хувь ерөөл",
+    "source": "https://mongoltoli.mn/dictionary/detail/39514"
+  },
+  {
+    "id": "entry-a2350eb1-a657-5552-ab5a-48a89c010a47",
+    "transliteration": "qubi nemeri",
+    "mongolian": "ᠬᠤᠪᠢ ᠨᠡᠮᠡᠷᠢ",
+    "cyrillic": "хувь нэмэр",
+    "source": "https://mongoltoli.mn/dictionary/detail/65411"
+  },
+  {
+    "id": "entry-898e6675-22b2-57cd-be53-0b22b6c45f7b",
+    "transliteration": "qudal qaGurmaG",
+    "mongolian": "ᠬᠤᠳᠠᠯ ᠬᠠᠭᠤᠷᠮᠠᠭ",
+    "cyrillic": "худал хуурмаг",
+    "source": "https://mongoltoli.mn/dictionary/detail/114780"
+  },
+  {
+    "id": "entry-9e70c94f-db69-53fa-a38c-452d3511a2fa",
+    "transliteration": "qui salki",
+    "mongolian": "ᠬᠤᠢ ᠰᠠᠯᠬᠢ",
+    "cyrillic": "хуй салхи",
+    "source": "https://mongoltoli.mn/dictionary/detail/75970"
+  },
+  {
+    "id": "entry-bbae2799-dac8-5378-8a22-2461ede108e9",
+    "transliteration": "qulunca ebUge",
+    "mongolian": "ᠬᠤᠯᠤᠨᠴᠠ ᠡᠪᠦᠭᠡ",
+    "cyrillic": "хуланц өвөг",
+    "source": "https://mongoltoli.mn/dictionary/detail/70321"
+  },
+  {
+    "id": "entry-d6c5fb4e-987b-5f9f-932a-bf3df29a1427",
+    "transliteration": "quluGan_a jil",
+    "mongolian": "ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ ᠵᠢᠯ",
+    "cyrillic": "хулгана жил",
+    "source": "https://mongoltoli.mn/dictionary/detail/42615"
+  },
+  {
+    "id": "entry-20d0f67c-9721-56b7-969c-465ebbd1e0b0",
+    "transliteration": "qundaG_a tulGaqu",
+    "mongolian": "ᠬᠤᠨᠳᠠᠭ᠎ᠠ ᠲᠤᠯᠭᠠᠬᠤ",
+    "cyrillic": "хундага тулгах",
+    "source": "https://mongoltoli.mn/dictionary/detail/89502"
+  },
+  {
+    "id": "entry-346d716f-7d09-550c-b656-fc8608b9bfd2",
+    "transliteration": "qundan ulaGan",
+    "mongolian": "ᠬᠤᠨᠳᠠᠨ ᠤᠯᠠᠭᠠᠨ",
+    "cyrillic": "хундан улаан",
+    "source": "https://mongoltoli.mn/dictionary/detail/95173"
+  },
+  {
+    "id": "entry-c617a549-cd0d-5c40-983f-93ec169dc43f",
+    "transliteration": "qurca nara",
+    "mongolian": "ᠬᠤᠷᠴᠠ ᠨᠠᠷᠠ",
+    "cyrillic": "хурц нар",
+    "source": "https://mongoltoli.mn/dictionary/detail/61677"
+  },
+  {
+    "id": "entry-07caf278-09c9-5903-9aee-68d41dc48176",
+    "transliteration": "kituG_a mese",
+    "mongolian": "ᠬᠢᠲᠤᠭ᠎ᠠ ᠮᠡᠰᠡ",
+    "cyrillic": "хутга мэс",
+    "source": "https://mongoltoli.mn/dictionary/detail/59999"
+  },
+  {
+    "id": "entry-0a8a9bda-fc99-56c8-9d31-f22499e41a05",
+    "transliteration": "qauli toGtaGaqu",
+    "mongolian": "ᠬᠠᠤᠯᠢ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ",
+    "cyrillic": "хууль тогтоох",
+    "source": "https://mongoltoli.mn/dictionary/detail/86471"
+  },
+  {
+    "id": "entry-a08a4911-23ce-5555-9d64-106d2ccc62df",
+    "transliteration": "quca neilegUlkU",
+    "mongolian": "ᠬᠤᠴᠠ ᠨᠡᠢᠯᠡᠭᠦᠯᠬᠦ",
+    "cyrillic": "хуц нийлүүлэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/62277"
+  },
+  {
+    "id": "entry-8807568a-d16f-55ec-b159-f69742571964",
+    "transliteration": "keb jangsil",
+    "mongolian": "ᠬᠡᠪ ᠵᠠᠩᠰᠢᠯ",
+    "cyrillic": "хэв заншил",
+    "source": "https://mongoltoli.mn/dictionary/detail/46597"
+  },
+  {
+    "id": "entry-b9a0d980-17f3-55d6-a221-93c826f91a1e",
+    "transliteration": "kele amatai",
+    "mongolian": "ᠬᠡᠯᠡ ᠠᠮᠠᠲᠠᠢ",
+    "cyrillic": "хэл амтай",
+    "source": "https://mongoltoli.mn/dictionary/detail/4417"
+  },
+  {
+    "id": "entry-ead20eb4-2056-527c-a7ac-2b2ddbbf9f2c",
+    "transliteration": "kele oriyalduqu",
+    "mongolian": "ᠬᠡᠯᠡ ᠣᠷᠢᠶᠠᠯᠳᠤᠬᠤ",
+    "cyrillic": "хэл ороолдох",
+    "source": "https://mongoltoli.mn/dictionary/detail/69255"
+  },
+  {
+    "id": "entry-12ddcf12-9e62-5a8c-b77c-89eab5a42473",
+    "transliteration": "kelberi mayiG",
+    "mongolian": "ᠬᠡᠯᠪᠡᠷᠢ ᠮᠠᠶᠢᠭ",
+    "cyrillic": "хэлбэр маяг",
+    "source": "https://mongoltoli.mn/dictionary/detail/56912"
+  },
+  {
+    "id": "entry-93f54c34-8215-5c09-bc0d-c4594af302aa",
+    "transliteration": "kemjiy_e kijaGar",
+    "mongolian": "ᠬᠡᠮᠵᠢᠶ᠎ᠡ ᠬᠢᠵᠠᠭᠠᠷ",
+    "cyrillic": "хэмжээ хязгаар",
+    "source": "https://mongoltoli.mn/dictionary/detail/120061"
+  },
+  {
+    "id": "entry-e0723179-deeb-4809-a0f0-71272fe822b8",
+    "transliteration": "kereg tasulqu",
+    "mongolian": "ᠬᠡᠷᠡᠭ ᠲᠠᠰᠤᠯᠬᠤ",
+    "cyrillic": "хэрэг таслах",
+    "source": "https://mongoltoli.mn/dictionary/detail/85180"
+  },
+  {
+    "id": "entry-8f19ef48-394b-450c-aa34-988fd964b223",
+    "transliteration": "keregUl cuugiyan",
+    "mongolian": "ᠬᠡᠷᠡᠭᠦᠯ ᠴᠤᠤᠭᠢᠶᠠᠨ",
+    "cyrillic": "хэрүүл цуугиан",
+    "source": "https://mongoltoli.mn/dictionary/detail/120487"
+  },
+  {
+    "id": "entry-d7c9019f-6b87-5518-8240-ffeac6309586",
+    "transliteration": "kegeli idekU",
+    "mongolian": "ᠬᠡᠭᠡᠯᠢ ᠢᠳᠡᠬᠦ",
+    "cyrillic": "хээл идэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/51523"
+  },
+  {
+    "id": "entry-8155072f-578b-53b0-a085-48402fb0b9f6",
+    "transliteration": "kUite oroqu",
+    "mongolian": "ᠬᠦᠢᠲᠡ ᠣᠷᠣᠬᠤ",
+    "cyrillic": "хүйт орох",
+    "source": "https://mongoltoli.mn/dictionary/detail/69446"
+  },
+  {
+    "id": "entry-220dd7e4-44c6-5cd6-8fb5-cc333970ab35",
+    "transliteration": "kUiten jing",
+    "mongolian": "ᠬᠦᠢᠲᠡᠨ ᠵᠢᠩ",
+    "cyrillic": "хүйтэн жин",
+    "source": "https://mongoltoli.mn/dictionary/detail/42891"
+  },
+  {
+    "id": "entry-848476fe-0c5c-5ca1-8b31-7e19b78d0a56",
+    "transliteration": "kOmUn qar_a",
+    "mongolian": "ᠬᠥᠮᠦᠨ ᠬᠠᠷ᠎ᠠ",
+    "cyrillic": "хүн хар",
+    "source": "https://mongoltoli.mn/dictionary/detail/106103"
+  },
+  {
+    "id": "entry-93fcc442-972f-5334-bda4-ddc4f14f7e38",
+    "transliteration": "kOl bolqu",
+    "mongolian": "ᠬᠥᠯ ᠪᠣᠯᠬᠤ",
+    "cyrillic": "хөл болох",
+    "source": "https://mongoltoli.mn/dictionary/detail/14690"
+  },
+  {
+    "id": "entry-ae9eb718-32b6-57f3-8ccb-3e8232789e15",
+    "transliteration": "kOl nigetei",
+    "mongolian": "ᠬᠥᠯ ᠨᠢᠭᠡᠲᠡᠢ",
+    "cyrillic": "хөл нэгтэй",
+    "source": "https://mongoltoli.mn/dictionary/detail/112402"
+  },
+  {
+    "id": "entry-a96a42c5-ac00-52ea-9a57-0a8d81a710a0",
+    "transliteration": "kOlge ongGoca",
+    "mongolian": "ᠬᠥᠯᠭᠡ ᠣᠩᠭᠣᠴᠠ",
+    "cyrillic": "хөлөг онгоц",
+    "source": "https://mongoltoli.mn/dictionary/detail/68110"
+  },
+  {
+    "id": "entry-f5dfd445-0768-563f-bf64-3df166365c27",
+    "transliteration": "kOsige tataqu",
+    "mongolian": "ᠬᠥᠰᠢᠭᠡ ᠲᠠᠲᠠᠬᠤ",
+    "cyrillic": "хөшиг татах",
+    "source": "https://mongoltoli.mn/dictionary/detail/85380"
+  },
+  {
+    "id": "entry-0fb75d78-b32b-58b5-b0d9-fc3cd03a0277",
+    "transliteration": "caGan baGabaGai",
+    "mongolian": "ᠴᠠᠭᠠᠨ ᠪᠠᠭᠠᠪᠠᠭᠠᠢ",
+    "cyrillic": "цагаан баавгай",
+    "source": "https://mongoltoli.mn/dictionary/detail/9303"
+  },
+  {
+    "id": "entry-cc2afb22-dbb8-5256-b71e-e436a8145a7a",
+    "transliteration": "caGan jud",
+    "mongolian": "ᠴᠠᠭᠠᠨ ᠵᠤᠳ",
+    "cyrillic": "цагаан зуд",
+    "source": "https://mongoltoli.mn/dictionary/detail/48796"
+  },
+  {
+    "id": "entry-3170a80d-5be6-5633-aec6-feb9483ad8c7",
+    "transliteration": "caGan qoGolai",
+    "mongolian": "ᠴᠠᠭᠠᠨ ᠬᠣᠭᠣᠯᠠᠢ",
+    "cyrillic": "цагаан хоолой",
+    "source": "https://mongoltoli.mn/dictionary/detail/110429"
+  },
+  {
+    "id": "entry-f70693e9-c46c-5fba-b77b-9b60a3430ded",
+    "transliteration": "caling baGuqu",
+    "mongolian": "ᠴᠠᠯᠢᠩ ᠪᠠᠭᠤᠬᠤ",
+    "cyrillic": "цалин буух",
+    "source": "https://mongoltoli.mn/dictionary/detail/18332"
+  },
+  {
+    "id": "entry-aebac2fa-37f0-58e0-a425-23869fa3f3ef",
+    "transliteration": "cam qaraiqu",
+    "mongolian": "ᠴᠠᠮ ᠬᠠᠷᠠᠢᠬᠤ",
+    "cyrillic": "цам харайх",
+    "source": "https://mongoltoli.mn/dictionary/detail/106240"
+  },
+  {
+    "id": "entry-29695943-a626-5818-a4eb-318504ef8156",
+    "transliteration": "cirai aldaqu",
+    "mongolian": "ᠴᠢᠷᠠᠢ ᠠᠯᠳᠠᠬᠤ",
+    "cyrillic": "царай алдах",
+    "source": "https://mongoltoli.mn/dictionary/detail/3611"
+  },
+  {
+    "id": "entry-c701aa5d-a4c0-5d04-8de9-fbea99ffcc23",
+    "transliteration": "casu qayalaqu",
+    "mongolian": "ᠴᠠᠰᠤ ᠬᠠᠶᠠᠯᠠᠬᠤ",
+    "cyrillic": "цас хаялах",
+    "source": "https://mongoltoli.mn/dictionary/detail/108070"
+  },
+  {
+    "id": "entry-66cb5e0b-5272-5f5a-9f63-d29148543b22",
+    "transliteration": "coG jibquG_a",
+    "mongolian": "ᠴᠣᠭ ᠵᠢᠪᠬᠤᠭ᠎ᠠ",
+    "cyrillic": "цог жавхаа",
+    "source": "https://mongoltoli.mn/dictionary/detail/40989"
+  },
+  {
+    "id": "entry-7ef83600-9dd4-5c43-93b2-782d2bd6e1dc",
+    "transliteration": "cisu baGuqu",
+    "mongolian": "ᠴᠢᠰᠤ ᠪᠠᠭᠤᠬᠤ",
+    "cyrillic": "цус буух",
+    "source": "https://mongoltoli.mn/dictionary/detail/125221"
+  },
+  {
+    "id": "entry-8339b73b-39c0-5971-abf3-a589cea5da40",
+    "transliteration": "cisu qarbuqu",
+    "mongolian": "ᠴᠢᠰᠤ ᠬᠠᠷᠪᠤᠬᠤ",
+    "cyrillic": "цус харвах",
+    "source": "https://mongoltoli.mn/dictionary/detail/106502"
+  },
+  {
+    "id": "entry-29a2f1c8-4a2f-55ef-b9c7-2dc50c6b4a99",
+    "transliteration": "cisu quraqu",
+    "mongolian": "ᠴᠢᠰᠤ ᠬᠤᠷᠠᠬᠤ",
+    "cyrillic": "цус хурах",
+    "source": "https://mongoltoli.mn/dictionary/detail/115850"
+  },
+  {
+    "id": "entry-c1bb64e9-5ce7-5a92-95b4-e8f3ad075d51",
+    "transliteration": "cegeji saitai",
+    "mongolian": "ᠴᠡᠭᠡᠵᠢ ᠰᠠᠢᠲᠠᠢ",
+    "cyrillic": "цээж сайтай",
+    "source": "https://mongoltoli.mn/dictionary/detail/128736"
+  },
+  {
+    "id": "entry-c4a3c930-4612-50b2-903d-e26d339e19c1",
+    "transliteration": "cinar cinsaG_a",
+    "mongolian": "ᠴᠢᠨᠠᠷ ᠴᠢᠨᠰᠠᠭ᠎ᠠ",
+    "cyrillic": "чанар чансаа",
+    "source": "https://mongoltoli.mn/dictionary/detail/127062"
+  },
+  {
+    "id": "entry-c869abed-1494-54e8-832d-361cac2ac771",
+    "transliteration": "cicaG_a aldaqu",
+    "mongolian": "ᠴᠢᠴᠠᠭ᠎ᠠ ᠠᠯᠳᠠᠬᠤ",
+    "cyrillic": "чацга алдах",
+    "source": "https://mongoltoli.mn/dictionary/detail/3621"
+  },
+  {
+    "id": "entry-97a5e209-1796-5764-b77c-6dce142e6735",
+    "transliteration": "cigig abqu",
+    "mongolian": "ᠴᠢᠭᠢᠭ᠌ ᠠᠪᠬᠤ",
+    "cyrillic": "чийг авах",
+    "source": "https://mongoltoli.mn/dictionary/detail/827"
+  },
+  {
+    "id": "entry-3db943e8-4ffe-53d5-8548-4685033f2829",
+    "transliteration": "cing sedkil",
+    "mongolian": "ᠴᠢᠩ ᠰᠡᠳᠬᠢᠯ",
+    "cyrillic": "чин сэтгэл",
+    "source": "https://mongoltoli.mn/dictionary/detail/82580"
+  },
+  {
+    "id": "entry-052749d1-e9f8-5af5-bf23-ea53ae034d21",
+    "transliteration": "cing Unen",
+    "mongolian": "ᠴᠢᠩ ᠦᠨᠡᠨ",
+    "cyrillic": "чин үнэн",
+    "source": "https://mongoltoli.mn/dictionary/detail/100750"
+  },
+  {
+    "id": "entry-f7cd1ae6-3d09-5273-9fc7-53873c0c304e",
+    "transliteration": "ciki talbiqu",
+    "mongolian": "ᠴᠢᠬᠢ ᠲᠠᠯᠪᠢᠬᠤ",
+    "cyrillic": "чих тавих",
+    "source": "https://mongoltoli.mn/dictionary/detail/83221"
+  },
+  {
+    "id": "entry-2527afa4-2957-598d-9a20-de224a60cac4",
+    "transliteration": "cidOr ebesU",
+    "mongolian": "ᠴᠢᠳᠥᠷ ᠡᠪᠡᠰᠦ",
+    "cyrillic": "чөдөр өвс",
+    "source": "https://mongoltoli.mn/dictionary/detail/70492"
+  },
+  {
+    "id": "entry-b5394bf8-e965-55dd-835b-9685e314fd3a",
+    "transliteration": "cilOge erikU",
+    "mongolian": "ᠴᠢᠯᠥᠭᠡ ᠡᠷᠢᠬᠦ",
+    "cyrillic": "чөлөө эрэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/128398"
+  },
+  {
+    "id": "entry-8379dd41-d074-507b-882f-0ecfe3b8cf5a",
+    "transliteration": "cimOge aldaqu",
+    "mongolian": "ᠴᠢᠮᠥᠭᠡ ᠠᠯᠳᠠᠬᠤ",
+    "cyrillic": "чөмөг алдах",
+    "source": "https://mongoltoli.mn/dictionary/detail/3632"
+  },
+  {
+    "id": "entry-28ded84f-7542-5e3d-a588-b5c6e99f6aff",
+    "transliteration": "sibar barimal",
+    "mongolian": "ᠰᠢᠪᠠᠷ ᠪᠠᠷᠢᠮᠠᠯ",
+    "cyrillic": "шавар баримал",
+    "source": "https://mongoltoli.mn/dictionary/detail/12108"
+  },
+  {
+    "id": "entry-323e917c-205a-5d3c-b03b-26b23e882b47",
+    "transliteration": "SaliG samaGun",
+    "mongolian": "ᠱᠠᠯᠢᠭ ᠰᠠᠮᠠᠭᠤᠨ",
+    "cyrillic": "шалиг самуун",
+    "source": "https://mongoltoli.mn/dictionary/detail/76285"
+  },
+  {
+    "id": "entry-022c7ec7-d01c-5432-a56c-761e986dae61",
+    "transliteration": "sir_a qalisu",
+    "mongolian": "ᠰᠢᠷ᠎ᠠ ᠬᠠᠯᠢᠰᠤ",
+    "cyrillic": "шар хальс",
+    "source": "https://mongoltoli.mn/dictionary/detail/104958"
+  },
+  {
+    "id": "entry-c45e0028-2401-54d4-b575-ab57590aa36b",
+    "transliteration": "sir_a sibaGu",
+    "mongolian": "ᠰᠢᠷ᠎ᠠ ᠰᠢᠪᠠᠭᠤ",
+    "cyrillic": "шар шувуу",
+    "source": "https://mongoltoli.mn/dictionary/detail/130563"
+  },
+  {
+    "id": "entry-e69af4e2-1c0b-5a14-b694-8fd4c890d6e6",
+    "transliteration": "sir_a ebedcin",
+    "mongolian": "ᠰᠢᠷ᠎ᠠ ᠡᠪᠡᠳᠴᠢᠨ",
+    "cyrillic": "шар өвчин",
+    "source": "https://mongoltoli.mn/dictionary/detail/70581"
+  },
+  {
+    "id": "entry-a4850c66-1ef4-5d88-9323-951673056059",
+    "transliteration": "sitar_a talbiqu",
+    "mongolian": "ᠰᠢᠲᠠᠷ᠎ᠠ ᠲᠠᠯᠪᠢᠬᠤ",
+    "cyrillic": "шатар тавих",
+    "source": "https://mongoltoli.mn/dictionary/detail/83204"
+  },
+  {
+    "id": "entry-98ec918d-524c-521c-8316-e6a683ce8885",
+    "transliteration": "siGurG_a talbiqu",
+    "mongolian": "ᠰᠢᠭᠤᠷᠭ᠎ᠠ ᠲᠠᠯᠪᠢᠬᠤ",
+    "cyrillic": "шуурга тавих",
+    "source": "https://mongoltoli.mn/dictionary/detail/83224"
+  },
+  {
+    "id": "entry-4b48b04a-512f-589c-8495-df797ee307be",
+    "transliteration": "sigesU aldaqu",
+    "mongolian": "ᠰᠢᠭᠡᠰᠦ ᠠᠯᠳᠠᠬᠤ",
+    "cyrillic": "шээс алдах",
+    "source": "https://mongoltoli.mn/dictionary/detail/3622"
+  },
+  {
+    "id": "entry-f1b2caaa-a144-50dc-a978-198df5dc3a1d",
+    "transliteration": "sigesU cibdaGraqu",
+    "mongolian": "ᠰᠢᠭᠡᠰᠦ ᠴᠢᠪᠳᠠᠭᠷᠠᠬᠤ",
+    "cyrillic": "шээс чавдаграх",
+    "source": "https://mongoltoli.mn/dictionary/detail/126670"
+  },
+  {
+    "id": "entry-08138997-81e5-57f0-8264-7c70e092280c",
+    "transliteration": "sidU jaGuraqu",
+    "mongolian": "ᠰᠢᠳᠦ ᠵᠠᠭᠤᠷᠠᠬᠤ",
+    "cyrillic": "шүд зуурах",
+    "source": "https://mongoltoli.mn/dictionary/detail/49626"
+  },
+  {
+    "id": "entry-61c15134-0893-58c6-b6fa-2d8b6d40ed96",
+    "transliteration": "SeU oroqu",
+    "mongolian": "ᠱᠡᠦ ᠣᠷᠣᠬᠤ",
+    "cyrillic": "шүү орох",
+    "source": "https://mongoltoli.mn/dictionary/detail/69417"
+  },
+  {
+    "id": "entry-cd7cc830-8d28-5790-a8f6-ea98123bd61a",
+    "transliteration": "SOlO GarGaqu",
+    "mongolian": "ᠱᠥᠯᠥ ᠭᠠᠷᠭᠠᠬᠤ",
+    "cyrillic": "шөл гаргах",
+    "source": "https://mongoltoli.mn/dictionary/detail/23361"
+  },
+  {
+    "id": "entry-076e6f37-8a4e-51c5-bfa4-1b96510cea87",
+    "transliteration": "eD aGurasu",
+    "mongolian": "ᠡᠳ᠋ ᠠᠭᠤᠷᠠᠰᠤ",
+    "cyrillic": "эд агуурс",
+    "source": "https://mongoltoli.mn/dictionary/detail/1819"
+  },
+  {
+    "id": "entry-acef301a-eb7a-55d7-a48a-bbd40f214bde",
+    "transliteration": "em bariqu",
+    "mongolian": "ᠡᠮ ᠪᠠᠷᠢᠬᠤ",
+    "cyrillic": "эм барих",
+    "source": "https://mongoltoli.mn/dictionary/detail/12279"
+  },
+  {
+    "id": "entry-f5b8f972-da9b-5f94-98ee-7ab860a8e587",
+    "transliteration": "em nairaGulqu",
+    "mongolian": "ᠡᠮ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ",
+    "cyrillic": "эм найруулах",
+    "source": "https://mongoltoli.mn/dictionary/detail/61165"
+  },
+  {
+    "id": "entry-1b7b5ad9-b80c-550f-abe4-8213c541cb65",
+    "transliteration": "emegel abqu",
+    "mongolian": "ᠡᠮᠡᠭᠡᠯ ᠠᠪᠬᠤ",
+    "cyrillic": "эмээл авах",
+    "source": "https://mongoltoli.mn/dictionary/detail/805"
+  },
+  {
+    "id": "entry-70fa9184-7b83-53a8-8467-fdc286d97eee",
+    "transliteration": "endegUU tasiy_a",
+    "mongolian": "ᠡᠨᠳᠡᠭᠦᠦ ᠲᠠᠰᠢᠶ᠎ᠠ",
+    "cyrillic": "эндүү ташаа",
+    "source": "https://mongoltoli.mn/dictionary/detail/85788"
+  },
+  {
+    "id": "entry-5c1c0fbb-1ee3-55c1-a9e3-f50379bee823",
+    "transliteration": "enelUl sinalul",
+    "mongolian": "ᠡᠨᠡᠯᠦᠯ ᠰᠢᠨᠠᠯᠤᠯ",
+    "cyrillic": "энэлэл шаналал",
+    "source": "https://mongoltoli.mn/dictionary/detail/130343"
+  },
+  {
+    "id": "entry-8652e0d3-f999-5128-a756-fee2e4860a07",
+    "transliteration": "er_e kUisU",
+    "mongolian": "ᠡᠷ᠎ᠡ ᠬᠦᠢᠰᠦ",
+    "cyrillic": "эр хүйс",
+    "source": "https://mongoltoli.mn/dictionary/detail/117286"
+  },
+  {
+    "id": "entry-4622ddb2-ad32-52a8-babe-0689ee9a0b3b",
+    "transliteration": "er_e em_e",
+    "mongolian": "ᠡᠷ᠎ᠡ ᠡᠮ᠎ᠡ",
+    "cyrillic": "эр эм",
+    "source": "https://mongoltoli.mn/dictionary/detail/136202"
+  },
+  {
+    "id": "entry-dd9059e1-4161-5f25-9cc9-040c7d5fd356",
+    "transliteration": "erke asiG",
+    "mongolian": "ᠡᠷᠬᠡ ᠠᠰᠢᠭ",
+    "cyrillic": "эрх ашиг",
+    "source": "https://mongoltoli.mn/dictionary/detail/8687"
+  },
+  {
+    "id": "entry-7d621f17-a206-5adc-be70-1f8d6dd48b73",
+    "transliteration": "ergi nur_a",
+    "mongolian": "ᠡᠷᠭᠢ ᠨᠤᠷ᠎ᠠ",
+    "cyrillic": "эрэг нураа",
+    "source": "https://mongoltoli.mn/dictionary/detail/64045"
+  },
+  {
+    "id": "entry-9331f016-ee30-5803-94c1-80dcd29c7957",
+    "transliteration": "ecUs bolqu",
+    "mongolian": "ᠡᠴᠦᠰ ᠪᠣᠯᠬᠤ",
+    "cyrillic": "эцэс болох",
+    "source": "https://mongoltoli.mn/dictionary/detail/137716"
+  },
+  {
+    "id": "entry-5f43d0b3-33a8-5cdd-82fe-15377ad5796d",
+    "transliteration": "egelji daraG_a",
+    "mongolian": "ᠡᠭᠡᠯᠵᠢ ᠳᠠᠷᠠᠭ᠎ᠠ",
+    "cyrillic": "ээлж дараа",
+    "source": "https://mongoltoli.mn/dictionary/detail/31883"
+  },
+  {
+    "id": "entry-ca27b203-a734-502d-bbd5-3554091bba3e",
+    "transliteration": "egelji qalaG_a",
+    "mongolian": "ᠡᠭᠡᠯᠵᠢ ᠬᠠᠯᠠᠭ᠎ᠠ",
+    "cyrillic": "ээлж халаа",
+    "source": "https://mongoltoli.mn/dictionary/detail/104135"
+  },
+  {
+    "id": "entry-943ee980-6e8d-5140-98da-9cb2adc1ac9d",
+    "transliteration": "yabaGan nicUgUn",
+    "mongolian": "ᠶᠠᠪᠠᠭᠠᠨ ᠨᠢᠴᠦᠭᠦᠨ",
+    "cyrillic": "явган нүцгэн",
+    "source": "https://mongoltoli.mn/dictionary/detail/64922"
+  },
+  {
+    "id": "entry-d0668610-0fc7-5a9f-992f-9082e786b0a3",
+    "transliteration": "yabaGan siGurG_a",
+    "mongolian": "ᠶᠠᠪᠠᠭᠠᠨ ᠰᠢᠭᠤᠷᠭ᠎ᠠ",
+    "cyrillic": "явган шуурга",
+    "source": "https://mongoltoli.mn/dictionary/detail/134446"
+  },
+  {
+    "id": "entry-1753a790-47ea-5ceb-9ea9-fec1c22973a2",
+    "transliteration": "yal_a tulGaqu",
+    "mongolian": "ᠶᠠᠯ᠎ᠠ ᠲᠤᠯᠭᠠᠬᠤ",
+    "cyrillic": "ял тулгах",
+    "source": "https://mongoltoli.mn/dictionary/detail/89510"
+  },
+  {
+    "id": "entry-fc23cba4-436a-5467-811b-0827e08a8a60",
+    "transliteration": "yoso aldaqu",
+    "mongolian": "ᠶᠣᠰᠣ ᠠᠯᠳᠠᠬᠤ",
+    "cyrillic": "ёс алдах",
+    "source": "https://mongoltoli.mn/dictionary/detail/3591"
+  },
+  {
+    "id": "entry-4de12897-108c-5dff-a154-57850a75bb1c",
+    "transliteration": "yoso jirum",
+    "mongolian": "ᠶᠣᠰᠣ ᠵᠢᠷᠤᠮ",
+    "cyrillic": "ёс журам",
+    "source": "https://mongoltoli.mn/dictionary/detail/40601"
+  },
+  {
+    "id": "entry-31a1f4d1-515c-5a0e-a1f7-3695226a8ca6",
+    "transliteration": "yoso surtaqun",
+    "mongolian": "ᠶᠣᠰᠣ ᠰᠤᠷᠲᠠᠬᠤᠨ",
+    "cyrillic": "ёс суртахуун",
+    "source": "https://mongoltoli.mn/dictionary/detail/40588"
+  },
+  {
+    "id": "entry-93a2c146-bae2-5712-afa6-a9cdd86939c9",
+    "transliteration": "yoso kikU",
+    "mongolian": "ᠶᠣᠰᠣ ᠬᠢᠬᠦ",
+    "cyrillic": "ёс хийх",
+    "source": "https://mongoltoli.mn/dictionary/detail/40590"
+  },
+  {
+    "id": "entry-513922c4-d307-59e7-95a8-6788e1777170",
+    "transliteration": "Uge abqu",
+    "mongolian": "ᠦᠭᠡ ᠠᠪᠬᠤ",
+    "cyrillic": "үг авах",
+    "source": "https://mongoltoli.mn/dictionary/detail/787"
+  },
+  {
+    "id": "entry-80846e38-19dc-5a93-a85f-012088d94a18",
+    "transliteration": "Uge aldaqu",
+    "mongolian": "ᠦᠭᠡ ᠠᠯᠳᠠᠬᠤ",
+    "cyrillic": "үг алдах",
+    "source": "https://mongoltoli.mn/dictionary/detail/3657"
+  },
+  {
+    "id": "entry-f6423dd6-d048-537c-9475-fc02d8496cc5",
+    "transliteration": "Uge sonosqu",
+    "mongolian": "ᠦᠭᠡ ᠰᠣᠨᠣᠰᠬᠤ",
+    "cyrillic": "үг сонсох",
+    "source": "https://mongoltoli.mn/dictionary/detail/78346"
+  },
+  {
+    "id": "entry-25ef432e-7311-50f5-9955-de65bfa1363d",
+    "transliteration": "Uge tasulqu",
+    "mongolian": "ᠦᠭᠡ ᠲᠠᠰᠤᠯᠬᠤ",
+    "cyrillic": "үг таслах",
+    "source": "https://mongoltoli.mn/dictionary/detail/85169"
+  },
+  {
+    "id": "entry-11de72e1-63cf-5b9b-9b03-66d197a112c7",
+    "transliteration": "Uge yariy_a",
+    "mongolian": "ᠦᠭᠡ ᠶᠠᠷᠢᠶ᠎ᠠ",
+    "cyrillic": "үг яриа",
+    "source": "https://mongoltoli.mn/dictionary/detail/99121"
+  },
+  {
+    "id": "entry-32eb0243-e840-53a5-bb24-8d44fe90fc2b",
+    "transliteration": "UjUgUr sejigUr",
+    "mongolian": "ᠦᠵᠦᠭᠦᠷ ᠰᠡᠵᠢᠭᠦᠷ",
+    "cyrillic": "үзүүр сэжүүр",
+    "source": "https://mongoltoli.mn/dictionary/detail/81623"
+  },
+  {
+    "id": "entry-f9d16a6c-3cb3-5250-9dce-858d518152c3",
+    "transliteration": "Uile ajillaG_a",
+    "mongolian": "ᠦᠢᠯᠡ ᠠᠵᠢᠯᠯᠠᠭ᠎ᠠ",
+    "cyrillic": "үйл ажиллагаа",
+    "source": "https://mongoltoli.mn/dictionary/detail/2488"
+  },
+  {
+    "id": "entry-5a138a5d-3503-51e4-895c-b6667546a49f",
+    "transliteration": "Uimegen tUibegen",
+    "mongolian": "ᠦᠢᠮᠡᠭᠡᠨ ᠲᠦᠢᠪᠡᠭᠡᠨ",
+    "cyrillic": "үймээн түйвээн",
+    "source": "https://mongoltoli.mn/dictionary/detail/90984"
+  },
+  {
+    "id": "entry-b5c53ed0-f4c0-59b6-8f51-9bf5ee315564",
+    "transliteration": "Uliger domoG",
+    "mongolian": "ᠦᠯᠢᠭᠡᠷ ᠳᠣᠮᠣᠭ",
+    "cyrillic": "үлгэр домог",
+    "source": "https://mongoltoli.mn/dictionary/detail/33682"
+  },
+  {
+    "id": "entry-3956affd-e3c7-5fcb-9e19-3576c3c32dff",
+    "transliteration": "emkU cimki",
+    "mongolian": "ᠡᠮᠬᠦ ᠴᠢᠮᠬᠢ",
+    "cyrillic": "үмх чимх",
+    "source": "https://mongoltoli.mn/dictionary/detail/100430"
+  },
+  {
+    "id": "entry-3dab60c1-70d5-5786-a95c-691ba78b532d",
+    "transliteration": "UnUr oroqu",
+    "mongolian": "ᠦᠨᠦᠷ ᠣᠷᠣᠬᠤ",
+    "cyrillic": "үнэр орох",
+    "source": "https://mongoltoli.mn/dictionary/detail/69418"
+  },
+  {
+    "id": "entry-e5689b64-2cc4-5c18-81dc-e2e98ab675ea",
+    "transliteration": "Ur_e asiG",
+    "mongolian": "ᠦᠷ᠎ᠡ ᠠᠰᠢᠭ",
+    "cyrillic": "үр ашиг",
+    "source": "https://mongoltoli.mn/dictionary/detail/8667"
+  },
+  {
+    "id": "entry-740b42ba-3756-5a41-ad17-2d36f9ea6e4e",
+    "transliteration": "UsU abqu",
+    "mongolian": "ᠦᠰᠦ ᠠᠪᠬᠤ",
+    "cyrillic": "үс авах",
+    "source": "https://mongoltoli.mn/dictionary/detail/808"
+  },
+  {
+    "id": "entry-ada86e48-a93b-500a-a5ba-fc78b9d82216",
+    "transliteration": "egUle saGuqu",
+    "mongolian": "ᠡᠭᠦᠯᠡ ᠰᠠᠭᠤᠬᠤ",
+    "cyrillic": "үүл суух",
+    "source": "https://mongoltoli.mn/dictionary/detail/80272"
+  },
+  {
+    "id": "entry-2d9f724f-4c1f-52a1-8ffd-3fa0dd497ed5",
+    "transliteration": "egUle quraqu",
+    "mongolian": "ᠡᠭᠦᠯᠡ ᠬᠤᠷᠠᠬᠤ",
+    "cyrillic": "үүл хурах",
+    "source": "https://mongoltoli.mn/dictionary/detail/101548"
+  },
+  {
+    "id": "entry-0efc2c6e-3179-5889-a848-e0c113a2d4a1",
+    "transliteration": "Ur geikU",
+    "mongolian": "ᠦᠷ ᠭᠡᠢᠬᠦ",
+    "cyrillic": "үүр гийх",
+    "source": "https://mongoltoli.mn/dictionary/detail/23873"
+  },
+  {
+    "id": "entry-9196eecf-85cc-5ca7-bdfd-b9ebf04795d0",
+    "transliteration": "Ur mangqaiqu",
+    "mongolian": "ᠦᠷ ᠮᠠᠩᠬᠠᠢᠬᠤ",
+    "cyrillic": "үүр манхайх",
+    "source": "https://mongoltoli.mn/dictionary/detail/56322"
+  },
+  {
+    "id": "entry-5a8eacd6-7bf9-5530-9f7f-8538f79168c7",
+    "transliteration": "ebesU bordoG_a",
+    "mongolian": "ᠡᠪᠡᠰᠦ ᠪᠣᠷᠳᠣᠭ᠎ᠠ",
+    "cyrillic": "өвс бордоо",
+    "source": "https://mongoltoli.mn/dictionary/detail/15304"
+  },
+  {
+    "id": "entry-4443fccc-0a29-5ba1-ab9e-e573cd467260",
+    "transliteration": "ebesU noGoG_a",
+    "mongolian": "ᠡᠪᠡᠰᠦ ᠨᠣᠭᠣᠭ᠎ᠠ",
+    "cyrillic": "өвс ногоо",
+    "source": "https://mongoltoli.mn/dictionary/detail/62630"
+  },
+  {
+    "id": "entry-da085f40-e4ef-5db5-b626-1a6fdb1544dc",
+    "transliteration": "ebedcin olqu",
+    "mongolian": "ᠡᠪᠡᠳᠴᠢᠨ ᠣᠯᠬᠤ",
+    "cyrillic": "өвчин олох",
+    "source": "https://mongoltoli.mn/dictionary/detail/67715"
+  },
+  {
+    "id": "entry-fabf2326-5529-5642-85e1-eebbc0d16d9f",
+    "transliteration": "ebcigUU qaduqu",
+    "mongolian": "ᠡᠪᠴᠢᠭᠦᠦ ᠬᠠᠳᠤᠬᠤ",
+    "cyrillic": "өвчүү хадах",
+    "source": "https://mongoltoli.mn/dictionary/detail/70668"
+  },
+  {
+    "id": "entry-bfda71df-87d6-5d5b-a5ba-3fc38ee45cf4",
+    "transliteration": "Ol daGaGaqu",
+    "mongolian": "ᠥᠯ ᠳᠠᠭᠠᠭᠠᠬᠤ",
+    "cyrillic": "өл даах",
+    "source": "https://mongoltoli.mn/dictionary/detail/29080"
+  },
+  {
+    "id": "entry-768a3244-bdc1-5ac5-82f2-36fbb4aea40e",
+    "transliteration": "Ong sim_e",
+    "mongolian": "ᠥᠩ ᠰᠢᠮ᠎ᠡ",
+    "cyrillic": "өн шим",
+    "source": "https://mongoltoli.mn/dictionary/detail/71869"
+  },
+  {
+    "id": "entry-a33e3f1a-e7ce-5b26-bb40-d8d6f9e49872",
+    "transliteration": "Ongge aldaqu",
+    "mongolian": "ᠥᠩᠭᠡ ᠠᠯᠳᠠᠬᠤ",
+    "cyrillic": "өнгө алдах",
+    "source": "https://mongoltoli.mn/dictionary/detail/3604"
+  },
+  {
+    "id": "entry-30eda0f4-8aab-5a41-b109-e3bbc366b2d4",
+    "transliteration": "OnggetU temUrlig",
+    "mongolian": "ᠥᠩᠭᠡᠲᠦ ᠲᠡᠮᠦᠷᠯᠢᠭ",
+    "cyrillic": "өнгөт төмөрлөг",
+    "source": "https://mongoltoli.mn/dictionary/detail/72057"
+  },
+  {
+    "id": "entry-aac27ba3-9295-5b5f-a501-4e9843aa60af",
+    "transliteration": "OndOr daGu",
+    "mongolian": "ᠥᠨᠳᠥᠷ ᠳᠠᠭᠤ",
+    "cyrillic": "өндөр дуу",
+    "source": "https://mongoltoli.mn/dictionary/detail/35950"
+  },
+  {
+    "id": "entry-27a0963c-5f29-526f-88c1-4b1b9daeaf0c",
+    "transliteration": "Oni mOngke",
+    "mongolian": "ᠥᠨᠢ ᠮᠥᠩᠬᠡ",
+    "cyrillic": "өнө мөнх",
+    "source": "https://mongoltoli.mn/dictionary/detail/58072"
+  },
+  {
+    "id": "entry-30ed2b43-3e3c-56bd-b353-95fb06f0d280",
+    "transliteration": "erUke salGaqu",
+    "mongolian": "ᠡᠷᠦᠬᠡ ᠰᠠᠯᠭᠠᠬᠤ",
+    "cyrillic": "өрх салгах",
+    "source": "https://mongoltoli.mn/dictionary/detail/73268"
+  },
+  {
+    "id": "entry-bcc173b6-c6b6-53f5-ab78-7c3c645674f1",
+    "transliteration": "amur taibung",
+    "mongolian": "ᠠᠮᠤᠷ ᠲᠠᠢᠪᠤᠩ",
+    "cyrillic": "амар тайван",
+    "source": "https://mongoltoli.mn/dictionary/detail/4564"
+  },
+  {
+    "id": "entry-b58074a6-3000-55ef-873f-b3ad86687a61",
+    "transliteration": "arG_a yadaqu",
+    "mongolian": "ᠠᠷᠭ᠎ᠠ ᠶᠠᠳᠠᠬᠤ",
+    "cyrillic": "арга ядах",
+    "source": "https://mongoltoli.mn/dictionary/detail/6558"
+  },
+  {
+    "id": "entry-bb3ad4c0-3fd8-5816-b5b5-ad03ecd922bd",
+    "transliteration": "jarliG baGulGaqu",
+    "mongolian": "ᠵᠠᠷᠯᠢᠭ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ",
+    "cyrillic": "зарлиг буулгах",
+    "source": "https://mongoltoli.mn/dictionary/detail/18133"
+  },
+  {
+    "id": "entry-e0e0399f-ddef-589d-bab7-06c1efa8cf48",
+    "transliteration": "idege tataqu",
+    "mongolian": "ᠢᠳᠡᠭᠡ ᠲᠠᠲᠠᠬᠤ",
+    "cyrillic": "идээ татах",
+    "source": "https://mongoltoli.mn/dictionary/detail/51613"
+  },
+  {
+    "id": "entry-eed45b9d-1f38-5e5e-b665-11ef779fa26c",
+    "transliteration": "medege abqu",
+    "mongolian": "ᠮᠡᠳᠡᠭᠡ ᠠᠪᠬᠤ",
+    "cyrillic": "мэдээ авах",
+    "source": "https://mongoltoli.mn/dictionary/detail/59588"
+  },
+  {
+    "id": "entry-ac789249-1b39-518c-b081-73de2d9a19d0",
+    "transliteration": "nair talbiqu",
+    "mongolian": "ᠨᠠᠢᠷ ᠲᠠᠯᠪᠢᠬᠤ",
+    "cyrillic": "найр тавих",
+    "source": "https://mongoltoli.mn/dictionary/detail/61024"
+  },
+  {
+    "id": "entry-76f89bab-7dd6-5a60-981f-67459b2b9a85",
+    "transliteration": "sedkil kOdelkU",
+    "mongolian": "ᠰᠡᠳᠬᠢᠯ ᠬᠥᠳᠡᠯᠬᠦ",
+    "cyrillic": "сэтгэл хөдлөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/82508"
+  },
+  {
+    "id": "entry-5fdeccc8-fce8-5177-9e7e-4d4059502442",
+    "transliteration": "takil tabiG",
+    "mongolian": "ᠲᠠᠬᠢᠯ ᠲᠠᠪᠢᠭ",
+    "cyrillic": "тахил тавиг",
+    "source": "https://mongoltoli.mn/dictionary/detail/83077"
+  },
+  {
+    "id": "entry-f29a496f-a938-5eac-b96d-2e0acae2803c",
+    "transliteration": "ulaGan qoGolai",
+    "mongolian": "ᠤᠯᠠᠭᠠᠨ ᠬᠣᠭᠣᠯᠠᠢ",
+    "cyrillic": "улаан хоолой",
+    "source": "https://mongoltoli.mn/dictionary/detail/95156"
+  },
+  {
+    "id": "entry-c3347aee-8b4d-5d7a-b48d-58306bd85928",
+    "transliteration": "qaniyadu kUrkU",
+    "mongolian": "ᠬᠠᠨᠢᠶᠠᠳᠤ ᠬᠦᠷᠬᠦ",
+    "cyrillic": "ханиад хүрэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/105680"
+  },
+  {
+    "id": "entry-a48d9760-df0d-5072-8d3b-6dd1f6b3f7cb",
+    "transliteration": "qani kikU",
+    "mongolian": "ᠬᠠᠨᠢ ᠬᠢᠬᠦ",
+    "cyrillic": "хань хийх",
+    "source": "https://mongoltoli.mn/dictionary/detail/105909"
+  },
+  {
+    "id": "entry-56e3da09-bfdf-542c-a2ec-b35104ad7d5f",
+    "transliteration": "qar_a baGuqu",
+    "mongolian": "ᠬᠠᠷ᠎ᠠ ᠪᠠᠭᠤᠬᠤ",
+    "cyrillic": "хар буух",
+    "source": "https://mongoltoli.mn/dictionary/detail/106088"
+  },
+  {
+    "id": "entry-f4efb836-0ea4-5eac-8b00-4daadac315d6",
+    "transliteration": "qataGu sedkil",
+    "mongolian": "ᠬᠠᠲᠠᠭᠤ ᠰᠡᠳᠬᠢᠯ",
+    "cyrillic": "хатуу сэтгэл",
+    "source": "https://mongoltoli.mn/dictionary/detail/82574"
+  },
+  {
+    "id": "entry-d813ce45-77e1-5269-a7e2-4d5529efb524",
+    "transliteration": "kei kOgerkU",
+    "mongolian": "ᠬᠡᠢ ᠬᠥᠭᠡᠷᠬᠦ",
+    "cyrillic": "хий хөөрөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/108263"
+  },
+  {
+    "id": "entry-f9f5d67a-4b04-58b4-8265-e18d0b5289df",
+    "transliteration": "kU`U sang",
+    "mongolian": "ᠬᠦ᠋ᠦ ᠰᠠᠩ",
+    "cyrillic": "хүү сан",
+    "source": "https://mongoltoli.mn/dictionary/detail/76325"
+  },
+  {
+    "id": "entry-6ab8b433-ca05-512b-a4a6-a1fd78594d9f",
+    "transliteration": "caG ularil",
+    "mongolian": "ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ",
+    "cyrillic": "цаг улирал",
+    "source": "https://mongoltoli.mn/dictionary/detail/95570"
+  },
+  {
+    "id": "entry-7b3173e5-a791-5e8d-be3f-611208bb82e2",
+    "transliteration": "sir_a qusuqu",
+    "mongolian": "ᠰᠢᠷ᠎ᠠ ᠬᠤᠰᠤᠬᠤ",
+    "cyrillic": "шар хусах",
+    "source": "https://mongoltoli.mn/dictionary/detail/116333"
+  },
+  {
+    "id": "entry-12175616-0910-5072-989d-1cd4c0a667cf",
+    "transliteration": "em_e kUisU",
+    "mongolian": "ᠡᠮ᠎ᠡ ᠬᠦᠢᠰᠦ",
+    "cyrillic": "эм хүйс",
+    "source": "https://mongoltoli.mn/dictionary/detail/117287"
+  },
+  {
+    "id": "entry-a1a5d273-0b23-536b-82ca-f413ae788076",
+    "transliteration": "ebedcin kUrkU",
+    "mongolian": "ᠡᠪᠡᠳᠴᠢᠨ ᠬᠦᠷᠬᠦ",
+    "cyrillic": "өвчин хүрэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/70596"
+  }
+]

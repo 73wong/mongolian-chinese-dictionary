@@ -1,0 +1,2732 @@
+[
+  {
+    "id": "entry-c716f17c-8f0c-5bb3-8414-6ce259d248fd",
+    "mongolian": "ᠡᠬᠡ ᠲᠥᠯᠥᠪᠯᠡᠭᠡ",
+    "transliteration": "eke tOlOblege",
+    "cyrillic": "эх төлөвлөгөө",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-f2df8a3a-f383-5429-9da0-caef3072e2a0",
+    "mongolian": "ᠡᠬᠡ ᠤᠯᠤᠰ",
+    "transliteration": "eke ulus",
+    "cyrillic": "эх улс",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c2fb0f14-5b41-5b55-867c-1c859dff30c0",
+    "mongolian": "ᠡᠬᠡ ᠤᠷᠭᠤᠮᠠᠯ",
+    "transliteration": "eke urGumal",
+    "cyrillic": "эх ургамал",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-99692d75-0f62-5232-86d9-ce62ab8b3191",
+    "mongolian": "ᠡᠬᠡ ᠰᠢᠩᠭᠡᠨ",
+    "transliteration": "eke singgen",
+    "cyrillic": "эх шингэн",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-9a71e453-9247-55ec-a22a-a43617700306",
+    "mongolian": "ᠡᠬᠡ ᠡᠰ",
+    "transliteration": "eke es",
+    "cyrillic": "эх эс",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-8bf10ab3-b173-54b3-8b91-98fd424f92d3",
+    "mongolian": "ᠡᠬᠡ ᠢᠰᠡᠭᠡᠢ",
+    "transliteration": "eke isegei",
+    "cyrillic": "эх эсгий",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-70e11df4-a267-58cb-91d7-0f87dfb3db43",
+    "mongolian": "ᠡᠬᠡ ᠶᠠᠩᠵᠤ",
+    "transliteration": "eke yangju",
+    "cyrillic": "эх янз",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c0e6ce35-6835-510b-bb76-d73f548c96b4",
+    "mongolian": "ᠡᠴᠢᠭᠡ ᠮᠣᠳᠣ",
+    "transliteration": "ecige modo",
+    "cyrillic": "эцэг мод",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-64f93f7c-00bd-584d-a966-9b7455ff24ab",
+    "mongolian": "ᠡᠴᠢᠭᠡ ᠣᠷᠬᠢᠬᠤ",
+    "transliteration": "ecige orkiqu",
+    "cyrillic": "эцэг орхих",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-343b76c0-03a8-5d9b-96a9-b96a40acb396",
+    "mongolian": "ᠡᠴᠦᠰ ᠰᠡᠭᠦᠯ",
+    "transliteration": "ecUs segUl",
+    "cyrillic": "эцэс сүүл",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-e72cd8a1-cb17-550b-b918-29989f624603",
+    "mongolian": "ᠡᠴᠢᠨ᠎ᠡ ᠨᠢᠭᠤᠴᠠ",
+    "transliteration": "ecin_e niGuca",
+    "cyrillic": "эчнээ нууц",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-a8af2449-c254-5ca2-a62b-9bbd3e0dd1cc",
+    "mongolian": "ᠡᠴᠢᠨᠡᠭᠡᠨ ᠲᠡᠴᠢᠨᠡᠭᠡᠨ",
+    "transliteration": "ecinegen tecinegen",
+    "cyrillic": "эчнээн төчнөөн",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-e9a32823-6367-5938-8ee8-8e58a5d996ad",
+    "mongolian": "ᠡᠭᠡᠳᠡᠩ ᠡᠮ",
+    "transliteration": "egedeng em",
+    "cyrillic": "ээдэн эм",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-592444d6-e291-549a-b480-24430260a168",
+    "mongolian": "ᠡᠭᠡᠳᠦᠦ ᠬᠤᠤᠳᠤᠤ",
+    "transliteration": "egedUU quuduu",
+    "cyrillic": "ээдүү хуудуу",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-23038ff9-39ae-538d-a23a-88b2de6ec830",
+    "mongolian": "ᠡᠵᠢ ᠨᠠᠭᠤᠷ",
+    "transliteration": "eji naGur",
+    "cyrillic": "Ээж нуур",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-e1ec25e5-4ef9-549a-a780-75e09aba2e86",
+    "mongolian": "ᠡᠭᠡᠯᠵᠢᠲᠦ ᠤᠷᠤᠯᠳᠤᠭᠠᠨ",
+    "transliteration": "egeljitU urulduGan",
+    "cyrillic": "ээлжит уралдаан",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4e7d0eec-11aa-5916-bbe1-9e84e66c3e3f",
+    "mongolian": "ᠡᠭᠡᠯᠵᠢᠲᠦ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ",
+    "transliteration": "egeljitU quGucaG_a",
+    "cyrillic": "ээлжит хугацаа",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-bdcd20a4-bc19-5f16-8b70-bf3e07bc4da2",
+    "mongolian": "ᠶᠠᠭᠤᠮ᠎ᠠ ᠪᠣᠳᠣᠬᠤ",
+    "transliteration": "yaGum_a bodoqu",
+    "cyrillic": "юм бодох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-ec66fc13-9803-54e0-9cc3-b545bfe1881c",
+    "mongolian": "ᠶᠠᠭᠤᠮ᠎ᠠ ᠰᠠᠨᠠᠬᠤ",
+    "transliteration": "yaGum_a sanaqu",
+    "cyrillic": "юм санах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c966a202-260f-5456-b58d-9f6650feb6a0",
+    "mongolian": "ᠶᠠᠪ ᠳᠠᠪ",
+    "transliteration": "yab dab",
+    "cyrillic": "яв дав",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-35075875-d777-5869-a787-9f82ec1a8b69",
+    "mongolian": "ᠶᠠᠪᠠᠭᠠᠨ ᠫᠤᠤ",
+    "transliteration": "yabaGan puu",
+    "cyrillic": "явган буу",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-a83208cc-1dc2-591c-bec3-8b774fab0b3b",
+    "mongolian": "ᠶᠠᠪᠠᠭᠠᠨ ᠵᠦᠴᠦᠭᠡ",
+    "transliteration": "yabaGan jUcUge",
+    "cyrillic": "явган жүжиг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-420c2d35-eeaf-59d6-a259-2084ca4d2325",
+    "mongolian": "ᠶᠠᠪᠠᠭᠠᠨ ᠬᠣᠭᠣᠯᠠ",
+    "transliteration": "yabaGan qoGola",
+    "cyrillic": "явган хоол",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-56a57669-6f5b-59d4-b6d3-c1ed51df02ce",
+    "mongolian": "ᠶᠠᠪᠤᠳᠠᠯ ᠣᠷᠣᠬᠤ",
+    "transliteration": "yabudal oroqu",
+    "cyrillic": "явдал орох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-31c85f4b-3d30-5453-9857-7382543f1569",
+    "mongolian": "ᠶᠠᠪᠤᠳᠠᠯ ᠲᠠᠲᠠᠬᠤ",
+    "transliteration": "yabudal tataqu",
+    "cyrillic": "явдал татах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-b92474c1-4fca-5f73-975f-035bd95cfd8f",
+    "mongolian": "ᠶᠠᠪᠤᠳᠠᠯ ᠶᠠᠷᠰᠢᠭ",
+    "transliteration": "yabudal yarsiG",
+    "cyrillic": "явдал яршиг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-83fb724a-4bb0-51aa-9e8b-c647024aa5c9",
+    "mongolian": "ᠶᠠᠪᠠᠷᠠᠬᠤ ᠭᠡᠮ",
+    "transliteration": "yabaraqu gem",
+    "cyrillic": "яврах гэм",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-5a320167-fed0-55a6-bc65-78a1ff560fb2",
+    "mongolian": "ᠶᠠᠪᠤᠭᠤᠯ ᠬᠠᠷᠠᠭᠤᠯ",
+    "transliteration": "yabuGul qaraGul",
+    "cyrillic": "явуул харуул",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-d22d318d-c501-5d71-995c-165c6ca3bd40",
+    "mongolian": "ᠶᠠᠪᠤᠭᠤᠯ ᠬᠤᠳᠠᠯᠳᠤᠭ᠎ᠠ",
+    "transliteration": "yabuGul qudalduG_a",
+    "cyrillic": "явуул худалдаа",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4820a0a8-f6da-5988-adb5-44f5d6892fef",
+    "mongolian": "ᠢᠪᠴᠤᠤ ᠤᠳᠬ᠎ᠠ",
+    "transliteration": "ibcuu udq_a",
+    "cyrillic": "явцуу утга",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-eddcf34d-97c5-5040-8c08-a75efa3f1b57",
+    "mongolian": "ᠶᠠᠭ ᠪᠣᠯᠬᠤ",
+    "transliteration": "yaG bolqu",
+    "cyrillic": "яг болох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-e7bd23b8-ddfd-5e97-a735-76bdc5fd6092",
+    "mongolian": "ᠶᠠᠭ ᠰᠠᠢᠬᠠᠨ",
+    "transliteration": "yaG saiqan",
+    "cyrillic": "яг сайхан",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-48b82a2b-2fb3-58cc-914d-bcca33d095bd",
+    "mongolian": "ᠶᠠᠭ ᠥᠭᠡᠷ᠎ᠡ",
+    "transliteration": "yaG Oger_e",
+    "cyrillic": "яг өөр",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-d30ea399-9e06-5297-b2f7-9eaaea9b99fe",
+    "mongolian": "ᠶᠠᠭ᠎ᠠ ᠲᠠᠲᠠᠬᠤ",
+    "transliteration": "yaG_a tataqu",
+    "cyrillic": "ягаа татах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-9fc3a199-2108-521f-97da-9d6b30e0c33a",
+    "mongolian": "ᠶᠠᠳᠠᠭᠤᠯᠢᠭ ᠮᠠᠯᠴᠢᠨ",
+    "transliteration": "yadaGuliG malcin",
+    "cyrillic": "ядуулаг малчин",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-660feb5e-b3ed-5334-9e01-848d82e2a4a6",
+    "mongolian": "ᠢᠵᠠ ᠪᠠᠭᠤᠬᠤ",
+    "transliteration": "ija baGuqu",
+    "cyrillic": "яз буух",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-37af355b-65e4-55f8-9399-9f5c58de9388",
+    "mongolian": "ᠢᠵᠠ ᠣᠴᠢᠬᠤ",
+    "transliteration": "ija ociqu",
+    "cyrillic": "яз очих",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-135ff4b3-73ad-5ae6-a534-93419cd835be",
+    "mongolian": "ᠢᠵᠠᠭᠤᠷ ᠬᠡᠯᠡ",
+    "transliteration": "ijaGur kele",
+    "cyrillic": "язгуур хэл",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-d3b9b682-d44a-5443-a227-240c68ae0ba8",
+    "mongolian": "ᠶᠠᠯ᠎ᠠ ᠲᠠᠢᠯᠬᠤ",
+    "transliteration": "yal_a tailqu",
+    "cyrillic": "ял тайлах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-eaa5a14a-8b35-5290-820e-0265d5dd0110",
+    "mongolian": "ᠶᠠᠯ᠎ᠠ ᠬᠢᠯᠢᠨᠴᠡ",
+    "transliteration": "yal_a kilince",
+    "cyrillic": "ял хилэнц",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-2973d52c-d956-5b5e-b18f-2dd60b6f7e2f",
+    "mongolian": "ᠶᠠᠯ᠎ᠠ ᠬᠣᠢᠰᠢᠯᠠᠭᠤᠯᠬᠤ",
+    "transliteration": "yal_a qoisilaGulqu",
+    "cyrillic": "ял хойшлуулах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-53ae440b-ef12-5936-9f7a-f23597ffa3ee",
+    "mongolian": "ᠶᠠᠯ᠎ᠠ ᠬᠡᠯᠡᠯᠴᠡᠬᠦ",
+    "transliteration": "yal_a kelelcekU",
+    "cyrillic": "ял хэлэлцэх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-9347c2c6-eb47-51ed-9efe-60457dbd797a",
+    "mongolian": "ᠢᠯᠠᠷᠢ ᠪᠣᠯᠬᠤ",
+    "transliteration": "ilari bolqu",
+    "cyrillic": "ялаарь болох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-42e892e5-a5a4-5d77-b1e1-fd04bd4470c4",
+    "mongolian": "ᠢᠯᠠᠭᠳᠠᠭᠴᠢ ᠦᠵᠡᠯ",
+    "transliteration": "ilaGdaGci Ujel",
+    "cyrillic": "ялагдагч үзэл",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-b43385f6-fd00-5311-ad8b-fb8d08395056",
+    "mongolian": "ᠢᠯᠭᠠᠷᠠᠭᠤᠯᠬᠤ ᠮᠠᠰᠢᠨ",
+    "transliteration": "ilGaraGulqu masin",
+    "cyrillic": "ялгаруулах машин",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-f08311fb-3f32-593f-ac86-6766f44a50d9",
+    "mongolian": "ᠢᠯᠳᠠᠷ ᠲᠠᠯᠪᠢᠬᠤ",
+    "transliteration": "ildar talbiqu",
+    "cyrillic": "ялдар тавих",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-ad505bb1-2398-56aa-b0a8-92145b994cb4",
+    "mongolian": "ᠢᠯᠳᠠᠷ ᠬᠠᠶᠠᠬᠤ",
+    "transliteration": "ildar qayaqu",
+    "cyrillic": "ялдар хаях",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-fef60eaf-179e-592a-925d-5c4895e5ab65",
+    "mongolian": "ᠢᠯᠵᠠ ᠣᠴᠢᠬᠤ",
+    "transliteration": "ilja ociqu",
+    "cyrillic": "ялз очих",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-88e31a97-5f8a-53d3-94bf-0f8783b0463e",
+    "mongolian": "ᠢᠯᠵᠠᠷᠠᠮᠠᠯ ᠡᠲᠡᠭᠡᠳ",
+    "transliteration": "iljaramal eteged",
+    "cyrillic": "ялзармал этгээд",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-943686b5-97ef-589a-ac5c-b63fc05c6f90",
+    "mongolian": "ᠶᠠᠯᠠᠲᠤ ᠠᠵᠢᠯᠯᠠᠭ᠎ᠠ",
+    "transliteration": "yalatu ajillaG_a",
+    "cyrillic": "ялт ажиллагаа",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4acb67c2-9645-5a03-997a-dedb6f85d367",
+    "mongolian": "ᠶᠠᠯᠠᠲᠤ ᠨᠡᠷ᠎ᠡ",
+    "transliteration": "yalatu ner_e",
+    "cyrillic": "ялт нэр",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-39ac4553-c358-5097-b5f0-d712567505e8",
+    "mongolian": "ᠢᠯᠲᠠ ᠣᠴᠢᠬᠤ",
+    "transliteration": "ilta ociqu",
+    "cyrillic": "ялт очих",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-fdb6c570-462b-58ae-b023-66d86978cdbe",
+    "mongolian": "ᠶᠠᠯᠠᠲᠤ ᠶᠠᠪᠤᠳᠠᠯ",
+    "transliteration": "yalatu yabudal",
+    "cyrillic": "ялт явдал",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-66c6b398-2df3-52d8-997b-440ffb2bbad2",
+    "mongolian": "ᠶᠠᠩ ᠲᠠᠯᠪᠢᠬᠤ",
+    "transliteration": "yang talbiqu",
+    "cyrillic": "ян тавих",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-0a97e5c0-f1d8-56ec-9741-6a5f62e372ca",
+    "mongolian": "ᠶᠠᠩ ᠬᠠᠷᠠᠬᠤ",
+    "transliteration": "yang qaraqu",
+    "cyrillic": "ян харах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-626954f0-0841-5084-8925-00e3f74e4078",
+    "mongolian": "ᠶᠠᠩ ᠬᠠᠶᠠᠬᠤ",
+    "transliteration": "yang qayaqu",
+    "cyrillic": "ян хаях",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-29840134-aa10-5ca6-bd88-af73399aaef6",
+    "mongolian": "ᠶᠠᠩ ᠴᠢᠩ",
+    "transliteration": "yang cing",
+    "cyrillic": "ян чин",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-682d42e6-9437-5df8-8cd4-93974259d158",
+    "mongolian": "ᠶᠠᠩ ᠢᠯᠳᠠᠷ",
+    "transliteration": "yang ildar",
+    "cyrillic": "ян ялдар",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-efe5180c-6016-55c4-903e-d23b8f03dc01",
+    "mongolian": "ᠶᠠᠩ ᠶᠠᠮ᠎ᠠ",
+    "transliteration": "yang yam_a",
+    "cyrillic": "ян ям",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-f5a90aaf-6843-5862-b597-cc8f0d0c1abe",
+    "mongolian": "ᠶᠠᠩ ᠶᠠᠷ᠎ᠠ",
+    "transliteration": "yang yar_a",
+    "cyrillic": "ян яр",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-6dbb2c13-4643-52ab-901c-b4bb0c78cf2d",
+    "mongolian": "ᠢᠨᠠᠭ ᠳᠤᠷᠠᠯᠠᠯ",
+    "transliteration": "inaG duralal",
+    "cyrillic": "янаг дурлал",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-1287874e-2114-51bb-bd8d-1f0faa339494",
+    "mongolian": "ᠢᠨᠠᠭ ᠨᠥᠬᠥᠷ",
+    "transliteration": "inaG nOkOr",
+    "cyrillic": "янаг нөхөр",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-6112ecfb-085c-5d12-96e5-8679e313235d",
+    "mongolian": "ᠶᠠᠨᠳᠠᠭ ᠲᠠᠲᠠᠬᠤ",
+    "transliteration": "yandaG tataqu",
+    "cyrillic": "яндаг татах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-0a8cba58-e544-5d0d-8868-1f7ae7254c8f",
+    "mongolian": "ᠶᠠᠨᠵᠤᠤᠷ ᠤᠤᠭᠤᠬᠤ",
+    "transliteration": "yanjuur uuGuqu",
+    "cyrillic": "янжуур уух",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-db32c6b3-a66c-54b6-b1e1-762858c5c801",
+    "mongolian": "ᠶᠠᠩᠵᠤ ᠭᠠᠷᠬᠤ",
+    "transliteration": "yangju Garqu",
+    "cyrillic": "янз гарах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c824f62e-23c8-5432-929c-1b984a2aace3",
+    "mongolian": "ᠶᠠᠩᠵᠤ ᠳᠦᠷᠰᠦ",
+    "transliteration": "yangju dUrsU",
+    "cyrillic": "янз дүрс",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-b291279d-1360-53c5-bfae-a858c71d9a7e",
+    "mongolian": "ᠶᠠᠩᠵᠤ ᠲᠥᠯᠥᠪ",
+    "transliteration": "yangju tOlOb",
+    "cyrillic": "янз төлөв",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-0632d84c-fe9f-575f-b32c-ebfe310c2d95",
+    "mongolian": "ᠢᠨᠴᠠᠭ ᠢᠨᠴᠠᠭ",
+    "transliteration": "incaG incaG",
+    "cyrillic": "янцаг янцаг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-6d6fd500-11e9-5963-b53c-e0150170cabc",
+    "mongolian": "ᠶᠠᠷ ᠬᠦᠷᠬᠦ",
+    "transliteration": "yar kUrkU",
+    "cyrillic": "яр хүрэх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c70f4462-d4cc-57c0-9b89-2ff8523e49c2",
+    "mongolian": "ᠶᠠᠷ ᠬᠥᠳᠡᠯᠬᠦ",
+    "transliteration": "yar kOdelkU",
+    "cyrillic": "яр хөдлөх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-1c808e15-f162-5bc9-adc3-4721bf35f2a6",
+    "mongolian": "ᠶᠠᠷᠭᠠᠴᠢᠨ ᠵᠠᠨᠳᠠᠯᠴᠢᠨ",
+    "transliteration": "yarGacin jandalcin",
+    "cyrillic": "яргачин зандалчин",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-2e4fc91e-1786-5812-a56c-4a5ae3ce17e6",
+    "mongolian": "ᠶᠠᠷᠭᠢᠶᠠᠨ ᠪᠣᠯᠬᠤ",
+    "transliteration": "yargiyan bolqu",
+    "cyrillic": "яргиан болох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-44537ac8-bbc2-5d3c-b455-4e324c330e0c",
+    "mongolian": "ᠶᠠᠷᠭᠢᠶᠠᠨ ᠱᠤᠤᠭᠢᠶᠠᠨ",
+    "transliteration": "yargiyan Suugiyan",
+    "cyrillic": "яргиан шуугиан",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-baedd6ef-7732-57c3-9aa5-70542caea391",
+    "mongolian": "ᠶᠠᠷᠢᠶ᠎ᠠ ᠲᠠᠯᠪᠢᠬᠤ",
+    "transliteration": "yariy_a talbiqu",
+    "cyrillic": "яриа тавих",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-49c6182c-1f79-54fd-a349-ac6517048692",
+    "mongolian": "ᠶᠠᠷᠢᠶᠠᠲᠤ ᠵᠦᠴᠦᠭᠡ",
+    "transliteration": "yariyatu jUcUge",
+    "cyrillic": "яриат жүжиг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-00f4907d-87bf-58ed-9112-5ee5fad937ef",
+    "mongolian": "ᠶᠠᠷᠢᠯᠴᠠᠬᠤ ᠰᠡᠳᠦᠪ",
+    "transliteration": "yarilcaqu sedUb",
+    "cyrillic": "ярилцах сэдэв",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-267b279f-a9c4-59e8-aaf8-d8839d2a9b06",
+    "mongolian": "ᠶᠠᠷᠰᠢᠭ ᠲᠠᠲᠠᠬᠤ",
+    "transliteration": "yarsiG tataqu",
+    "cyrillic": "яршиг татах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-ac220c5b-48cd-598c-8638-30be3e3d77a8",
+    "mongolian": "ᠶᠠᠷᠰᠢᠭ ᠶᠠᠷᠪᠢᠭ",
+    "transliteration": "yarsiG yarbiG",
+    "cyrillic": "яршиг ярвиг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-7415440b-8eba-566c-b915-1c626f0b0cfc",
+    "mongolian": "ᠶᠠᠰᠤ ᠪᠠᠷᠠᠬᠤ",
+    "transliteration": "yasu baraqu",
+    "cyrillic": "яс барах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-722ed315-cfa1-50a5-94d8-9b551465c3ee",
+    "mongolian": "ᠶᠠᠰᠤ ᠪᠠᠷᠢᠶᠠᠴᠢᠯᠠᠬᠤ",
+    "transliteration": "yasu bariyacilaqu",
+    "cyrillic": "яс бариачлах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-6704e641-53c8-5cea-8b08-d446b104c962",
+    "mongolian": "ᠶᠠᠰᠤ ᠢᠳᠡᠭᠳᠡᠬᠦ",
+    "transliteration": "yasu idegdekU",
+    "cyrillic": "яс идэгдэх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-9c227e51-1315-5f69-a908-9fb523e34413",
+    "mongolian": "ᠶᠠᠰᠤ ᠨᠢᠰᠬᠠᠬᠤ",
+    "transliteration": "yasu nisqaqu",
+    "cyrillic": "яс нясгах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-641c70be-8e48-51e0-ae50-6a9141b03c88",
+    "mongolian": "ᠶᠠᠰᠤ ᠲᠠᠯᠪᠢᠬᠤ",
+    "transliteration": "yasu talbiqu",
+    "cyrillic": "яс тавих",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-8b3ed258-1862-5828-a378-3452a5e92219",
+    "mongolian": "ᠶᠠᠰᠤ ᠤᠷᠤᠰᠬᠠᠬᠤ",
+    "transliteration": "yasu urusqaqu",
+    "cyrillic": "яс урсгах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-535d59e2-efc9-515c-aab9-a6a97ac74e68",
+    "mongolian": "ᠶᠠᠰᠤ ᠬᠠᠲᠠᠩᠭᠢᠷᠠᠬᠤ",
+    "transliteration": "yasu qatanggiraqu",
+    "cyrillic": "яс хатангирах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-0b5a55f7-8c15-5d1a-85b9-f78ead3a13ce",
+    "mongolian": "ᠶᠠᠰᠤ ᠴᠠᠢᠬᠤ",
+    "transliteration": "yasu caiqu",
+    "cyrillic": "яс цайх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-6c65b47b-87f1-5e54-b5ac-8bfb4e927906",
+    "mongolian": "ᠶᠠᠰᠤ ᠱᠠᠷᠬᠢᠷᠠᠬᠤ",
+    "transliteration": "yasu Sarkiraqu",
+    "cyrillic": "яс шархирах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-72aef37c-f2e4-50b6-94e1-a14db085ed41",
+    "mongolian": "ᠶᠠᠰᠤᠵᠢᠬᠤ ᠡᠰ",
+    "transliteration": "yasujiqu es",
+    "cyrillic": "ясжих эс",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-a4e2d02b-ea9b-5338-81e2-c41eba2c6b8f",
+    "mongolian": "ᠶᠣᠭᠣᠷ ᠦᠨᠳᠦᠰᠦᠲᠡᠨ",
+    "transliteration": "yoGor UndUsUten",
+    "cyrillic": "ёгор үндэстэн",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c79aa487-fb66-5c16-bf5b-f731ef908013",
+    "mongolian": "ᠶᠣᠯᠬᠣᠩ ᠶᠣᠯᠬᠣᠩ",
+    "transliteration": "yolqong yolqong",
+    "cyrillic": "ёлхон ёлхон",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-0c969d79-0e8c-5f72-9803-2339e9c1d0b6",
+    "mongolian": "ᠶᠣᠷᠣ ᠬᠢᠬᠦ",
+    "transliteration": "yoro kikU",
+    "cyrillic": "ёр хийх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-b0ed0493-9887-5ebd-bf08-8f2002943251",
+    "mongolian": "ᠶᠣᠷᠣ ᠬᠦᠷᠭᠡᠬᠦ",
+    "transliteration": "yoro kUrgekU",
+    "cyrillic": "ёр хүргэх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-28934731-cbcb-545e-b968-6af50542204b",
+    "mongolian": "ᠶᠣᠰᠣ ᠬᠡᠯᠡᠯᠴᠡᠬᠦ",
+    "transliteration": "yoso kelelcekU",
+    "cyrillic": "ёс хэлэлцэх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-a91239bd-59b7-586f-b884-e263ba91e279",
+    "mongolian": "ᠶᠣᠰᠣᠲᠠᠢ ᠢᠯᠡᠷᠬᠡᠢᠯᠡᠯ",
+    "transliteration": "yosotai ilerkeilel",
+    "cyrillic": "ёстой илэрхийлэл",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-07f2bcaf-6b2c-53cd-80d5-2549958a7d42",
+    "mongolian": "ᠶᠣᠰᠣᠲᠠᠢ ᠲᠣᠭ᠎ᠠ",
+    "transliteration": "yosotai toG_a",
+    "cyrillic": "ёстой тоо",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-18573014-1c67-5c61-8446-db95b8e47158",
+    "mongolian": "ᠦᠭᠡ ᠢᠳᠡᠭᠦᠯᠬᠦ",
+    "transliteration": "Uge idegUlkU",
+    "cyrillic": "үг идүүлэх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-3b735568-f3d2-5d26-970c-4d8a86063234",
+    "mongolian": "ᠦᠭᠡ ᠨᠡᠢᠯᠡᠭᠦᠯᠬᠦ",
+    "transliteration": "Uge neilegUlkU",
+    "cyrillic": "үг нийлүүлэх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-28ea9b40-2d1d-5c08-8a51-8b62a04826d0",
+    "mongolian": "ᠦᠭᠡ ᠨᠢᠭᠡᠳᠬᠡᠬᠦ",
+    "transliteration": "Uge nigedkekU",
+    "cyrillic": "үг нэгтгэх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-59c35a84-240c-51d2-90e6-77463ca6fc13",
+    "mongolian": "ᠦᠭᠡ ᠣᠷᠬᠢᠬᠤ",
+    "transliteration": "Uge orkiqu",
+    "cyrillic": "үг орхих",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c91fec64-a72d-580d-8c8a-2791d302e7fd",
+    "mongolian": "ᠦᠭᠡ ᠲᠠᠭᠠᠷᠠᠬᠤ",
+    "transliteration": "Uge taGaraqu",
+    "cyrillic": "үг таарах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-df119fd6-7da3-5418-bfbe-b428fef3c2a8",
+    "mongolian": "ᠦᠭᠡ ᠲᠠᠯᠪᠢᠬᠤ",
+    "transliteration": "Uge talbiqu",
+    "cyrillic": "үг тавих",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-daa55456-4cec-5a0d-9697-79e4cea38a7f",
+    "mongolian": "ᠦᠭᠡ ᠲᠣᠪᠴᠢᠯᠠᠬᠤ",
+    "transliteration": "Uge tobcilaqu",
+    "cyrillic": "үг товчлох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-243a73d0-af79-58ff-b5ae-80c476d0bec6",
+    "mongolian": "ᠦᠭᠡ ᠲᠣᠰᠬᠤ",
+    "transliteration": "Uge tosqu",
+    "cyrillic": "үг тосох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4dd3e1de-87e0-5652-a0c2-7f5b0dd3fb2c",
+    "mongolian": "ᠦᠭᠡ ᠲᠤᠯᠭᠠᠬᠤ",
+    "transliteration": "Uge tulGaqu",
+    "cyrillic": "үг тулгах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-80822176-314c-5097-b97a-3e8994365c1c",
+    "mongolian": "ᠦᠭᠡ ᠬᠣᠷᠭᠣᠭᠣᠬᠤ",
+    "transliteration": "Uge qorGoGoqu",
+    "cyrillic": "үг хоргоох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-1480411d-08f4-5031-9427-15f32c2c2019",
+    "mongolian": "ᠦᠭᠡ ᠬᠣᠷᠣᠭᠠᠬᠤ",
+    "transliteration": "Uge qoroGaqu",
+    "cyrillic": "үг хороох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-7f1ee750-fac4-57f2-b8a4-de42cac400d0",
+    "mongolian": "ᠦᠭᠡ ᠦᠰᠦᠭᠴᠢᠯᠡᠬᠦ",
+    "transliteration": "Uge UsUgcilekU",
+    "cyrillic": "үг үсэгчлэх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-a2655ccc-4ece-5888-be70-4a271d8ef490",
+    "mongolian": "ᠦᠭᠲᠡ ᠣᠴᠢᠬᠤ",
+    "transliteration": "Ugte ociqu",
+    "cyrillic": "үгт очих",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-11271f24-064a-5769-b879-14023254efb3",
+    "mongolian": "ᠦᠭᠡᠲᠡᠢ ᠠᠮᠠᠲᠠᠢ",
+    "transliteration": "Ugetei amatai",
+    "cyrillic": "үгтэй амтай",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-0724a58b-c446-5b2a-a890-f41bf18e3407",
+    "mongolian": "ᠦᠳᠡ ᠣᠷᠣᠬᠤ",
+    "transliteration": "Ude oroqu",
+    "cyrillic": "үд орох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-e6ff0569-ba86-5376-a010-227b70f7fef7",
+    "mongolian": "ᠦᠳᠡᠬᠦ ᠮᠠᠰᠢᠨ",
+    "transliteration": "UdekU masin",
+    "cyrillic": "үдэх машин",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-5f87c67a-92c0-5e21-823d-6c3662e6e495",
+    "mongolian": "ᠦᠳᠡᠭᠡᠷᠢ ᠬᠠᠳᠠᠭᠠᠷᠢ",
+    "transliteration": "Udegeri qadaGari",
+    "cyrillic": "үдээр хадаар",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-906df8b6-20ab-5309-8839-05223584f9ea",
+    "mongolian": "ᠦᠶ᠎ᠡ ᠪᠠᠷᠤᠭ",
+    "transliteration": "Uy_e baruG",
+    "cyrillic": "үе бараг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-f1155541-8149-5a89-a0a1-74f1d238fe2b",
+    "mongolian": "ᠦᠶ᠎ᠡ ᠰᠠᠴᠠᠭᠤ",
+    "transliteration": "Uy_e sacaGu",
+    "cyrillic": "үе сацуу",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4a99533a-93a7-5ab8-87b0-8ded5ef7fb66",
+    "mongolian": "ᠦᠶ᠎ᠡ ᠰᠤᠩᠬᠤ",
+    "transliteration": "Uy_e sungqu",
+    "cyrillic": "үе сунах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-f25bdb12-5aa9-5061-a8b9-0d36e260c0d2",
+    "mongolian": "ᠦᠶ᠎ᠡ ᠲᠠᠰᠤᠷᠠᠬᠤ",
+    "transliteration": "Uy_e tasuraqu",
+    "cyrillic": "үе тасрах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-321defe0-7592-5379-b956-753ffa6a9acc",
+    "mongolian": "ᠦᠶᠡᠯᠡᠬᠦ ᠬᠠᠤᠯᠢ",
+    "transliteration": "UyelekU qauli",
+    "cyrillic": "үелэх хууль",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-be854a74-d666-5da4-9c09-c89d92c03135",
+    "mongolian": "ᠦᠶᠡᠯᠡᠬᠦ ᠴᠢᠨᠠᠷ",
+    "transliteration": "UyelekU cinar",
+    "cyrillic": "үелэх чанар",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-d811e39c-d0b0-558c-8473-e9436b4d6a39",
+    "mongolian": "ᠦᠶᠡᠷ ᠳᠠᠭᠠᠷᠢᠬᠤ",
+    "transliteration": "Uyer daGariqu",
+    "cyrillic": "үер дайрах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-20f98e4d-65cf-5701-b514-7da4118c6c81",
+    "mongolian": "ᠦᠶᠡᠷ ᠲᠠᠲᠠᠬᠤ",
+    "transliteration": "Uyer tataqu",
+    "cyrillic": "үер татах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-3ad0c665-ee7a-5440-b773-44af9b9a10fb",
+    "mongolian": "ᠦᠶᠡᠷ ᠲᠠᠲᠠᠭᠤᠷᠠᠬᠤ",
+    "transliteration": "Uyer tataGuraqu",
+    "cyrillic": "үер татуурах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-5194e622-db68-5c82-a57d-c2dab6157248",
+    "mongolian": "ᠦᠶᠡᠷᠯᠡᠬᠦ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ",
+    "transliteration": "UyerlekU quGucaG_a",
+    "cyrillic": "үерлэх хугацаа",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-e13ca5ca-bba3-5e4a-90d0-f291fc1c131f",
+    "mongolian": "ᠦᠶᠡᠰ ᠦᠶᠡᠰ",
+    "transliteration": "Uyes Uyes",
+    "cyrillic": "үес үес",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-759a8dc3-d1c9-508d-b1da-6e2fa24ca60f",
+    "mongolian": "ᠦᠶᠡᠲᠦᠬᠦ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ",
+    "transliteration": "UyetUkU quGucaG_a",
+    "cyrillic": "үетэх хугацаа",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-89f75e26-d5fb-5354-a781-385174d0efae",
+    "mongolian": "ᠦᠶᠡᠯᠢ ᠬᠠᠶᠠᠯᠢ",
+    "transliteration": "Uyeli qayali",
+    "cyrillic": "үеэл хаяал",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-3e3abb7d-5a7d-51af-b2ec-2bf4cb63dd19",
+    "mongolian": "ᠦᠶᠡᠯᠢᠳ ᠬᠠᠶᠠᠯᠢᠳ",
+    "transliteration": "Uyelid qayalid",
+    "cyrillic": "үеэлд хаяалид",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-3484edb4-5398-5b93-8c24-70c54b740c78",
+    "mongolian": "ᠦᠵᠦ ᠪᠥᠬᠡ",
+    "transliteration": "UjU bOke",
+    "cyrillic": "үж бөх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-64bece99-900a-53d0-be1d-addd287fdc9c",
+    "mongolian": "ᠦᠵᠢᠯ ᠵᠠᠷᠠᠭ᠎ᠠ",
+    "transliteration": "Ujil jaraG_a",
+    "cyrillic": "үжил зараа",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-f2bfa162-0a1f-58b8-956f-8b0b46d2522b",
+    "mongolian": "ᠦᠵᠡᠭᠳᠡᠬᠦ ᠳᠣᠬᠢᠶ᠎ᠠ",
+    "transliteration": "UjegdekU dokiy_a",
+    "cyrillic": "үзэгдэх дохио",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-e1452309-1648-5b68-80ed-be48fe7b976d",
+    "mongolian": "ᠦᠵᠡᠭᠴᠢ ᠣᠯᠠᠨ",
+    "transliteration": "Ujegci olan",
+    "cyrillic": "үзэгч олон",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4b002a80-f7ee-51cb-a48e-59a394b409ff",
+    "mongolian": "ᠦᠵᠡᠯ ᠪᠤᠷᠤᠭᠤ",
+    "transliteration": "Ujel buruGu",
+    "cyrillic": "үзэл буруу",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-03278eac-4f14-59bd-81bd-d38454ae6ff6",
+    "mongolian": "ᠦᠵᠡᠯ ᠤᠬᠠᠭᠠᠨ",
+    "transliteration": "Ujel uqaGan",
+    "cyrillic": "үзэл ухаан",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-f1552332-e174-5995-ac65-fd934f8c5861",
+    "mongolian": "ᠦᠵᠡᠮᠵᠢ ᠣᠷᠣᠬᠤ",
+    "transliteration": "Ujemji oroqu",
+    "cyrillic": "үзэмж орох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-69a69e08-434b-55c8-a6ad-9ae22bfa7d0d",
+    "mongolian": "ᠦᠵᠡᠬᠦ ᠰᠡᠷᠡᠯ",
+    "transliteration": "UjekU serel",
+    "cyrillic": "үзэх сэрэл",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-00b2fb74-f315-56cd-a464-2c59c9f7fa4f",
+    "mongolian": "ᠦᠵᠦᠭᠦᠷ ᠠᠩᠭᠢ",
+    "transliteration": "UjUgUr anggi",
+    "cyrillic": "үзүүр анги",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-5ae4b326-1a9b-51b5-be00-527686de96ed",
+    "mongolian": "ᠦᠵᠦᠭᠦᠷ ᠠᠷᠠᠰᠤ",
+    "transliteration": "UjUgUr arasu",
+    "cyrillic": "үзүүр арьс",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-dd16b7d0-b8dc-5339-a24d-5bf6f2dd7fdb",
+    "mongolian": "ᠦᠵᠦᠭᠦᠷ ᠪᠤᠳᠠᠭ᠎ᠠ",
+    "transliteration": "UjUgUr budaG_a",
+    "cyrillic": "үзүүр будаа",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-79ea9103-ed59-5488-ad9a-f7a52a959e5c",
+    "mongolian": "ᠦᠵᠦᠭᠦᠷ ᠪᠤᠯᠢᠶᠠᠯᠳᠤᠬᠤ",
+    "transliteration": "UjUgUr buliyalduqu",
+    "cyrillic": "үзүүр булаалдах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-01e48e0b-fdb0-563f-9cd8-264a7c0a1eaa",
+    "mongolian": "ᠦᠵᠦᠭᠦᠷ ᠭᠠᠷᠬᠤ",
+    "transliteration": "UjUgUr Garqu",
+    "cyrillic": "үзүүр гарах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-2920f976-e80d-5046-ab1e-f03821d01c00",
+    "mongolian": "ᠦᠵᠦᠭᠦᠷ ᠬᠠᠷᠠᠭᠤᠯ",
+    "transliteration": "UjUgUr qaraGul",
+    "cyrillic": "үзүүр харуул",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-aa2e82c5-a4c9-52ae-b15f-abba44cd9248",
+    "mongolian": "ᠦᠢᠯᠡ ᠪᠠᠷᠠᠬᠤ",
+    "transliteration": "Uile baraqu",
+    "cyrillic": "үйл барах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-47b80bc5-817a-565e-a5d8-2a3feab1860d",
+    "mongolian": "ᠦᠢᠯᠡ ᠪᠠᠷᠴᠢᠳ",
+    "transliteration": "Uile barcid",
+    "cyrillic": "үйл барцад",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-57ebae56-951f-553b-b1d4-a763bef86394",
+    "mongolian": "ᠦᠢᠯᠡ ᠯᠠᠨᠴᠢᠭ",
+    "transliteration": "Uile lanciG",
+    "cyrillic": "үйл ланчиг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-2866503a-4907-54e3-a765-7aca64266bb4",
+    "mongolian": "ᠦᠢᠯᠡᠳᠪᠦᠷᠢ ᠬᠤᠳᠠᠯᠳᠤᠭ᠎ᠠ",
+    "transliteration": "UiledbUri qudalduG_a",
+    "cyrillic": "үйлдвэр худалдаа",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4fbd580a-48c6-5661-8afb-9f6ef7ce593e",
+    "mongolian": "ᠦᠢᠯᠡᠳᠪᠦᠷᠢᠯᠡᠬᠦ ᠴᠢᠳᠠᠪᠤᠷᠢ",
+    "transliteration": "UiledbUrilekU cidaburi",
+    "cyrillic": "үйлдвэрлэх чадвар",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-6368220a-4e41-54e8-b746-a343fa0bae3d",
+    "mongolian": "ᠦᠢᠯᠡᠲᠡᠢ ᠬᠡᠷᠡᠭ",
+    "transliteration": "Uiletei kereg",
+    "cyrillic": "үйлтэй хэрэг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-190cafca-0bf8-5df8-afa9-cbad65b13857",
+    "mongolian": "ᠦᠢᠮᠡᠭᠡᠨ ᠳᠠᠷᠤᠬᠤ",
+    "transliteration": "Uimegen daruqu",
+    "cyrillic": "үймээн дарах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-b7c56ca5-115f-59d1-9d8f-edab4fe60959",
+    "mongolian": "ᠦᠢᠮᠡᠭᠡᠨ ᠨᠠᠷᠭᠢᠶᠠᠨ",
+    "transliteration": "Uimegen nargiyan",
+    "cyrillic": "үймээн наргиан",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-8120dfe1-8b81-5071-af9c-5d8fab182807",
+    "mongolian": "ᠦᠢᠮᠡᠭᠡᠨ ᠬᠥᠭᠵᠢᠶᠡᠨ",
+    "transliteration": "Uimegen kOgjiyen",
+    "cyrillic": "үймээн хөгжөөн",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c9e92ca2-4f0e-58ad-8098-7e305e2a1483",
+    "mongolian": "ᠦᠯᠦ ᠳ᠋ᠠ",
+    "transliteration": "UlU Da",
+    "cyrillic": "үл даа",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-9be03f58-e956-58be-b3eb-1cc4b889ce02",
+    "mongolian": "ᠦᠯᠢᠭᠡᠷ ᠠᠪᠬᠤ",
+    "transliteration": "Uliger abqu",
+    "cyrillic": "үлгэр авах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-70d3fe06-f0d0-5a52-99ec-f4f31e6f8a0c",
+    "mongolian": "ᠦᠯᠢᠭᠡᠷ ᠪᠣᠯᠬᠤ",
+    "transliteration": "Uliger bolqu",
+    "cyrillic": "үлгэр болох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-94bdd11e-d96f-527f-abf1-b47c2d31b726",
+    "mongolian": "ᠦᠯᠢᠭᠡᠷ ᠳᠡᠪᠲᠡᠷ",
+    "transliteration": "Uliger debter",
+    "cyrillic": "үлгэр дэвтэр",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-842d61f0-fe60-5443-9b30-fc04e450c3ef",
+    "mongolian": "ᠦᠯᠢᠭᠡᠷ ᠲᠠᠷᠢᠶ᠎ᠠ",
+    "transliteration": "Uliger tariy_a",
+    "cyrillic": "үлгэр тариа",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-8713b7d8-ee0a-5b67-aac4-b81cc80e3cbc",
+    "mongolian": "ᠦᠯᠢᠭᠡᠷᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ",
+    "transliteration": "UligerlekU arG_a",
+    "cyrillic": "үлгэрлэх арга",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4ef639d6-5a1a-5d42-8580-fed24f8b5745",
+    "mongolian": "ᠦᠯᠢᠭᠡᠷᠯᠡᠬᠦ ᠵᠦᠢᠴᠢᠯᠡᠯ",
+    "transliteration": "UligerlekU jUicilel",
+    "cyrillic": "үлгэрлэх зүйчлэл",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-365f1a40-1540-5d27-87d8-ec2f375c7373",
+    "mongolian": "ᠦᠯᠡᠳᠡᠪᠦᠷᠢ ᠲᠣᠭ᠎ᠠ",
+    "transliteration": "UledebUri toG_a",
+    "cyrillic": "үлдвэр тоо",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-b1f039ef-4a21-5993-9c56-e1de1180f86c",
+    "mongolian": "ᠦᠯᠡᠳᠡᠭᠳᠡᠯ ᠳᠠᠢᠰᠤᠨ",
+    "transliteration": "Uledegdel daisun",
+    "cyrillic": "үлдэгдэл дайсан",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-e2d7fb64-39b1-59c9-9922-4e2cb82ae41a",
+    "mongolian": "ᠦᠯᠡᠳᠡᠭᠳᠡᠯ ᠲᠣᠭ᠎ᠠ",
+    "transliteration": "Uledegdel toG_a",
+    "cyrillic": "үлдэгдэл тоо",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-e26e4db2-d82b-560d-ab4c-9c1508696e90",
+    "mongolian": "ᠦᠯᠡᠢ ᠲᠠᠭᠠᠷᠴᠤᠭ",
+    "transliteration": "Ulei taGarcuG",
+    "cyrillic": "үлий таарцаг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c5adca3a-f8d3-5e47-ac17-0c97029b5b22",
+    "mongolian": "ᠦᠯᠦᠬᠦ ᠪᠣᠯᠬᠤ",
+    "transliteration": "UlUkU bolqu",
+    "cyrillic": "үлэх болох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-f41be4ef-e719-5095-a68a-c1f44221715e",
+    "mongolian": "ᠦᠯᠢᠶᠡᠭᠦᠷ ᠵᠤᠤᠬ᠎ᠠ",
+    "transliteration": "UliyegUr juuq_a",
+    "cyrillic": "үлээгүүр зуух",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-0afc3ca6-f85d-571e-bd57-f7c1b81cc4a9",
+    "mongolian": "ᠦᠯᠢᠶᠡᠭᠦᠷ ᠮᠠᠰᠢᠨ",
+    "transliteration": "UliyegUr masin",
+    "cyrillic": "үлээгүүр машин",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-aff90ef8-399e-5676-ab72-3d8175b615d7",
+    "mongolian": "ᠦᠮᠪᠡ ᠵᠢᠮᠢᠰ",
+    "transliteration": "Umbe jimis",
+    "cyrillic": "үмбэ жимс",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-66e70f67-d7e5-5a45-a591-bd5530e04385",
+    "mongolian": "ᠦᠨᠳᠦᠰᠦ ᠲᠠᠯᠪᠢᠬᠤ",
+    "transliteration": "UndUsU talbiqu",
+    "cyrillic": "үндэс тавих",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c2cab589-ee07-5e72-9e1b-8e892696f055",
+    "mongolian": "ᠦᠨᠳᠦᠰᠦ ᠬᠤᠷᠢᠶᠠᠬᠤ",
+    "transliteration": "UndUsU quriyaqu",
+    "cyrillic": "үндэс хураах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-797abe87-642d-57e4-9443-b2d664c31667",
+    "mongolian": "ᠦᠨ᠎ᠡ ᠪᠡᠯᠡ",
+    "transliteration": "Un_e bele",
+    "cyrillic": "үнэ бэл",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-cadebb18-6a5b-5234-bd0f-a9a60d50dffe",
+    "mongolian": "ᠦᠨ᠎ᠡ ᠨᠡᠮᠡᠭᠳᠡᠬᠦ",
+    "transliteration": "Un_e nemegdekU",
+    "cyrillic": "үнэ нэмэгдэх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-f98aca56-f5d8-5765-a977-fd29bd2c8c45",
+    "mongolian": "ᠦᠨ᠎ᠡ ᠬᠠᠷᠠᠬᠤ",
+    "transliteration": "Un_e qaraqu",
+    "cyrillic": "үнэ харах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-723f804d-401f-5d60-a5d8-fb910950f8f6",
+    "mongolian": "ᠦᠨᠡᠮᠰᠢᠭᠦᠯᠬᠦ ᠬᠦᠴᠦ",
+    "transliteration": "UnemsigUlkU kUcU",
+    "cyrillic": "үнэмшүүлэх хүч",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-b2ca0c93-84a8-5c07-8565-8c944c47c0b2",
+    "mongolian": "ᠦᠨᠡᠨ ᠶᠣᠰᠣ",
+    "transliteration": "Unen yoso",
+    "cyrillic": "үнэн ёс",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-ebec486d-cdd6-5006-8353-26b4ab9694bb",
+    "mongolian": "ᠦᠨᠡᠨᠴᠢ ᠭᠣᠣᠯᠴᠢ",
+    "transliteration": "Unenci Goolci",
+    "cyrillic": "үнэнч голч",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c40e804d-eb9d-5946-88c4-ed21c0a8cb42",
+    "mongolian": "ᠦᠨᠦᠷ ᠰᠠᠩᠬᠢᠯᠬᠤ",
+    "transliteration": "UnUr sangkilqu",
+    "cyrillic": "үнэр санхлах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-e7177502-4159-517d-8b9b-b2ea5ce1891f",
+    "mongolian": "ᠦᠨᠦᠷᠲᠦ ᠣ",
+    "transliteration": "UnUrtU o",
+    "cyrillic": "үнэрт оо",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-3d403b4d-ecaf-57b0-a6cd-30c88fcda154",
+    "mongolian": "ᠦᠨᠡᠲᠡᠢ ᠲᠡᠮᠦᠷᠯᠢᠭ",
+    "transliteration": "Unetei temUrlig",
+    "cyrillic": "үнэтэй төмөрлөг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c5f6c565-270e-581a-b183-e7a1222577cd",
+    "mongolian": "ᠦᠷ᠎ᠡ ᠭᠠᠷᠬᠤ",
+    "transliteration": "Ur_e Garqu",
+    "cyrillic": "үр гарах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-9d98906d-c925-5079-8417-203882dfa262",
+    "mongolian": "ᠦᠷ᠎ᠡ ᠰᠠᠴᠤᠬᠤ",
+    "transliteration": "Ur_e sacuqu",
+    "cyrillic": "үр сацах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-10a2ba94-873f-5488-9495-186a8de6e1ec",
+    "mongolian": "ᠦᠷ᠎ᠡ ᠲᠠᠯᠪᠢᠬᠤ",
+    "transliteration": "Ur_e talbiqu",
+    "cyrillic": "үр тавих",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-3f94b411-f266-547f-86e8-ca3d0dc22417",
+    "mongolian": "ᠦᠷ᠎ᠡ ᠲᠠᠰᠤᠷᠠᠬᠤ",
+    "transliteration": "Ur_e tasuraqu",
+    "cyrillic": "үр тасрах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-28628787-dd74-5ff9-b8e9-b8a9e4c4c408",
+    "mongolian": "ᠦᠷ᠎ᠡ ᠤᠷᠰᠢᠭ",
+    "transliteration": "Ur_e ursiG",
+    "cyrillic": "үр уршиг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-3d2556d9-81c9-5d87-890c-aa34b457d650",
+    "mongolian": "ᠦᠷ᠎ᠡ ᠬᠠᠶᠠᠬᠤ",
+    "transliteration": "Ur_e qayaqu",
+    "cyrillic": "үр хаях",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-2e84bb3f-7a22-5a37-9ed1-c499e6372f25",
+    "mongolian": "ᠦᠷ᠎ᠡ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ",
+    "transliteration": "Ur_e UledegekU",
+    "cyrillic": "үр үлдээх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-1a42a11f-5e71-5f92-bcc8-cfd90eeb025b",
+    "mongolian": "ᠦᠷᠡᠵᠢᠭᠳᠡᠬᠦᠨ ᠢᠯᠡᠷᠬᠡᠢᠯᠡᠯ",
+    "transliteration": "UrejigdekUn ilerkeilel",
+    "cyrillic": "үржигдэхүүн илэрхийлэл",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-b364cff9-53db-5d3e-96a6-23793fcf57df",
+    "mongolian": "ᠦᠷᠡᠵᠢᠭᠦᠯᠬᠦ ᠲᠡᠮᠳᠡᠭ",
+    "transliteration": "UrejigUlkU temdeg",
+    "cyrillic": "үржүүлэх тэмдэг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-5eb6500e-2609-5bfc-b633-0b8ffc8ec1e9",
+    "mongolian": "ᠦᠷᠡᠵᠢᠭᠦᠯᠬᠦ ᠦᠢᠯᠡᠳᠦᠯ",
+    "transliteration": "UrejigUlkU UiledUl",
+    "cyrillic": "үржүүлэх үйлдэл",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-7c17c518-f663-51b8-a4b9-c0b8e71ee7c8",
+    "mongolian": "ᠦᠷᠡᠯᠡᠬᠦ ᠮᠠᠰᠢᠨ",
+    "transliteration": "UrelekU masin",
+    "cyrillic": "үрлэх машин",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4d11e226-ea94-54be-8723-f1e1411b3d3a",
+    "mongolian": "ᠦᠷᠡᠯᠡᠬᠦ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ",
+    "transliteration": "UrelekU quGucaG_a",
+    "cyrillic": "үрлэх хугацаа",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-fb11dd00-8aa3-5fd9-8af2-54758dd43332",
+    "mongolian": "ᠦᠷᠡᠭᠳᠡᠯ ᠰᠦᠢᠳᠦᠯ",
+    "transliteration": "Uregdel sUidUl",
+    "cyrillic": "үрэгдэл сүйдэл",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-1a8cf185-097a-5c9f-841e-5496f467f32f",
+    "mongolian": "ᠦᠷᠢᠯ ᠰᠤᠮᠤ",
+    "transliteration": "Uril sumu",
+    "cyrillic": "үрэл сум",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-8a0abee1-e20a-5bc4-97be-dde4b422e98f",
+    "mongolian": "ᠦᠷᠢᠯ ᠡᠮ",
+    "transliteration": "Uril em",
+    "cyrillic": "үрэл эм",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-22138123-9c63-5a7e-b6ce-460bc6e383c0",
+    "mongolian": "ᠦᠷᠤᠯᠲᠡ ᠳᠠᠮᠵᠢᠭᠤᠯᠭ᠎ᠠ",
+    "transliteration": "Urulte damjiGulG_a",
+    "cyrillic": "үрэлт дамжуулга",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-252f13d9-f462-5637-bb1e-2e92d598c139",
+    "mongolian": "ᠦᠰᠦ ᠵᠦᠢᠯᠬᠦ",
+    "transliteration": "UsU jUilkU",
+    "cyrillic": "үс зүйлэх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-0da3aa0f-77c5-5756-bdfd-207ad2029b15",
+    "mongolian": "ᠦᠰᠦ ᠣᠷᠢᠶᠠᠬᠤ",
+    "transliteration": "UsU oriyaqu",
+    "cyrillic": "үс ороох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-f84be2ec-b6e9-5bde-a74a-5d970a21b7c8",
+    "mongolian": "ᠦᠰᠦ ᠬᠠᠲᠠᠬᠤ",
+    "transliteration": "UsU qataqu",
+    "cyrillic": "үс хатах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-76305da8-7c05-5505-8371-9b4eb9c60c1c",
+    "mongolian": "ᠦᠰᠦᠯᠢᠭ ᠲᠤᠭᠤᠷ",
+    "transliteration": "UsUlig tuGur",
+    "cyrillic": "үслэг туур",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-94b3c7c8-0bb0-5205-83cf-fddd74374081",
+    "mongolian": "ᠦᠰᠦᠯᠢᠭ ᠬᠤᠰᠤ",
+    "transliteration": "UsUlig qusu",
+    "cyrillic": "үслэг хус",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-0c35546f-5a6a-533d-8539-b921afe55722",
+    "mongolian": "ᠦᠰᠦᠷᠦᠩᠭᠦᠢ ᠳᠠᠪᠰᠢᠯᠲᠠ",
+    "transliteration": "UsUrUnggUi dabsilta",
+    "cyrillic": "үсрэнгүй давшилт",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-91d3e77c-71d6-5f47-8bdd-f47d5e454120",
+    "mongolian": "ᠦᠰᠦᠷᠦᠩᠭᠦᠢ ᠳᠠᠪᠰᠢᠬᠤ",
+    "transliteration": "UsUrUnggUi dabsiqu",
+    "cyrillic": "үсрэнгүй давших",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-3d17583e-9b60-58bf-ac67-16c21c039cf5",
+    "mongolian": "ᠦᠰᠦᠷᠬᠦ ᠰᠢᠲᠠᠷ᠎ᠠ",
+    "transliteration": "UsUrkU sitar_a",
+    "cyrillic": "үсрэх шатар",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-abc07bb8-d638-5bc7-8aeb-e02e817ad3aa",
+    "mongolian": "ᠦᠰᠦᠭ ᠰᠡᠢᠯᠦᠭᠴᠢ",
+    "transliteration": "UsUg seilUgci",
+    "cyrillic": "үсэг сийлэгч",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4fdc1b04-7758-5ad4-a1e9-eaa126cbfdd9",
+    "mongolian": "ᠦᠰᠦᠭ ᠰᠡᠢᠯᠬᠦ",
+    "transliteration": "UsUg seilkU",
+    "cyrillic": "үсэг сийлэх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-2d6a9008-068f-5343-b92c-391c9fd222b1",
+    "mongolian": "ᠦᠰᠦᠭ ᠬᠠᠷᠭᠤᠭᠤᠯᠬᠤ",
+    "transliteration": "UsUg qarGuGulqu",
+    "cyrillic": "үсэг харгуулах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-32317e59-f8a7-5f70-9167-f18f88348486",
+    "mongolian": "ᠦᠲᠦᠷᠮᠡᠳᠡᠬᠦ ᠮᠠᠰᠢᠨ",
+    "transliteration": "UtUrmedekU masin",
+    "cyrillic": "үтрэмдэх машин",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-2a19c68f-1c34-5bc0-9af0-0e7971582088",
+    "mongolian": "ᠦᠬᠦᠳᠡᠯ ᠪᠠᠢᠴᠠᠭᠠᠬᠤ",
+    "transliteration": "UkUdel baicaGaqu",
+    "cyrillic": "үхдэл байцаах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-298893e7-897e-5938-b40d-f3dec91b9613",
+    "mongolian": "ᠦᠬᠦᠳᠡᠯ ᠰᠦᠢᠳᠦᠯ",
+    "transliteration": "UkUdel sUidUl",
+    "cyrillic": "үхдэл сүйдэл",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-96dc8f83-975b-555a-a14b-aa5954ef38d8",
+    "mongolian": "ᠦᠬᠦᠰᠢᠷᠡᠮᠡᠯ ᠡᠲᠡᠭᠡᠳ",
+    "transliteration": "UkUsiremel eteged",
+    "cyrillic": "үхширмэл этгээд",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-8ce3d273-6bec-5f92-b3aa-fddd12e81c82",
+    "mongolian": "ᠦᠬᠦᠯ ᠳᠠᠭᠠᠷᠢᠬᠤ",
+    "transliteration": "UkUl daGariqu",
+    "cyrillic": "үхэл дайрах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-ad24e576-65ba-5d68-b212-cc1809ef0f1b",
+    "mongolian": "ᠦᠬᠡᠷ ᠠᠷᠴᠠ",
+    "transliteration": "Uker arca",
+    "cyrillic": "үхэр арц",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-47dd11a0-998b-5eca-a48b-6fcc1498bfb4",
+    "mongolian": "ᠦᠬᠡᠷ ᠭᠦᠷᠡᠯᠵᠡᠭᠡᠨ᠎ᠡ",
+    "transliteration": "Uker gUreljegen_e",
+    "cyrillic": "үхэр гүрэлзгэнэ",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-300a76a3-6c62-52a3-a9ad-f0c70d7d5777",
+    "mongolian": "ᠦᠬᠡᠷ ᠢᠯᠢᠳᠦ",
+    "transliteration": "Uker ilidU",
+    "cyrillic": "үхэр илд",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-129f734c-d1dd-5b98-bf8a-513ea246b09c",
+    "mongolian": "ᠦᠬᠡᠷ ᠮᠡᠯᠡᠬᠡᠢ",
+    "transliteration": "Uker melekei",
+    "cyrillic": "үхэр мэлхий",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-bdca2879-4a52-564b-9f4b-1ee2d501b33e",
+    "mongolian": "ᠦᠬᠡᠷ ᠣᠷᠢᠶᠠᠩᠭᠤ",
+    "transliteration": "Uker oriyangGu",
+    "cyrillic": "үхэр ороонго",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c04e6243-59c7-5385-b90b-7a81be56c286",
+    "mongolian": "ᠦᠬᠡᠷ ᠰᠤᠨᠳᠤᠤ",
+    "transliteration": "Uker sunduu",
+    "cyrillic": "үхэр сундуу",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-53a55cb4-c36c-5138-87c8-a0a1d6142d0a",
+    "mongolian": "ᠦᠬᠡᠷ ᠠᠭᠤᠷᠲᠠᠢ",
+    "transliteration": "Uker aGurtai",
+    "cyrillic": "үхэр ууртай",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-7cab381a-6d05-528f-ba63-971960867749",
+    "mongolian": "ᠦᠬᠡᠷ ᠬᠡᠳᠡᠭᠡᠨ᠎ᠡ",
+    "transliteration": "Uker kedegen_e",
+    "cyrillic": "үхэр хэдгэнэ",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c73c7837-c61e-518c-8059-57d75087e1fa",
+    "mongolian": "ᠦᠬᠡᠷ ᠰᠢᠪᠠᠭ᠎ᠠ",
+    "transliteration": "Uker sibaG_a",
+    "cyrillic": "үхэр шавга",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-265f6811-0900-56cf-8c37-1c89245e6a5e",
+    "mongolian": "ᠦᠬᠡᠨᠴᠡ ᠪᠠᠭᠤᠷᠠᠢ",
+    "transliteration": "Ukence baGurai",
+    "cyrillic": "үхээнц буурай",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-825d3e71-4cc6-54fb-9676-8c08cdd908d6",
+    "mongolian": "ᠦ᠍ ᠦ᠍",
+    "transliteration": "U' U'",
+    "cyrillic": "үү үү",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-6ec45387-f3e7-5f36-b4df-00da70ae494d",
+    "mongolian": "ᠡᠭᠦᠳᠡ ᠪᠣᠰᠬᠠᠬᠤ",
+    "transliteration": "egUde bosqaqu",
+    "cyrillic": "үүд босгох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-88c92065-350f-589c-a703-8196e27d5d6f",
+    "mongolian": "ᠡᠭᠦᠳᠡ ᠰᠠᠭᠠᠷᠠᠬᠤ",
+    "transliteration": "egUde saGaraqu",
+    "cyrillic": "үүд саарах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-79beaa37-68ad-571f-aba5-3f8e2dbc3d5d",
+    "mongolian": "ᠡᠭᠦᠳᠡ ᠬᠠᠭᠠᠬᠤ",
+    "transliteration": "egUde qaGaqu",
+    "cyrillic": "үүд хаах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-a8a33289-cf7f-5de9-bb18-3bc3795a1e6f",
+    "mongolian": "ᠡᠭᠦᠳᠡᠴᠢ ᠨᠣᠬᠠᠢ",
+    "transliteration": "egUdeci noqai",
+    "cyrillic": "үүдэч нохой",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-5aa8ddea-737a-5094-a8ef-390ce2921b5a",
+    "mongolian": "ᠡᠭᠦᠯᠡ ᠨᠡᠭᠦᠬᠦ",
+    "transliteration": "egUle negUkU",
+    "cyrillic": "үүл нүүх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c6f12904-33ce-5796-84a5-4d5538318c1b",
+    "mongolian": "ᠡᠭᠦᠯᠡ ᠰᠡᠬᠦᠬᠦ",
+    "transliteration": "egUle sekUkU",
+    "cyrillic": "үүл сөхөх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4484fc05-2e9e-5a87-b028-b467afbddfbe",
+    "mongolian": "ᠡᠭᠦᠯᠡ ᠲᠤᠩᠬᠤ",
+    "transliteration": "egUle tungqu",
+    "cyrillic": "үүл тунах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-3683bf09-f784-5359-a82b-743d274bf114",
+    "mongolian": "ᠡᠭᠦᠯᠡ ᠲᠤᠶᠠᠭᠠᠯᠠᠬᠤ",
+    "transliteration": "egUle tuyaGalaqu",
+    "cyrillic": "үүл туяалах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-b87855e1-7632-526d-98fb-8c898f18d722",
+    "mongolian": "ᠡᠭᠦᠯᠡ ᠤᠨᠳᠤᠷᠬᠤ",
+    "transliteration": "egUle undurqu",
+    "cyrillic": "үүл ундрах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-13341bb5-245b-509c-9140-44a25b3593cc",
+    "mongolian": "ᠡᠭᠦᠯᠡ ᠬᠥᠯᠭᠡᠯᠡᠬᠦ",
+    "transliteration": "egUle kOlgelekU",
+    "cyrillic": "үүл хөлөглөх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4577730d-6379-5813-9452-bf7ceeb72f98",
+    "mongolian": "ᠡᠭᠦᠷ ᠰᠡᠭᠦᠯᠲᠡᠢ",
+    "transliteration": "egUr segUltei",
+    "cyrillic": "үүр сүүлтэй",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-71461c33-c4ae-504c-b836-cecfad5f7fae",
+    "mongolian": "ᠡᠭᠦᠰᠬᠡᠬᠦ ᠥᠭᠦᠯᠡᠯ",
+    "transliteration": "egUskekU OgUlel",
+    "cyrillic": "үүсгэх өгүүлэл",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-3b193721-e9e6-52ca-b7e6-f3df0ee40cbb",
+    "mongolian": "ᠡᠭᠦᠰᠦᠮᠡᠯ ᠪᠣᠳᠠᠰ",
+    "transliteration": "egUsUmel bodas",
+    "cyrillic": "үүсмэл бодис",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-3087f8a0-49ca-518f-b93d-0f3432362f82",
+    "mongolian": "ᠡᠪᠦᠭᠡᠨ ᠬᠥᠭᠰᠢᠨ",
+    "transliteration": "ebUgen kOgsin",
+    "cyrillic": "өвгөн хөгшин",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-8ba0dd5f-9e64-5d3b-9883-9bc43e3d7908",
+    "mongolian": "ᠡᠪᠡᠳᠬᠦ ᠰᠡᠷᠡᠯ",
+    "transliteration": "ebedkU serel",
+    "cyrillic": "өвдөх сэрэл",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-37accae5-b86a-5d91-bbb3-015cf0ce3f3d",
+    "mongolian": "ᠡᠪᠡᠰᠦ ᠣᠷᠣᠭᠤᠯᠬᠤ",
+    "transliteration": "ebesU oroGulqu",
+    "cyrillic": "өвс оруулах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c59a4d71-f0ca-5dc4-9a6e-3a2e237c61b0",
+    "mongolian": "ᠥᠪᠴᠢ ᠵᠢᠷᠤᠭ",
+    "transliteration": "Obci jiruG",
+    "cyrillic": "өвч зураг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-8119d1cd-b08d-5d45-8ffd-3fd39a42faba",
+    "mongolian": "ᠥᠪᠴᠢ ᠲᠣᠨᠣᠭᠯᠠᠯ",
+    "transliteration": "Obci tonoGlal",
+    "cyrillic": "өвч тоноглол",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-3ddc2a55-4a85-53bc-a220-5030c41a82f6",
+    "mongolian": "ᠥᠪᠴᠢ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ",
+    "transliteration": "Obci tOkOgerUmji",
+    "cyrillic": "өвч төхөөрөмж",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4059e9b6-9e1c-5497-837e-b6b2173b1a8d",
+    "mongolian": "ᠡᠪᠡᠳᠴᠢᠨ ᠰᠠᠭᠤᠬᠤ",
+    "transliteration": "ebedcin saGuqu",
+    "cyrillic": "өвчин суух",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-81ce3927-476c-58ac-84f1-6a9868291ba0",
+    "mongolian": "ᠡᠪᠡᠳᠴᠢᠨ ᠲᠣᠭᠲᠠᠬᠤ",
+    "transliteration": "ebedcin toGtaqu",
+    "cyrillic": "өвчин тогтох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-ffcc40c0-4a67-53c3-a0ab-d73c2bb42e52",
+    "mongolian": "ᠡᠪᠡᠳᠴᠢᠨ ᠬᠠᠭᠤᠴᠢᠨ",
+    "transliteration": "ebedcin qaGucin",
+    "cyrillic": "өвчин хуучин",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-6ceabb6a-c3a2-5c12-8a31-dcdb7e2e68d0",
+    "mongolian": "ᠡᠪᠡᠳᠴᠢᠨ ᠬᠥᠭᠡᠭᠡᠬᠦ",
+    "transliteration": "ebedcin kOgegekU",
+    "cyrillic": "өвчин хөөх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-1d962838-319c-5c0f-aac1-bdfbe327f871",
+    "mongolian": "ᠡᠪᠡᠳᠴᠢᠨ ᠡᠮᠵᠡᠭ",
+    "transliteration": "ebedcin emjeg",
+    "cyrillic": "өвчин эмзэг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-6c62a528-62b6-5a2a-8ccf-5d6284e3462d",
+    "mongolian": "ᠡᠪᠡᠳᠴᠢᠲᠡᠨ ᠰᠢᠷᠬᠠᠲᠠᠨ",
+    "transliteration": "ebedciten sirqatan",
+    "cyrillic": "өвчтөн шархтан",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-cf086dd3-b3a6-5a12-90ad-97d1318d2278",
+    "mongolian": "ᠥᠪᠥᠭ ᠲᠡᠮᠡᠭᠡ",
+    "transliteration": "ObOg temege",
+    "cyrillic": "өвөг тэмээ",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-6e61dd68-c1b3-579d-9024-6b3a083cb3fc",
+    "mongolian": "ᠡᠪᠦᠭᠡ ᠶᠣᠰᠣ",
+    "transliteration": "ebUge yoso",
+    "cyrillic": "өвөг ёс",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-43b41456-5b62-52af-93e4-3bfb04c7d9e2",
+    "mongolian": "ᠥᠪᠥᠭᠲᠦ ᠭᠠᠯᠠᠭᠤ",
+    "transliteration": "ObOgtU GalaGu",
+    "cyrillic": "өвөгт галуу",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-1234251d-2bee-54e0-8e7e-d72155da81d7",
+    "mongolian": "ᠥᠪᠥᠭᠲᠦ ᠬᠡᠷᠡᠮᠦᠴᠢ",
+    "transliteration": "ObOgtU keremUci",
+    "cyrillic": "өвөгт хэрэмч",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-f836d5f9-b936-5e21-848d-ac505159300b",
+    "mongolian": "ᠡᠪᠦᠯ ᠣᠷᠣᠬᠤ",
+    "transliteration": "ebUl oroqu",
+    "cyrillic": "өвөл орох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-bfdf0912-0834-552f-842d-5a246a7c1a34",
+    "mongolian": "ᠡᠪᠦᠯᠵᠢᠬᠦ ᠪᠤᠭᠤᠳᠠᠢ",
+    "transliteration": "ebUljikU buGudai",
+    "cyrillic": "өвөлжих буудай",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-227f352d-0cd7-5172-a257-bd10345a30de",
+    "mongolian": "ᠡᠪᠦᠯᠵᠢᠬᠦ ᠲᠠᠷᠢᠮᠠᠯ",
+    "transliteration": "ebUljikU tarimal",
+    "cyrillic": "өвөлжих таримал",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-159f50a8-a6ce-5be0-a3ec-5dd92e50e915",
+    "mongolian": "ᠥᠪᠡᠷᠮᠢᠴᠡ ᠤᠷᠪᠠᠯ",
+    "transliteration": "Obermice urbal",
+    "cyrillic": "өвөрмөц урвал",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-abf00a62-a1c1-5bd5-bb45-5fd2e2e70b3e",
+    "mongolian": "ᠥᠭᠥᠢ ᠡᠭᠡᠴᠢ",
+    "transliteration": "OgOi egeci",
+    "cyrillic": "өгий эгч",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-2d8dc850-624a-59e8-8a68-b083a82a2b15",
+    "mongolian": "ᠥᠭᠰᠥᠬᠦ ᠠᠶᠠᠰ",
+    "transliteration": "OgsOkU ayas",
+    "cyrillic": "өгсөх аяс",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-1d9aa44d-dcda-56d3-9f77-c87f73cf5770",
+    "mongolian": "ᠥᠭᠰᠥᠬᠦ ᠲᠡᠮᠳᠡᠭ",
+    "transliteration": "OgsOkU temdeg",
+    "cyrillic": "өгсөх тэмдэг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-55d8cd0c-a087-5dbe-ba14-a6fe32653939",
+    "mongolian": "ᠥᠭᠴᠡᠭᠡ ᠳᠠᠷᠤᠬᠤ",
+    "transliteration": "Ogcege daruqu",
+    "cyrillic": "өгцөө дарах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-d76e9368-b7bc-519f-b24f-1d4f035ddcc9",
+    "mongolian": "ᠥᠭᠴᠡᠭᠡᠲᠦ ᠤᠯᠤᠰ",
+    "transliteration": "OgcegetU ulus",
+    "cyrillic": "өгцөөт улс",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-d25f9bd6-26ad-5d9c-a06c-23112b4f4b60",
+    "mongolian": "ᠥᠭᠦᠯᠡᠯ ᠶᠠᠷᠢᠶ᠎ᠠ",
+    "transliteration": "OgUlel yariy_a",
+    "cyrillic": "өгүүлэл яриа",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-ee44c00c-6c7c-50c2-9f33-16af9dc7004b",
+    "mongolian": "ᠥᠭᠦᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ",
+    "transliteration": "OgUlekU arG_a",
+    "cyrillic": "өгүүлэх арга",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-a0ac70e2-5f10-5e5d-97a3-5d6deb03e4f8",
+    "mongolian": "ᠥᠭᠦᠯᠡᠬᠦ ᠪᠠᠢᠷᠢ",
+    "transliteration": "OgUlekU bairi",
+    "cyrillic": "өгүүлэх байр",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-e5ce7839-d9a9-5946-8663-941da2aeef47",
+    "mongolian": "ᠥᠭᠦᠯᠡᠬᠦ ᠡᠷᠬᠡ",
+    "transliteration": "OgUlekU erke",
+    "cyrillic": "өгүүлэх эрх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4d323f88-fbde-5dc1-b67f-ded3a3343462",
+    "mongolian": "ᠥᠭᠭᠥᠭᠡ ᠠᠪᠤᠭ᠎ᠠ",
+    "transliteration": "OggOge abuG_a",
+    "cyrillic": "өгөө авга",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-7612a6a8-474c-556c-ba3d-357c0b2eee80",
+    "mongolian": "ᠥᠭᠭᠢᠶᠡᠮᠦᠷ ᠪᠣᠷᠣᠭᠠᠨ",
+    "transliteration": "OggiyemUr boroGan",
+    "cyrillic": "өгөөмөр бороо",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-f623005f-cdea-56b8-bbd5-c841bb635627",
+    "mongolian": "ᠥᠭᠭᠢᠶᠡᠮᠦᠷ ᠰᠠᠯᠬᠢ",
+    "transliteration": "OggiyemUr salki",
+    "cyrillic": "өгөөмөр салхи",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c9a1a03c-47b0-5c48-8ab5-e8c85201a56d",
+    "mongolian": "ᠥᠭᠭᠢᠶᠡᠮᠦᠷ ᠴᠠᠰᠤ",
+    "transliteration": "OggiyemUr casu",
+    "cyrillic": "өгөөмөр цас",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c2c88b56-a891-51cb-bc38-87ca3032ff97",
+    "mongolian": "ᠡᠳᠦᠷ ᠭᠠᠷᠬᠤ",
+    "transliteration": "edUr Garqu",
+    "cyrillic": "өдөр гарах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-e81900c6-f033-5980-a40b-3425192e871c",
+    "mongolian": "ᠡᠳᠦᠷ ᠥᠩᠭᠡᠷᠡᠭᠦᠯᠬᠦ",
+    "transliteration": "edUr OnggeregUlkU",
+    "cyrillic": "өдөр өнгөрүүлэх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-3dd67565-b4ee-5ff8-a62c-4c851c6be041",
+    "mongolian": "ᠥᠶᠥᠬᠡ ᠴᠠᠭᠠᠨ",
+    "transliteration": "OyOke caGan",
+    "cyrillic": "өех цагаан",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-75ae5ff2-8a48-5eb4-8b5a-ff409033ebed",
+    "mongolian": "ᠥᠯᠥ ᠠᠯᠠᠭ",
+    "transliteration": "OlO alaG",
+    "cyrillic": "өл алаг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-a7903bc3-3378-5905-8292-3cfc888af66f",
+    "mongolian": "ᠥᠯ ᠲᠠᠢᠯᠬᠤ",
+    "transliteration": "Ol tailqu",
+    "cyrillic": "өл тайлах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-5d7c79b9-f03c-5c2b-b98d-000c8fdf0dcd",
+    "mongolian": "ᠥᠯᠥᠭᠡᠢ ᠮᠢᠯᠢᠶᠠᠬᠤ",
+    "transliteration": "OlOgei miliyaqu",
+    "cyrillic": "өлгий мялаах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-fa7d2845-9b32-5091-96ba-b79fb2829981",
+    "mongolian": "ᠥᠯᠥᠭᠡᠢ ᠨᠠᠢᠷ",
+    "transliteration": "OlOgei nair",
+    "cyrillic": "өлгий найр",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4eeb6a6f-d4fc-523c-a0d4-b3e7e840ee45",
+    "mongolian": "ᠡᠯᠭᠦᠭᠦᠷ ᠬᠥᠭᠥᠷᠭᠡ",
+    "transliteration": "elgUgUr kOgOrge",
+    "cyrillic": "өлгүүр хөөрөг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-3402b809-5275-587d-aac1-2358803c9828",
+    "mongolian": "ᠡᠯᠭᠦᠮᠡᠯ ᠣᠷᠣ",
+    "transliteration": "elgUmel oro",
+    "cyrillic": "өлгөмөл ор",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-6106f04d-29c2-536f-9a3c-f75111d81cf3",
+    "mongolian": "ᠥᠯᠢᠭᠡᠷ ᠰᠥᠯᠢᠭᠡᠷ",
+    "transliteration": "Oliger sOliger",
+    "cyrillic": "өлгөр сөлгөр",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-0970f748-2f52-51b7-b646-54d5a0f35a52",
+    "mongolian": "ᠡᠯᠭᠦᠬᠦ ᠳᠣᠷᠪᠣᠭᠣ",
+    "transliteration": "elgUkU dorboGo",
+    "cyrillic": "өлгөх дорвого",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-782f6cfb-159d-5835-9dd7-e3859a271856",
+    "mongolian": "ᠡᠯᠭᠦᠭᠡ ᠳᠠᠩᠰᠠ",
+    "transliteration": "elgUge dangsa",
+    "cyrillic": "өлгөө данс",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-a4461ee5-7229-5442-a518-e87e048a0a74",
+    "mongolian": "ᠡᠯᠭᠦᠭᠡ ᠳᠠᠭᠤᠤ",
+    "transliteration": "elgUge daGuu",
+    "cyrillic": "өлгөө дуу",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-a76803b9-d557-5062-b3de-4884e665d14f",
+    "mongolian": "ᠡᠯᠭᠦᠭᠡ ᠳᠠᠭᠤᠯᠠᠯ",
+    "transliteration": "elgUge daGulal",
+    "cyrillic": "өлгөө дуулал",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-41960a3d-5d28-5f53-8c5e-f452d60cbbcc",
+    "mongolian": "ᠡᠯᠭᠦᠭᠡ ᠵᠢᠷᠣᠭ᠎ᠠ",
+    "transliteration": "elgUge jiroG_a",
+    "cyrillic": "өлгөө жороо",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-d196fc2e-5f2c-5b42-88f3-be8ee1db23a0",
+    "mongolian": "ᠡᠯᠭᠦᠭᠡ ᠶᠠᠷᠢᠶ᠎ᠠ",
+    "transliteration": "elgUge yariy_a",
+    "cyrillic": "өлгөө яриа",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-62b8b1be-7069-5386-96fd-71aa06ecd7cb",
+    "mongolian": "ᠥᠯᠵᠡᠢ ᠮᠡᠨᠳᠦ",
+    "transliteration": "Oljei mendU",
+    "cyrillic": "өлзий мэнд",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-d84ff45f-05c6-5884-a98f-b59968d00477",
+    "mongolian": "ᠥᠯᠵᠡᠢ ᠦᠭᠡᠢᠳᠡᠬᠦ",
+    "transliteration": "Oljei UgeidekU",
+    "cyrillic": "өлзий үгүйдэх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-5633c3a1-3af4-5bdb-8f22-c188cbd0fa86",
+    "mongolian": "ᠥᠯᠵᠡᠢ ᠡᠳᠦᠷ",
+    "transliteration": "Oljei edUr",
+    "cyrillic": "өлзий өдөр",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-f0372d1a-bc83-5f60-9d19-40fd0ceff5f1",
+    "mongolian": "ᠥᠯᠵᠡᠢᠲᠦ ᠪᠣᠭᠣᠷᠰᠣᠭ",
+    "transliteration": "OljeitU boGorsoG",
+    "cyrillic": "өлзийт боорцог",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-a92c21d5-3629-5181-bc54-34d470ee44c7",
+    "mongolian": "ᠥᠯᠥᠰᠬᠥᠯᠡᠩ ᠭᠠᠴᠢᠭ",
+    "transliteration": "OlOskOleng GaciG",
+    "cyrillic": "өлсгөлөн гачиг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-a2526e14-d10b-5168-9dff-c854d3347edd",
+    "mongolian": "ᠥᠯᠥᠬᠢ ᠪᠣᠯᠬᠢ",
+    "transliteration": "OlOki bolki",
+    "cyrillic": "өлх болхи",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-6b108b8f-9747-5aa6-91af-513a720c9bd0",
+    "mongolian": "ᠥᠯᠥᠬᠢ ᠪᠦᠳᠦᠭᠦᠯᠢᠭ",
+    "transliteration": "OlOki bUdUgUlig",
+    "cyrillic": "өлх бүдүүлэг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-bb414c66-9c43-5057-a46f-b2f55acebbb4",
+    "mongolian": "ᠥᠯᠥᠨ ᠭᠠᠴᠢᠭ",
+    "transliteration": "OlOn GaciG",
+    "cyrillic": "өлөн гачиг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-91f6c3f5-565f-529b-b4fd-e74f54b91e55",
+    "mongolian": "ᠥᠯᠥᠨ ᠵᠣᠪᠠᠯᠭ᠎ᠠ",
+    "transliteration": "OlOn jobalG_a",
+    "cyrillic": "өлөн зовлого",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-a6cf8bc5-ac09-5920-944f-565314afb7aa",
+    "mongolian": "ᠥᠯᠥᠨ ᠵᠣᠪᠠᠯᠠᠩ",
+    "transliteration": "OlOn jobalang",
+    "cyrillic": "өлөн зовлон",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-6ec6bce9-92a2-5140-901d-4c0aab6a24c5",
+    "mongolian": "ᠥᠯᠥᠨ ᠨᠢᠳᠦᠯᠡᠬᠦ",
+    "transliteration": "OlOn nidUlekU",
+    "cyrillic": "өлөн нүдлэх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-d193f765-c8e3-5bec-b743-35e03d3f7f67",
+    "mongolian": "ᠥᠯᠥᠨ ᠬᠣᠩᠰᠢᠶᠠᠷ",
+    "transliteration": "OlOn qongsiyar",
+    "cyrillic": "өлөн хоншоор",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-02152968-7726-52e6-9dd3-5a9378d67f14",
+    "mongolian": "ᠥᠮᠥ ᠣᠴᠢᠬᠤ",
+    "transliteration": "OmO ociqu",
+    "cyrillic": "өм очих",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-890e8f16-670c-57f5-b8ff-58fb63696f9c",
+    "mongolian": "ᠡᠮᠦᠨ᠎ᠡ ᠠᠷᠠᠭ᠎ᠠ",
+    "transliteration": "emUn_e araG_a",
+    "cyrillic": "өмнө араа",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-111114ed-60e2-5d91-911e-c998ad246bb9",
+    "mongolian": "ᠡᠮᠦᠨ᠎ᠡ ᠹᠷᠣᠨᠲ᠋",
+    "transliteration": "emUn_e fronT",
+    "cyrillic": "өмнө фронт",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4b9f57d6-9f11-5c46-97c6-04b583baec10",
+    "mongolian": "ᠡᠮᠦᠨᠡᠲᠦ ᠳᠠᠯᠠᠢ",
+    "transliteration": "emUnetU dalai",
+    "cyrillic": "Өмнөд далай",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-80e78ae7-43b4-51ca-8764-bfb6fb12ace4",
+    "mongolian": "ᠡᠮᠦᠨᠡᠲᠦ ᠳᠣᠬᠢᠭᠤᠷ",
+    "transliteration": "emUnetU dokiGur",
+    "cyrillic": "Өмнөд дохиур",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-98d79289-9063-5d5a-a838-1176d7002ca2",
+    "mongolian": "ᠥᠮᠴᠢ ᠢᠳᠡᠬᠦ",
+    "transliteration": "Omci idekU",
+    "cyrillic": "өмч идэх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-8cef5664-39ca-5d2e-b6e6-e9eb3cfde926",
+    "mongolian": "ᠥᠮᠴᠢᠯᠡᠬᠦ ᠶᠣᠰᠣ",
+    "transliteration": "OmcilekU yoso",
+    "cyrillic": "өмчлөх ёс",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-1dc302c4-3594-58e2-b572-4d1480e62068",
+    "mongolian": "ᠥᠮᠥᠭᠯᠡᠬᠦ ᠬᠠᠤᠯᠢᠴᠢ",
+    "transliteration": "OmOglekU qaulici",
+    "cyrillic": "өмөглөх хуульч",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-e6bf92f5-8c6b-56ed-8123-8e71838c3ec1",
+    "mongolian": "ᠥᠮᠥᠭᠯᠡᠬᠦ ᠡᠷᠬᠡ",
+    "transliteration": "OmOglekU erke",
+    "cyrillic": "өмөглөх эрх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-f475c00a-9e62-5bb7-856c-f54dad53b88a",
+    "mongolian": "ᠥᠩ ᠵᠢᠯ",
+    "transliteration": "Ong jil",
+    "cyrillic": "өн жил",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-311e4a8c-e237-57f4-af77-59c138719635",
+    "mongolian": "ᠥᠩ ᠡᠪᠦᠯ",
+    "transliteration": "Ong ebUl",
+    "cyrillic": "өн өвөл",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-77d84edc-1ac1-5f65-8f5d-dfa4fad035b4",
+    "mongolian": "ᠥᠩᠭᠡ ᠤᠨᠠᠬᠤ",
+    "transliteration": "Ongge unaqu",
+    "cyrillic": "өнгө унах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-daec0cd4-e8bc-5ccc-aa3f-130e4bf78c24",
+    "mongolian": "ᠥᠩᠭᠡ ᠢᠯᠭᠠᠷᠠᠬᠤ",
+    "transliteration": "Ongge ilGaraqu",
+    "cyrillic": "өнгө ялгарах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-d997a0ff-ebe3-5d15-9c73-b1610ce4cfd8",
+    "mongolian": "ᠥᠩᠭᠡ ᠡᠮᠦᠰᠬᠦ",
+    "transliteration": "Ongge emUskU",
+    "cyrillic": "өнгө өмсөх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-aa83395e-3ac0-5621-a7a8-92d48eefe1fc",
+    "mongolian": "ᠥᠩᠭᠡᠭᠦᠢ ᠲᠧᠯᠸᠢᠰ",
+    "transliteration": "OnggegUi tElwis",
+    "cyrillic": "өнгөгүй телевиз",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-5ed391d4-1be9-578a-af3f-3336abc0bb08",
+    "mongolian": "ᠥᠩᠭᠡᠲᠦ ᠪᠠᠷᠢᠮᠠᠯ",
+    "transliteration": "OnggetU barimal",
+    "cyrillic": "өнгөт баримал",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-b7fb9241-3f83-504a-8ed4-dcd66f2a5fbb",
+    "mongolian": "ᠥᠩᠭᠡᠲᠦ ᠸᠠᠭᠠᠷ",
+    "transliteration": "OnggetU waGar",
+    "cyrillic": "өнгөт ваар",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-94bcd751-7e8b-5d70-99d4-b9c91472caf8",
+    "mongolian": "ᠥᠩᠭᠡᠲᠦ ᠳᠠᠷᠤᠮᠠᠯ",
+    "transliteration": "OnggetU darumal",
+    "cyrillic": "өнгөт дармал",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-b11dc1a1-8306-5f98-9069-d36633442566",
+    "mongolian": "ᠥᠩᠭᠡᠲᠦ ᠴᠢᠯᠠᠭᠤ",
+    "transliteration": "OnggetU cilaGu",
+    "cyrillic": "өнгөт чулуу",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-866b685e-dc6d-590c-bb9b-4789e9272eea",
+    "mongolian": "ᠥᠩᠭᠡᠲᠦ ᠰᠢᠯ",
+    "transliteration": "OnggetU sil",
+    "cyrillic": "өнгөт шил",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-10335d51-4375-5b39-a20c-c80b0b71380c",
+    "mongolian": "ᠥᠩᠭᠡᠲᠡᠢ ᠵᠢᠰᠦᠲᠡᠢ",
+    "transliteration": "Onggetei jisUtei",
+    "cyrillic": "өнгөтэй зүстэй",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-021bf385-7bca-5558-998c-5418d5d0b4f6",
+    "mongolian": "ᠥᠩᠭᠡᠲᠡᠢ ᠬᠣᠭᠣᠯᠠᠢ",
+    "transliteration": "Onggetei qoGolai",
+    "cyrillic": "өнгөтэй хоолой",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-b80f7a98-aa4a-5c6f-9e81-51cdc4abd878",
+    "mongolian": "ᠥᠩᠭᠡᠴᠡ ᠴᠢᠨᠠᠷ",
+    "transliteration": "Onggece cinar",
+    "cyrillic": "өнгөц чанар",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c2507963-6fcc-52f3-9bfc-88a22d7fae23",
+    "mongolian": "ᠥᠨᠳᠡᠭᠡ ᠲᠥᠷᠥᠬᠦ",
+    "transliteration": "Ondege tOrOkU",
+    "cyrillic": "өндөг төрөх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4b620bed-cd71-5471-8fb7-1979e941ff01",
+    "mongolian": "ᠥᠨᠳᠥᠷ ᠠᠭᠠᠷ",
+    "transliteration": "OndOr aGar",
+    "cyrillic": "өндөр агаар",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-1e8b2e61-2b87-535a-a3a6-17cff69c92ac",
+    "mongolian": "ᠥᠨᠳᠥᠷ ᠳᠠᠪᠲᠠᠮᠵᠢ",
+    "transliteration": "OndOr dabtamji",
+    "cyrillic": "өндөр давтамж",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-46b1dc1a-ff06-550a-900f-e423209067de",
+    "mongolian": "ᠥᠨᠳᠥᠷ ᠨᠤᠮᠤ",
+    "transliteration": "OndOr numu",
+    "cyrillic": "өндөр нум",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-5288d27b-d443-503f-9c7d-51ed41b021d7",
+    "mongolian": "ᠥᠨᠳᠥᠷ ᠰᠡᠭᠡᠷ",
+    "transliteration": "OndOr seger",
+    "cyrillic": "өндөр сээр",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-583cfbc1-9e4a-5b8b-950b-6e4bc080fb70",
+    "mongolian": "ᠥᠨᠳᠥᠷ ᠬᠠᠯᠠᠭᠤᠨ",
+    "transliteration": "OndOr qalaGun",
+    "cyrillic": "өндөр халуун",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c90ffecb-1259-527a-a62b-de91595d6d77",
+    "mongolian": "ᠥᠨᠳᠥᠷ ᠬᠣᠭᠣᠯᠠᠢ",
+    "transliteration": "OndOr qoGolai",
+    "cyrillic": "өндөр хоолой",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c5bf8249-1cd2-5ba1-b6b4-8bf54fe0bbcf",
+    "mongolian": "ᠥᠨᠳᠥᠷ ᠬᠡᠮᠵᠢᠶ᠎ᠡ",
+    "transliteration": "OndOr kemjiy_e",
+    "cyrillic": "өндөр хэмжээ",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-bc42fd2a-fad5-5e39-b6d3-40d52befbaec",
+    "mongolian": "ᠥᠨᠳᠥᠷ ᠬᠡᠷᠡᠰᠬᠡ",
+    "transliteration": "OndOr kereske",
+    "cyrillic": "өндөр хэрсэг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-88a264d6-bead-5af1-b92e-aa71e7e7980b",
+    "mongolian": "ᠥᠨᠳᠥᠷ ᠦᠰᠦᠷᠦᠯᠲᠡ",
+    "transliteration": "OndOr UsUrUlte",
+    "cyrillic": "өндөр үсрэлт",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-21e3e33a-2d39-5584-ac1e-08bff0de38a4",
+    "mongolian": "ᠥᠩᠬᠥᠷᠢᠭᠦᠯ ᠬᠦᠷᠳᠦ",
+    "transliteration": "OngkOrigUl kUrdU",
+    "cyrillic": "өнхрүүл хүрд",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-adeae2fe-fbde-5db7-8321-c69530754220",
+    "mongolian": "ᠥᠨᠴᠥᠭ ᠰᠠᠨᠴᠢᠭ",
+    "transliteration": "OncOg sanciG",
+    "cyrillic": "өнцөг санчиг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-39ca8348-f94c-5ad5-beb7-a8074da61b7b",
+    "mongolian": "ᠥᠨᠥᠴᠢᠨ ᠰᠠᠷᠢᠮᠰᠠᠭ",
+    "transliteration": "OnOcin sarimsaG",
+    "cyrillic": "өнчин саримсаг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-20323bdb-fa07-5c4a-9b7c-e423da014473",
+    "mongolian": "ᠥᠨᠥᠴᠢᠨ ᠬᠣᠭᠣᠰᠣᠨ",
+    "transliteration": "OnOcin qoGoson",
+    "cyrillic": "өнчин хоосон",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4717f16c-232d-5619-9760-7bbee6a93bd3",
+    "mongolian": "ᠥᠨᠢᠳᠡ ᠮᠥᠩᠬᠡ",
+    "transliteration": "Onide mOngke",
+    "cyrillic": "өнөд мөнх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-fa7807ba-89a2-5506-949d-bbe36703f2c3",
+    "mongolian": "ᠥᠨᠢᠷ ᠠᠢᠯ",
+    "transliteration": "Onir ail",
+    "cyrillic": "өнөр айл",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-959a27a7-b50d-514e-9c36-8723257b6498",
+    "mongolian": "ᠥᠨᠢᠷ ᠪᠠᠶᠠᠯᠢᠭ",
+    "transliteration": "Onir bayaliG",
+    "cyrillic": "өнөр баялаг",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-76893687-50e9-54d2-8490-9ba3c80d4424",
+    "mongolian": "ᠥᠨᠢᠷ ᠥᠰᠥᠯᠲᠡ",
+    "transliteration": "Onir OsOlte",
+    "cyrillic": "өнөр өсөлт",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-449e53b9-d18f-5f73-856d-5e422de24ea0",
+    "mongolian": "ᠥᠨᠥ ᠮᠠᠷᠭᠠᠲᠤᠷ",
+    "transliteration": "OnO marGatur",
+    "cyrillic": "өнөө маргаадар",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-a8c24fec-583a-5c6d-bf20-1ba26c71e77f",
+    "mongolian": "ᠥᠨᠥ ᠰᠠᠶᠢ",
+    "transliteration": "OnO sayi",
+    "cyrillic": "өнөө сая",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-f4e03cc2-134d-5f16-bd05-1b53bcb061ad",
+    "mongolian": "ᠥᠨᠥ ᠡᠳᠦᠷ",
+    "transliteration": "OnO edUr",
+    "cyrillic": "өнөө өдөр",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-bf3eb483-f6d6-5af6-a1b7-e8509c1835db",
+    "mongolian": "ᠥᠷᠢ ᠲᠠᠲᠠᠬᠤ",
+    "transliteration": "Ori tataqu",
+    "cyrillic": "өр татах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-21a25f09-97d8-5f1c-96a2-4589320d1390",
+    "mongolian": "ᠥᠷᠭᠡᠨ ᠪᠣᠯᠪᠠᠰᠤᠷᠠᠯᠲᠠᠢ",
+    "transliteration": "Orgen bolbasuraltai",
+    "cyrillic": "өргөн боловсролтой",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-2569499b-244b-55e0-9060-c5ae9c4577fe",
+    "mongolian": "ᠥᠷᠭᠡᠨ ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ",
+    "transliteration": "Orgen delgerenggUi",
+    "cyrillic": "өргөн дэлгэрэнгүй",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-17f2c716-7643-5428-b43b-830c954cb499",
+    "mongolian": "ᠥᠷᠭᠡᠨ ᠵᠡᠭᠡᠰᠦ",
+    "transliteration": "Orgen jegesU",
+    "cyrillic": "өргөн зэгс",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-1681ab70-b268-5df1-ad2d-db18bb9e258a",
+    "mongolian": "ᠥᠷᠭᠡᠨ ᠤᠳᠬ᠎ᠠ",
+    "transliteration": "Orgen udq_a",
+    "cyrillic": "өргөн утга",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-f8638381-e08f-5b34-b861-c0c11afebb6d",
+    "mongolian": "ᠥᠷᠭᠡᠰᠦᠯᠢᠭ ᠮᠣᠳᠣ",
+    "transliteration": "OrgesUlig modo",
+    "cyrillic": "өргөслөг мод",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-89663e9f-0e0b-52c0-a13e-8393f651b0bf",
+    "mongolian": "ᠥᠷᠭᠡᠰᠦᠲᠦ ᠠᠷᠴᠠ",
+    "transliteration": "OrgesUtU arca",
+    "cyrillic": "өргөст арц",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-da926dc9-cbb7-5b77-b93f-2d44decfb79e",
+    "mongolian": "ᠥᠷᠭᠡᠰᠦᠲᠦ ᠬᠠᠢᠯᠠᠰᠤ",
+    "transliteration": "OrgesUtU qailasu",
+    "cyrillic": "өргөст хайлаас",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-f30d1695-b169-5b97-adf0-d984c005734d",
+    "mongolian": "ᠥᠷᠭᠡᠰᠦᠲᠦ ᠬᠠᠮᠬᠤᠤᠯ",
+    "transliteration": "OrgesUtU qamquul",
+    "cyrillic": "өргөст хамхуул",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-e20d9500-d37e-5112-bb48-d8e5f53dec43",
+    "mongolian": "ᠥᠷᠭᠡᠳᠬᠡᠬᠦ ᠪᠣᠳᠣᠯᠭ᠎ᠠ",
+    "transliteration": "OrgedkekU bodolG_a",
+    "cyrillic": "өргөтгөх бодлого",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-a2eee2e6-c183-5d8e-b59a-f5ea2b0d6bde",
+    "mongolian": "ᠥᠷᠭᠡᠳᠬᠡᠬᠦ ᠦᠵᠡᠯ",
+    "transliteration": "OrgedkekU Ujel",
+    "cyrillic": "өргөтгөх үзэл",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-866ac58e-8825-541d-8a19-03aa7dcc345a",
+    "mongolian": "ᠡᠷᠭᠦᠬᠦ ᠬᠦᠴᠦ",
+    "transliteration": "ergUkU kUcU",
+    "cyrillic": "өргөх хүч",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-977423b5-61a0-583c-9f34-164853316b39",
+    "mongolian": "ᠥᠷᠯᠥᠭ ᠡᠬᠡ",
+    "transliteration": "OrlOg eke",
+    "cyrillic": "өрлөг эх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c6cd982c-7f76-5247-a057-9f0c79eb6ee5",
+    "mongolian": "ᠥᠷᠮᠥᠭ ᠲᠣᠷᠭ᠎ᠠ",
+    "transliteration": "OrmOg torG_a",
+    "cyrillic": "өрмөг торго",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-cffad62b-514b-59e8-92c5-5e6a429d4f55",
+    "mongolian": "ᠥᠷᠥᠨ᠎ᠡ ᠤᠮᠠᠷ᠎ᠠ",
+    "transliteration": "OrOn_e umar_a",
+    "cyrillic": "өрнө умар",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-55c1924a-fff1-5baf-8023-c00bde4da43e",
+    "mongolian": "ᠥᠷᠥᠨ᠎ᠡ ᠡᠮᠦᠨ᠎ᠡ",
+    "transliteration": "OrOn_e emUn_e",
+    "cyrillic": "өрнө өмнө",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-4d6ee7a5-86c0-5f57-9fc9-ea301cb92989",
+    "mongolian": "ᠥᠷᠲᠡᠭᠡ ᠰᠠᠭᠤᠬᠤ",
+    "transliteration": "Ortege saGuqu",
+    "cyrillic": "өртөө суух",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-14f5ba0f-1125-514b-882a-1710e374bf45",
+    "mongolian": "ᠥᠷᠲᠡᠭᠡ ᠲᠠᠯᠪᠢᠬᠤ",
+    "transliteration": "Ortege talbiqu",
+    "cyrillic": "өртөө тавих",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-a10b6302-5d02-5fd9-8d54-377f9e1520e9",
+    "mongolian": "ᠡᠷᠦᠬᠡ ᠳᠠᠷᠤᠬᠤ",
+    "transliteration": "erUke daruqu",
+    "cyrillic": "өрх дарах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-bedc5812-8cea-5a7c-902d-dfb1b8177e3d",
+    "mongolian": "ᠥᠷᠥᠰᠢᠶᠡᠯ ᠬᠠᠢᠷᠠᠯᠠᠬᠤ",
+    "transliteration": "OrOsiyel qairalaqu",
+    "cyrillic": "өршөөл хайрлах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-2041cbd9-ffc0-5808-8792-87792323a3c2",
+    "mongolian": "ᠥᠷᠥᠰᠢᠶᠡᠩᠭᠦᠢ ᠦᠵᠡᠯᠲᠡ",
+    "transliteration": "OrOsiyenggUi Ujelte",
+    "cyrillic": "өршөөнгүй үзэлт",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-395e9b60-471f-50a3-a774-cc70efa7a112",
+    "mongolian": "ᠥᠷᠢᠭᠦᠦ ᠪᠠᠯᠠᠮᠠᠳ",
+    "transliteration": "OrigUU balamad",
+    "cyrillic": "өрүү балмад",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-c69b0eef-3110-5c6e-b662-bd1a3802bd2d",
+    "mongolian": "ᠥᠷᠢᠭᠦᠦ ᠵᠥᠷᠢᠭᠦᠦ",
+    "transliteration": "OrigUU jOrigUU",
+    "cyrillic": "өрүү зөрүү",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-37c019ed-179b-58ad-87bf-d5f3565937cc",
+    "mongolian": "ᠥᠷᠥᠮ᠎ᠡ ᠪᠠᠢᠬᠤ",
+    "transliteration": "OrOm_e baiqu",
+    "cyrillic": "өрөм байх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-2088fe27-5b7b-523a-a607-b56eade5d1c6",
+    "mongolian": "ᠥᠷᠥᠮ᠎ᠡ ᠰᠠᠭᠤᠬᠤ",
+    "transliteration": "OrOm_e saGuqu",
+    "cyrillic": "өрөм суух",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-94f8a9b1-7531-59dd-a24e-7f58ba60fb43",
+    "mongolian": "ᠥᠷᠥᠭᠡᠯ ᠰᠠ",
+    "transliteration": "OrOgel sa",
+    "cyrillic": "өрөөл саа",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-70174edd-3d59-5c0f-88da-ee8bf86a4d85",
+    "mongolian": "ᠥᠷᠥᠭᠡᠰᠦᠭᠡᠯ ᠴᠢᠨᠠᠷ",
+    "transliteration": "OrOgesUgel cinar",
+    "cyrillic": "өрөөсгөл чанар",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-25ffc376-9284-5bba-92ef-1230fbb408dd",
+    "mongolian": "ᠥᠷᠥᠭᠡᠰᠦᠨ ᠪᠡᠶ᠎ᠡ",
+    "transliteration": "OrOgesUn bey_e",
+    "cyrillic": "өрөөсөн бие",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-516acdec-13bb-55d9-a0ba-cfd2a6c57379",
+    "mongolian": "ᠥᠷᠥᠭᠡᠰᠦᠨ ᠳᠣᠭᠣᠯ",
+    "transliteration": "OrOgesUn doGol",
+    "cyrillic": "өрөөсөн догол",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-bfde12dd-b1c4-51bd-899a-0501e085addb",
+    "mongolian": "ᠥᠷᠥᠭᠡᠰᠦᠨ ᠰᠣᠯᠵᠢᠷ",
+    "transliteration": "OrOgesUn soljir",
+    "cyrillic": "өрөөсөн солжир",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-ef5e4632-07b4-560b-9ed5-c8070ce94a76",
+    "mongolian": "ᠥᠷᠥᠭᠡᠰᠦᠨ ᠲᠣᠭ᠎ᠠ",
+    "transliteration": "OrOgesUn toG_a",
+    "cyrillic": "өрөөсөн тоо",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-9d1d0fbe-6cdd-5189-a965-b245731da1cd",
+    "mongolian": "ᠥᠷᠥᠭᠡᠰᠦᠨ ᠥᠷᠥᠭᠡᠰᠦᠨ",
+    "transliteration": "OrOgesUn OrOgesUn",
+    "cyrillic": "өрөөсөн өрөөсөн",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-79da3c36-fcb5-5384-b2ea-66e6c579dc76",
+    "mongolian": "ᠥᠰᠥᠭᠡᠢ ᠲᠠᠲᠠᠬᠤ",
+    "transliteration": "OsOgei tataqu",
+    "cyrillic": "өсгий татах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-2ccc6fcf-5dc6-53c1-a987-3a0b24c5d3b5",
+    "mongolian": "ᠥᠲᠥ ᠭᠣᠭᠣᠵᠢᠬᠤ",
+    "transliteration": "OtO GoGojiqu",
+    "cyrillic": "өт гоожих",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-5ee3730c-c404-5292-b153-143b364c14c2",
+    "mongolian": "ᠥᠲᠥ ᠣᠷᠣᠬᠤ",
+    "transliteration": "OtO oroqu",
+    "cyrillic": "өт орох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-aabbe964-92de-539b-b5fb-b04f200c201e",
+    "mongolian": "ᠥᠲᠥ ᠰᠠᠴᠤᠬᠤ",
+    "transliteration": "OtO sacuqu",
+    "cyrillic": "өт сацах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-49d608d4-ca44-5636-a3e8-83d90e097825",
+    "mongolian": "ᠥᠲᠥ ᠲᠥᠷᠥᠬᠦ",
+    "transliteration": "OtO tOrOkU",
+    "cyrillic": "өт төрөх",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-0dea1869-d2e2-5f73-8a87-13e1bebfb484",
+    "mongolian": "ᠥᠲᠡᠯᠦᠭᠡ ᠨᠠᠰᠤᠲᠠᠨ",
+    "transliteration": "OtelUge nasutan",
+    "cyrillic": "өтлөө настан",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-2f53617d-1139-5005-bd55-63f060f1604e",
+    "mongolian": "ᠥᠴᠦᠬᠡᠨ ᠴᠠᠩ",
+    "transliteration": "OcUken cang",
+    "cyrillic": "өчүүхэн цан",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-5603723e-6475-520b-9630-ffe8a8298793",
+    "mongolian": "ᠥᠴᠦᠬᠡᠨ ᠰᠢᠪᠠᠵᠢ",
+    "transliteration": "OcUken sibaji",
+    "cyrillic": "өчүүхэн шавж",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-116f6f49-efa6-58b8-90a9-ac0584bc1093",
+    "mongolian": "ᠥᠰᠢᠶ᠎ᠡ ᠪᠠᠷᠢᠬᠤ",
+    "transliteration": "Osiy_e bariqu",
+    "cyrillic": "өшөө барих",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-09de579d-b1a2-54a4-9e7f-779b6cc01e25",
+    "mongolian": "ᠥᠰᠢᠶ᠎ᠡ ᠪᠣᠳᠣᠬᠤ",
+    "transliteration": "Osiy_e bodoqu",
+    "cyrillic": "өшөө бодох",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-3f6bda1e-e159-5c5c-b6d2-b889837d19c1",
+    "mongolian": "ᠥᠰᠢᠶᠡᠲᠡᠨ ᠬᠤᠯᠠᠭᠠᠢ",
+    "transliteration": "Osiyeten qulaGai",
+    "cyrillic": "өшөөтөн хулгай",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-8f4dc2e4-e046-5372-94f2-04206a86f570",
+    "mongolian": "ᠥ᠌ ᠰᠥᠯᠳᠡᠰᠦ",
+    "transliteration": "O' sOldesU",
+    "cyrillic": "өө сөлдөс",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-b515a77c-a6d4-5a96-b4ab-fe7b880d9975",
+    "mongolian": "ᠥᠭᠡᠳᠡ ᠴᠢᠷᠠᠢᠲᠠᠢ",
+    "transliteration": "Ogede ciraitai",
+    "cyrillic": "өөд царайтай",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-a313fe58-79aa-5bca-81ec-79eaf5256aae",
+    "mongolian": "ᠥᠭᠡᠯᠡᠢ ᠶᠡᠬᠡ",
+    "transliteration": "Ogelei yeke",
+    "cyrillic": "өөлий их",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-2f6dedee-61f9-5d95-a64c-081ef13c1873",
+    "mongolian": "ᠥᠭᠡᠯᠡᠢ ᠥᠨᠳᠥᠷ",
+    "transliteration": "Ogelei OndOr",
+    "cyrillic": "өөлий өндөр",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-5c2c70f0-752c-5f16-a3c0-22cc7e655f52",
+    "mongolian": "ᠥᠪᠡᠷ ᠵᠠᠭᠤᠷ᠎ᠠ",
+    "transliteration": "Ober jaGur_a",
+    "cyrillic": "өөр зуур",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-fd1563ed-d3b7-5fe0-bf9b-4cac16a4fea7",
+    "mongolian": "ᠥᠭᠡᠷ᠎ᠡ ᠨᠡᠷᠡᠢᠳᠦᠯ",
+    "transliteration": "Oger_e nereidUl",
+    "cyrillic": "өөр нэрийдэл",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-f018fdc8-10a3-53f1-bf8d-f08fee8f57fb",
+    "mongolian": "ᠥᠭᠡᠷ᠎ᠡ ᠴᠢᠨᠠᠷ",
+    "transliteration": "Oger_e cinar",
+    "cyrillic": "өөр чанар",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-cb6d07da-0520-54cc-8d3e-f49b8b23b12c",
+    "mongolian": "ᠥᠪᠡᠷᠮᠡᠲᠡᠭᠡᠢ ᠦᠵᠡᠯ",
+    "transliteration": "Obermetegei Ujel",
+    "cyrillic": "өөриймтгий үзэл",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-331faedc-6f9d-5458-a117-cdd979a394cf",
+    "mongolian": "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠨᠡᠭᠡᠭᠡᠯᠲᠡ",
+    "transliteration": "Ogerecilelte negegelte",
+    "cyrillic": "өөрчлөлт нээлт",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-7af80ce0-49d6-5c0f-b099-49c6db673fe3",
+    "mongolian": "ᠥᠭᠡᠬᠦ ᠰᠠᠴᠤᠬᠤ",
+    "transliteration": "OgekU sacuqu",
+    "cyrillic": "өөх сацах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  },
+  {
+    "id": "entry-3248624b-74f0-553c-b955-3cd055ae132d",
+    "mongolian": "ᠥᠭᠡᠬᠦ ᠬᠠᠷᠪᠤᠬᠤ",
+    "transliteration": "OgekU qarbuqu",
+    "cyrillic": "өөх харвах",
+    "source": "toli_verified_component_composition_2026-12-17"
+  }
+]

@@ -1,0 +1,452 @@
+[
+  {
+    "id": "entry-522fc9c9-ec7a-50ab-828f-0fc76c2ec049",
+    "transliteration": "dabarqai sil",
+    "mongolian": "ᠳᠠᠪᠠᠷᠬᠠᠢ ᠰᠢᠯ",
+    "cyrillic": "давирхай шил",
+    "source": "https://mongoltoli.mn/dictionary/detail/29386",
+    "reason": "外典只用一个近义词解释，蜜蜡与琥珀所指范围待核。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-565c25f4-bd9f-504d-b426-f1d648f79952",
+    "transliteration": "der_e cilaGu",
+    "mongolian": "ᠳᠡᠷ᠎ᠡ ᠴᠢᠯᠠᠭᠤ",
+    "cyrillic": "дэр чулуу",
+    "source": "https://mongoltoli.mn/dictionary/detail/38523",
+    "reason": "垫石与门枕石的适用范围待核。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-f4319406-27ea-51d8-911c-ae9d8e0aeb78",
+    "transliteration": "dOrbelji ebesU",
+    "mongolian": "ᠳᠥᠷᠪᠡᠯᠵᠢ ᠡᠪᠡᠰᠦ",
+    "cyrillic": "дөрвөлж өвс",
+    "source": "https://mongoltoli.mn/dictionary/detail/34779",
+    "reason": "本库指益母草，外典指捆成方形的草。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-db8c8a9a-3c18-5383-9c90-06f4eed51b62",
+    "transliteration": "yerUngkei qoriy_a",
+    "mongolian": "ᠶᠡᠷᠦᠩᠬᠡᠢ ᠬᠣᠷᠢᠶ᠎ᠠ",
+    "cyrillic": "ерөнхий хороо",
+    "source": "https://mongoltoli.mn/dictionary/detail/39433",
+    "reason": "总社与中央领导机构的组织名称需分别查证。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-95fe0770-be84-5486-aa89-fc06a8584eb9",
+    "transliteration": "yisUn Garaq_a",
+    "mongolian": "ᠶᠢᠰᠦᠨ ᠭᠠᠷᠠᠬ᠎ᠠ",
+    "cyrillic": "есөн гархи",
+    "source": "https://mongoltoli.mn/dictionary/detail/39619",
+    "reason": "后词有两种拼写，先核对九连环用例。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-f7050b28-d9e0-59df-b9ec-ecc848df6ab0",
+    "transliteration": "jaraG_a ula",
+    "mongolian": "ᠵᠠᠷᠠᠭ᠎ᠠ ᠤᠯᠠ",
+    "cyrillic": "зараа ул",
+    "source": "https://mongoltoli.mn/dictionary/detail/46645",
+    "reason": "后词多形，植物名还需核实。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-6a204bb9-b3ae-5750-ac6b-1eeaf9d2e96f",
+    "transliteration": "jes ebesU",
+    "mongolian": "ᠵᠡᠰ ᠡᠪᠡᠰᠦ",
+    "cyrillic": "зэс өвс",
+    "source": "https://mongoltoli.mn/dictionary/detail/50949",
+    "reason": "植物别名需另核。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-8d6ad929-2085-5edb-bdd5-daa06dc0d595",
+    "transliteration": "jirUke doGdolqu",
+    "mongolian": "ᠵᠢᠷᠦᠬᠡ ᠳᠣᠭᠳᠣᠯᠬᠤ",
+    "cyrillic": "зүрх догдлох",
+    "source": "https://mongoltoli.mn/dictionary/detail/50039",
+    "reason": "本库偏惊恐，外典泛指心情激动。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-2359c668-c494-571f-8910-9342788d2bde",
+    "transliteration": "jirUke OgekUlekU",
+    "mongolian": "ᠵᠢᠷᠦᠬᠡ ᠥᠭᠡᠬᠦᠯᠡᠬᠦ",
+    "cyrillic": "зүрх өөхлөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/50026",
+    "reason": "本库为胆子变大、贪多，外典为心脏周围有脂肪。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-cbfbfe69-97f6-51e0-9aee-e7bddf12f6d7",
+    "transliteration": "niskU Unege",
+    "mongolian": "ᠨᠢᠰᠬᠦ ᠦᠨᠡᠭᠡ",
+    "cyrillic": "нисэх үнэг",
+    "source": "https://mongoltoli.mn/dictionary/detail/62560",
+    "reason": "动物名称需再核对对应物种。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-55241b1f-73ab-51c1-914f-b057e1c381aa",
+    "transliteration": "noorso torG_a",
+    "mongolian": "ᠨᠣᠣᠷᠰᠣ ᠲᠣᠷᠭ᠎ᠠ",
+    "cyrillic": "ноорс торго",
+    "source": "https://mongoltoli.mn/dictionary/detail/63131",
+    "reason": "羽缎的材质与织物名称需再核。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-140f0790-2bf2-5f1f-a034-135203e5d946",
+    "transliteration": "noqai GalaGu",
+    "mongolian": "ᠨᠣᠬᠠᠢ ᠭᠠᠯᠠᠭᠤ",
+    "cyrillic": "нохой галуу",
+    "source": "https://mongoltoli.mn/dictionary/detail/63307",
+    "reason": "鸟名对应关系待核。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-996485ac-a944-5359-ab63-6599abd52da7",
+    "transliteration": "oto oroqu",
+    "mongolian": "ᠣᠲᠣ ᠣᠷᠣᠬᠤ",
+    "cyrillic": "от орох",
+    "source": "https://mongoltoli.mn/dictionary/detail/69891",
+    "reason": "与下一条同头同转写，外典只支持发情义，暂留共审。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-fa379d46-b8d5-5ef9-895b-e41dea65cd35",
+    "transliteration": "oto oroqu",
+    "mongolian": "ᠣᠲᠣ ᠣᠷᠣᠬᠤ",
+    "cyrillic": "от орох",
+    "source": "https://mongoltoli.mn/dictionary/detail/69891",
+    "reason": "本库为围猎包抄，外典为发情，不能套用。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-8b6e1d7a-84f0-5440-8219-8ee43b1b7443",
+    "transliteration": "sumu jOgegegci",
+    "mongolian": "ᠰᠤᠮᠤ ᠵᠥᠭᠡᠭᠡᠭᠴᠢ",
+    "cyrillic": "сум зөөгч",
+    "source": "https://mongoltoli.mn/dictionary/detail/79458",
+    "reason": "专业称谓另核。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-7a98f592-850c-50c0-bd7f-4d39f04cd0d6",
+    "transliteration": "sumu onilaqu",
+    "mongolian": "ᠰᠤᠮᠤ ᠣᠨᠢᠯᠠᠬᠤ",
+    "cyrillic": "сум онилох",
+    "source": "https://mongoltoli.mn/dictionary/detail/79462",
+    "reason": "原释义与外典动作有区别，留待专门审校。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-95dc403d-4002-56be-95e8-bb0c3523d03d",
+    "transliteration": "saGuri mOnggO",
+    "mongolian": "ᠰᠠᠭᠤᠷᠢ ᠮᠥᠩᠭᠥ",
+    "cyrillic": "суурь мөнгө",
+    "source": "https://mongoltoli.mn/dictionary/detail/80171",
+    "reason": "本库指基金，外典偏生产资本。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-27af2d04-3b1e-5753-96fb-53d85c7d4639",
+    "transliteration": "sUbege qabirG_a",
+    "mongolian": "ᠰᠦᠪᠡᠭᠡ ᠬᠠᠪᠢᠷᠭ᠎ᠠ",
+    "cyrillic": "сүвээ хавирга",
+    "source": "https://mongoltoli.mn/dictionary/detail/80363",
+    "reason": "所指肋骨的范围与腰侧义需核实。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-febbdcc9-568f-5f1e-a9be-03cfeaaf3011",
+    "transliteration": "tal_a sara",
+    "mongolian": "ᠲᠠᠯ᠎ᠠ ᠰᠠᠷᠠ",
+    "cyrillic": "тал сар",
+    "source": "https://mongoltoli.mn/dictionary/detail/76848",
+    "reason": "外典为半圆形，半月天文用法需补证。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-d20f0b49-e3af-5ee2-a356-6b209bd35681",
+    "transliteration": "tasiGur ebesU",
+    "mongolian": "ᠲᠠᠰᠢᠭᠤᠷ ᠡᠪᠡᠰᠦ",
+    "cyrillic": "ташуур өвс",
+    "source": "https://mongoltoli.mn/dictionary/detail/85906",
+    "reason": "植物名需另核。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-feae173f-7700-5c7a-9b62-945161c67897",
+    "transliteration": "tungGalaG sil",
+    "mongolian": "ᠲᠤᠩᠭᠠᠯᠠᠭ ᠰᠢᠯ",
+    "cyrillic": "тунгалаг шил",
+    "source": "https://mongoltoli.mn/dictionary/detail/89717",
+    "reason": "本库为透镜，外典为透明玻璃。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-d3822228-ef11-5fef-a8e8-6dcf7e7938fc",
+    "transliteration": "turuG solongG_a",
+    "mongolian": "ᠲᠤᠷᠤᠭ ᠰᠣᠯᠣᠩᠭ᠎ᠠ",
+    "cyrillic": "тураг солонго",
+    "source": "https://mongoltoli.mn/dictionary/detail/89843",
+    "reason": "动物名需核实。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-ed3fd9b3-164c-573b-9810-d98eb5991386",
+    "transliteration": "teneg ebesU",
+    "mongolian": "ᠲᠡᠨᠡᠭ ᠡᠪᠡᠰᠦ",
+    "cyrillic": "тэнэг өвс",
+    "source": "https://mongoltoli.mn/dictionary/detail/93544",
+    "reason": "植物名需另核。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-5d19c152-a583-564b-bbba-0e8076818a72",
+    "transliteration": "tUgemel teUke",
+    "mongolian": "ᠲᠦᠭᠡᠮᠡᠯ ᠲᠡᠦᠬᠡ",
+    "cyrillic": "түгээмэл түүх",
+    "source": "https://mongoltoli.mn/dictionary/detail/90879",
+    "reason": "通史的术语用法需补证。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-6b8a3bad-e516-5fbf-a702-245fcbbe4927",
+    "transliteration": "qar_a qusu",
+    "mongolian": "ᠬᠠᠷ᠎ᠠ ᠬᠤᠰᠤ",
+    "cyrillic": "хар хус",
+    "source": "https://mongoltoli.mn/dictionary/detail/106023",
+    "reason": "树种需另核。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-ec6c59f2-c465-5bb0-ae0f-66c150d229f9",
+    "transliteration": "qar_a Unege",
+    "mongolian": "ᠬᠠᠷ᠎ᠠ ᠦᠨᠡᠭᠡ",
+    "cyrillic": "хар үнэг",
+    "source": "https://mongoltoli.mn/dictionary/detail/106003",
+    "reason": "玄狐与带银色针毛的狐所指需核。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-e34c9948-66f5-53c1-b25b-31a05a44775c",
+    "transliteration": "kilincetU jiGasu",
+    "mongolian": "ᠬᠢᠯᠢᠨᠴᠡᠲᠦ ᠵᠢᠭᠠᠰᠤ",
+    "cyrillic": "хилэнцэт загас",
+    "source": "https://mongoltoli.mn/dictionary/detail/108667",
+    "reason": "鱼类名称需另核。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-4fc6e072-0012-56a2-8afa-16af448f2d37",
+    "transliteration": "qongqotu ebesU",
+    "mongolian": "ᠬᠣᠩᠬᠣᠲᠤ ᠡᠪᠡᠰᠦ",
+    "cyrillic": "хонхт өвс",
+    "source": "https://mongoltoli.mn/dictionary/detail/110257",
+    "reason": "植物名需另核。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-94f082e6-df7a-5f8a-b701-106ee61b00e0",
+    "transliteration": "qoGoson ama",
+    "mongolian": "ᠬᠣᠭᠣᠰᠣᠨ ᠠᠮᠠ",
+    "cyrillic": "хоосон ам",
+    "source": "https://mongoltoli.mn/dictionary/detail/110555",
+    "reason": "本库说空话，外典说只说不做的人。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-300c49b2-bed3-5784-a179-e7f841167b77",
+    "transliteration": "qoroqai kilGasu",
+    "mongolian": "ᠬᠣᠷᠣᠬᠠᠢ ᠬᠢᠯᠭᠠᠰᠤ",
+    "cyrillic": "хорхой хялгас",
+    "source": "https://mongoltoli.mn/dictionary/detail/111130",
+    "reason": "原义细鬃与外典所述毛发形态有别。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-9f138725-21f1-5e1f-ba97-eca70ad03cad",
+    "transliteration": "qota kUriy_e",
+    "mongolian": "ᠬᠣᠲᠠ ᠬᠦᠷᠢᠶ᠎ᠡ",
+    "cyrillic": "хот хүрээ",
+    "source": "https://mongoltoli.mn/dictionary/detail/118335",
+    "reason": "本库为院落，外典为城镇、聚居地。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-dc1608c0-5a09-5ce6-a4bd-dca263267ab0",
+    "transliteration": "qur tariy_a",
+    "mongolian": "ᠬᠤᠷ ᠲᠠᠷᠢᠶ᠎ᠠ",
+    "cyrillic": "хур тариа",
+    "source": "https://mongoltoli.mn/dictionary/detail/115609",
+    "reason": "野庄稼、再生庄稼与陈粮的关系需核实。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-f7b11546-c71b-5194-b3f1-c06b337a0a4c",
+    "transliteration": "kejiy_e nige",
+    "mongolian": "ᠬᠡᠵᠢᠶ᠎ᠡ ᠨᠢᠭᠡ",
+    "cyrillic": "хэзээ нэг",
+    "source": "https://mongoltoli.mn/dictionary/detail/119456",
+    "reason": "原义偏疑问，外典偏不定时间。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-ad064422-f1a0-510a-ab6d-e00138681f98",
+    "transliteration": "kOmUn jiGasu",
+    "mongolian": "ᠬᠥᠮᠦᠨ ᠵᠢᠭᠠᠰᠤ",
+    "cyrillic": "хүн загас",
+    "source": "https://mongoltoli.mn/dictionary/detail/44950",
+    "reason": "外典上位概念不足以确认具体动物名称。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-54f891a3-14be-51a4-a69c-4ec011f53d0c",
+    "transliteration": "caGan narasu",
+    "mongolian": "ᠴᠠᠭᠠᠨ ᠨᠠᠷᠠᠰᠤ",
+    "cyrillic": "цагаан нарс",
+    "source": "https://mongoltoli.mn/dictionary/detail/122302",
+    "reason": "树种需另核。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-6c0cbdf9-0aa9-58ab-97cb-6b8c174e38a1",
+    "transliteration": "caGan qusu",
+    "mongolian": "ᠴᠠᠭᠠᠨ ᠬᠤᠰᠤ",
+    "cyrillic": "цагаан хус",
+    "source": "https://mongoltoli.mn/dictionary/detail/122313",
+    "reason": "树种需另核。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-7703db17-9329-5ac4-ab13-53234b947508",
+    "transliteration": "caGan Unege",
+    "mongolian": "ᠴᠠᠭᠠᠨ ᠦᠨᠡᠭᠡ",
+    "cyrillic": "цагаан үнэг",
+    "source": "https://mongoltoli.mn/dictionary/detail/122278",
+    "reason": "动物名需核实。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-2bd84dfe-1955-5fa0-b518-2ecd8d672c6d",
+    "transliteration": "cisu kOgerkU",
+    "mongolian": "ᠴᠢᠰᠤ ᠬᠥᠭᠡᠷᠬᠦ",
+    "cyrillic": "цус хөөрөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/113319",
+    "reason": "充血与血压升高、情绪激动不能直接混用。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-acf95d39-c5dd-5e65-bf02-072de5e835fd",
+    "transliteration": "ciki jOgelen",
+    "mongolian": "ᠴᠢᠬᠢ ᠵᠥᠭᠡᠯᠡᠨ",
+    "cyrillic": "чих зөөлөн",
+    "source": "https://mongoltoli.mn/dictionary/detail/128074",
+    "reason": "容易听信他人与听话顺从的侧重不同。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-3f22677f-819b-5204-b2a2-c434945ae18f",
+    "transliteration": "sirangGui Ongge",
+    "mongolian": "ᠰᠢᠷᠠᠩᠭᠤᠢ ᠥᠩᠭᠡ",
+    "cyrillic": "шарангуй өнгө",
+    "source": "https://mongoltoli.mn/dictionary/detail/130647",
+    "reason": "沙绿色与偏黄有出入。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-958debac-ae89-516d-9c21-d8e502781df7",
+    "transliteration": "yabaGan qusu",
+    "mongolian": "ᠶᠠᠪᠠᠭᠠᠨ ᠬᠤᠰᠤ",
+    "cyrillic": "явган хус",
+    "source": "https://mongoltoli.mn/dictionary/detail/138368",
+    "reason": "树种需另核。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-74205c00-fe8b-534c-b11e-b3dcaad060a9",
+    "transliteration": "yasu miq_a",
+    "mongolian": "ᠶᠠᠰᠤ ᠮᠢᠬ᠎ᠠ",
+    "cyrillic": "яс мах",
+    "source": "https://mongoltoli.mn/dictionary/detail/139626",
+    "reason": "原例说亲缘，外典偏身体。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-cc0a0592-8238-545f-92c3-1d679fcff177",
+    "transliteration": "yasu saitai",
+    "mongolian": "ᠶᠠᠰᠤ ᠰᠠᠢᠲᠠᠢ",
+    "cyrillic": "яс сайтай",
+    "source": "https://mongoltoli.mn/dictionary/detail/139682",
+    "reason": "质量、骨气和体格、品行需分别核查。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-6cff0fe9-d8a6-59a0-b7eb-a4661b9720db",
+    "transliteration": "yasu yangginaqu",
+    "mongolian": "ᠶᠠᠰᠤ ᠶᠠᠩᠭᠢᠨᠠᠬᠤ",
+    "cyrillic": "яс янгинах",
+    "source": "https://mongoltoli.mn/dictionary/detail/139234",
+    "reason": "原义刺骨与骨头疼痛的搭配需再核。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-fc819d06-45ca-5760-beb6-19353f1849a8",
+    "transliteration": "Uker jiGasu",
+    "mongolian": "ᠦᠬᠡᠷ ᠵᠢᠭᠠᠰᠤ",
+    "cyrillic": "үхэр загас",
+    "source": "https://mongoltoli.mn/dictionary/detail/101902",
+    "reason": "存在参见和同名动物差异，保留参见展开结果。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-00f240df-1ee1-5253-bf17-3d11a0725c69",
+    "transliteration": "Uker qaliGu",
+    "mongolian": "ᠦᠬᠡᠷ ᠬᠠᠯᠢᠭᠤ",
+    "cyrillic": "үхэр халиу",
+    "source": "https://mongoltoli.mn/dictionary/detail/101907",
+    "reason": "动物名需核实。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-3a05f847-f5e7-5841-b8c3-01002fe0dd14",
+    "transliteration": "ebcigUU cegeji",
+    "mongolian": "ᠡᠪᠴᠢᠭᠦᠦ ᠴᠡᠭᠡᠵᠢ",
+    "cyrillic": "өвчүү цээж",
+    "source": "https://mongoltoli.mn/dictionary/detail/70671",
+    "reason": "原例指胸怀，外典侧重身体部位。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-797b72b5-accb-546b-aedc-09170a4b4189",
+    "transliteration": "Ongge buliyalduqu",
+    "mongolian": "ᠥᠩᠭᠡ ᠪᠤᠯᠢᠶᠠᠯᠳᠤᠬᠤ",
+    "cyrillic": "өнгө булаалдах",
+    "source": "https://mongoltoli.mn/dictionary/detail/17031",
+    "reason": "后词有多种拼写，争艳和颜色交织的侧重也不同。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-81b85625-2143-5d03-9696-517627b890a1",
+    "transliteration": "Ongge gerel",
+    "mongolian": "ᠥᠩᠭᠡ ᠭᠡᠷᠡᠯ",
+    "cyrillic": "өнгө гэрэл",
+    "source": "https://mongoltoli.mn/dictionary/detail/71920",
+    "reason": "光荣与外观的义域有别。",
+    "review_status": "hold"
+  },
+  {
+    "id": "entry-57092ab0-3a54-5b01-8593-0bd182113adb",
+    "transliteration": "Ongge UjegUlkU",
+    "mongolian": "ᠥᠩᠭᠡ ᠦᠵᠡᠭᠦᠯᠬᠦ",
+    "cyrillic": "өнгө үзүүлэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/71911",
+    "reason": "本库为做表面工夫、给点颜色看，外典为列队示威。",
+    "review_status": "hold"
+  }
+]
