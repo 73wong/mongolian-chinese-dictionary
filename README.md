@@ -33,7 +33,8 @@
 ## 1.3.0 更新内容
 
 - 提供轻量版、全量版和独立语音包。v2 语音包从 832.0 MB 缩至 218.7 MB，仍支持全部 25,910 条带录音词条。
-- 带西里尔蒙古文的词条从 26,679 条增至 40,731 条。部分词头可对照查看隐性 n 的两种词形。
+- 带西里尔蒙古文的词条从 26,679 条增至 50,985 条，覆盖率达到 96.37%。部分词头可对照查看隐性 n 的两种词形。
+- 本版校订了 156 条西里尔拼写和 587 条释义，其中 363 条释义含有〈蒙古国〉标注。
 - 界面跟随系统深色模式。长按竖排蒙古文可拖动选区并复制，词库导入与导出菜单仅保留两项操作。
 
 版本码为 `20`，轻量版为 `1.3.0-lite`，全量版为 `1.3.0-offline`。详见 [v1.3.0 更新说明](docs/releases/v1.3.0.md)。
@@ -42,7 +43,7 @@
 
 | 项目 | 数量 / 说明 |
 | --- | --- |
-| 当前源码应用修正与合并规则后的词条 | 52,904 条（含 25,910 条带语音、40,731 条带西里尔） |
+| 当前源码应用修正与合并规则后的词条 | 52,904 条（含 25,910 条带语音、50,985 条带西里尔） |
 | 原始数据包中的词条 | 53,412 条 |
 | 原始数据清单中带离线语音的词条 | 25,911 条 |
 | 原始数据清单中的音频文件 | 25,903 个，部分词条共用录音 |
@@ -165,7 +166,7 @@ See [Releases](https://github.com/73wong/mongolian-chinese-dictionary/releases) 
 - Swiss Monochrome UI with pure vector **ᠲᠣᠯᠢ** adaptive launcher icon (`Toli`), vertical traditional Mongolian, unified Altaic / ASCII Roman transliteration, IPA, Cyrillic Mongolian, and in-place cross-reference definitions.
 - Search filters, fuzzy transliteration search, offline audio playback, favorites, recent lookups, and background SQLite indexing.
 - Dictionary import/export, draggable text selection in vertical Mongolian, bilingual input guides, and entry feedback through GitHub Issues.
-- The current compiled dictionary has **52,904 entries** after audited corrections, supplemental entries, and optional-n duplicate merging (25,910 with offline audio; 40,731 with Cyrillic Mongolian). The original archive contains 53,412 entries, with audio references for 25,911 entries across 25,903 audio files.
+- The current compiled dictionary has **52,904 entries** after audited corrections, supplemental entries, and optional-n duplicate merging (25,910 with offline audio; 50,985 with Cyrillic Mongolian, or 96.37%). The original archive contains 53,412 entries, with audio references for 25,911 entries across 25,903 audio files.
 
 Missing recordings have not been replaced with similar-word recordings or synthetic speech. Favorites and older study records stay on the device and are excluded from dictionary exports.
 
