@@ -44,12 +44,18 @@ def partition(records, entries, db, excluded):
                word, ' '.join(str(i) for i,_ in hits), item['orig_def'])
 
 
-if __name__ == '__main__':
-    excluded = set()
+def excluded_ids(folder):
+    # Keep historical IDs without publishing workstation drafts or notes.
+    excluded = set(json.loads((folder / 'reviewed-ids.json').read_text()))
     for pattern in ('workstation-decisions*.json', 'held-*.json'):
-        for path in OUT.glob(pattern):
+        for path in folder.glob(pattern):
             items = json.loads(path.read_text())
             excluded.update(items if isinstance(items, dict) else (r['id'] for r in items))
+    return excluded
+
+
+if __name__ == '__main__':
+    excluded = excluded_ids(OUT)
     with OUT_TSV.open(encoding='utf-8-sig', newline='') as f, sqlite3.connect(
             TOLI_DB.resolve().as_uri() + '?mode=ro', uri=True) as db:
         result = list(partition(csv.DictReader(f, delimiter='\t'), load_dictionary(), db, excluded))

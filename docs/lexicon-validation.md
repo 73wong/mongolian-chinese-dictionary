@@ -93,7 +93,7 @@ python3 -B -m unittest discover -s tools -p 'test_review*.py'
 
 2026-12-16 核查了[官网](https://www.mongoltoli.mn/dictionary/)、[编纂方法](https://mongoltoli.mn/argazui.php)及[联系方式](https://mongoltoli.mn/dictionary/contact)。官网明确介绍可离线使用的 App。未查到面向开发者的公开整库导出、文档化 API 或可核实授权的第三方镜像。两个域名的 HTTPS robots.txt 在本机出现 TLS 连接中断。未关闭证书验证，未启动整站访问。访问失败不能说明网站禁止或允许采集。
 
-当前可用的途径是对少量明确词条做定向核对。扩大范围优先向官网询问能否取得双文和转写字段的导出许可，另行确认是否允许公开衍生校正、如何署名。第三方打包文件未经来源和许可核实，不纳入本地词库。联系草稿见[取数询问](mongoltoli-request.md)。
+当前仅对少量明确词条做定向核对。扩大范围前，先向[词典编辑方](https://mongoltoli.mn/dictionary/contact)确认双文和转写字段的导出许可、衍生校正的公开范围及署名方式。未经来源和许可核实的第三方打包文件不纳入本地词库。
 
 ### 离线复查
 

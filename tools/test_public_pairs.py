@@ -6,10 +6,20 @@ import unittest
 from unittest.mock import patch
 
 import audit_pairs as pairs
+from review_multi_titles import excluded_ids
 from review_toli_titles import directory
 
 
 class PublicPairsTest(unittest.TestCase):
+    def test_review_history_without_private_notes(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            (folder / 'reviewed-ids.json').write_text('["old"]')
+            (folder / 'held-033.json').write_text('[{"id":"held"}]')
+            self.assertEqual(excluded_ids(folder), {'old', 'held'})
+            (folder / 'workstation-decisions.json').write_text('{"new": {}, "old": {}}')
+            self.assertEqual(excluded_ids(folder), {'old', 'held', 'new'})
+
     def test_directory_retains_duplicate_spellings_and_skips_phrases(self):
         index = directory([('1', 'АМАРГҮЙ I'), ('2', 'АМАРГҮЙ II'), ('3', 'None'),
                            ('4', 'амаргүй ажил'), ('5', 'АМАРГҮЙ АЖИЛ'), ('6', 'НЭРГҮЙ')])

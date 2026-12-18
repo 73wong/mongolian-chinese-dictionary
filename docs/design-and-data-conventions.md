@@ -64,7 +64,7 @@ This document captures the established design, linguistic, typographic, and engi
 - **Strictly Additive Data Overlays**:
   - **Never** mutate raw `app/src/main/assets/dictionary.json` or `app/src/main/assets/audio/`.
   - All corrections and additions live in audited JSON overlays under `app/src/main/assets/`:
-    - `cyrillic-additions.json` (3,768 verified Khalkha Cyrillic additions)
+    - `cyrillic-additions.json` and `cyrillic-corrections.json`
     - `headword-corrections.json`
     - `pronunciation-corrections.json`
     - `definition-corrections.json`
@@ -72,8 +72,6 @@ This document captures the established design, linguistic, typographic, and engi
     - `supplemental-entries.json`
     - `optional-n-aliases.json`
     - `favorite-migrations.json`
-- **Single Repository Workflow**:
-  - Active repo: `/Users/mac/Documents/mongolian-chinese-dictionary` (`origin`: `73wong/mongolian-chinese-dictionary`).
-  - Large offline assets (`dictionary.json`, `dictionary.db`, `audio/`, `local.properties`) stay gitignored locally for full offline APK builds and are distributed via GitHub Releases, never committed to Git.
-  - Build command (JDK 21): `JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home ./gradlew :app:assembleDebug --offline`
-  - Python tests: `python3 -m unittest discover -s tools -p 'test_*.py'`
+- **Local builds**
+  - Follow the [offline build guide](offline-distribution.md). Keep the restored data, generated database, machine settings and signing keys local.
+  - Run `python3 -m unittest discover -s tools -p 'test_*.py'` from the project root.

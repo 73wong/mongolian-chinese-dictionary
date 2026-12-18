@@ -8,6 +8,20 @@ local.properties
 __pycache__/
 *.py[cod]
 .downloads/
+.ruff_cache/
+# Local handoffs, correspondence and promotional media
+/*_HANDOFF.md
+/docs/mongoltoli-request.md
+/promo/
+# Workstation state and generated reports. Keep test fixtures and evidence.
+/data/review/workstation-*.json
+/data/review/optional-n-decisions*.json
+/data/review/review-[0-9]*.md
+!/data/review/review-00[2-7].md
+!/data/review/review-004-senses.md
+/data/review/definitions.csv
+/data/review/homographs.csv
+/data/review/overlay-differences.csv
 # Local crawler data, personal records and recovery material
 collection/
 verification/
@@ -18,6 +32,8 @@ import-examples/audio-report.json
 release/
 *.apk
 *.aab
+/toli-voice-*.zip
+/dictionary-data.zip
 app/src/main/assets/audio/
 app/src/main/assets/dictionary.json
 # Signing credentials and local secrets
@@ -25,6 +41,8 @@ app/src/main/assets/dictionary.json
 *.keystore
 *.p12
 *.pfx
+*.key
+*.pem
 lineage.bin
 key.properties
 signing.properties
