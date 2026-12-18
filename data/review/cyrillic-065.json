@@ -1102,14 +1102,14 @@
     "id": "entry-b8a48568-0c35-5ee5-8167-dfdb858da02a",
     "mongolian": "ᠭᠤᠪᠴᠢᠭᠤᠷ ᠮᠣᠳᠣ",
     "transliteration": "GubciGur modo",
-    "cyrillic": "говчуур мод",
+    "cyrillic": "гувчуур мод",
     "source": "unique_component_composition_2026-12-18"
   },
   {
     "id": "entry-1d19dc0b-c908-5059-b769-3215409c9dc9",
     "mongolian": "ᠭᠤᠪᠴᠢᠭᠤᠷ ᠡᠮᠡᠭᠡᠯ",
     "transliteration": "GubciGur emegel",
-    "cyrillic": "говчуур эмээл",
+    "cyrillic": "гувчуур эмээл",
     "source": "unique_component_composition_2026-12-18"
   },
   {
@@ -1585,7 +1585,7 @@
     "id": "entry-b5d4ed61-159e-5118-a8b2-d1db3f9f8d49",
     "mongolian": "ᠳᠣᠲᠣᠷ᠎ᠠ ᠬᠠᠨᠲᠠᠭᠠᠰᠤ",
     "transliteration": "dotor_a qantaGasu",
-    "cyrillic": "дотор хантаас",
+    "cyrillic": "дотор хантааз",
     "source": "unique_component_composition_2026-12-18"
   },
   {
@@ -1711,7 +1711,7 @@
     "id": "entry-2ee57c99-283b-5819-b87e-4ad5e6f31a7d",
     "mongolian": "ᠳᠤᠲᠠᠭᠤ ᠢᠰᠦᠯ",
     "transliteration": "dutaGu isUl",
-    "cyrillic": "дутуу эсэл",
+    "cyrillic": "дутуу исэл",
     "source": "unique_component_composition_2026-12-18"
   },
   {
@@ -2054,7 +2054,7 @@
     "id": "entry-2f356e36-9416-579a-8850-d21ed4173ed6",
     "mongolian": "ᠢᠰᠦᠯᠲᠦᠬᠦ ᠤᠷᠪᠠᠯ",
     "transliteration": "isUltUkU urbal",
-    "cyrillic": "исэлтэх урвал",
+    "cyrillic": "исэлдэх урвал",
     "source": "unique_component_composition_2026-12-18"
   },
   {
@@ -2173,14 +2173,14 @@
     "id": "entry-ac1dd1cc-a073-5b9e-9be0-3bfd5cd00ac1",
     "mongolian": "ᠯᠣᠭᠢᠭ ᠰᠡᠳᠬᠢᠬᠦᠢ",
     "transliteration": "logiG sedkikUi",
-    "cyrillic": "логика сэтгэхүй",
+    "cyrillic": "логик сэтгэхүй",
     "source": "unique_component_composition_2026-12-18"
   },
   {
     "id": "entry-6622cad9-3074-512f-888f-6a84bedd41f9",
     "mongolian": "ᠯᠣᠭᠢᠭ ᠡᠷᠭᠦᠯᠲᠡ",
     "transliteration": "logiG ergUlte",
-    "cyrillic": "логика өргөлт",
+    "cyrillic": "логик өргөлт",
     "source": "unique_component_composition_2026-12-18"
   },
   {
@@ -2313,7 +2313,7 @@
     "id": "entry-8f293b12-84c9-574b-a0f8-c0330250edef",
     "mongolian": "ᠮᠤᠬᠤᠷ ᠬᠠᠲᠠᠭᠢ",
     "transliteration": "muqur qatagi",
-    "cyrillic": "мухар хатиг",
+    "cyrillic": "мухар хатги",
     "source": "unique_component_composition_2026-12-18"
   },
   {
@@ -2544,7 +2544,7 @@
     "id": "entry-c4084f0d-f2e5-584e-8b38-49ee770a4c1e",
     "mongolian": "ᠨᠡᠷ᠎ᠡ ᠳᠠᠭᠤᠷᠢᠰᠬᠤ",
     "transliteration": "ner_e daGurisqu",
-    "cyrillic": "нэр дуурьсах",
+    "cyrillic": "нэр дуурсах",
     "source": "unique_component_composition_2026-12-18"
   },
   {
@@ -2614,7 +2614,7 @@
     "id": "entry-525208eb-67e2-501d-a435-56d5ae7345a3",
     "mongolian": "ᠨᠢᠴᠦᠭᠦᠨ ᠰᠠᠯᠢᠰᠤ",
     "transliteration": "nicUgUn salisu",
-    "cyrillic": "нүцгэн сальс",
+    "cyrillic": "нүцгэн салс",
     "source": "unique_component_composition_2026-12-18"
   },
   {
@@ -2656,7 +2656,7 @@
     "id": "entry-d22b2a89-3b1a-54aa-b39d-f498cc5443ac",
     "mongolian": "ᠣᠳᠣᠬᠢ ᠪᠠᠢᠳᠠᠯ",
     "transliteration": "odoki baidal",
-    "cyrillic": "одоохь байдал",
+    "cyrillic": "одоох байдал",
     "source": "unique_component_composition_2026-12-18"
   },
   {
@@ -3146,7 +3146,7 @@
     "id": "entry-2041516b-8de9-5db8-bda7-0b5e707bd98e",
     "mongolian": "ᠰᠤᠯᠠ ᠱᠠᠰᠲᠢᠷ",
     "transliteration": "sula Sastir",
-    "cyrillic": "сул шастар",
+    "cyrillic": "сул шастир",
     "source": "unique_component_composition_2026-12-18"
   },
   {
@@ -3461,7 +3461,7 @@
     "id": "entry-48d86d9e-6a94-5c72-9233-88ede3687ffb",
     "mongolian": "ᠲᠠᠲᠠᠯᠭᠠᠲᠤ ᠠᠨᠲ᠋ᠢᠨ᠎ᠠ",
     "transliteration": "tatalGatu anTin_a",
-    "cyrillic": "татлагат антен",
+    "cyrillic": "таталгат антен",
     "source": "unique_component_composition_2026-12-18"
   },
   {

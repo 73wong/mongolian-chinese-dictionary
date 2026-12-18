@@ -36,7 +36,7 @@
 | 覆盖层 | 输入 | 成品中无该 ID | 存在但值或锚点不同 |
 | --- | ---: | ---: | ---: |
 | cyrillic-additions | 24504 | 0 | 5 |
-| cyrillic-corrections | 161 | 0 | 0 |
+| cyrillic-corrections | 377 | 0 | 0 |
 | headword-corrections | 18 | 0 | 0 |
 | pronunciation-corrections | 41 | 0 | 0 |
 | definition-corrections | 587 | 0 | 0 |

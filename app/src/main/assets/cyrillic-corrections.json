@@ -1608,5 +1608,2165 @@
     "category": "khalkha_orthography",
     "reason": "Standard Khalkha хүмүүжүүлэл (derived from хүмүүжүүлэх with first-syllable ү, not хөмүүжүүлэл)",
     "source": "https://mongoltoli.mn/dictionary/detail/117552"
+  },
+  {
+    "id": "entry-5feace81-cca3-5c5d-96f9-d1f954737910",
+    "mongolian": "ᠲᠠᠩᠭᠢᠰ",
+    "transliteration": "tanggis",
+    "from": "тангис",
+    "to": "тэнгис",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha тэнгис (not тангис) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/93062"
+  },
+  {
+    "id": "entry-e6d14a25-bdaa-50c4-ae8b-7e42197cd9de",
+    "mongolian": "ᠮᠠᠬᠠᠪᠣᠳ",
+    "transliteration": "maqabod",
+    "from": "махвод",
+    "to": "махбод",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha махбод (not махвод) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/56737"
+  },
+  {
+    "id": "entry-ddcdaab0-17ea-5efd-82c1-c6237c570a38",
+    "mongolian": "ᠬᠥᠮᠥᠰᠬᠡ(᠊ᠨ)",
+    "transliteration": "kOmOske(n)",
+    "from": "хөмсөгө",
+    "to": "хөмсөг",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha хөмсөг (not хөмсөгө) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/112791"
+  },
+  {
+    "id": "entry-d00a86d3-7356-5cdc-b624-26632a3b566d",
+    "mongolian": "ᠡᠷᠭᠦᠳᠡᠯ",
+    "transliteration": "ergUdel /1",
+    "from": "өрөгдөл",
+    "to": "өргөдөл",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha өргөдөл (not өрөгдөл) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/72769"
+  },
+  {
+    "id": "entry-62bf901e-f40b-5f95-a9bd-cc615caa33bc",
+    "mongolian": "ᠡᠷᠭᠦᠳᠡᠯ",
+    "transliteration": "ergUdel /2",
+    "from": "өрөгдөл",
+    "to": "өргөдөл",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha өргөдөл (not өрөгдөл) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/72769"
+  },
+  {
+    "id": "entry-6f193af8-260a-5cb3-87b2-8331aa5c5ddf",
+    "mongolian": "ᠬᠡᠦᠬᠡᠯᠳᠡᠢ",
+    "transliteration": "keUkeldei /1",
+    "from": "хүүхэлдий",
+    "to": "хүүхэлдэй",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha хүүхэлдэй (not хүүхэлдий) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/118657"
+  },
+  {
+    "id": "entry-77bd9f96-2120-57e9-9b4c-564fa5b4b9dd",
+    "mongolian": "ᠬᠡᠦᠬᠡᠯᠳᠡᠢ",
+    "transliteration": "keUkeldei /2",
+    "from": "хүүхэлдий",
+    "to": "хүүхэлдэй",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha хүүхэлдэй (not хүүхэлдий) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/118657"
+  },
+  {
+    "id": "entry-0d239ff0-b47e-56c6-b065-dbaf5d9e4238",
+    "mongolian": "ᠮᠠᠭᠤᠳᠬᠤ",
+    "transliteration": "maGudqu",
+    "from": "муутах",
+    "to": "муудах",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha муудах (not муутах) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/59059"
+  },
+  {
+    "id": "entry-18c6d308-ba9a-558d-8881-ad5d88da5e7c",
+    "mongolian": "ᠬᠣᠯᠠᠳᠬᠤ",
+    "transliteration": "qoladqu",
+    "from": "холтох",
+    "to": "холдох",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha холдох (not холтох) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/109641"
+  },
+  {
+    "id": "entry-9b188a54-88be-51c6-924b-e1800170d146",
+    "mongolian": "ᠭᠤᠪᠴᠢᠭᠤᠷ",
+    "transliteration": "GubciGur /1",
+    "from": "говчуур",
+    "to": "гувчуур",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha гувчуур (not говчуур) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/25865"
+  },
+  {
+    "id": "entry-fa5abff3-b720-5541-83b9-6c187eca48af",
+    "mongolian": "ᠭᠤᠪᠴᠢᠭᠤᠷ",
+    "transliteration": "GubciGur /2",
+    "from": "говчуур",
+    "to": "гувчуур",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha гувчуур (not говчуур) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/25865"
+  },
+  {
+    "id": "entry-1c1dd413-893c-5015-93f5-371c1a9d5272",
+    "mongolian": "ᠭᠤᠪᠴᠤᠤᠷ",
+    "transliteration": "Gubcuur",
+    "from": "говчуур",
+    "to": "гувчуур",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha гувчуур (not говчуур) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/25865"
+  },
+  {
+    "id": "entry-ec1332ea-53db-5d35-a659-13dc4b11210e",
+    "mongolian": "ᠾᠦᠩᠨᠦ",
+    "transliteration": "hUngnU",
+    "from": "Хүннүү",
+    "to": "Хүннү",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha Хүннү (not Хүннүү) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/117921"
+  },
+  {
+    "id": "entry-b9d21da0-a827-5af8-92ec-0e0fa23562fb",
+    "mongolian": "ᠬᠠᠮᠢᠶᠠᠳᠠᠭᠤᠯᠬᠤ",
+    "transliteration": "qamiyadaGulqu",
+    "from": "хамаадуулах",
+    "to": "хамаатуулах",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha хамаатуулах (not хамаадуулах) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/105025"
+  },
+  {
+    "id": "entry-0386af1a-83de-58d8-b980-c06ec3c15d89",
+    "mongolian": "ᠰᠢᠳᠠᠮ",
+    "transliteration": "sidam",
+    "from": "шийдам",
+    "to": "шийдэм",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha шийдэм (not шийдам) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/131713"
+  },
+  {
+    "id": "entry-f5e49144-44e6-573b-9f27-d0951993e0db",
+    "mongolian": "ᠢᠰᠦᠯᠲᠦᠬᠦ",
+    "transliteration": "isUltUkU",
+    "from": "исэлтэх",
+    "to": "исэлдэх",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha исэлдэх (not исэлтэх) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/52926"
+  },
+  {
+    "id": "entry-1c84925d-45c3-5cff-a05a-b23c8c0e693c",
+    "mongolian": "ᠢᠰᠦᠯᠲᠦᠭᠦᠯᠦᠭᠴᠢ",
+    "transliteration": "isUltUgUlUgci",
+    "from": "исэлтүүлэгч",
+    "to": "исэлдүүлэгч",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha исэлдүүлэгч (not исэлтүүлэгч) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/52920"
+  },
+  {
+    "id": "entry-b57dbc6d-7a6a-538b-82c0-bb9493def8dd",
+    "mongolian": "ᠭᠦᠵᠢᠭᠦᠨ",
+    "transliteration": "gUjigUn",
+    "from": "гүжүүн",
+    "to": "гөжүүн",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha гөжүүн (not гүжүүн) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/25501"
+  },
+  {
+    "id": "entry-7f8e5260-fbcf-5f9e-bb9b-f07702e926cd",
+    "mongolian": "ᠰᠢᠷᠣᠢᠲᠣᠬᠤ",
+    "transliteration": "siroitoqu",
+    "from": "шороотох",
+    "to": "шороодох",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha шороодох (not шороотох) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/133467"
+  },
+  {
+    "id": "entry-6476ed2c-b14d-5c8b-8667-bce1835ced35",
+    "mongolian": "ᠰᠣᠴᠢᠮᠠᠭ",
+    "transliteration": "socimaG",
+    "from": "сочмог",
+    "to": "цочмог",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha цочмог (not сочмог) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/124502"
+  },
+  {
+    "id": "entry-b93a8c7f-11c8-5122-8e66-024e8262c1d2",
+    "mongolian": "ᠳᠤᠤᠭᠠᠷᠭᠠᠬᠤ",
+    "transliteration": "duuGarGaqu",
+    "from": "дугаргах",
+    "to": "дуугаргах",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha дуугаргах (not дугаргах) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/36011"
+  },
+  {
+    "id": "entry-9c59c10d-cabd-5f06-b277-8807e75a5ea3",
+    "mongolian": "ᠲᠣᠲᠣᠭᠣ(᠊ᠨ)",
+    "transliteration": "totoGo(n)",
+    "from": "тотог",
+    "to": "тотго",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha тотго (not тотог) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/87885"
+  },
+  {
+    "id": "entry-82fe57d1-764a-5d55-8df7-dcd850f56037",
+    "mongolian": "ᠤᠬᠤᠷᠢᠯᠲᠠ",
+    "transliteration": "uqurilta",
+    "from": "ухиралт",
+    "to": "ухралт",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha ухралт (not ухиралт) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/98655"
+  },
+  {
+    "id": "entry-12d73c23-0abe-5996-86df-774cf725b462",
+    "mongolian": "ᠪᠥᠨᠲᠥᠭᠡᠷ",
+    "transliteration": "bOntOger",
+    "from": "бөнтгөр",
+    "to": "бөндгөр",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha бөндгөр (not бөнтгөр) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/16132"
+  },
+  {
+    "id": "entry-07b7b4f3-f978-5494-8d1f-04e283b5cdf2",
+    "mongolian": "ᠮᠡᠷᠭᠡᠯᠡᠬᠦ",
+    "transliteration": "mergelekU",
+    "from": "мэрэглэх",
+    "to": "мэргэлэх",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha мэргэлэх (not мэрэглэх) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/59919"
+  },
+  {
+    "id": "entry-2d939545-41c8-5de8-810f-44c260e73cc1",
+    "mongolian": "ᠮᠡᠷᠭᠡᠰᠢᠬᠦ",
+    "transliteration": "mergesikU",
+    "from": "мэрэгших",
+    "to": "мэргэших",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha мэргэших (not мэрэгших) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/59951"
+  },
+  {
+    "id": "entry-88c53942-f704-5d34-9135-34b3ad6850f3",
+    "mongolian": "ᠢᠷᠪᠠᠭᠠᠷ",
+    "transliteration": "irbaGar",
+    "from": "яравгар",
+    "to": "ярвагар",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha ярвагар (not яравгар) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/139446"
+  },
+  {
+    "id": "entry-344493fc-15f3-5e96-96e8-247fe58da41c",
+    "mongolian": "ᠴᠢᠨᠵᠠᠯ",
+    "transliteration": "cinjal",
+    "from": "чинжал",
+    "to": "чинжаал",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha чинжаал (not чинжал) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/127927"
+  },
+  {
+    "id": "entry-710f464a-cdb4-5886-8549-2588fb8031d4",
+    "mongolian": "ᠰᠥᠮᠥᠰᠥ(᠊ᠨ)",
+    "transliteration": "sOmOsO(n)",
+    "from": "сөмс",
+    "to": "сүмс",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha сүмс (not сөмс) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/80702"
+  },
+  {
+    "id": "entry-c41459b0-6f81-5e96-acf6-e19bcba80f2a",
+    "mongolian": "ᠨᠥᠭᠥᠭᠡᠳᠡᠬᠢ",
+    "transliteration": "nOgOgedeki",
+    "from": "нөгөөтөх",
+    "to": "нөгөөдөх",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha нөгөөдөх (not нөгөөтөх) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/63384"
+  },
+  {
+    "id": "entry-dc5e54d6-1103-579a-b0a3-d0d4277568e2",
+    "mongolian": "ᠴᠤᠤᠷᠢᠶᠠᠳᠠᠬᠤ",
+    "transliteration": "cuuriyadaqu",
+    "from": "цуурайдах",
+    "to": "цуурайтах",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha цуурайтах (not цуурайдах) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/125410"
+  },
+  {
+    "id": "entry-d531c13f-7b6d-5256-bda8-14705f504f8d",
+    "mongolian": "ᠠᠳᠢᠰᠲᠢᠳ",
+    "transliteration": "adistid",
+    "from": "адистит",
+    "to": "адистид",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha адистид (not адистит) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/2187"
+  },
+  {
+    "id": "entry-6a65d263-00a4-55ea-a5ed-cc8757f0e7c5",
+    "mongolian": "ᠨᠢᠴᠦᠭᠦᠷᠡᠬᠦ",
+    "transliteration": "nicUgUrekU",
+    "from": "нүцэгрэх",
+    "to": "нүцгэрэх",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha нүцгэрэх (not нүцэгрэх) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/64924"
+  },
+  {
+    "id": "entry-f4c4262a-e940-5b7b-8ddf-a8b18861f574",
+    "mongolian": "ᠠᠭᠤᠵᠢᠮᠲᠤᠬᠤ",
+    "transliteration": "aGujimtuqu",
+    "from": "уужимтах",
+    "to": "уужимдах",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha уужимдах (not уужимтах) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/97851"
+  },
+  {
+    "id": "entry-ddb856da-2040-5088-8567-7505faea85ff",
+    "mongolian": "ᠳᠡᠭᠳᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "degdegenekU",
+    "from": "дэгдэгнэх",
+    "to": "дэгдгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha дэгдгэнэх (not дэгдэгнэх) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/37588"
+  },
+  {
+    "id": "entry-89075da1-265b-549b-ae92-a651a91fc6eb",
+    "mongolian": "ᠱᠥᠷᠪᠥᠭᠡᠷ",
+    "transliteration": "SOrbOger",
+    "from": "шөрөвгөр",
+    "to": "шөрвөгөр",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha шөрвөгөр (not шөрөвгөр) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/133696"
+  },
+  {
+    "id": "entry-7e0a719d-5191-50ec-9221-0b929993fa3c",
+    "mongolian": "ᠤᠢᠯᠠᠭᠠᠨᠠᠬᠤ",
+    "transliteration": "uilaGanaqu",
+    "from": "уйлганах",
+    "to": "уйлагнах",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha уйлагнах (not уйлганах) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/94957"
+  },
+  {
+    "id": "entry-30a35b18-f44b-5a1a-8c55-3067060194c8",
+    "mongolian": "ᠷᠠᠪᠵᠠᠮᠪᠠ",
+    "transliteration": "rabjamba",
+    "from": "равзамба",
+    "to": "равжамба",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha равжамба (not равзамба) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/74076"
+  },
+  {
+    "id": "entry-1eb2d973-b311-536d-bb96-c8aafea5aff6",
+    "mongolian": "ᠬᠠᠲᠠᠭᠤᠳᠬᠤ",
+    "transliteration": "qataGudqu",
+    "from": "хатуутах",
+    "to": "хатуудах",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha хатуудах (not хатуутах) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/107656"
+  },
+  {
+    "id": "entry-4443a8a8-de44-5f81-b0bc-02d2abae360d",
+    "mongolian": "ᠳᠠᠩᠳᠠᠨ",
+    "transliteration": "dangdan",
+    "from": "дандаан",
+    "to": "дандаа",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha дандаа (not дандаан) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/31699"
+  },
+  {
+    "id": "entry-e9578599-3d0b-5cb3-b7a0-29c8a499d89c",
+    "mongolian": "ᠾᠧᠪᠧᠢ",
+    "transliteration": "hEbEi",
+    "from": "хээбэй",
+    "to": "Хэбэй",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha Хэбэй (not хээбэй) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/118961"
+  },
+  {
+    "id": "entry-bbe1d2dc-8147-5a8a-8f43-60f5ef3652b9",
+    "mongolian": "ᠬᠣᠭᠣᠷᠣᠨᠳᠣᠬᠢ",
+    "transliteration": "qoGorondoki",
+    "from": "хоорондохь",
+    "to": "хоорондох",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha хоорондох (not хоорондохь) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/110514"
+  },
+  {
+    "id": "entry-12b3beb4-4081-53ea-9f10-d832fb2a7f0b",
+    "mongolian": "ᠭᠠᠳᠠᠨᠠᠬᠢ",
+    "transliteration": "Gadanaki",
+    "from": "гаднахь",
+    "to": "гаднах",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha гаднах (not гаднахь) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/21722"
+  },
+  {
+    "id": "entry-51f6d8cf-4acb-5aba-9050-69404c93380d",
+    "mongolian": "ᠨᠠᠭᠠᠳᠤᠬᠢ",
+    "transliteration": "naGaduki",
+    "from": "наадахь",
+    "to": "наадах",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha наадах (not наадахь) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/60397"
+  },
+  {
+    "id": "entry-3d8b93bd-b8eb-5085-9134-25d3429567db",
+    "mongolian": "ᠳᠠᠷᠠᠭᠠᠬᠢ",
+    "transliteration": "daraGaki",
+    "from": "дараахь",
+    "to": "дараах",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha дараах (not дараахь) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/31925"
+  },
+  {
+    "id": "entry-431cb7e8-b685-5028-95d3-d7b57beec10d",
+    "mongolian": "ᠤᠷᠢᠳᠤᠬᠢ",
+    "transliteration": "uriduki",
+    "from": "урдахь",
+    "to": "урдах",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha урдах (not урдахь) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/96832"
+  },
+  {
+    "id": "entry-ed077c31-3f2a-5981-9415-230a3b9d65c1",
+    "mongolian": "ᠴᠠᠭᠠᠨᠠᠬᠢ",
+    "transliteration": "caGanaki",
+    "from": "цаанахь",
+    "to": "цаанах",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha цаанах (not цаанахь) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/121767"
+  },
+  {
+    "id": "entry-0d20ade4-6d18-5cad-833c-c1f884aac8ad",
+    "mongolian": "ᠬᠣᠢᠭᠤᠷᠬᠢ",
+    "transliteration": "qoiGurki",
+    "from": "хойгуурхь",
+    "to": "хойгуурх",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha хойгуурх (not хойгуурхь) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/109310"
+  },
+  {
+    "id": "entry-5fe45dc5-65d2-5d6a-a630-c1361289bdc2",
+    "mongolian": "ᠡᠰᠡᠬᠦᠯ᠎ᠡ",
+    "transliteration": "esekUl_e",
+    "from": "эсгүүл\nэсхүүл",
+    "to": "эсхүл",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha эсхүл (not эсгүүл/эсхүүл) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/137533"
+  },
+  {
+    "id": "entry-5bf0d1fc-da02-5f2f-8ad9-003e294d5ffa",
+    "mongolian": "ᠢᠰᠦᠯ",
+    "transliteration": "isUl",
+    "from": "эсэл",
+    "to": "исэл",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha исэл (not эсэл) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/52915"
+  },
+  {
+    "id": "entry-78f89761-9b82-52e6-bb05-886667d779b8",
+    "mongolian": "ᠵᠠᠯᠮᠠᠭᠠᠢ",
+    "transliteration": "jalmaGai",
+    "from": "залмагай",
+    "to": "заламгай",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha заламгай (not залмагай) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/45613"
+  },
+  {
+    "id": "entry-a886cbef-72d7-50a5-812a-b93e71ce17e5",
+    "mongolian": "ᠬᠦᠪᠦᠷᠡᠯ",
+    "transliteration": "kUbUrel",
+    "from": "хүврэл",
+    "to": "хөврөл",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha хөврөл (not хүврэл) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/111829"
+  },
+  {
+    "id": "entry-797dd865-2627-5ff4-9a6d-f5a4b663e3d4",
+    "mongolian": "ᠯᠣᠭᠢᠭ",
+    "transliteration": "logiG",
+    "from": "логика",
+    "to": "логик",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha логик (not логика) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/54666"
+  },
+  {
+    "id": "entry-3334295b-1429-54fc-8b25-f71cb75e2db6",
+    "mongolian": "ᠬᠠᠨᠲᠠᠭᠠᠰᠤ(᠊ᠨ)",
+    "transliteration": "qantaGasu(n)",
+    "from": "хантаас",
+    "to": "хантааз",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha хантааз (not хантаас) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/105732"
+  },
+  {
+    "id": "entry-e01bf383-c77a-55aa-8232-2885a77ee4ac",
+    "mongolian": "ᠬᠠᠰᠬᠢᠷᠬᠤ",
+    "transliteration": "qaskirqu",
+    "from": "хашгарах",
+    "to": "хашхирах",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha хашхирах (not хашгарах) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/107890"
+  },
+  {
+    "id": "entry-2452b6c7-32e2-5268-ae8c-4fd7e93252f2",
+    "mongolian": "ᠰᠤᠳᠤᠯᠭᠠᠨ",
+    "transliteration": "sudulGan",
+    "from": "судалгаан",
+    "to": "судалгаа",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha судалгаа (not судалгаан) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/79167"
+  },
+  {
+    "id": "entry-639b4254-eafc-5c7b-85d0-4d9399ba564d",
+    "mongolian": "ᠲᠡᠩᠭᠡᠯᠢᠭ",
+    "transliteration": "tenggelig",
+    "from": "тэнгэлэг",
+    "to": "тэнхлэг",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha тэнхлэг (not тэнгэлэг) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/93335"
+  },
+  {
+    "id": "entry-9242231e-3127-585c-838f-e141d2c24c3f",
+    "mongolian": "ᠤᠷᠵᠢᠳᠤᠷ",
+    "transliteration": "urjidur",
+    "from": "урждар",
+    "to": "уржигдар",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha уржигдар (not урждар) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/96852"
+  },
+  {
+    "id": "entry-32507493-9cad-5c75-8795-ea551bf34f1a",
+    "mongolian": "ᠱᠠᠰᠲᠢᠷ",
+    "transliteration": "Sastir",
+    "from": "шастар",
+    "to": "шастир",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha шастир (not шастар) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/130930"
+  },
+  {
+    "id": "entry-43171ab3-5a44-5c16-8e9b-635279bea702",
+    "mongolian": "ᠦᠭᠡᠢᠭᠦᠦ",
+    "transliteration": "UgeigUU",
+    "from": "үгийгүү",
+    "to": "үгээгүй",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha үгээгүй (not үгийгүү) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/99279"
+  },
+  {
+    "id": "entry-1d10d6c4-db7f-50ca-85a3-7b9154066166",
+    "mongolian": "ᠦᠭᠡᠢᠰᠬᠡᠯ",
+    "transliteration": "Ugeiskel",
+    "from": "үгийсгэл",
+    "to": "үгүйсгэл",
+    "category": "khalkha_orthography",
+    "reason": "Standard Khalkha үгүйсгэл (not үгийсгэл) per Juramlasan Toli / mongoltoli",
+    "source": "https://mongoltoli.mn/dictionary/detail/99262"
+  },
+  {
+    "id": "entry-f1e78f0a-ca33-561c-98b3-4fd08df0e540",
+    "mongolian": "ᠰᠤᠳᠤᠯᠭ᠎ᠠ",
+    "transliteration": "sudulG_a",
+    "from": "судлагаа",
+    "to": "судалгаа",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 судалгаа（旧内蒙/非规范 судлагаа）",
+    "source": "https://mongoltoli.mn/dictionary/detail/79167"
+  },
+  {
+    "id": "entry-39756f20-f92e-596a-8ec9-aeeb6a344442",
+    "mongolian": "ᠬᠠᠷᠴᠠᠭᠠᠢ",
+    "transliteration": "qarcaGai",
+    "from": "харцгай",
+    "to": "харцага",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 харцага（鹰；旧拼 харцгай）",
+    "source": "https://mongoltoli.mn/dictionary/detail/107099"
+  },
+  {
+    "id": "entry-87efd770-ff7a-5021-9174-07df410073b4",
+    "mongolian": "ᠪᠡᠯᠭᠡᠰᠢᠶᠡᠬᠦ",
+    "transliteration": "belgesiyekU",
+    "from": "бэлэгшээх",
+    "to": "бэлгэшээх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定区分 бэлгэ（吉兆/象征）与 бэлэг（礼物）：бэлгэшээх",
+    "source": "https://mongoltoli.mn/dictionary/detail/20027"
+  },
+  {
+    "id": "entry-02852417-131c-5867-b8c9-58acb362412c",
+    "mongolian": "ᠪᠡᠯᠭᠡᠳᠡᠬᠦ",
+    "transliteration": "belgedekU",
+    "from": "бэлэгдэх",
+    "to": "бэлгэдэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定区分 бэлгэ（吉兆/象征）：бэлгэдэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/20002"
+  },
+  {
+    "id": "entry-58086cd6-00c0-5545-bb18-391ecdd6b9bb",
+    "mongolian": "ᠪᠡᠯᠭᠡᠳᠡᠯ",
+    "transliteration": "belgedel",
+    "from": "бэлэгдэл",
+    "to": "бэлгэдэл",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定区分 бэлгэ（吉兆/象征）：бэлгэдэл",
+    "source": "https://mongoltoli.mn/dictionary/detail/19998"
+  },
+  {
+    "id": "entry-7fefe047-1cea-5f19-bdc5-f866444f0ff4",
+    "mongolian": "ᠪᠡᠯᠭᠡᠴᠢ",
+    "transliteration": "belgeci",
+    "from": "бэлэгч",
+    "to": "бэлгэч",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 бэлгэч（占卜者）",
+    "source": "https://mongoltoli.mn/dictionary/detail/20020"
+  },
+  {
+    "id": "entry-263a471c-8acc-5016-990f-0219fa23a148",
+    "mongolian": "ᠨᠢᠴᠦᠭᠦᠯᠡᠬᠦ",
+    "transliteration": "nicUgUlekU",
+    "from": "нүцэглэх",
+    "to": "нүцгэлэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定减音元音位置 нүцгэлэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/64904"
+  },
+  {
+    "id": "entry-89d1fb15-a2e5-51d2-80c7-9d23596237ed",
+    "mongolian": "ᠨᠥᠮᠥᠭᠡᠯᠡᠬᠦ",
+    "transliteration": "nOmOgelekU",
+    "from": "нөмөглөх",
+    "to": "нөмгөлөх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定减音元音位置 нөмгөлөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/63446"
+  },
+  {
+    "id": "entry-c5f74359-a795-590d-ab16-a93e550bdeb8",
+    "mongolian": "ᠣᠳᠣᠬᠢ",
+    "transliteration": "odoki",
+    "from": "одоохь",
+    "to": "одоох",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定方位词尾 -хь → -х：одоох",
+    "source": "https://mongoltoli.mn/dictionary/detail/66842"
+  },
+  {
+    "id": "entry-4578f306-db79-5234-a2eb-3321777f258a",
+    "mongolian": "ᠴᠠᠰᠢᠬᠢ",
+    "transliteration": "casiki",
+    "from": "цаашхи",
+    "to": "цааших",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定方位词尾 цааших",
+    "source": "https://mongoltoli.mn/dictionary/detail/121873"
+  },
+  {
+    "id": "entry-bc326cd1-6127-5c73-8da9-efd88c96b700",
+    "mongolian": "ᠳᠠᠭᠤᠷᠢᠰᠬᠤ",
+    "transliteration": "daGurisqu",
+    "from": "дуурьсах",
+    "to": "дуурсах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定去软音符号 дуурсах",
+    "source": "https://mongoltoli.mn/dictionary/detail/36252"
+  },
+  {
+    "id": "entry-de9a1946-17fe-528f-863b-1c33bfb14955",
+    "mongolian": "ᠰᠠᠯᠢᠰᠤ(᠊ᠨ)",
+    "transliteration": "salisu(n)",
+    "from": "сальс",
+    "to": "салс",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定去软音符号 салс（黏液）",
+    "source": "https://mongoltoli.mn/dictionary/detail/75924"
+  },
+  {
+    "id": "entry-3d22c531-3c0e-555a-885a-1f2e173b5b8f",
+    "mongolian": "ᠬᠠᠲᠠᠭᠢ(᠊ᠨ)",
+    "transliteration": "qatagi(n)",
+    "from": "хатиг",
+    "to": "хатги",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 хатги（疖子）",
+    "source": "https://mongoltoli.mn/dictionary/detail/107535"
+  },
+  {
+    "id": "entry-58f3065b-6fb8-55be-bafd-7375815dc989",
+    "mongolian": "ᠫᠠᠯᠠᠩ",
+    "transliteration": "palang",
+    "from": "палан",
+    "to": "паалан",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 паалан（搪瓷/珐琅；仅限搪瓷义项）",
+    "source": "https://mongoltoli.mn/dictionary/detail/73657"
+  },
+  {
+    "id": "entry-a8ee8393-a76c-5124-bf1e-980f188f73e4",
+    "mongolian": "ᠡᠵᠢᠦᠬᠡᠢ",
+    "transliteration": "ejiUkei",
+    "from": "эжүүхий",
+    "to": "эжүүхэй",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定词尾 -ий → -эй：эжүүхэй",
+    "source": "https://mongoltoli.mn/dictionary/detail/135748"
+  },
+  {
+    "id": "entry-25dd64b8-541b-5e72-8f3c-1c3d5ac80a9e",
+    "mongolian": "ᠡᠵᠡᠦᠬᠡᠢ",
+    "transliteration": "ejeUkei",
+    "from": "эжүүхий",
+    "to": "эжүүхэй",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定词尾 -ий → -эй：эжүүхэй",
+    "source": "https://mongoltoli.mn/dictionary/detail/135748"
+  },
+  {
+    "id": "entry-6791afe1-3542-5b52-9172-1496f3e5bab5",
+    "mongolian": "ᠪᠠᠳᠮ᠎ᠠ",
+    "transliteration": "badm_a /2",
+    "from": "бадма",
+    "to": "бадам",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定减音元音位置 бадам（莲瓣/灯花）",
+    "source": "https://mongoltoli.mn/dictionary/detail/10299"
+  },
+  {
+    "id": "entry-cf0a1b5f-3337-56c3-861e-5ef97e6a9b8e",
+    "mongolian": "ᠪᠠᠳᠮᠠᠷᠠᠬᠤ",
+    "transliteration": "badmaraqu /2",
+    "from": "бадмарах",
+    "to": "бадамрах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 бадамрах",
+    "source": "https://mongoltoli.mn/dictionary/detail/10312"
+  },
+  {
+    "id": "entry-9d6f9875-043e-501a-975d-e7de2f8db786",
+    "mongolian": "ᠪᠠᠳᠮᠠᠷᠠᠬᠤ",
+    "transliteration": "badmaraqu /1",
+    "from": "бадмарах",
+    "to": "бадамрах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 бадамрах",
+    "source": "https://mongoltoli.mn/dictionary/detail/10312"
+  },
+  {
+    "id": "entry-00d280f0-f099-5f3f-9c1a-33a38f94213b",
+    "mongolian": "ᠪᠠᠳᠮᠠᠯᠠᠬᠤ",
+    "transliteration": "badmalaqu",
+    "from": "бадмалах",
+    "to": "бадамлах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 бадамлах",
+    "source": "https://mongoltoli.mn/dictionary/detail/10308"
+  },
+  {
+    "id": "entry-1a9f8987-9ede-5583-bfdf-f7f1f5b205a2",
+    "mongolian": "ᠰᠢᠪᠥᠭᠡᠷᠡᠬᠦ",
+    "transliteration": "sibOgerekU",
+    "from": "шөвөгрөх",
+    "to": "шөвгөрөх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 шөвгөрөх（摔跤进前四/前八）",
+    "source": "https://mongoltoli.mn/dictionary/detail/133561"
+  },
+  {
+    "id": "entry-b2fc12f2-f8be-5aba-a28c-26822bc52e96",
+    "mongolian": "ᠲᠥᠯᠭᠡᠳᠡᠬᠦ",
+    "transliteration": "tOlgedekU",
+    "from": "төлөгдөх",
+    "to": "төлгөдөх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 төлгөдөх（占卜）",
+    "source": "https://mongoltoli.mn/dictionary/detail/88374"
+  },
+  {
+    "id": "entry-9a043f80-6740-5e2a-9b9c-bcfca85da19a",
+    "mongolian": "ᠲᠡᠮᠳᠡᠭᠷᠡᠬᠦ",
+    "transliteration": "temdegrekU",
+    "from": "тэмдэгрэх",
+    "to": "тэмдгэрэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 тэмдгэрэх（үүр тэмдгэрэх 天蒙蒙亮）",
+    "source": "https://mongoltoli.mn/dictionary/detail/92807"
+  },
+  {
+    "id": "entry-fe4f17d1-4dd7-5b54-9d6a-186a483c0f2a",
+    "mongolian": "ᠠᠳᠠᠰᠬ᠎ᠠ",
+    "transliteration": "adasq_a",
+    "from": "адсага",
+    "to": "адасга",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 адасга",
+    "source": "https://mongoltoli.mn/dictionary/detail/2225"
+  },
+  {
+    "id": "entry-395d8779-d0a4-55e1-9d41-2137cd442db7",
+    "mongolian": "ᠱᠤᠯᠤᠮᠤᠰ",
+    "transliteration": "Sulumus",
+    "from": "шулмас",
+    "to": "шуламс",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 шуламс（妖怪复数）",
+    "source": "https://mongoltoli.mn/dictionary/detail/133999"
+  },
+  {
+    "id": "entry-e31c012a-6e70-5e64-85f3-a15055b9618e",
+    "mongolian": "ᠵᠣᠵᠢᠭᠷᠠᠬᠤ",
+    "transliteration": "jojiGraqu",
+    "from": "зожигрох",
+    "to": "зожгирох",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 зожгирох",
+    "source": "https://mongoltoli.mn/dictionary/detail/47650"
+  },
+  {
+    "id": "entry-282077c3-eac8-5b45-9338-a85a1a0b36f8",
+    "mongolian": "ᠳᠦᠷᠯᠡᠭᠡᠷ",
+    "transliteration": "dUrleger",
+    "from": "дүрлэгэр",
+    "to": "дүрэлгэр",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 дүрэлгэр",
+    "source": "https://mongoltoli.mn/dictionary/detail/36903"
+  },
+  {
+    "id": "entry-189f195d-21fc-57f4-87b7-ebdc5044b413",
+    "mongolian": "ᠮᠥᠷᠭᠥᠴᠡᠬᠦ",
+    "transliteration": "mOrgOcekU",
+    "from": "мөрөгцөх",
+    "to": "мөргөцөх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 мөргөцөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/58292"
+  },
+  {
+    "id": "entry-48d8c24b-843a-5baf-98f5-0b59b11e0c41",
+    "mongolian": "ᠪᠣᠷᠭᠣᠰᠢᠬᠤ",
+    "transliteration": "borGosiqu",
+    "from": "боргоших",
+    "to": "борогших",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 борогших",
+    "source": "https://mongoltoli.mn/dictionary/detail/15395"
+  },
+  {
+    "id": "entry-6def37c3-552c-58d9-be43-b7ba4ea5b166",
+    "mongolian": "ᠪᠣᠷᠭᠣᠰᠢᠭᠤ",
+    "transliteration": "borGosiGu",
+    "from": "боргошуу",
+    "to": "борогшуу",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 борогшуу",
+    "source": "https://mongoltoli.mn/dictionary/detail/15402"
+  },
+  {
+    "id": "entry-acb1ca72-bd39-5ef8-ac3f-67a506c83929",
+    "mongolian": "ᠪᠡᠷᠢᠯᠬᠡᠬᠦ",
+    "transliteration": "berilkekU",
+    "from": "бэрлэхэх",
+    "to": "бэрэлхэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 бэрэлхэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/20458"
+  },
+  {
+    "id": "entry-aa24b24e-bf31-5d4b-9c17-f2ba1abe1785",
+    "mongolian": "ᠪᠡᠷᠢᠯᠬᠡᠭ",
+    "transliteration": "berilkeg",
+    "from": "бэрлэхэг",
+    "to": "бэрэлхэг",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 бэрэлхэг",
+    "source": "https://mongoltoli.mn/dictionary/detail/20457"
+  },
+  {
+    "id": "entry-b9784c10-f676-57e0-9eb6-37306dd0bfbf",
+    "mongolian": "ᠣᠮᠣᠭᠯᠠᠩᠲᠤᠬᠤ",
+    "transliteration": "omoGlangtuqu",
+    "from": "омоглонтох",
+    "to": "омголонтох",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 омголонтох",
+    "source": "https://mongoltoli.mn/dictionary/detail/67800"
+  },
+  {
+    "id": "entry-ad11d4b2-0dad-500f-af40-ba31103f61c5",
+    "mongolian": "ᠣᠮᠣᠭᠯᠠᠩᠳᠠᠬᠤ",
+    "transliteration": "omoGlangdaqu",
+    "from": "омоглондох",
+    "to": "омголондох",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 омголондох",
+    "source": "https://mongoltoli.mn/dictionary/detail/67799"
+  },
+  {
+    "id": "entry-19f3b33f-0fe4-59c2-aa0d-e8328160f23a",
+    "mongolian": "ᠨᠤᠨᠲᠠᠭᠷᠠᠬᠤ",
+    "transliteration": "nuntaGraqu",
+    "from": "нунтаграх",
+    "to": "нунтгарах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 нунтгарах",
+    "source": "https://mongoltoli.mn/dictionary/detail/64041"
+  },
+  {
+    "id": "entry-0d3c5dac-ccd5-5840-ae2c-331d1f339330",
+    "mongolian": "ᠡᠪᠦᠭᠡᠵᠢᠶᠡᠷ",
+    "transliteration": "ebUgejiyer",
+    "from": "өвөгжөөр",
+    "to": "өвгөжөөр",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 өвгөжөөр",
+    "source": "https://mongoltoli.mn/dictionary/detail/70205"
+  },
+  {
+    "id": "entry-771fca75-4ecd-5885-aee5-19f6dad84f8e",
+    "mongolian": "ᠡᠮᠡᠭᠡᠷᠡᠬᠦ",
+    "transliteration": "emegerekU",
+    "from": "эмэгрэх",
+    "to": "эмгэрэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 эмгэрэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/136267"
+  },
+  {
+    "id": "entry-30a5f525-63bb-5dea-8881-17cf6f865fe8",
+    "mongolian": "ᠤᠢᠯᠠᠭᠠᠨᠠᠭᠤᠷ",
+    "transliteration": "uilaGanaGur",
+    "from": "уйлгануур",
+    "to": "уйлагнуур",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 уйлагнуур",
+    "source": "https://mongoltoli.mn/dictionary/detail/94958"
+  },
+  {
+    "id": "entry-4c19f8bc-32ee-5f3d-a4da-4fb3c1d9316f",
+    "mongolian": "ᠳᠣᠭᠳᠣᠯᠣᠰᠬᠢᠬᠦ",
+    "transliteration": "doGdoloskikU",
+    "from": "догдлосхийх",
+    "to": "догдолсхийх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 догдолсхийх",
+    "source": "https://mongoltoli.mn/dictionary/detail/33116"
+  },
+  {
+    "id": "entry-a323d7eb-2962-527a-a2e6-d917d22d67b4",
+    "mongolian": "ᠳᠠᠪᠠᠯᠭᠠᠳᠠᠰᠤ",
+    "transliteration": "dabalGadasu",
+    "from": "давалгаадас",
+    "to": "давлагаадас",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 давлагаадас",
+    "source": "https://mongoltoli.mn/dictionary/detail/29411"
+  },
+  {
+    "id": "entry-d63edca5-10e6-539d-89f5-b233dc644841",
+    "mongolian": "ᠪᠦᠷᠬᠦᠭᠦᠯᠭᠡ",
+    "transliteration": "bUrkUgUlge～bOrkOgUlge",
+    "from": "бүрхүүлгэ",
+    "to": "бүрхүүлэг",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 бүрхүүлэг",
+    "source": "https://mongoltoli.mn/dictionary/detail/19346"
+  },
+  {
+    "id": "entry-c5cf537a-39bc-5d2d-9378-440b18ccdea9",
+    "mongolian": "ᠪᠢᠷᠵᠢᠷᠡᠦᠲᠦᠬᠦ",
+    "transliteration": "birjireUtUkU",
+    "from": "биржүүтэх",
+    "to": "бижрүүтэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 бижрүүтэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/13333"
+  },
+  {
+    "id": "entry-6f1802a4-b5ac-585f-bdb6-b89e7c04c27f",
+    "mongolian": "ᠬᠤᠯᠲᠤᠭᠴᠢᠬᠤ",
+    "transliteration": "qultuGciqu",
+    "from": "хултагчих",
+    "to": "хултгачих",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 хултгачих",
+    "source": "https://mongoltoli.mn/dictionary/detail/115275"
+  },
+  {
+    "id": "entry-3304ab49-9f1d-5383-825a-4d506efb7056",
+    "mongolian": "ᠳᠠᠪᠢᠭᠢᠨᠠᠭᠤᠷ",
+    "transliteration": "dabiginaGur",
+    "from": "давигнуур",
+    "to": "давгинуур",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 давгинуур",
+    "source": "https://mongoltoli.mn/dictionary/detail/29326"
+  },
+  {
+    "id": "entry-d942b869-1c45-55f7-bad9-9247c3979286",
+    "mongolian": "ᠳᠠᠪᠢᠭᠢᠨᠠᠬᠤ",
+    "transliteration": "dabiginaqu",
+    "from": "давигнах",
+    "to": "давгинах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 давгинах",
+    "source": "https://mongoltoli.mn/dictionary/detail/29321"
+  },
+  {
+    "id": "entry-eec39624-73b6-5084-accb-07f5f203615c",
+    "mongolian": "ᠮᠠᠢᠷᠠᠭᠠᠯᠠᠬᠤ",
+    "transliteration": "mairaGalaqu",
+    "from": "майргалах",
+    "to": "майраглах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 майраглах",
+    "source": "https://mongoltoli.mn/dictionary/detail/55611"
+  },
+  {
+    "id": "entry-082d06d1-0805-5e2a-8a63-687b09f3ed38",
+    "mongolian": "ᠨᠤᠬᠤᠯᠭ᠎ᠠ",
+    "transliteration": "nuqulG_a",
+    "from": "нухлага",
+    "to": "нухалга",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 нухалга",
+    "source": "https://mongoltoli.mn/dictionary/detail/64392"
+  },
+  {
+    "id": "entry-db829801-1c38-5bea-a192-d39aa2c54e0d",
+    "mongolian": "ᠨᠤᠲᠠᠯᠠᠭ᠎ᠠ",
+    "transliteration": "nutalaG_a",
+    "from": "нутлагаа",
+    "to": "нуталгаа",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 нуталгаа",
+    "source": "https://mongoltoli.mn/dictionary/detail/64250"
+  },
+  {
+    "id": "entry-816408cf-22ff-5fd9-8bfc-32f9dd5848e6",
+    "mongolian": "ᠨᠤᠯᠮᠤᠳᠠᠰᠤ",
+    "transliteration": "nulmudasu",
+    "from": "нулмидас",
+    "to": "нулимдас",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 нулимдас",
+    "source": "https://mongoltoli.mn/dictionary/detail/63903"
+  },
+  {
+    "id": "entry-dc66145c-368d-586d-b2da-84f7436433a7",
+    "mongolian": "ᠢᠯᠭᠢᠳᠡᠬᠦ",
+    "transliteration": "ilgidekU",
+    "from": "илгэдэх",
+    "to": "илэгдэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 илэгдэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/52178"
+  },
+  {
+    "id": "entry-7bec3196-8eee-569f-8d79-dd3fb38cb05d",
+    "mongolian": "ᠠᠮᠠᠯᠠᠬᠠᠢ",
+    "transliteration": "amalaqai",
+    "from": "амлахай",
+    "to": "амалхай",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 амалхай",
+    "source": "https://mongoltoli.mn/dictionary/detail/4543"
+  },
+  {
+    "id": "entry-96f06990-f018-5cfb-b42b-b28882626494",
+    "mongolian": "ᠮᠠᠭᠠᠳᠯᠠᠰᠢ",
+    "transliteration": "maGadlasi",
+    "from": "магадлаш",
+    "to": "магадалш",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 магадалш",
+    "source": "https://mongoltoli.mn/dictionary/detail/55306"
+  },
+  {
+    "id": "entry-dd508b1f-8b5f-5728-a91d-34411f7c8fdc",
+    "mongolian": "ᠥᠭᠡᠳᠡᠯᠡᠰᠢ",
+    "transliteration": "Ogedelesi",
+    "from": "өөдлөш",
+    "to": "өөдөлш",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 өөдөлш",
+    "source": "https://mongoltoli.mn/dictionary/detail/72482"
+  },
+  {
+    "id": "entry-29974a53-481a-5982-abfb-d3444116eb7d",
+    "mongolian": "ᠮᠢᠲᠠᠷᠠᠰᠢ",
+    "transliteration": "mitarasi",
+    "from": "мятраш",
+    "to": "мятарш",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 мятарш",
+    "source": "https://mongoltoli.mn/dictionary/detail/60298"
+  },
+  {
+    "id": "entry-d982266f-e26c-5a4b-a22a-c290a44079b9",
+    "mongolian": "ᠶᠠᠳᠠᠷᠠᠰᠢ",
+    "transliteration": "yadarasi",
+    "from": "ядраш",
+    "to": "ядарш",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 ядарш",
+    "source": "https://mongoltoli.mn/dictionary/detail/138602"
+  },
+  {
+    "id": "entry-b40d395b-64c9-5946-a4c7-300af10eaaaa",
+    "mongolian": "ᠰᠤᠭᠤᠯᠳᠤᠷᠭ᠎ᠠ",
+    "transliteration": "suGuldurG_a",
+    "from": "сугалдрага",
+    "to": "сугалдарга",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -драга → -дарга 规则：сугалдарга",
+    "source": "https://mongoltoli.mn/dictionary/detail/79092"
+  },
+  {
+    "id": "entry-58754522-87ae-55c7-b0bf-33686300adac",
+    "mongolian": "ᠰᠤᠭᠤᠯᠳᠤᠷᠭᠠᠯᠠᠬᠤ",
+    "transliteration": "suGuldurGalaqu",
+    "from": "сугалдрагалах",
+    "to": "сугалдаргалах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -драга → -дарга 规则：сугалдаргалах",
+    "source": "https://mongoltoli.mn/dictionary/detail/79095"
+  },
+  {
+    "id": "entry-8a2df34a-5658-50b4-94f4-4297e4f50adb",
+    "mongolian": "ᠰᠠᠭᠠᠯᠳᠤᠷᠭᠠᠯᠠᠬᠤ",
+    "transliteration": "saGaldurGalaqu",
+    "from": "сагалдрагалах",
+    "to": "сагалдаргалах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -драга → -дарга 规则：сагалдаргалах",
+    "source": "https://mongoltoli.mn/dictionary/detail/75030"
+  },
+  {
+    "id": "entry-2badea71-779e-5989-b2e8-43b9bca59bdb",
+    "mongolian": "ᠬᠠᠨᠲᠠᠷᠭ᠎ᠠ",
+    "transliteration": "qantarG_a",
+    "from": "хантрага",
+    "to": "хантарга",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -трага → -тарга 规则：хантарга",
+    "source": "https://mongoltoli.mn/dictionary/detail/105747"
+  },
+  {
+    "id": "entry-b788dbde-1fb7-554a-87a5-ba3acf1e3551",
+    "mongolian": "ᠬᠠᠪᠰᠠᠷᠭᠠᠯᠠᠬᠤ",
+    "transliteration": "qabsarGalaqu",
+    "from": "хавсрагалах",
+    "to": "хавсаргалах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -срага → -сарга 规则：хавсаргалах",
+    "source": "https://mongoltoli.mn/dictionary/detail/102580"
+  },
+  {
+    "id": "entry-8ae21c43-7dcd-5835-96a0-ec7534641edd",
+    "mongolian": "ᠰᠠᠭᠰᠤᠷᠭ᠎ᠠ",
+    "transliteration": "saGsurG_a",
+    "from": "сагсрага",
+    "to": "сагсарга",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -срага → -сарга 规则：сагсарга",
+    "source": "https://mongoltoli.mn/dictionary/detail/75111"
+  },
+  {
+    "id": "entry-a7081f92-5d75-5422-be86-a8c71a32b4dc",
+    "mongolian": "ᠰᠠᠭᠰᠤᠷᠭᠠᠲᠤᠬᠤ",
+    "transliteration": "saGsurGatuqu",
+    "from": "сагсрагатах",
+    "to": "сагсаргатах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -срага → -сарга 规则：сагсаргатах",
+    "source": "https://mongoltoli.mn/dictionary/detail/75112"
+  },
+  {
+    "id": "entry-d6fdd1b2-94cb-5b55-81f1-3e06c4f923bc",
+    "mongolian": "ᠪᠠᠭᠰᠤᠷᠭ᠎ᠠ",
+    "transliteration": "baGsurG_a",
+    "from": "багсрага",
+    "to": "багсарга",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -срага → -сарга 规则：багсарга",
+    "source": "https://mongoltoli.mn/dictionary/detail/10040"
+  },
+  {
+    "id": "entry-755283d0-6b52-5b6d-baa7-4e9686ce3a34",
+    "mongolian": "ᠪᠠᠭᠰᠤᠷᠭᠠᠯᠠᠬᠤ",
+    "transliteration": "baGsurGalaqu",
+    "from": "багсрагалах",
+    "to": "багсаргалах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -срага → -сарга 规则：багсаргалах",
+    "source": "https://mongoltoli.mn/dictionary/detail/10041"
+  },
+  {
+    "id": "entry-a8f879b7-f690-5428-8ed8-a9fd32691b8d",
+    "mongolian": "ᠰᠤᠪᠤᠷᠭᠠᠯᠠᠬᠤ",
+    "transliteration": "suburGalaqu",
+    "from": "суврагалах",
+    "to": "суваргалах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -врага → -варга 规则：суваргалах",
+    "source": "https://mongoltoli.mn/dictionary/detail/78957"
+  },
+  {
+    "id": "entry-f34a8e6f-3048-589d-814b-ca95d24f7a95",
+    "mongolian": "ᠨᠢᠳᠤᠷᠭᠠᠯᠠᠬᠤ",
+    "transliteration": "nidurGalaqu",
+    "from": "нудрагалах",
+    "to": "нударгалах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -драга → -дарга 规则：нударгалах",
+    "source": "https://mongoltoli.mn/dictionary/detail/63861"
+  },
+  {
+    "id": "entry-8d00ab5d-8456-5eb5-a9ed-fe1d0a0cf0a0",
+    "mongolian": "ᠨᠢᠳᠤᠷᠭᠠᠰᠢᠬᠤ",
+    "transliteration": "nidurGasiqu",
+    "from": "нудрагаших",
+    "to": "нударгаших",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -драга → -дарга 规则：нударгаших",
+    "source": "https://mongoltoli.mn/dictionary/detail/63866"
+  },
+  {
+    "id": "entry-0d4c48b2-c446-5587-844a-f4bf2f2ee322",
+    "mongolian": "ᠰᠢᠪᠲᠤᠷᠠᠭ᠎ᠠ(᠊ᠨ)",
+    "transliteration": "sibturaG_a(n)",
+    "from": "шувтрага",
+    "to": "шувтарга",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -трага → -тарга 规则：шувтарга",
+    "source": "https://mongoltoli.mn/dictionary/detail/133789"
+  },
+  {
+    "id": "entry-a7a183b2-40a8-5bed-940f-2214e5724d62",
+    "mongolian": "ᠰᠢᠪᠬᠠᠷᠭ᠎ᠠ",
+    "transliteration": "sibqarG_a",
+    "from": "шавхрага",
+    "to": "шавхарга",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -храга → -харга 规则：шавхарга",
+    "source": "https://mongoltoli.mn/dictionary/detail/129246"
+  },
+  {
+    "id": "entry-056d9e86-6ae6-5c0c-980b-4f654f1127d7",
+    "mongolian": "ᠬᠣᠮᠣᠷᠭ᠎ᠠ(᠊ᠨ)",
+    "transliteration": "qomorG_a(n)",
+    "from": "хомрого",
+    "to": "хоморго",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定减音元音位置 хоморго",
+    "source": "https://mongoltoli.mn/dictionary/detail/109894"
+  },
+  {
+    "id": "entry-d2b0cdf7-c430-5968-b50e-bd2442aceb6a",
+    "mongolian": "ᠬᠣᠮᠣᠷᠭᠠᠯᠠᠬᠤ",
+    "transliteration": "qomorGalaqu",
+    "from": "хомроголох",
+    "to": "хоморголох",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定减音元音位置 хоморголох",
+    "source": "https://mongoltoli.mn/dictionary/detail/109899"
+  },
+  {
+    "id": "entry-8dd1208c-4c3d-5844-b9aa-6fc48d94b6ba",
+    "mongolian": "ᠲᠠᠲᠠᠯᠭᠠᠲᠤ",
+    "transliteration": "tatalGatu",
+    "from": "татлагат",
+    "to": "таталгат",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 таталгат",
+    "source": "https://mongoltoli.mn/dictionary/detail/85278"
+  },
+  {
+    "id": "entry-fff39b15-8dec-5282-82e1-33c56db78844",
+    "mongolian": "ᠳᠠᠪᠠᠷᠭ᠎ᠠ",
+    "transliteration": "dabarG_a",
+    "from": "даврага",
+    "to": "даварга",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -врага → -варга 规则：даварга",
+    "source": "https://mongoltoli.mn/dictionary/detail/29286"
+  },
+  {
+    "id": "entry-e76cab51-48bc-5a82-834d-05015a41675a",
+    "mongolian": "ᠪᠠᠲᠤᠷᠭ᠎ᠠ",
+    "transliteration": "baturG_a",
+    "from": "батрага",
+    "to": "батарга",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -трага → -тарга 规则：батарга",
+    "source": "https://mongoltoli.mn/dictionary/detail/12646"
+  },
+  {
+    "id": "entry-cc48ccca-1642-544b-b615-da81cc65e286",
+    "mongolian": "ᠤᠭᠴᠤᠷᠭ᠎ᠠ",
+    "transliteration": "uGcurG_a",
+    "from": "угцрага",
+    "to": "угцарга",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -црага → -царга 规则：угцарга",
+    "source": "https://mongoltoli.mn/dictionary/detail/94652"
+  },
+  {
+    "id": "entry-880ede12-e0e2-56bd-9d3e-065ecf2d5f4f",
+    "mongolian": "ᠢᠷᠪᠠᠭᠠᠨᠠᠬᠤ",
+    "transliteration": "irbaGanaqu",
+    "from": "яравганах",
+    "to": "ярваганах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -равг- → -рваг- 规则：ярваганах",
+    "source": "https://mongoltoli.mn/dictionary/detail/139444"
+  },
+  {
+    "id": "entry-216fb8dc-7332-53c0-9dd1-73f8cb3a3a38",
+    "mongolian": "ᠢᠷᠪᠠᠭᠠᠨᠠᠭᠤᠷ",
+    "transliteration": "irbaGanaGur",
+    "from": "яравгануур",
+    "to": "ярвагануур",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -равг- → -рваг- 规则：ярвагануур",
+    "source": "https://mongoltoli.mn/dictionary/detail/139445"
+  },
+  {
+    "id": "entry-243e9d0a-2059-5fb9-8cf5-539edb6555ae",
+    "mongolian": "ᠰᠠᠷᠪᠠᠭᠠᠨᠠᠬᠤ",
+    "transliteration": "sarbaGanaqu",
+    "from": "саравганах",
+    "to": "сарваганах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -равг- → -рваг- 规则：сарваганах",
+    "source": "https://mongoltoli.mn/dictionary/detail/76963"
+  },
+  {
+    "id": "entry-3a5bc1bb-43c6-5994-b0a1-768047350228",
+    "mongolian": "ᠵᠢᠷᠪᠠᠭᠠᠨᠠᠬᠤ",
+    "transliteration": "jirbaGanaqu",
+    "from": "жаравганах",
+    "to": "жарваганах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -равг- → -рваг- 规则：жарваганах",
+    "source": "https://mongoltoli.mn/dictionary/detail/41609"
+  },
+  {
+    "id": "entry-7770b288-156d-5dd6-9725-56f28a5b8111",
+    "mongolian": "ᠵᠢᠷᠪᠠᠭᠠᠷ",
+    "transliteration": "jirbaGar",
+    "from": "жаравгар",
+    "to": "жарвагар",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -равг- → -рваг- 规则：жарвагар",
+    "source": "https://mongoltoli.mn/dictionary/detail/41613"
+  },
+  {
+    "id": "entry-23cf36f6-7e86-5e6b-9415-1b4c9af641a3",
+    "mongolian": "ᠳᠠᠷᠪᠠᠭᠠᠨᠠᠬᠤ",
+    "transliteration": "darbaGanaqu",
+    "from": "даравганах",
+    "to": "дарваганах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -равг- → -рваг- 规则：дарваганах",
+    "source": "https://mongoltoli.mn/dictionary/detail/32110"
+  },
+  {
+    "id": "entry-5c384b81-cc1b-5f28-9ac5-59bba155c232",
+    "mongolian": "ᠳᠠᠷᠪᠠᠭᠠᠷ",
+    "transliteration": "darbaGar",
+    "from": "даравгар",
+    "to": "дарвагар",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -равг- → -рваг- 规则：дарвагар",
+    "source": "https://mongoltoli.mn/dictionary/detail/32113"
+  },
+  {
+    "id": "entry-3684e8c8-349b-5514-a485-591a9c1741bb",
+    "mongolian": "ᠭᠦᠷᠪᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "gUrbegenekU",
+    "from": "гүрэвгэнэх",
+    "to": "гүрвэгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -рэвг- → -рвэг- 规则：гүрвэгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/27479"
+  },
+  {
+    "id": "entry-367aa2b7-49f0-5427-a070-00d61c1076b5",
+    "mongolian": "ᠭᠦᠷᠪᠡᠭᠡᠷ",
+    "transliteration": "gUrbeger",
+    "from": "гүрэвгэр",
+    "to": "гүрвэгэр",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -рэвг- → -рвэг- 规则：гүрвэгэр",
+    "source": "https://mongoltoli.mn/dictionary/detail/27480"
+  },
+  {
+    "id": "entry-efd66339-e70d-5111-bc82-992779b66a4f",
+    "mongolian": "ᠪᠡᠷᠪᠡᠭᠡᠷ",
+    "transliteration": "berbeger",
+    "from": "бэрэвгэр",
+    "to": "бэрвэгэр",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -рэвг- → -рвэг- 规则：бэрвэгэр",
+    "source": "https://mongoltoli.mn/dictionary/detail/20329"
+  },
+  {
+    "id": "entry-940c7167-f703-53aa-b063-00f38743ffbf",
+    "mongolian": "ᠴᠣᠷᠪᠣᠭᠣᠷ",
+    "transliteration": "corboGor",
+    "from": "цоровгор",
+    "to": "цорвогор",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -ровг- → -рвог- 规则：цорвогор",
+    "source": "https://mongoltoli.mn/dictionary/detail/124284"
+  },
+  {
+    "id": "entry-b368729b-ab49-595a-b207-136d9c552980",
+    "mongolian": "ᠴᠣᠷᠪᠣᠭᠣᠨᠠᠬᠤ",
+    "transliteration": "corboGonaqu",
+    "from": "цоровгонох",
+    "to": "цорвогонох",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -ровг- → -рвог- 规则：цорвогонох",
+    "source": "https://mongoltoli.mn/dictionary/detail/124282"
+  },
+  {
+    "id": "entry-7a8e6b55-3539-5233-b9f6-e4bd7599bf15",
+    "mongolian": "ᠴᠣᠷᠪᠣᠭᠣᠷᠳᠠᠬᠤ",
+    "transliteration": "corboGordaqu",
+    "from": "цоровгордох",
+    "to": "цорвогордох",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -ровг- → -рвог- 规则：цорвогордох",
+    "source": "https://mongoltoli.mn/dictionary/detail/124285"
+  },
+  {
+    "id": "entry-cab76e10-c699-5329-ab42-b872ab16364c",
+    "mongolian": "ᠴᠥᠷᠪᠥᠭᠡᠷ",
+    "transliteration": "cOrbOger",
+    "from": "цөрөвгөр",
+    "to": "цөрвөгөр",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -рөвг- → -рвөг- 规则：цөрвөгөр",
+    "source": "https://mongoltoli.mn/dictionary/detail/124846"
+  },
+  {
+    "id": "entry-f7f80e64-7c86-5add-a5cc-f858d718e222",
+    "mongolian": "ᠱᠣᠷᠪᠣᠭᠣᠷ",
+    "transliteration": "SorboGor",
+    "from": "шоровгор",
+    "to": "шорвогор",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -ровг- → -рвог- 规则：шорвогор",
+    "source": "https://mongoltoli.mn/dictionary/detail/133350"
+  },
+  {
+    "id": "entry-95d304bf-aa99-5573-b0ad-aa2760d7ad33",
+    "mongolian": "ᠬᠣᠷᠪᠣᠭᠣᠷ",
+    "transliteration": "qorboGor",
+    "from": "хоровгор",
+    "to": "хорвогор",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -ровг- → -рвог- 规则：хорвогор",
+    "source": "https://mongoltoli.mn/dictionary/detail/110651"
+  },
+  {
+    "id": "entry-0cb09268-c1c1-5299-bfbb-b813dc760207",
+    "mongolian": "ᠣᠷᠪᠣᠭᠣᠷ",
+    "transliteration": "orboGor",
+    "from": "оровгор",
+    "to": "орвогор",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -ровг- → -рвог- 规则：орвогор",
+    "source": "https://mongoltoli.mn/dictionary/detail/68741"
+  },
+  {
+    "id": "entry-0df6886b-3114-5419-8ac9-2e1b807622ab",
+    "mongolian": "ᠴᠢᠴᠠᠪᠠᠭᠠᠨᠠᠬᠤ",
+    "transliteration": "cicabaGanaqu",
+    "from": "чацавганах",
+    "to": "чацваганах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 чацваганах",
+    "source": "https://mongoltoli.mn/dictionary/detail/127378"
+  },
+  {
+    "id": "entry-2b2ae5ca-37c8-554c-b5ef-e6a6b5e966eb",
+    "mongolian": "ᠰᠠᠷᠮᠢᠭᠠᠷ",
+    "transliteration": "sarmiGar",
+    "from": "саримгар",
+    "to": "сармигар",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 сармигар",
+    "source": "https://mongoltoli.mn/dictionary/detail/77049"
+  },
+  {
+    "id": "entry-c0bc0eed-5630-58ca-afc1-89c5cfc36736",
+    "mongolian": "ᠰᠠᠷᠮᠠᠭᠠᠷ",
+    "transliteration": "sarmaGar",
+    "from": "сарамгар",
+    "to": "сармагар",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 сармагар",
+    "source": "https://mongoltoli.mn/dictionary/detail/77034"
+  },
+  {
+    "id": "entry-8e10127b-9ee8-5130-a947-13c67efd426a",
+    "mongolian": "ᠨᠤᠷᠮᠠᠭᠠᠷ",
+    "transliteration": "nurmaGar",
+    "from": "нурамгар",
+    "to": "нурмагар",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 нурмагар",
+    "source": "https://mongoltoli.mn/dictionary/detail/64090"
+  },
+  {
+    "id": "entry-bd6f7e83-889c-55d1-bab0-ff168dc9b531",
+    "mongolian": "ᠵᠡᠷᠮᠡᠭᠡᠷ",
+    "transliteration": "jermeger",
+    "from": "зэрэмгэр",
+    "to": "зэрмэгэр",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 зэрмэгэр",
+    "source": "https://mongoltoli.mn/dictionary/detail/50823"
+  },
+  {
+    "id": "entry-669448c1-137e-5070-9d2a-a15e11203864",
+    "mongolian": "ᠨᠠᠷᠮᠠᠭᠠᠨᠠᠬᠤ",
+    "transliteration": "narmaGanaqu",
+    "from": "нарамганах",
+    "to": "нармаганах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 нармаганах",
+    "source": "https://mongoltoli.mn/dictionary/detail/61856"
+  },
+  {
+    "id": "entry-e3792728-e4d3-5f0a-aaa9-1648876bbb41",
+    "mongolian": "ᠨᠠᠯᠮᠠᠭᠠᠨᠠᠬᠤ",
+    "transliteration": "nalmaGanaqu",
+    "from": "налмаганах",
+    "to": "наламганах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 наламганах",
+    "source": "https://mongoltoli.mn/dictionary/detail/61202"
+  },
+  {
+    "id": "entry-db4fd491-e29e-572f-a9f5-b10d9aadefa2",
+    "mongolian": "ᠲᠦᠭᠳᠦᠭᠦᠨᠡᠬᠦ",
+    "transliteration": "tUgdUgUnekU",
+    "from": "түгдэгнэх",
+    "to": "түгдгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：түгдгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/90756"
+  },
+  {
+    "id": "entry-03bd13d1-1cb3-5d47-9b0e-0736e74d75e7",
+    "mongolian": "ᠲᠦᠭᠳᠦᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "tUgdUgenekU",
+    "from": "түгдэгнэх",
+    "to": "түгдгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：түгдгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/90756"
+  },
+  {
+    "id": "entry-dc7f03a1-a338-5d3a-9fd3-9fcdadd97229",
+    "mongolian": "ᠪᠦᠯᠲᠡᠩᠨᠡᠬᠦ",
+    "transliteration": "bUltengnekU～bOltengnekU",
+    "from": "бүлтэгнэх",
+    "to": "бүлтгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：бүлтгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/18995"
+  },
+  {
+    "id": "entry-ce727016-e75c-56a6-b3ca-d8c0ddffe78f",
+    "mongolian": "ᠪᠦᠯᠲᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "bUltegenekU～bOltegenekU",
+    "from": "бүлтэгнэх",
+    "to": "бүлтгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：бүлтгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/18995"
+  },
+  {
+    "id": "entry-1ca95203-a54e-5f0f-88f2-ffba940ee240",
+    "mongolian": "ᠰᠡᠭᠡᠲᠡᠭᠡᠨᠡᠭᠦᠷ",
+    "transliteration": "segetegenegUr",
+    "from": "сээтэгнүүр",
+    "to": "сээтгэнүүр",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгн- → -гэн- 规则：сээтгэнүүр",
+    "source": "https://mongoltoli.mn/dictionary/detail/82767"
+  },
+  {
+    "id": "entry-e2251caa-f610-51f4-89df-497c756d22c2",
+    "mongolian": "ᠰᠡᠭᠡᠲᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "segetegenekU",
+    "from": "сээтэгнэх",
+    "to": "сээтгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：сээтгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/82768"
+  },
+  {
+    "id": "entry-d3829610-c6ac-5cc2-80ed-3ecdfd12632f",
+    "mongolian": "ᠴᠥᠭᠴᠥᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "cOgcOgenekU",
+    "from": "цөгцөгнөх",
+    "to": "цөгцгөнөх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -өгнөх → -гөнөх 规则：цөгцгөнөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/124588"
+  },
+  {
+    "id": "entry-9402032c-896b-5bd3-8a66-3784e2e67d3f",
+    "mongolian": "ᠴᠦᠦᠴᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "cUUcegenekU",
+    "from": "цүүцэгнэх",
+    "to": "цүүцгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：цүүцгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/125752"
+  },
+  {
+    "id": "entry-6dd9f8e6-c51a-53a0-82cf-584677aec54d",
+    "mongolian": "ᠴᠦᠦᠷᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "cUUregenekU",
+    "from": "цүүрэгнэх",
+    "to": "цүүргэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：цүүргэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/125729"
+  },
+  {
+    "id": "entry-3915a8e7-7aa9-5d89-a330-0d99c3688615",
+    "mongolian": "ᠴᠦᠷᠳᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "cUrdegenekU",
+    "from": "цүрдэгнэх",
+    "to": "цүрдгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：цүрдгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/125686"
+  },
+  {
+    "id": "entry-9102e968-41ab-50f4-bffa-b6918b20e749",
+    "mongolian": "ᠴᠡᠮᠴᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "cemcegenekU",
+    "from": "цэмцэгнэх",
+    "to": "цэмцгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：цэмцгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/126149"
+  },
+  {
+    "id": "entry-dd105abb-9a4f-5f3d-b316-31b044da8170",
+    "mongolian": "ᠴᠡᠯᠴᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "celcegenekU",
+    "from": "цэлцэгнэх",
+    "to": "цэлцгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：цэлцгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/126089"
+  },
+  {
+    "id": "entry-df137db6-c2a1-534d-a8e9-5b78c220a83e",
+    "mongolian": "ᠴᠢᠢᠯᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "ciilegenekU",
+    "from": "цийлэгнэх",
+    "to": "цийлгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：цийлгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/123511"
+  },
+  {
+    "id": "entry-11b4270d-e37c-5d51-8f21-920a09d3596b",
+    "mongolian": "ᠬᠥᠪᠰᠥᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "kObsOgenekU",
+    "from": "хөвсөгнөх",
+    "to": "хөвсгөнөх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -өгнөх → -гөнөх 规则：хөвсгөнөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/111842"
+  },
+  {
+    "id": "entry-57fbfa3e-ae4e-554b-8a68-e838e073f6f4",
+    "mongolian": "ᠬᠦᠯᠲᠦᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "kUltUgenekU",
+    "from": "хүлтэгнэх",
+    "to": "хүлтгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：хүлтгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/117391"
+  },
+  {
+    "id": "entry-cebba282-f6c4-5b5d-8470-16155dfa79ef",
+    "mongolian": "ᠬᠡᠯᠲᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "keltegenekU",
+    "from": "хэлтэгнэх",
+    "to": "хэлтгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：хэлтгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/119783"
+  },
+  {
+    "id": "entry-66fc1c6b-7be6-57a4-8dd2-8de6e5ea1503",
+    "mongolian": "ᠬᠡᠭᠰᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "kegsegenekU",
+    "from": "хэгсэгнэх",
+    "to": "хэгсгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：хэгсгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/119323"
+  },
+  {
+    "id": "entry-ee9a0952-7b9f-5a5f-a334-b6ff6da7b850",
+    "mongolian": "ᠲᠦᠨᠲᠦᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "tUntUgenekU",
+    "from": "түнтэгнэх",
+    "to": "түнтгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：түнтгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/91298"
+  },
+  {
+    "id": "entry-1f40d636-2413-5ff1-84db-2fac9aa50bc3",
+    "mongolian": "ᠲᠡᠨᠲᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "tentegenekU",
+    "from": "тэнтэгнэх",
+    "to": "тэнтгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：тэнтгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/93274"
+  },
+  {
+    "id": "entry-23e48cb7-5047-585d-bcfe-13fd697c47d7",
+    "mongolian": "ᠲᠡᠭᠳᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "tegdegenekU",
+    "from": "тэгдэгнэх",
+    "to": "тэгдгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：тэгдгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/92328"
+  },
+  {
+    "id": "entry-5ad916ca-4e3c-5d01-b02e-d029f6a47ec8",
+    "mongolian": "ᠰᠦᠮᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "sUmegenekU",
+    "from": "сүүмэгнэх",
+    "to": "сүүмгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：сүүмгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/81142"
+  },
+  {
+    "id": "entry-150a71e5-fa41-5271-be24-c5b434bc77d1",
+    "mongolian": "ᠰᠡᠷᠲᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "sertegenekU",
+    "from": "сэртэгнэх",
+    "to": "сэртгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：сэртгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/82246"
+  },
+  {
+    "id": "entry-a7035868-2271-574f-8079-c6a1d190bb59",
+    "mongolian": "ᠰᠡᠭᠰᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "segsegenekU",
+    "from": "сэгсэгнэх",
+    "to": "сэгсгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：сэгсгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/81428"
+  },
+  {
+    "id": "entry-10a1522c-d3f7-52ba-89ea-978eec7c6f1e",
+    "mongolian": "ᠮᠡᠯᠲᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "meltegenekU",
+    "from": "мэлтэгнэх",
+    "to": "мэлтгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：мэлтгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/59735"
+  },
+  {
+    "id": "entry-18573834-5836-57f6-83f2-68209f1d8362",
+    "mongolian": "ᠳᠥᠨᠳᠥᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "dOndOgenekU",
+    "from": "дөндөгнөх",
+    "to": "дөндгөнөх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -өгнөх → -гөнөх 规则：дөндгөнөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/34722"
+  },
+  {
+    "id": "entry-d16bf861-c60c-5507-ab9c-70a657fcd734",
+    "mongolian": "ᠳᠦᠳᠦᠭᠡᠨᠡᠭᠦᠷ",
+    "transliteration": "dUdUgenegUr",
+    "from": "дүдэгнүүр",
+    "to": "дүдгэнүүр",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгн- → -гэн- 规则：дүдгэнүүр",
+    "source": "https://mongoltoli.mn/dictionary/detail/36442"
+  },
+  {
+    "id": "entry-6f0c0086-b93d-57aa-af07-d5649d0a45cb",
+    "mongolian": "ᠳᠦᠳᠦᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "dUdUgenekU",
+    "from": "дүдэгнэх",
+    "to": "дүдгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：дүдгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/36443"
+  },
+  {
+    "id": "entry-80c4a481-9fff-511d-814e-f0d79a55e374",
+    "mongolian": "ᠳᠡᠷᠳᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "derdegenekU",
+    "from": "дэрдэгнэх",
+    "to": "дэрдгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：дэрдгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/38596"
+  },
+  {
+    "id": "entry-6ca54ab1-623e-5c60-a996-ae0b546ea4cd",
+    "mongolian": "ᠳᠡᠩᠬᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "dengkegenekU",
+    "from": "дэнхэгнэх",
+    "to": "дэнхгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：дэнхгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/38466"
+  },
+  {
+    "id": "entry-850c8b2a-10d0-5828-a2af-bd4a5adb1105",
+    "mongolian": "ᠳᠡᠯᠳᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "deldegenekU",
+    "from": "дэлдэгнэх",
+    "to": "дэлдгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：дэлдгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/38063"
+  },
+  {
+    "id": "entry-a9b5e33d-b80c-5e6a-9463-0be2674840ef",
+    "mongolian": "ᠳᠡᠳᠡᠭᠡᠨᠡᠭᠦᠷ",
+    "transliteration": "dedegenegUr",
+    "from": "дэдэгнүүр",
+    "to": "дэдгэнүүр",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгн- → -гэн- 规则：дэдгэнүүр",
+    "source": "https://mongoltoli.mn/dictionary/detail/37839"
+  },
+  {
+    "id": "entry-65e7338e-7026-52ad-b451-dba597894d5d",
+    "mongolian": "ᠳᠡᠳᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "dedegenekU",
+    "from": "дэдэгнэх",
+    "to": "дэдгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：дэдгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/37841"
+  },
+  {
+    "id": "entry-11a99678-a337-5609-9e46-888354259ec9",
+    "mongolian": "ᠳᠡᠪᠢᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "debigenekU",
+    "from": "дэвэгнэх",
+    "to": "дэвгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：дэвгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/37197"
+  },
+  {
+    "id": "entry-08015e28-15dc-52c4-97d4-7061554d4960",
+    "mongolian": "ᠭᠢᠯᠲᠦᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "giltUgenekU",
+    "from": "гилтэгнэх",
+    "to": "гилтгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：гилтгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/23977"
+  },
+  {
+    "id": "entry-e67022f8-3afe-5e0c-8cee-aa474a909cd9",
+    "mongolian": "ᠪᠥᠷᠲᠥᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "bOrtOgenekU",
+    "from": "бөртөгнөх",
+    "to": "бөртгөнөх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -өгнөх → -гөнөх 规则：бөртгөнөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/16428"
+  },
+  {
+    "id": "entry-ee1761cb-facd-5d89-a018-3ed11be5b3a0",
+    "mongolian": "ᠪᠥᠯᠴᠥᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "bOlcOgenekU",
+    "from": "бөлцөгнөх",
+    "to": "бөлцгөнөх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -өгнөх → -гөнөх 规则：бөлцгөнөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/15986"
+  },
+  {
+    "id": "entry-ee7a583a-732b-556c-9650-19b7663a0db6",
+    "mongolian": "ᠪᠡᠭᠡᠪᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "begebegenekU",
+    "from": "бээвэгнэх",
+    "to": "бээвгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：бээвгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/20581"
+  },
+  {
+    "id": "entry-860c8fa0-8432-574c-ac8b-b468fd881213",
+    "mongolian": "ᠪᠡᠯᠴᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "belcegenekU",
+    "from": "бэлцэгнэх",
+    "to": "бэлцгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：бэлцгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/20125"
+  },
+  {
+    "id": "entry-e377af73-b88d-5955-9408-7867dcd1b773",
+    "mongolian": "ᠪᠡᠭᠴᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "begcegenekU",
+    "from": "бэгцэгнэх",
+    "to": "бэгцгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：бэгцгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/19904"
+  },
+  {
+    "id": "entry-59a0d6ab-0ab2-5de4-98a7-baa0e03b7565",
+    "mongolian": "ᠴᠦᠵᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "cUjegenekU",
+    "from": "цүзэгнэх",
+    "to": "цүзгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：цүзгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/125577"
+  },
+  {
+    "id": "entry-d8f9d9ce-7948-54fa-9ce2-e525a416b815",
+    "mongolian": "ᠴᠡᠵᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "cejegenekU",
+    "from": "цэзэгнэх",
+    "to": "цэзгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：цэзгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/125989"
+  },
+  {
+    "id": "entry-881b85bc-de4c-5a42-8368-815baed7ebca",
+    "mongolian": "ᠴᠡᠳᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "cedegenekU",
+    "from": "цэдэгнэх",
+    "to": "цэдгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：цэдгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/125976"
+  },
+  {
+    "id": "entry-ecb18097-ef46-52ff-8d56-0fe472e6ec7f",
+    "mongolian": "ᠲᠥᠪᠥᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "tObOgenekU",
+    "from": "төвөгнөх",
+    "to": "төвгөнөх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -өгнөх → -гөнөх 规则：төвгөнөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/88136"
+  },
+  {
+    "id": "entry-68866a2e-8382-5f02-83b3-0867ee684c83",
+    "mongolian": "ᠰᠥᠯᠢᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "sOligenekU",
+    "from": "сөлөгнөх",
+    "to": "сөлгөнөх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -өгнөх → -гөнөх 规则：сөлгөнөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/78665"
+  },
+  {
+    "id": "entry-cfa5a874-818b-5863-b41e-2d7a16dcf43c",
+    "mongolian": "ᠰᠥᠳᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "sOdegenekU",
+    "from": "сөдөгнөх",
+    "to": "сөдгөнөх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -өгнөх → -гөнөх 规则：сөдгөнөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/78639"
+  },
+  {
+    "id": "entry-42d97477-ce9c-57d3-82fd-b3ad79234256",
+    "mongolian": "ᠰᠡᠪᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "sebegenekU",
+    "from": "сэвэгнэх",
+    "to": "сэвгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：сэвгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/81255"
+  },
+  {
+    "id": "entry-f8678b80-5c9c-52d3-b746-2171a89268fc",
+    "mongolian": "ᠮᠥᠯᠢᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "mOligenekU",
+    "from": "мөлөгнөх",
+    "to": "мөлгөнөх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -өгнөх → -гөнөх 规则：мөлгөнөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/57786"
+  },
+  {
+    "id": "entry-38150c03-118d-591a-aa55-fa013eaac1a3",
+    "mongolian": "ᠭᠡᠳᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "gedegenekU",
+    "from": "гэдэгнэх",
+    "to": "гэдгэнэх",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -эгнэх → -гэнэх 规则：гэдгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/27718"
+  },
+  {
+    "id": "entry-09d6b7e0-5eb3-590e-9a8c-08da30527cb4",
+    "mongolian": "ᠴᠤᠯᠬᠤᠭᠠᠨᠠᠬᠤ",
+    "transliteration": "culquGanaqu",
+    "from": "цулхганах",
+    "to": "цулхагнах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -хганах → -хагнах 规则：цулхагнах",
+    "source": "https://mongoltoli.mn/dictionary/detail/125114"
+  },
+  {
+    "id": "entry-7c394d15-2eff-5d8d-b2c4-db735921a6c1",
+    "mongolian": "ᠬᠠᠯᠬᠠᠭᠠᠨᠠᠬᠤ",
+    "transliteration": "qalqaGanaqu",
+    "from": "халхганах",
+    "to": "халхагнах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -хганах → -хагнах 规则：халхагнах",
+    "source": "https://mongoltoli.mn/dictionary/detail/104831"
+  },
+  {
+    "id": "entry-ba0e8781-407e-59e9-bea3-e60c4346fab8",
+    "mongolian": "ᠲᠠᠬᠠᠭᠠᠨᠠᠬᠤ",
+    "transliteration": "taqaGanaqu",
+    "from": "таахганах",
+    "to": "таахагнах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -хганах → -хагнах 规则：таахагнах",
+    "source": "https://mongoltoli.mn/dictionary/detail/82929"
+  },
+  {
+    "id": "entry-8dbf799e-0dce-53e6-aabd-b010dc32d3c3",
+    "mongolian": "ᠮᠣᠩᠬᠣᠭᠣᠨᠠᠬᠤ",
+    "transliteration": "mongqoGonaqu",
+    "from": "монхгонох",
+    "to": "монхогнох",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -хгонох → -хогнох 规则：монхогнох",
+    "source": "https://mongoltoli.mn/dictionary/detail/57483"
+  },
+  {
+    "id": "entry-c2e181d8-5e2d-538f-9e3f-9696506a77fb",
+    "mongolian": "ᠭᠤᠩᠬᠠᠭᠠᠨᠠᠬᠤ",
+    "transliteration": "GungqaGanaqu",
+    "from": "гунхганах",
+    "to": "гунхагнах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -хганах → -хагнах 规则：гунхагнах",
+    "source": "https://mongoltoli.mn/dictionary/detail/26457"
+  },
+  {
+    "id": "entry-0d42401a-0b72-5fe4-bdd2-ecb3176ed467",
+    "mongolian": "ᠪᠤᠯᠬᠤᠭᠠᠨᠠᠬᠤ",
+    "transliteration": "bulquGanaqu",
+    "from": "булхганах",
+    "to": "булхагнах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定 -хганах → -хагнах 规则：булхагнах",
+    "source": "https://mongoltoli.mn/dictionary/detail/17361"
+  },
+  {
+    "id": "entry-bb9d6b5f-ea03-5ce9-a3e6-707f733d48a2",
+    "mongolian": "ᠠᠩᠰᠠᠭᠠᠨᠠᠬᠤ",
+    "transliteration": "angsaGanaqu",
+    "from": "ансагнах",
+    "to": "ансганах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 ансганах",
+    "source": "https://mongoltoli.mn/dictionary/detail/141392"
+  },
+  {
+    "id": "entry-57126737-8986-5dfc-a16b-8a1d4aaa48ef",
+    "mongolian": "ᠠᠭᠳᠠᠭᠠᠨᠠᠬᠤ",
+    "transliteration": "aGdaGanaqu",
+    "from": "агдагнах",
+    "to": "агдганах",
+    "category": "khalkha_orthography",
+    "reason": "Журамласан толь 官定拼写 агдганах",
+    "source": "https://mongoltoli.mn/dictionary/detail/1490"
   }
 ]

@@ -1197,3 +1197,71 @@ class ReviewTests(unittest.TestCase):
                 self.assertIn(eid, hits, f'Cyrillic {cyr} not indexed for {eid}')
         finally:
             db.close()
+
+    def test_batch_089_systemic_orthography_cleanup(self):
+        import sqlite3
+        from review_dictionary import ASSETS
+        cc = {r['id']: r for r in json.loads((ASSETS / 'cyrillic-corrections.json').read_text())}
+        cc005 = json.loads((OUT / 'cyrillic-corrections-005.json').read_text())
+        self.assertEqual(len(cc005), 61)
+        for item in cc005:
+            self.assertEqual(cc[item['id']], item)
+        db = sqlite3.connect(ASSETS / 'dictionary.db')
+        try:
+            # Verify major old spellings are completely gone from exact headword index
+            for bad in ('тангис', 'махвод', 'хөмсөгө', 'өрөгдөл', 'хүүхэлдий', 'говчуур', 'хүннүү', 'ухиралт', 'шастар', 'үгийгүү', 'үгийсгэл', 'логика', 'хоорондохь', 'гаднахь', 'дараахь'):
+                cnt = db.execute('SELECT COUNT(*) FROM search_values WHERE field=3 AND c=?', (bad,)).fetchone()[0]
+                self.assertEqual(cnt, 0, f'Old spelling still indexed: {bad}')
+            for cyr, eid in [
+                ('тэнгис', 'entry-1f6127be-80f5-5c9d-954d-56b17f6a8685') if False else ('хөмсөг', 'entry-ddcdaab0-17ea-5efd-82c1-c6237c570a38'),
+                ('махбод', 'entry-e6d14a25-bdaa-50c4-ae8b-7e42197cd9de'),
+                ('өргөдөл', 'entry-d00a86d3-7356-5cdc-b624-26632a3b566d'),
+                ('хүүхэлдэй', 'entry-f00a337d-1388-5bcf-8442-9c39b19b7fb3') if False else ('хүүхэлдэй кино', 'entry-f00a337d-1388-5bcf-8442-9c39b19b7fb3'),
+                ('гэрлийн тэнхлэг', 'entry-32c53737-af54-5f83-bd46-64c1b7d92f86'),
+                ('логик сэтгэхүй', 'entry-ac1dd1cc-a073-5b9e-9be0-3bfd5cd00ac1'),
+                ('үгээгүй анги', 'entry-d1dc607f-a6ed-57bd-8c49-f8cc07a2ad72'),
+                ('хоорондох өнцөг', 'entry-083064ba-e752-5841-9e5a-1702713c2fb9'),
+                ('исэлдэх урвал', 'entry-2f356e36-9416-579a-8850-d21ed4173ed6'),
+                ('өвдөг шороодох', 'entry-7bc4ee17-9e6a-5f12-8e41-8e6c2657db77'),
+            ]:
+                hits = [r[0] for r in db.execute(
+                    'SELECT e.id FROM search_values sv JOIN entries e ON e.pos=sv.pos WHERE sv.field=3 AND sv.c=?',
+                    (cyr.lower(),),
+                )]
+                self.assertIn(eid, hits, f'Corrected Cyrillic {cyr} not indexed for {eid}')
+        finally:
+            db.close()
+
+    def test_batch_090_systemic_orthography_round2(self):
+        import sqlite3
+        from review_dictionary import ASSETS
+        cc = {r['id']: r for r in json.loads((ASSETS / 'cyrillic-corrections.json').read_text())}
+        cc006 = json.loads((OUT / 'cyrillic-corrections-006.json').read_text())
+        self.assertEqual(len(cc006), 155)
+        for item in cc006:
+            self.assertEqual(cc[item['id']], item)
+        db = sqlite3.connect(ASSETS / 'dictionary.db')
+        try:
+            for bad in ('судлагаа', 'харцгай', 'бэлэгшээх', 'бэлэгдэх', 'бэлэгдэл', 'нүцэглэх', 'нөмөглөх', 'одоохь', 'цаашхи', 'дуурьсах', 'сальс', 'хатиг', 'шөвөгрөх', 'төлөгдөх', 'худрагагүй', 'нудрагалах', 'шувтрага', 'шавхрага', 'хомрого', 'цоровгор', 'сээтэгнэх', 'бүлтэгнэх', 'мэлтэгнэх', 'бөртөгнөх', 'адсага', 'шулмас'):
+                cnt = db.execute('SELECT COUNT(*) FROM search_values WHERE field=3 AND c=?', (bad,)).fetchone()[0]
+                self.assertEqual(cnt, 0, f'Old spelling still indexed: {bad}')
+            for cyr, eid in [
+                ('судалгаа', 'entry-f1e78f0a-ca33-561c-98b3-4fd08df0e540'),
+                ('харцага', 'entry-39756f20-f92e-596a-8ec9-aeeb6a344442'),
+                ('бэлгэшээх', 'entry-87efd770-ff7a-5021-9174-07df410073b4'),
+                ('бэлгэдэл', 'entry-58086cd6-00c0-5545-bb18-391ecdd6b9bb'),
+                ('нүцгэлэх', 'entry-263a471c-8acc-5016-990f-0219fa23a148'),
+                ('одоох байдал', 'entry-d22b2a89-3b1a-54aa-b39d-f498cc5443ac'),
+                ('нэр дуурсах', 'entry-c4084f0d-f2e5-584e-8b38-49ee770a4c1e'),
+                ('авын харцага', 'entry-99010789-b1e3-56ff-b5da-b0f32e8c72c8'),
+                ('битүү хатги', 'entry-67a6fd2e-4735-52df-8af1-d48bde884e3a'),
+                ('хударгагүй', 'entry-fb996c15-5cfe-55ab-bd0e-f87d73994102'),
+                ('эжүүхэй хажуухай', 'entry-0bd264f4-b4f6-5bc3-be92-4ef97c243777'),
+            ]:
+                hits = [r[0] for r in db.execute(
+                    'SELECT e.id FROM search_values sv JOIN entries e ON e.pos=sv.pos WHERE sv.field=3 AND sv.c=?',
+                    (cyr.lower(),),
+                )]
+                self.assertIn(eid, hits, f'Corrected Cyrillic {cyr} not indexed for {eid}')
+        finally:
+            db.close()
