@@ -723,7 +723,7 @@ class ReviewTests(unittest.TestCase):
         senses019 = json.loads((OUT / 'definition-senses-019.json').read_text())
         self.assertEqual(len(senses019), 130)
         self.assertEqual(len({r['id'] for r in senses019}), 130)
-        self.assertEqual(len(corrections), 587)
+        self.assertGreaterEqual(len(corrections), 587)
         for item in senses019:
             self.assertEqual(corrections[item['id']]['definition'], item['definition'])
             self.assertEqual(corrections[item['id']]['original'], item['original'])
@@ -1263,5 +1263,150 @@ class ReviewTests(unittest.TestCase):
                     (cyr.lower(),),
                 )]
                 self.assertIn(eid, hits, f'Corrected Cyrillic {cyr} not indexed for {eid}')
+        finally:
+            db.close()
+
+    def test_batch_091_systemic_orthography_round3(self):
+        import sqlite3
+        from review_dictionary import ASSETS
+        cc = {r['id']: r for r in json.loads((ASSETS / 'cyrillic-corrections.json').read_text())}
+        cc007 = json.loads((OUT / 'cyrillic-corrections-007.json').read_text())
+        self.assertEqual(len(cc007), 235)
+        for item in cc007:
+            self.assertEqual(cc[item['id']], item)
+        db = sqlite3.connect(ASSETS / 'dictionary.db')
+        try:
+            for bad in (
+                'зургадугаар', 'нилээд', 'нилээн', 'үмхий', 'дэгдээхий',
+                'төвд', 'түмд', 'эрлийс', 'эрлийсжүүлэг', 'тулдуйдах',
+                'мэдэмхийрэх', 'сүршүүр', 'хуралтай', 'мандариваа', 'монополи',
+                'холера', 'дуурьсгал', 'сулдаа', 'торгуул', 'чанадахь',
+                'хавтга', 'чагтга', 'дүүпүү', 'өслөх', 'өстөн', 'үртэс',
+            ):
+                cnt = db.execute('SELECT COUNT(*) FROM search_values WHERE field=3 AND c=?', (bad,)).fetchone()[0]
+                self.assertEqual(cnt, 0, f'Old spelling still indexed: {bad}')
+            for cyr, eid in [
+                ('зургаадугаар', 'entry-a9234527-74fa-54a5-918f-b6f6af3db579'),
+                ('зургаадугаар сар', 'entry-8aa7848e-c5c8-5599-a3ec-76accee4c3c9'),
+                ('нэлээд', 'entry-3c21684d-f9ba-58e2-b7bc-921d8895865a'),
+                ('өмхий', 'entry-b964ba6f-f475-55fe-bdb7-bcd05e8a507b'),
+                ('дэгдээхэй', 'entry-aa4c9256-9456-5551-b235-dd86f91694dc'),
+                ('Төвөд', 'entry-844375b3-7984-562c-9c16-c566c78e7a37'),
+                ('Төвөд хэл', 'entry-f344ccf2-e00f-5884-8937-7d3d3de96f84'),
+                ('түмэд', 'entry-8c90f374-277c-5167-8740-285b576c1acd'),
+                ('эрлийз', 'entry-6dd35c6b-72bc-562a-93ce-5e44ee2c04b5'),
+                ('бэлгэт эрлийзжүүлэг', 'entry-056b8e09-3e3e-5038-8a72-78cd31d38f76'),
+                ('дулдуйдах', 'entry-7bbc6c4e-68d9-5e3f-96aa-9a3f52f91d79'),
+                ('шүршүүр', 'entry-f507e79f-9ef9-5b02-a438-7dacae853ee1'),
+                ('гал шүршүүр', 'entry-0c7b2302-56f5-5a87-9605-b16348687939'),
+                ('мандарваа цэцэг', 'entry-80dc72fe-164d-5e1d-bc78-829829d606c5'),
+                ('хуралдай', 'entry-da193cb7-0e5d-5a29-b2a0-6ad7429df190'),
+                ('төвд тэмүүлэх хүч', 'entry-7bc17062-d04e-541d-9b21-b5d9c34b6f0b'),
+            ]:
+                hits = [r[0] for r in db.execute(
+                    'SELECT e.id FROM search_values sv JOIN entries e ON e.pos=sv.pos WHERE sv.field=3 AND sv.c=?',
+                    (cyr.lower(),),
+                )]
+                self.assertIn(eid, hits, f'Corrected Cyrillic {cyr} not indexed for {eid}')
+        finally:
+            db.close()
+
+    def test_batch_092_systemic_orthography_round4_and_phrase_sync(self):
+        import sqlite3
+        from review_dictionary import ASSETS
+        cc = {r['id']: r for r in json.loads((ASSETS / 'cyrillic-corrections.json').read_text())}
+        cc008 = json.loads((OUT / 'cyrillic-corrections-008.json').read_text())
+        self.assertEqual(len(cc008), 60)
+        for item in cc008:
+            self.assertEqual(cc[item['id']], item)
+        db = sqlite3.connect(ASSETS / 'dictionary.db')
+        try:
+            for bad in (
+                'олонтаа', 'хоринтаа', 'номуун', 'номуухан', 'салангад',
+                'бужгир', 'бужгиртах', 'онивчих', 'цуврил', 'хучиас',
+                'амьсгаллуур', 'мэдүүллэг', 'шастарч', 'шоомай', 'моотуу',
+                'нэр томъёо', 'үлгэр дууриал', 'үгийсгэх эрх', 'тусгай мэрэгжилтэн',
+                'шүдний палан', 'азрага тавих', 'бор бургаас', 'номуун тогтуун',
+            ):
+                cnt = db.execute('SELECT COUNT(*) FROM search_values WHERE field=3 AND c=?', (bad,)).fetchone()[0]
+                self.assertEqual(cnt, 0, f'Old spelling still indexed: {bad}')
+            for cyr, eid in [
+                ('олонтоо', 'entry-72286fa5-5ddc-53d8-910b-95161e06c173'),
+                ('намуун', 'entry-fd03bee9-2cf9-5a7b-bf48-bc86294a35c9'),
+                ('намуун тогтуун', 'entry-e496ae9a-9108-5183-9bea-e0755e407bb8'),
+                ('салангид', 'entry-8d6e64ab-8768-5d98-b78d-a6515fcda8bb'),
+                ('бужгар', 'entry-3529514a-62e9-5cea-9050-5d8cb9b88042'),
+                ('анивчих', 'entry-c2974beb-0f28-5c28-adbd-5383b26eef9b'),
+                ('цуврал', 'entry-601fd190-36cc-5bac-b4bb-1f0e64bd18c4'),
+                ('нэр томьёо', 'entry-5874a5a8-25ae-56ec-88a4-5b083cf4c4c4'),
+                ('үлгэр дуурайл', 'entry-dbc95e05-bd59-5c6c-89b3-ab9a4b0c268b'),
+                ('үгүйсгэх эрх', 'entry-38930183-9008-538f-a4da-0b5c24610986'),
+                ('тусгай мэргэжилтэн', 'entry-8c5c8f95-4a35-5a6d-9cc7-acd4325a6456'),
+                ('шүдний паалан', 'entry-b4cddde1-19d8-5ec6-9181-0f20a7d190f9'),
+                ('азарга тавих', 'entry-8a69c76b-7512-575e-9156-f055dcb38f9a'),
+                ('бэлгэт үржил', 'entry-6093f63c-ff10-5606-ba72-c3ca8c2e66ab'),
+            ]:
+                hits = [r[0] for r in db.execute(
+                    'SELECT e.id FROM search_values sv JOIN entries e ON e.pos=sv.pos WHERE sv.field=3 AND sv.c=?',
+                    (cyr.lower(),),
+                )]
+                self.assertIn(eid, hits, f'Corrected Cyrillic {cyr} not indexed for {eid}')
+        finally:
+            db.close()
+
+    def test_batch_093_quality_leap_definitions_and_modern_entries(self):
+        import re
+        import sqlite3
+        from review_dictionary import ASSETS
+        dc_all = {r['id']: r for r in json.loads((ASSETS / 'definition-corrections.json').read_text())}
+        dc093 = json.loads((OUT / 'definition-corrections-093.json').read_text())
+        self.assertEqual(len(dc093), 289)
+        for item in dc093:
+            self.assertEqual(dc_all[item['id']], item)
+        sup_all = json.loads((ASSETS / 'supplemental-entries.json').read_text())
+        sup093 = [r for r in sup_all if r['id'].startswith('entry-modern-093-')]
+        self.assertEqual(len(sup093), 56)
+
+        db = sqlite3.connect(f"file:{ASSETS / 'dictionary.db'}?mode=ro", uri=True)
+        try:
+            rows = {r[0]: json.loads(r[1]) for r in db.execute('SELECT id, payload FROM entries')}
+            self.assertEqual(len(rows), 52960)
+            # Refined 089-092 cards & Pan-Mongolian de-overtagging
+            self.assertIn('〈蒙古国〉议会，呼拉尔', rows['entry-4436933f-36cc-5dac-aacf-b36d0caaeb3d']['resolved_definition'])
+            self.assertIn('〔形〕〈蒙古国〉〈口〉截然不同的', rows['entry-f3e58847-c349-5208-9e39-9752d88038d0']['resolved_definition'])
+            self.assertNotIn('〈蒙古国〉', rows['entry-3b976978-f52e-5a71-9d79-399b841d657f']['resolved_definition'])
+            self.assertNotIn('〈蒙古国〉', rows['entry-02cb7e89-3be4-5af0-af25-9ce0ec163910']['resolved_definition'])
+            self.assertIn('〈蒙古国〉〈医〉宫内节育器', rows['entry-8243369f-c4e7-5c6a-8994-f197b234c98c']['resolved_definition'])
+            # Hard OCR / blank-def / broken-bracket / missing-① repairs
+            self.assertEqual(rows['entry-5df7b342-dc58-5b84-9f0f-88d6b15c9317']['resolved_definition'], '〔名〕〈动〉美洲豹，美洲虎。')
+            self.assertIn('〔语〕不(表示否定、否认)', rows['entry-7b61d08a-0b5a-5499-896b-c27b66636d89']['resolved_definition'])
+            self.assertIn('①肾，腰子', rows['entry-cbf5d36a-5f22-5f21-930f-eb6642f0edba']['resolved_definition'])
+            self.assertIn('②睾丸', rows['entry-cbf5d36a-5f22-5f21-930f-eb6642f0edba']['resolved_definition'])
+            self.assertIn('②〈生〉核：', rows['entry-0c53375b-8fa3-5e21-bb87-e7afdeb78325']['resolved_definition'])
+            self.assertIn('既宽敞又明亮', rows['entry-1c277c72-466f-577d-8b7c-818d02ba6ab0']['resolved_definition'])
+            self.assertEqual(rows['entry-8897eb9d-fa57-5149-9b3d-aed170657e5e']['pronunciation_extra'], 'сурталчилгаа')
+            # Zero empty-before-colon and zero blank-POS definitions across the entire DB
+            for eid, e in rows.items():
+                disp = e.get('resolved_definition') or e.get('definition') or ''
+                self.assertIsNone(re.search(r'[①②③④⑤⑥⑦⑧⑨⑩](?:〈[^〉]+〉)?[：:]', disp), f'Empty gloss before colon: {eid}')
+                self.assertIsNone(re.search(r'〔[^〕]+〕[。；]$', disp), f'Blank POS def: {eid}')
+            # Modern supplemental headwords indexed in Cyrillic
+            for cyr, eid in [
+                ('интернэт', 'entry-modern-093-internet'),
+                ('цахим', 'entry-modern-093-tsakhim'),
+                ('хиймэл оюун ухаан', 'entry-modern-093-khiimel-oyuun-ukhaan'),
+                ('ухаалаг утас', 'entry-modern-093-ukhaalag-utas'),
+                ('түгжрэл', 'entry-modern-093-tugjrel'),
+                ('иргэний үнэмлэх', 'entry-modern-093-irgenii-unemlekh'),
+                ('вакцин', 'entry-modern-093-vaktsin'),
+                ('эмийн сан', 'entry-modern-093-emiin-san'),
+                ('зочид буудал', 'entry-modern-093-zochid-buudal'),
+                ('агааржуулагч', 'entry-modern-093-agaarjuulagch'),
+            ]:
+                hits = [r[0] for r in db.execute(
+                    'SELECT e.id FROM search_values sv JOIN entries e ON e.pos=sv.pos WHERE sv.field=3 AND sv.c=?',
+                    (cyr,),
+                )]
+                self.assertIn(eid, hits, f'Modern supplemental Cyrillic {cyr} not indexed')
         finally:
             db.close()
