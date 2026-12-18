@@ -91612,7 +91612,7 @@
     "id": "entry-0f2c23e7-1385-5c2f-b276-3675fac6fff0",
     "mongolian": "ᠪᠣᠭᠣᠯᠴᠢᠯᠠᠬᠤ ᠬᠥᠮᠦᠵᠢᠯ",
     "transliteration": "boGolcilaqu kOmUjil",
-    "cyrillic": "боолчлох хөмүүжил",
+    "cyrillic": "боолчлох хүмүүжил",
     "source": "unique_component_composition_2026-12-18"
   },
   {
@@ -94111,7 +94111,7 @@
     "id": "entry-db26039f-62eb-5728-b8cc-66611cf8979f",
     "mongolian": "ᠰᠣᠶᠣᠯ ᠬᠥᠮᠦᠵᠢᠯ",
     "transliteration": "soyol kOmUjil",
-    "cyrillic": "соёл хөмүүжил",
+    "cyrillic": "соёл хүмүүжил",
     "source": "unique_component_composition_2026-12-18"
   },
   {
@@ -95686,7 +95686,7 @@
     "id": "entry-eb3219fd-241c-5166-ab46-afac1515f92f",
     "mongolian": "ᠬᠢᠴᠢᠶᠡᠯ ᠬᠥᠮᠦᠵᠢᠯ",
     "transliteration": "kiciyel kOmUjil",
-    "cyrillic": "хичээл хөмүүжил",
+    "cyrillic": "хичээл хүмүүжил",
     "source": "unique_component_composition_2026-12-18"
   },
   {
@@ -96533,7 +96533,7 @@
     "id": "entry-55a7bd04-fe9c-5b35-a28f-b3b178eeb646",
     "mongolian": "ᠴᠢᠭᠯᠡᠯᠲᠡᠢ ᠬᠥᠮᠦᠵᠢᠭᠦᠯᠬᠦ",
     "transliteration": "cigleltei kOmUjigUlkU",
-    "cyrillic": "чиглэлтэй хөмүүжүүлэх",
+    "cyrillic": "чиглэлтэй хүмүүжүүлэх",
     "source": "unique_component_composition_2026-12-18"
   },
   {
@@ -171519,5 +171519,12 @@
     "transliteration": "yosolal jocilal-un tobciy_a",
     "cyrillic": "ёслол зочлолын товчоо",
     "source": "Batch 087 (tail-case-curated-gems)"
+  },
+  {
+    "id": "entry-5b6ad100-4a22-52ef-8f88-c2a19ca5fdc6",
+    "mongolian": "ᠴᠠᠬᠢᠯᠭᠠᠨᠴᠢᠯᠠᠭᠰᠠᠨ ᠰᠤᠷᠭᠠᠨ ᠬᠥᠮᠦᠵᠢᠯ",
+    "transliteration": "cakilGancilaGsan surGan kOmUjil",
+    "cyrillic": "цахилгаанчилсан сурган хүмүүжил",
+    "source": "Batch 088 (humuujil-orthography-followup)"
   }
 ]

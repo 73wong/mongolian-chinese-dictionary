@@ -819,7 +819,7 @@ class ReviewTests(unittest.TestCase):
         cc003 = json.loads((OUT / 'cyrillic-corrections-003.json').read_text())
         self.assertEqual(len(cc003), 69)
         self.assertEqual(len({r['id'] for r in cc003}), 69)
-        self.assertEqual(len(cc), 156)
+        self.assertGreaterEqual(len(cc), 156)
         for item in cc003:
             self.assertEqual(cc[item['id']], item)
         b072 = json.loads((OUT / 'cyrillic-072.json').read_text())
@@ -1153,6 +1153,42 @@ class ReviewTests(unittest.TestCase):
                 ('тооны компьютер', 'entry-2ea0109f-1bf1-5c32-aed3-80381f449a56'),
                 ('тонн-километр', 'entry-be6a34e0-b0f6-5f10-a564-3cd668ecf127'),
                 ('ёслол зочлолын товчоо', 'entry-6ab8099a-0cd6-5948-885e-719bf63dcf8c'),
+            ]:
+                hits = [r[0] for r in db.execute(
+                    'SELECT e.id FROM search_values sv JOIN entries e ON e.pos=sv.pos WHERE sv.field=3 AND sv.c=?',
+                    (cyr.lower(),),
+                )]
+                self.assertIn(eid, hits, f'Cyrillic {cyr} not indexed for {eid}')
+        finally:
+            db.close()
+
+    def test_batch_088_humuujil_orthography(self):
+        import sqlite3
+        from review_dictionary import ASSETS
+        cc = {r['id']: r for r in json.loads((ASSETS / 'cyrillic-corrections.json').read_text())}
+        cc004 = json.loads((OUT / 'cyrillic-corrections-004.json').read_text())
+        self.assertEqual(len(cc004), 5)
+        for item in cc004:
+            self.assertEqual(cc[item['id']], item)
+        ca = {r['id']: r for r in json.loads((ASSETS / 'cyrillic-additions.json').read_text())}
+        b088 = json.loads((OUT / 'cyrillic-088.json').read_text())
+        self.assertEqual(len(b088), 1)
+        self.assertEqual(ca[b088[0]['id']], b088[0])
+        db = sqlite3.connect(ASSETS / 'dictionary.db')
+        try:
+            bad = db.execute("SELECT COUNT(*) FROM search_values WHERE field=3 AND c LIKE '%хөмүүж%'").fetchone()[0]
+            self.assertEqual(bad, 0)
+            for cyr, eid in [
+                ('хүмүүжил', 'entry-35b76d91-a670-59e2-a02c-46dd7b93040b'),
+                ('хүмүүжих', 'entry-70d65421-c6ed-5766-9a60-4bf5bcbe1389'),
+                ('хүмүүжүүлэх', 'entry-9c65a5e6-1a24-56b7-9c4d-18a2843deb33'),
+                ('хүмүүжүүлэгч', 'entry-cdb6d096-8a84-5b6e-9e19-8ad37ed8e3b0'),
+                ('хүмүүжүүлэл', 'entry-8bfbb818-70a9-57b7-9244-91d11cfa1e7d'),
+                ('боолчлох хүмүүжил', 'entry-0f2c23e7-1385-5c2f-b276-3675fac6fff0'),
+                ('соёл хүмүүжил', 'entry-db26039f-62eb-5728-b8cc-66611cf8979f'),
+                ('хичээл хүмүүжил', 'entry-eb3219fd-241c-5166-ab46-afac1515f92f'),
+                ('чиглэлтэй хүмүүжүүлэх', 'entry-55a7bd04-fe9c-5b35-a28f-b3b178eeb646'),
+                ('цахилгаанчилсан сурган хүмүүжил', 'entry-5b6ad100-4a22-52ef-8f88-c2a19ca5fdc6'),
             ]:
                 hits = [r[0] for r in db.execute(
                     'SELECT e.id FROM search_values sv JOIN entries e ON e.pos=sv.pos WHERE sv.field=3 AND sv.c=?',
