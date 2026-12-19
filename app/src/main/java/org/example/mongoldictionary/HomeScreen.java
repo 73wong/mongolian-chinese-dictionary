@@ -54,6 +54,11 @@ final class HomeScreen extends DictionaryScreen {
         }
         SharedPreferences options = host.getSharedPreferences("ui", host.MODE_PRIVATE);
         scope = options.getInt("scope", 0);
+        // Older versions exposed definition-only search (4). Chinese is covered by all fields.
+        if (scope < 0 || scope > 3) {
+            scope = 0;
+            options.edit().putInt("scope", 0).putInt("match", 3).apply();
+        }
         matchMode = scope == 0 ? 3 : options.getInt("match", 0);
         ignoreCase = options.getBoolean("ignoreCase", false);
         fuzzy = options.getBoolean("fuzzyTransliteration", true);
@@ -82,14 +87,21 @@ final class HomeScreen extends DictionaryScreen {
         out.putBoolean("favorites", onlyFavorites);
     }
 
-    private String[] scopes() { return new String[]{tr("全部字段"), tr("传统蒙古文"), tr("转写字母"), tr("西里尔蒙古文"), tr("中文释义")}; }
+    private void updateSearchHint() {
+        switch (scope) {
+            case 1: search.setHint(tr("搜传统蒙古文")); break;
+            case 2: search.setHint(tr("搜转写字母")); break;
+            case 3: search.setHint(tr("搜西里尔蒙古文")); break;
+            default: search.setHint(tr("搜蒙文、转写或中文"));
+        }
+    }
+
     void show() {
         host.audio.stopAudio();
         host.details = false;
         host.settingsOpen = false;
         host.shell();
 
-        // Swiss Editorial top chrome: optically left-aligned menu + subtle input guide link
         LinearLayout topBar = new LinearLayout(host);
         topBar.setGravity(Gravity.CENTER_VERTICAL);
         host.root.addView(topBar, new LinearLayout.LayoutParams(-1, dp(48)));
@@ -104,18 +116,6 @@ final class HomeScreen extends DictionaryScreen {
         startupMenu.setOnClickListener(v -> host.settingsPage());
         startupMenu.setEnabled(host.loaded);
         topBar.addView(startupMenu, new LinearLayout.LayoutParams(dp(44), dp(44)));
-        topBar.addView(new View(host), new LinearLayout.LayoutParams(0, 1, 1));
-        TextView help = new TextView(host);
-        help.setText(tr("输入指南"));
-        help.setTextSize(13);
-        help.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        help.setTextColor(UiTheme.colors(host).INK_SECONDARY);
-        help.setGravity(Gravity.CENTER);
-        help.setMinHeight(dp(44));
-        help.setPadding(dp(12), 0, dp(2), 0);
-        help.setBackground(UiTheme.rippleGhost(host, 10));
-        help.setOnClickListener(v -> host.openInputGuide());
-        topBar.addView(help);
 
         // Collapsible Swiss Editorial Masthead
         final LinearLayout landing = new LinearLayout(host);
@@ -160,7 +160,7 @@ final class HomeScreen extends DictionaryScreen {
         search.setTextSize(16);
         search.setTextColor(UiTheme.colors(host).INK);
         search.setHintTextColor(UiTheme.colors(host).INK_MUTED);
-        search.setHint(tr("搜蒙文、转写或中文"));
+        updateSearchHint();
         search.setBackgroundColor(Color.TRANSPARENT);
         search.setContentDescription(tr("搜索词条"));
         search.setText(query);
@@ -311,6 +311,7 @@ final class HomeScreen extends DictionaryScreen {
     }
 
     private void saveSearchOptions() {
+        updateSearchHint();
         if (scope == 0) matchMode = 3;
         host.getSharedPreferences("ui", host.MODE_PRIVATE).edit()
             .putInt("scope", scope).putInt("match", matchMode)
@@ -480,7 +481,7 @@ final class HomeScreen extends DictionaryScreen {
     void refresh() {
         visible.clear();
         updateFavoritesChip();
-        filterTag.setText((scope == 0 ? "" : scopes()[scope]) + "  ×");
+        if (scope != 0) filterTag.setText(tr(SearchFilterSheet.scopeLabel(scope)) + "  ×");
         ((View) filterTag.getParent()).setVisibility(scope == 0 ? View.GONE : View.VISIBLE);
         if (loadMoreButton != null) loadMoreButton.setVisibility(View.GONE);
         if (clearHistoryButton != null) clearHistoryButton.setVisibility(View.GONE);
@@ -489,7 +490,9 @@ final class HomeScreen extends DictionaryScreen {
         searchHandler.removeCallbacksAndMessages(null);
         final String requested = query;
         final int selectedScope = scope, selectedMode = matchMode, limit = searchLimit;
-        final boolean folded = ignoreCase, ambiguous = fuzzy, starsOnly = onlyFavorites;
+        final boolean folded = selectedScope != 1 && ignoreCase;
+        final boolean ambiguous = (selectedScope == 0 || selectedScope == 2) && fuzzy;
+        final boolean starsOnly = onlyFavorites;
         final Set<String> stars = new HashSet<>(host.favorites);
         final List<String> recentIds = new ArrayList<>(host.history);
         final List<JSONObject> snapshot = host.entries;

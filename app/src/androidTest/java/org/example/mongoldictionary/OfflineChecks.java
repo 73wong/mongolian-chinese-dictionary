@@ -9,7 +9,7 @@ public final class OfflineChecks {
   Context isolated=new ContextWrapper(context){@Override public File getFilesDir(){return dir;} @Override public File getCacheDir(){return dir;}};
   try {
    DictionaryStore store=new DictionaryStore(isolated);List<JSONObject> rows=store.load();
-   ImportChecks.require(rows.size()==52904,"bundled dictionary count");
+   ImportChecks.require(rows.size()==ImportChecks.bundledCount(isolated),"bundled dictionary count");
    int mand=0,mend=0,audio=0;JSONObject sample=null;
    for(JSONObject row:rows){
     if(SearchRules.matches(row,"mand",2,0,false,false))mand++;

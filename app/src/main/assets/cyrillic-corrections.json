@@ -6717,5 +6717,2120 @@
     "to": "сурталчилгаа",
     "source": "https://mongoltoli.mn/dictionary/detail/79967",
     "note": "Batch 093 拼写同步 (сурталчлага→сурталчилгаа): 对齐 MongolToli #79967 标准喀尔喀正字法。"
+  },
+  {
+    "id": "entry-6bdc41cd-4108-5504-a8e8-5055bb43d712",
+    "mongolian": "ᠥᠮᠥᠭᠯᠡᠭᠴᠢ",
+    "transliteration": "OmOglegci",
+    "from": "өмөглөгч",
+    "to": "өмгөөлөгч",
+    "source": "https://mongoltoli.mn/dictionary/detail/71600",
+    "note": "Batch 094 拼写同步 (өмөглөгч→өмгөөлөгч): 对齐 MongolToli #71600 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-c94c7263-d06f-5fe0-9384-f33f28b7cf6c",
+    "mongolian": "ᠦᠰᠦᠴᠢᠨ",
+    "transliteration": "UsUcin",
+    "from": "үсч(ин)",
+    "to": "үсчин",
+    "source": "https://mongoltoli.mn/dictionary/detail/101380",
+    "note": "Batch 094 拼写同步 (үсч(ин)→үсчин): 对齐 MongolToli #101380 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-f290cc57-b642-501b-843b-5245e3ce5e43",
+    "mongolian": "ᠠᠨᠠᠭ᠎ᠠ",
+    "transliteration": "anaG_a",
+    "from": "анага",
+    "to": "анаа",
+    "source": "https://mongoltoli.mn/dictionary/detail/5495",
+    "note": "mnwiktionary 对照，野外临时搭的住所，排除伤疤等同形义。"
+  },
+  {
+    "id": "entry-d75d8cad-5d62-55f5-be65-ebdac492e952",
+    "mongolian": "ᠠᠩᠭᠠᠭ᠎ᠠ",
+    "transliteration": "angGaG_a",
+    "from": "ангага",
+    "to": "ангаа",
+    "source": "https://mongoltoli.mn/dictionary/detail/5568",
+    "note": "mnwiktionary 对照，口渴，例句为解渴。"
+  },
+  {
+    "id": "entry-1fdce8e9-07fe-5c42-98ea-21f4d87085ad",
+    "mongolian": "ᠠᠪᠴᠠᠯᠳᠤᠩᠭᠤᠢ",
+    "transliteration": "abcaldungGui",
+    "from": "авцалдангүй",
+    "to": "авцалдангуй",
+    "source": "https://mongoltoli.mn/dictionary/detail/1293",
+    "note": "eck 对照，连贯、衔接紧密，非否定后缀。"
+  },
+  {
+    "id": "entry-50518b2e-0760-5f8f-b918-b4a27f491b95",
+    "mongolian": "ᠠᠭᠰᠠᠭᠠᠳᠠᠬᠤ",
+    "transliteration": "aGsaGadaqu",
+    "from": "агсгадах",
+    "to": "агсагадах",
+    "source": "https://mongoltoli.mn/dictionary/detail/1659",
+    "note": "mnwiktionary 对照，长途骑行疲劳。"
+  },
+  {
+    "id": "entry-ae86483d-5f31-5a4c-92b6-d2839f67446d",
+    "mongolian": "ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ",
+    "transliteration": "amur tUbsin",
+    "from": "амар түвшин",
+    "to": "амар төвшин",
+    "source": "https://mongoltoli.mn/dictionary/detail/4565",
+    "note": "核对词头与释义，平安、安宁。"
+  },
+  {
+    "id": "entry-8adb39cf-822e-59d1-bf48-bc2a9f478e73",
+    "mongolian": "ᠠᠷᠠᠢ ᠴᠢᠷᠠᠢ",
+    "transliteration": "arai cirai",
+    "from": "арай царай",
+    "to": "арай чарай",
+    "source": "https://mongoltoli.mn/dictionary/detail/6346",
+    "note": "核对词头与释义，勉强、好容易。"
+  },
+  {
+    "id": "entry-78e0fd88-3ed6-5db8-911d-7c4282dab222",
+    "mongolian": "ᠪᠠᠨᠵᠠᠯ",
+    "transliteration": "banjal",
+    "from": "банжил",
+    "to": "банзал",
+    "source": "https://mongoltoli.mn/dictionary/detail/11500",
+    "note": "kaikki 对照，喇嘛裙衣及裙子，同条参见词也作此拼写。"
+  },
+  {
+    "id": "entry-8929368d-d28d-57b2-9491-f2c5e4c60a29",
+    "mongolian": "ᠪᠠᠳᠮᠠᠷᠠᠭ᠎ᠠ",
+    "transliteration": "badmaraG_a",
+    "from": "бадмарага",
+    "to": "бадмаараг",
+    "source": "https://mongoltoli.mn/dictionary/detail/10380",
+    "note": "eck、mazaalai、mnwiktionary 对照，红宝石。"
+  },
+  {
+    "id": "entry-82de3e22-65ce-5d78-b860-26eee90575aa",
+    "mongolian": "ᠪᠠᠳᠮᠠᠷᠠᠭ᠎ᠠ ᠤᠯᠠᠭᠠᠨ",
+    "transliteration": "badmaraG_a ulaGan",
+    "from": "бадмарага улаан",
+    "to": "бадмаараг улаан",
+    "source": "https://mongoltoli.mn/dictionary/detail/10380",
+    "note": "首词与红宝石词头一致，仅同步首词，宝石红。"
+  },
+  {
+    "id": "entry-e3d7aa40-cdb7-566b-9d61-e0835eff7698",
+    "mongolian": "ᠪᠠᠳᠮᠠᠷᠠᠭ᠎ᠠ ᠥᠩᠭᠡ",
+    "transliteration": "badmaraG_a Ongge",
+    "from": "бадмарага өнгө",
+    "to": "бадмаараг өнгө",
+    "source": "https://mongoltoli.mn/dictionary/detail/10380",
+    "note": "首词与红宝石词头一致，仅同步首词，红宝石色。"
+  },
+  {
+    "id": "entry-be004cc0-6fb1-5757-9acd-59299729eb70",
+    "mongolian": "ᠪᠠᠷᠠᠭᠤᠨ ᠬᠣᠢᠲᠤ",
+    "transliteration": "baraGun qoitu",
+    "from": "баруун хойт",
+    "to": "баруун хойд",
+    "source": "https://mongoltoli.mn/dictionary/detail/12406",
+    "note": "核对词头与释义，西北。"
+  },
+  {
+    "id": "entry-017bcc05-074c-5723-b8e5-63c566ad4ab4",
+    "mongolian": "ᠪᠡᠢᠰᠡ",
+    "transliteration": "beise",
+    "from": "бээс",
+    "to": "бэйс",
+    "source": "https://mongoltoli.mn/dictionary/detail/19937",
+    "note": "eck 对照，清代爵位贝子。"
+  },
+  {
+    "id": "entry-87ceac2a-db5a-559f-a580-87d1b982b154",
+    "mongolian": "ᠪᠡᠯᠪᠡᠰᠦᠷᠡᠯ",
+    "transliteration": "belbesUrel",
+    "from": "бэлбэсрэл",
+    "to": "бэлэвсрэл",
+    "source": "https://mongoltoli.mn/dictionary/detail/20196",
+    "note": "eck 对照，丧事、居丧。"
+  },
+  {
+    "id": "entry-3558e956-a4d0-5b79-8cf5-59abd3954992",
+    "mongolian": "ᠪᠡᠯᠭᠡ",
+    "transliteration": "belge /1",
+    "from": "бэлэг",
+    "to": "бэлгэ",
+    "source": "https://mongoltoli.mn/dictionary/detail/19967",
+    "note": "核对词头与释义，征兆、象征，区分礼物 бэлэг。"
+  },
+  {
+    "id": "entry-f7444d4a-04a9-5f44-b98d-5a47b2e78886",
+    "mongolian": "ᠪᠡᠯᠭᠡ",
+    "transliteration": "belge /2",
+    "from": "бэлэг",
+    "to": "бэлгэ",
+    "source": "https://mongoltoli.mn/dictionary/detail/19984",
+    "note": "核对词头与释义，区分性别，与礼物异义。"
+  },
+  {
+    "id": "entry-f23bba41-3e62-593b-bdd5-743edda7e6c0",
+    "mongolian": "ᠪᠡᠯᠭᠡ ᠢᠷᠥᠭᠡᠯ",
+    "transliteration": "belge irOgel",
+    "from": "бэлэг ерөөл",
+    "to": "бэлгэ ерөөл",
+    "source": "https://mongoltoli.mn/dictionary/detail/19967",
+    "note": "同一传统蒙古文首词，按原义仅同步首词标准拼写。"
+  },
+  {
+    "id": "entry-e77b7e6d-9de4-567c-a488-faf7c05ea048",
+    "mongolian": "ᠪᠡᠯᠭᠡ ᠰᠢᠩᠭᠡᠬᠦ",
+    "transliteration": "belge singgekU",
+    "from": "бэлэг шингэх",
+    "to": "бэлгэ шингэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/19978",
+    "note": "核对词头与释义，吉兆应验。"
+  },
+  {
+    "id": "entry-bb6fc55d-691d-50ea-9e08-7d6b26bd0e1a",
+    "mongolian": "ᠪᠡᠯᠭᠡ ᠲᠠᠯᠪᠢᠬᠤ",
+    "transliteration": "belge talbiqu",
+    "from": "бэлэг тавих",
+    "to": "бэлгэ тавих",
+    "source": "https://mongoltoli.mn/dictionary/detail/19967",
+    "note": "同一传统蒙古文首词，按原义仅同步首词标准拼写。"
+  },
+  {
+    "id": "entry-3a8fce8b-48ea-5763-a44d-56ded27ee1cb",
+    "mongolian": "ᠪᠡᠯᠭᠡ ᠲᠡᠮᠳᠡᠭ",
+    "transliteration": "belge temdeg",
+    "from": "бэлэг тэмдэг",
+    "to": "бэлгэ тэмдэг",
+    "source": "https://mongoltoli.mn/dictionary/detail/19969",
+    "note": "核对词头与释义，象征、标志，另核 #92744。"
+  },
+  {
+    "id": "entry-2de800e2-a14a-57ce-a1ae-08fc25ed4d78",
+    "mongolian": "ᠪᠡᠯᠭᠡ ᠳᠡᠮᠪᠡᠷᠢᠯ",
+    "transliteration": "belge demberil",
+    "from": "бэлэг дэмбэрэл",
+    "to": "бэлгэ дэмбэрэл",
+    "source": "https://mongoltoli.mn/dictionary/detail/19981",
+    "note": "核对词头与释义，吉祥、祝愿。"
+  },
+  {
+    "id": "entry-acdbf630-40d2-5916-a5ba-8f736ffdc9bb",
+    "mongolian": "ᠪᠡᠯᠭᠡᠲᠡᠢ",
+    "transliteration": "belgetei",
+    "from": "бэлэгтэй",
+    "to": "бэлгэтэй",
+    "source": "https://mongoltoli.mn/dictionary/detail/20019",
+    "note": "核对词头与释义，吉祥的，区别于带奖品的 бэлэгтэй。"
+  },
+  {
+    "id": "entry-3f627095-fd90-5e34-a1cc-aa8a9dec456a",
+    "mongolian": "ᠴᠠᠢ ᠰᠦᠯᠡᠬᠦ",
+    "transliteration": "cai sUlekU",
+    "from": "цай сүүлэх",
+    "to": "цай сүлэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/122487",
+    "note": "核对词头与释义，茶中兑奶。"
+  },
+  {
+    "id": "entry-69a8fc9e-79e9-5fe1-8a52-4982f02c63f5",
+    "mongolian": "ᠴᠠᠰᠤ ᠪᠤᠲᠠᠷᠠᠬᠤ",
+    "transliteration": "casu butaraqu",
+    "from": "цас бутрах",
+    "to": "цас будрах",
+    "source": "https://mongoltoli.mn/dictionary/detail/123157",
+    "note": "核对词头与释义，雪花飘落。"
+  },
+  {
+    "id": "entry-1553009f-36cc-5eeb-96c8-5cc0d0d60bea",
+    "mongolian": "ᠴᠢᠰᠴᠡᠦ",
+    "transliteration": "cisceU",
+    "from": "цэсчүү",
+    "to": "чисчүү",
+    "source": "https://mongoltoli.mn/dictionary/detail/128045",
+    "note": "eck 对照，柞蚕丝织物。"
+  },
+  {
+    "id": "entry-cc09f5ee-6fce-577d-8013-f58eec013c7a",
+    "mongolian": "ᠴᠣᠭᠣ ᠰᠢᠷᠳᠡᠬᠦ",
+    "transliteration": "coGo sirdekU",
+    "from": "цоо ширдэх",
+    "to": "цоо ширтэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/124100",
+    "note": "核对词头与释义，死死盯住。"
+  },
+  {
+    "id": "entry-a2420a85-1fdd-5cd5-9d54-0cea40ebdb3f",
+    "mongolian": "ᠴᠦᠩᠬᠦ",
+    "transliteration": "cUngkU",
+    "from": "цунх",
+    "to": "цүнх",
+    "source": "https://mongoltoli.mn/dictionary/detail/125642",
+    "note": "eck 对照，提包，参照皮包例及同义词。"
+  },
+  {
+    "id": "entry-bc0fd9f0-0cb3-5591-880f-67ffc5c9041a",
+    "mongolian": "ᠳᠠᠭᠢᠨᠢ",
+    "transliteration": "dagini",
+    "from": "дагни",
+    "to": "дагина",
+    "source": "https://mongoltoli.mn/dictionary/detail/30144",
+    "note": "eck、mazaalai 对照，神话中的仙女。"
+  },
+  {
+    "id": "entry-70b74615-3d9b-5e98-bdc5-072d2dcb1e04",
+    "mongolian": "ᠳᠥᠯᠭᠡᠨ ᠲᠦᠪᠰᠢᠨ",
+    "transliteration": "dOlgen tUbsin",
+    "from": "дөлгөөн түвшин",
+    "to": "дөлгөөн төвшин",
+    "source": "https://mongoltoli.mn/dictionary/detail/88218",
+    "note": "核对词头与释义，温和、稳重。"
+  },
+  {
+    "id": "entry-0f1e3699-7311-5b12-9710-e198dcf90995",
+    "mongolian": "ᠳᠥᠷᠪᠡᠨᠲᠡ",
+    "transliteration": "dOrbente",
+    "from": "дөрвөнтээ",
+    "to": "дөрвөнтөө",
+    "source": "https://mongoltoli.mn/dictionary/detail/34825",
+    "note": "eck 对照，四次。"
+  },
+  {
+    "id": "entry-717a8169-f529-5d90-a051-b09d63501c64",
+    "mongolian": "ᠡᠩᠬᠡ ᠲᠦᠪᠰᠢᠨ",
+    "transliteration": "engke tUbsin",
+    "from": "энх түвшин",
+    "to": "энх төвшин",
+    "source": "https://mongoltoli.mn/dictionary/detail/88223",
+    "note": "核对词头与释义，和平、安宁。"
+  },
+  {
+    "id": "entry-bda6bebc-469c-54f4-abe6-64ca8479e738",
+    "mongolian": "ᠡᠷᠭᠢᠯᠭᠡ(᠊ᠨ)",
+    "transliteration": "ergilge(n)",
+    "from": "эрэглэг",
+    "to": "эргэлэг",
+    "source": "https://mongoltoli.mn/dictionary/detail/136838",
+    "note": "eck 对照，旋转、回旋。"
+  },
+  {
+    "id": "entry-2c59c7c4-a068-5815-8205-7f9228ce4978",
+    "mongolian": "ᠭᠡᠨᠡᠳᠲᠡ",
+    "transliteration": "genedte",
+    "from": "гэнт",
+    "to": "гэнэт",
+    "source": "https://mongoltoli.mn/dictionary/detail/28013",
+    "note": "eck、kaikki 对照，突然。"
+  },
+  {
+    "id": "entry-f08da08f-259d-5694-9b1d-98bdf5480089",
+    "mongolian": "ᠭᠡᠨᠡᠳᠲᠡ ᠳᠠᠭᠠᠷᠢᠬᠤ",
+    "transliteration": "genedte daGariqu",
+    "from": "гэнт дайрах",
+    "to": "гэнэт дайрах",
+    "source": "https://mongoltoli.mn/dictionary/detail/28015",
+    "note": "整词 对照，突然袭击，完整短语。"
+  },
+  {
+    "id": "entry-de539e05-f48d-559c-99a6-317cae07c97f",
+    "mongolian": "ᠭᠡᠬᠦ ᠮᠡᠲᠦᠴᠢᠯᠡᠨ",
+    "transliteration": "gekU metUcilen",
+    "from": "гэх мэтэчлэн",
+    "to": "гэх мэтчилэн",
+    "source": "https://mongoltoli.mn/dictionary/detail/60051",
+    "note": "整词 对照，诸如此类，完整短语。"
+  },
+  {
+    "id": "entry-bad8fa6b-61e5-5145-aa75-561af21e549a",
+    "mongolian": "ᠵᠥᠪᠯᠡᠯᠭᠡᠨ",
+    "transliteration": "jOblelgen",
+    "from": "зөвлөлгөөн",
+    "to": "зөвлөгөөн",
+    "source": "https://mongoltoli.mn/dictionary/detail/48282",
+    "note": "eck 对照，商议、协商会议。"
+  },
+  {
+    "id": "entry-7a2971ca-20d1-5e64-bb02-3c1c35fb0b5a",
+    "mongolian": "ᠬᠥᠨᠳᠡᠢ ᠭᠤᠸᠠᠮᠢᠶᠠᠨ",
+    "transliteration": "kOndei Guwamiyan",
+    "from": "хөндий гуамин",
+    "to": "хөндий гоймон",
+    "source": "https://mongoltoli.mn/dictionary/detail/24555",
+    "note": "整词 对照，通心粉，完整短语。"
+  },
+  {
+    "id": "entry-89b3afc0-6c96-59dd-9322-ed2bc40f72b8",
+    "mongolian": "ᠮᠡᠲᠦᠴᠢᠯᠡᠨ",
+    "transliteration": "metUcilen",
+    "from": "мэтэчлэн",
+    "to": "мэтчилэн",
+    "source": "https://mongoltoli.mn/dictionary/detail/60050",
+    "note": "eck 对照，诸如此类。"
+  },
+  {
+    "id": "entry-6f9db8bf-05e9-5080-a363-ecd2121039b7",
+    "mongolian": "ᠮᠡᠷᠭᠡ ᠲᠥᠯᠭᠡ",
+    "transliteration": "merge tOlge",
+    "from": "мэргэ төлөг",
+    "to": "мэргэ төлгө",
+    "source": "https://mongoltoli.mn/dictionary/detail/59884",
+    "note": "核对词头与释义，占卜，区别于羊龄。"
+  },
+  {
+    "id": "entry-7d7e4444-142a-5eb1-bf21-6313d008206e",
+    "mongolian": "ᠬᠠᠩᠪᠤ",
+    "transliteration": "qangbu",
+    "from": "ханба",
+    "to": "хамба",
+    "source": "https://mongoltoli.mn/dictionary/detail/105104",
+    "note": "eck、mazaalai 对照，宗教职衔堪布。"
+  },
+  {
+    "id": "entry-74a73188-50cf-56ab-99fd-7de43fad2642",
+    "mongolian": "ᠬᠠᠩᠪᠤ ᠲᠣᠷᠭ᠎ᠠ",
+    "transliteration": "qangbu torG_a",
+    "from": "ханба торго",
+    "to": "хамба торго",
+    "source": "https://mongoltoli.mn/dictionary/detail/105108",
+    "note": "整词 对照，堪布缎，按织物义核对完整短语。"
+  },
+  {
+    "id": "entry-0ad837e0-ce37-542a-b39d-87ffa8bf69d7",
+    "mongolian": "ᠬᠣᠢᠲᠤ(᠊ᠨ)",
+    "transliteration": "qoitu(n)",
+    "from": "хойт",
+    "to": "хойд",
+    "source": "https://mongoltoli.mn/dictionary/detail/109313",
+    "note": "核对词头与释义，北、后。原词形 #109405 直接参见此形，排除部族义。"
+  },
+  {
+    "id": "entry-ffbc72e9-5853-5a8f-9f81-644888b5ffac",
+    "mongolian": "ᠬᠣᠢᠲᠤ ᠡᠬᠡ",
+    "transliteration": "qoitu eke",
+    "from": "хойт эх",
+    "to": "хойд эх",
+    "source": "https://mongoltoli.mn/dictionary/detail/109326",
+    "note": "核对词头与释义，继母。"
+  },
+  {
+    "id": "entry-7d1953a5-c4b2-5db8-9513-8ef8da52f998",
+    "mongolian": "ᠬᠣᠢᠲᠤ ᠡᠬᠡᠨᠡᠷ",
+    "transliteration": "qoitu ekener",
+    "from": "хойт эхнэр",
+    "to": "хойд эхнэр",
+    "source": "https://mongoltoli.mn/dictionary/detail/109313",
+    "note": "同一传统蒙古文首词，按原义仅同步首词标准拼写。"
+  },
+  {
+    "id": "entry-99d31ef3-40b3-534b-a0fa-1531274c0d07",
+    "mongolian": "ᠬᠣᠢᠲᠤ ᠡᠮ᠎ᠡ",
+    "transliteration": "qoitu em_e",
+    "from": "хойт эм",
+    "to": "хойд эм",
+    "source": "https://mongoltoli.mn/dictionary/detail/109313",
+    "note": "同一传统蒙古文首词，按原义仅同步首词标准拼写。"
+  },
+  {
+    "id": "entry-4b69ba48-c061-5e55-a7c8-5b42e56ad4ab",
+    "mongolian": "ᠬᠣᠢᠲᠤ ᠡᠴᠢᠭᠡ",
+    "transliteration": "qoitu ecige",
+    "from": "хойт эцэг",
+    "to": "хойд эцэг",
+    "source": "https://mongoltoli.mn/dictionary/detail/109325",
+    "note": "核对词头与释义，继父。"
+  },
+  {
+    "id": "entry-8a14cccc-2d7c-52cd-ab49-362addb9453a",
+    "mongolian": "ᠬᠣᠢᠲᠤ ᠦᠶ᠎ᠡ",
+    "transliteration": "qoitu Uy_e",
+    "from": "хойт үе",
+    "to": "хойд үе",
+    "source": "https://mongoltoli.mn/dictionary/detail/109324",
+    "note": "核对词头与释义，后代。"
+  },
+  {
+    "id": "entry-7b90ef50-3ef7-5e52-b5df-086f3950cbf2",
+    "mongolian": "ᠬᠣᠢᠲᠤ ᠨᠠᠰᠤ",
+    "transliteration": "qoitu nasu",
+    "from": "хойт нас",
+    "to": "хойд нас",
+    "source": "https://mongoltoli.mn/dictionary/detail/109332",
+    "note": "核对词头与释义，来生。"
+  },
+  {
+    "id": "entry-82b93d1e-9e1c-53b1-ad2e-8af110d1fdec",
+    "mongolian": "ᠬᠣᠢᠲᠤ ᠪᠡᠶ᠎ᠡ",
+    "transliteration": "qoitu bey_e",
+    "from": "хойт бие",
+    "to": "хойд бие",
+    "source": "https://mongoltoli.mn/dictionary/detail/109319",
+    "note": "核对词头与释义，后部，另核方位词 #109313。"
+  },
+  {
+    "id": "entry-2e669dea-512d-5ce7-9cc2-cae383ad3832",
+    "mongolian": "ᠬᠣᠢᠲᠤ ᠬᠣᠷᠮᠣᠢ",
+    "transliteration": "qoitu qormoi",
+    "from": "хойт хормой",
+    "to": "хойд хормой",
+    "source": "https://mongoltoli.mn/dictionary/detail/109313",
+    "note": "同一传统蒙古文首词，按原义仅同步首词标准拼写。"
+  },
+  {
+    "id": "entry-d1d2a8f4-213e-54e7-b3cc-60e430c5c604",
+    "mongolian": "ᠬᠣᠢᠲᠤ ᠬᠥᠯ",
+    "transliteration": "qoitu kOl",
+    "from": "хойт хөл",
+    "to": "хойд хөл",
+    "source": "https://mongoltoli.mn/dictionary/detail/109320",
+    "note": "核对词头与释义，后腿。"
+  },
+  {
+    "id": "entry-25ea4ef7-5ccc-557f-a10e-bc4a94cb22b3",
+    "mongolian": "ᠬᠣᠢᠲᠤ ᠮᠥᠴᠢ",
+    "transliteration": "qoitu mOci",
+    "from": "хойт мөч",
+    "to": "хойд мөч",
+    "source": "https://mongoltoli.mn/dictionary/detail/109313",
+    "note": "同一传统蒙古文首词，按原义仅同步首词标准拼写。"
+  },
+  {
+    "id": "entry-3a5ec645-5c01-5f46-b208-c6e6915d84b0",
+    "mongolian": "ᠬᠣᠢᠲᠤ ᠲᠥᠷᠥᠯ",
+    "transliteration": "qoitu tOrOl",
+    "from": "хойт төрөл",
+    "to": "хойд төрөл",
+    "source": "https://mongoltoli.mn/dictionary/detail/109331",
+    "note": "核对词头与释义，来世。"
+  },
+  {
+    "id": "entry-8f5e0385-66a1-5e4f-bef7-e4711abc30ca",
+    "mongolian": "ᠬᠣᠢᠲᠤ ᠵᠢᠯ",
+    "transliteration": "qoitu jil",
+    "from": "хойт жил",
+    "to": "хойд жил",
+    "source": "https://mongoltoli.mn/dictionary/detail/109322",
+    "note": "核对词头与释义，明年。"
+  },
+  {
+    "id": "entry-f274804c-d24d-50a9-9b80-5ece551a6544",
+    "mongolian": "ᠬᠤᠪᠢᠶᠠᠷᠢ",
+    "transliteration": "qubiyari",
+    "from": "хувиар",
+    "to": "хуваарь",
+    "source": "https://mongoltoli.mn/dictionary/detail/114204",
+    "note": "eck、kaikki 对照，分配额、刻度及时间表，另核对 #114208。"
+  },
+  {
+    "id": "entry-caa44ae8-7860-5740-8f2d-3c8645344b87",
+    "mongolian": "ᠬᠤᠪᠢᠶᠠᠷᠢᠯᠠᠯᠲᠠ",
+    "transliteration": "qubiyarilalta",
+    "from": "хувиарлалт",
+    "to": "хуваарилалт",
+    "source": "https://mongoltoli.mn/dictionary/detail/114196",
+    "note": "eck 对照，分配。"
+  },
+  {
+    "id": "entry-820f7d62-79ad-584a-8cc1-c84f4a218bb7",
+    "mongolian": "ᠰᠠᠨᠠᠭᠠᠴᠢᠯᠠᠭ᠎ᠠ",
+    "transliteration": "sanaGacilaG_a",
+    "from": "санаачлага",
+    "to": "санаачилга",
+    "source": "https://mongoltoli.mn/dictionary/detail/76483",
+    "note": "eck 对照，倡议。"
+  },
+  {
+    "id": "entry-a1e8c7fc-1761-5a4f-8644-e09bda6223ec",
+    "mongolian": "ᠰᠠᠷᠮᠠᠢ ᠳᠡᠪᠡᠯ",
+    "transliteration": "sarmai debel",
+    "from": "сармай дэвэл",
+    "to": "сармай дээл",
+    "source": "https://mongoltoli.mn/dictionary/detail/77041",
+    "note": "核对词头与释义，毛已稀疏的皮袄。"
+  },
+  {
+    "id": "entry-7a915dc5-b111-5cdd-9cf9-f238e2954fe2",
+    "mongolian": "ᠲᠠᠯᠮᠢᠶ᠎ᠠ",
+    "transliteration": "talmiy_a",
+    "from": "талмиа",
+    "to": "талимаа",
+    "source": "https://mongoltoli.mn/dictionary/detail/84009",
+    "note": "eck 对照，目光柔和。"
+  },
+  {
+    "id": "entry-77b9906e-a730-538b-82c4-1d319e0b0060",
+    "mongolian": "ᠲᠤᠨᠤᠳᠠᠰᠤ",
+    "transliteration": "tunudasu",
+    "from": "тундас",
+    "to": "тунадас",
+    "source": "https://mongoltoli.mn/dictionary/detail/89652",
+    "note": "eck、kaikki 对照，液体中的沉淀物，区别于气象义。"
+  },
+  {
+    "id": "entry-cb1555e6-d9cd-53e6-bf2b-de24e8b5d25b",
+    "mongolian": "ᠲᠥᠯᠭᠡ(᠊ᠨ)",
+    "transliteration": "tOlge(n)",
+    "from": "төлөг",
+    "to": "төлгө",
+    "source": "https://mongoltoli.mn/dictionary/detail/88368",
+    "note": "核对词头与释义，占卜，区分 #88450 羊龄。"
+  },
+  {
+    "id": "entry-50d8abe2-39f1-578f-ae4c-693bd214b5fc",
+    "mongolian": "ᠲᠥᠯᠭᠡ ᠦᠵᠡᠬᠦ",
+    "transliteration": "tOlge UjekU",
+    "from": "төлөг үзэх",
+    "to": "төлгө үзэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/99841",
+    "note": "核对词头与释义，算卦。"
+  },
+  {
+    "id": "entry-5f566eb1-888f-50b6-ba2a-65c1ed61febf",
+    "mongolian": "ᠲᠥᠯᠭᠡ ᠲᠠᠲᠠᠬᠤ",
+    "transliteration": "tOlge tataqu",
+    "from": "төлөг татах",
+    "to": "төлгө татах",
+    "source": "https://mongoltoli.mn/dictionary/detail/88368",
+    "note": "同一传统蒙古文首词，按原义仅同步首词标准拼写。"
+  },
+  {
+    "id": "entry-c82daaf7-7c75-50ec-8914-7ea4439bde38",
+    "mongolian": "ᠭᠠᠨᠳᠢ",
+    "transliteration": "Gandi /1",
+    "from": "гандь",
+    "to": "ганди",
+    "source": "https://mongoltoli.mn/dictionary/detail/22803",
+    "note": "mazaalai 对照，召集僧众的木制响器。"
+  },
+  {
+    "id": "entry-e1597399-9eb6-53b7-b10d-c81cd24464a4",
+    "mongolian": "ᠭᠤᠸᠠᠮᠢᠶᠠᠨ",
+    "transliteration": "Guwamiyan",
+    "from": "гуамин",
+    "to": "гоймон",
+    "source": "https://mongoltoli.mn/dictionary/detail/24553",
+    "note": "kaikki 对照，挂面，同条参见词也作此拼写。"
+  },
+  {
+    "id": "entry-90b78251-55e9-5bf3-9bf1-7f3842098c6f",
+    "mongolian": "ᠱᠣ᠋ ᠲᠥᠯᠭᠡ",
+    "transliteration": "So' tOlge",
+    "from": "шоо төлөг",
+    "to": "шоо төлгө",
+    "source": "https://mongoltoli.mn/dictionary/detail/133244",
+    "note": "核对词头与释义，用骰子占卜。"
+  },
+  {
+    "id": "entry-ee543586-1670-5503-82c5-04b7d0fffb66",
+    "mongolian": "ᠱᠠᠭᠠᠢᠪᠤᠷᠢ",
+    "transliteration": "SaGaiburi",
+    "from": "шагаавар",
+    "to": "шагайвар",
+    "source": "https://mongoltoli.mn/dictionary/detail/129384",
+    "note": "eck 对照，城墙上的射击孔。"
+  },
+  {
+    "id": "entry-30e7d15c-3002-537d-982c-22113653d74a",
+    "mongolian": "ᠠᠪᠠᠳ",
+    "transliteration": "abad",
+    "from": "авад",
+    "to": "авд",
+    "source": "https://mongoltoli.mn/dictionary/detail/914",
+    "note": "容易地，轻易地，区别于动词变位。"
+  },
+  {
+    "id": "entry-c6df4d2a-4cf4-53d4-8c6b-f0c71e165c70",
+    "mongolian": "ᠠᠬᠠᠷ",
+    "transliteration": "aqar",
+    "from": "ахар",
+    "to": "аахар",
+    "source": "https://mongoltoli.mn/dictionary/detail/505",
+    "note": "词头仅用于本条所示的固定搭配，另核 #506。"
+  },
+  {
+    "id": "entry-501ceca5-2024-5a6f-82cb-31c94c57b201",
+    "mongolian": "ᠪᠠᠨᠳᠢᠳᠠ",
+    "transliteration": "bandida",
+    "from": "бандид",
+    "to": "бандида",
+    "source": "https://mongoltoli.mn/dictionary/detail/11471",
+    "note": "佛教称号班弟达。"
+  },
+  {
+    "id": "entry-bc6270c8-e1f7-5b37-abde-48124071e34c",
+    "mongolian": "ᠪᠠᠳᠮ᠎ᠠ(᠊ᠨ)",
+    "transliteration": "badm_a(n) /1",
+    "from": "бадма(н)",
+    "to": "бадам",
+    "source": "https://mongoltoli.mn/dictionary/detail/10302",
+    "note": "传统词头对照 ECK 与 Mazaalai 均支持 бадам，详解中的 бадам цэцэг 对应莲花。保留传统词形的可选 n。"
+  },
+  {
+    "id": "entry-3e50599e-e2b0-5ba8-be50-404a4a3bd4e8",
+    "mongolian": "ᠪᠡᠢᠯᠡ",
+    "transliteration": "beile",
+    "from": "бээл",
+    "to": "бэйл",
+    "source": "https://mongoltoli.mn/dictionary/detail/19936",
+    "note": "清代爵位贝勒，原形 #20585 直指此条。"
+  },
+  {
+    "id": "entry-9061e3f8-4d9c-5942-9392-14fa6a18566d",
+    "mongolian": "ᠪᠡᠯᠪᠡᠰᠦᠨ",
+    "transliteration": "belbesUn",
+    "from": "бэлбэсэн",
+    "to": "бэлэвсэн",
+    "source": "https://mongoltoli.mn/dictionary/detail/20201",
+    "note": "丧偶的，核对已审同根丧事词。"
+  },
+  {
+    "id": "entry-783c909c-2fb8-5cee-abdb-42e40f43b8e7",
+    "mongolian": "ᠪᠣᠷᠵᠢᠭᠢᠨ",
+    "transliteration": "borjigin",
+    "from": "Боржгин",
+    "to": "Боржигин",
+    "source": "https://mongoltoli.mn/dictionary/detail/15322",
+    "note": "孛儿只斤氏族，保留专名首字母大写。"
+  },
+  {
+    "id": "entry-4376a990-2a9b-5982-b519-461e688d4b3b",
+    "mongolian": "ᠴᠢᠨ",
+    "transliteration": "cin /1",
+    "from": "чин",
+    "to": "цэн",
+    "source": "https://mongoltoli.mn/dictionary/detail/126172",
+    "note": "十分之一两的重量单位，秦及亲王义不改。"
+  },
+  {
+    "id": "entry-0a705c37-e142-5f82-9312-8a70e3fdf89d",
+    "mongolian": "ᠴᠣᠮᠣᠷᠯᠢᠭ",
+    "transliteration": "comorliG",
+    "from": "цоморлиг",
+    "to": "цоморлог",
+    "source": "https://mongoltoli.mn/dictionary/detail/123940",
+    "note": "花蕾与文集两义均相符。"
+  },
+  {
+    "id": "entry-3760debc-4559-5f79-a911-7000530e8e49",
+    "mongolian": "ᠳᠠᠭᠤᠷᠢᠶᠠᠮᠠᠯ",
+    "transliteration": "daGuriyamal",
+    "from": "дууриамал",
+    "to": "дуураймал",
+    "source": "https://mongoltoli.mn/dictionary/detail/36190",
+    "note": "传统词头对照及仿制图画、人造革两例支持此写法。"
+  },
+  {
+    "id": "entry-016b4e32-e1e2-5963-ad3d-c1ebdd8a118a",
+    "mongolian": "ᠡᠨᠡᠭᠰᠢᠯ",
+    "transliteration": "enegsil",
+    "from": "энэгшил",
+    "to": "ээнэгшил",
+    "source": "https://mongoltoli.mn/dictionary/detail/137856",
+    "note": "熟惯亲昵，同参见目标，另核 #136650。"
+  },
+  {
+    "id": "entry-b4b089e4-af66-566b-9752-3cce9306b926",
+    "mongolian": "ᠭᠦᠶᠦᠨ",
+    "transliteration": "gUyUn",
+    "from": "гөен",
+    "to": "гүен",
+    "source": "https://mongoltoli.mn/dictionary/detail/27039",
+    "note": "深浅义，原形 #25491 直指此条。"
+  },
+  {
+    "id": "entry-966b59bc-677b-50fe-989d-081b763239bd",
+    "mongolian": "ᠭᠦᠶᠦᠬᠡᠨ",
+    "transliteration": "gUyUken",
+    "from": "гөехөн",
+    "to": "гүехэн",
+    "source": "https://mongoltoli.mn/dictionary/detail/27050",
+    "note": "浅水及知识浅薄两例。"
+  },
+  {
+    "id": "entry-5b675b9f-108b-50ee-89e2-78aaa857bfbd",
+    "mongolian": "ᠢᠴᠢᠩᠭᠦᠷᠡᠯ",
+    "transliteration": "icinggUrel",
+    "from": "ичингүүрэл",
+    "to": "ичингүйрэл",
+    "source": "https://mongoltoli.mn/dictionary/detail/53276",
+    "note": "羞愧、羞耻，核对传统词形和原参见。"
+  },
+  {
+    "id": "entry-e233b418-dd97-52be-920b-8b4504ec231b",
+    "mongolian": "ᠵᠠᠪᠠᠵᠢ(᠊ᠨ)",
+    "transliteration": "jabaji(n)",
+    "from": "завь",
+    "to": "завж",
+    "source": "https://mongoltoli.mn/dictionary/detail/44647",
+    "note": "人或动物的嘴角，不是船。"
+  },
+  {
+    "id": "entry-a1fd7370-57db-5002-9fda-fc1b20cbbf2c",
+    "mongolian": "ᠬᠥᠯᠯᠡᠭᠡ(᠊ᠨ)",
+    "transliteration": "kOllege(n)",
+    "from": "хөллөг",
+    "to": "хөллөгөө",
+    "source": "https://mongoltoli.mn/dictionary/detail/112563",
+    "note": "挽具，排除路程义，另核 #112560。"
+  },
+  {
+    "id": "entry-27913d30-1590-563d-ab5a-d306ec6c15ec",
+    "mongolian": "ᠮᠡᠨᠡᠬᠡᠢ",
+    "transliteration": "menekei",
+    "from": "мэнэхий",
+    "to": "мэлхий",
+    "source": "https://mongoltoli.mn/dictionary/detail/59750",
+    "note": "蛙，原形 #59870 直指此条。"
+  },
+  {
+    "id": "entry-25d9c762-bcfa-5e12-bcc0-14f8456f1ded",
+    "mongolian": "ᠨᠢᠩ",
+    "transliteration": "ning",
+    "from": "нин",
+    "to": "нян",
+    "source": "https://mongoltoli.mn/dictionary/detail/66069",
+    "note": "传统词头参见 ᠨᠢᠶᠠᠨ，目标条同释细菌，另核 ECK 及 Kaikki。"
+  },
+  {
+    "id": "entry-3ce78e3d-29cc-52f0-9668-79840ac1fc9f",
+    "mongolian": "ᠬᠠᠰᠢ",
+    "transliteration": "qasi",
+    "from": "хааш",
+    "to": "хаш",
+    "source": "https://mongoltoli.mn/dictionary/detail/107849",
+    "note": "蔬菜茄子，同音疑问词不动。"
+  },
+  {
+    "id": "entry-c2b477ab-02d7-5feb-b45c-823e3d1c4e6c",
+    "mongolian": "ᠬᠣᠰᠬᠢᠨᠠᠭ",
+    "transliteration": "qoskinaG",
+    "from": "хошгиног",
+    "to": "хошного",
+    "source": "https://mongoltoli.mn/dictionary/detail/111569",
+    "note": "直肠、肛门，原形 #111529 直指此条。"
+  },
+  {
+    "id": "entry-47b074ce-947d-53bf-8345-7a2a6104b7b8",
+    "mongolian": "ᠬᠤᠯᠤᠩᠰᠤ(᠊ᠨ)",
+    "transliteration": "qulungsu(n)",
+    "from": "хуланс",
+    "to": "хулмас",
+    "source": "https://mongoltoli.mn/dictionary/detail/115231",
+    "note": "狐臭，原形 #115093 直指此条。"
+  },
+  {
+    "id": "entry-af481f70-2740-54e0-aa54-c89149cf7735",
+    "mongolian": "ᠰᠠᠭᠠᠷᠢ",
+    "transliteration": "saGari /1",
+    "from": "сайр",
+    "to": "саарь",
+    "source": "https://mongoltoli.mn/dictionary/detail/74494",
+    "note": "皮肤皲裂，排除砾石地义。"
+  },
+  {
+    "id": "entry-aaf13816-2dfc-57f3-b013-8012133b88f0",
+    "mongolian": "ᠰᠠᠭᠠᠷᠢ",
+    "transliteration": "saGari /2",
+    "from": "сайр",
+    "to": "саарь",
+    "source": "https://mongoltoli.mn/dictionary/detail/74486",
+    "note": "皮革义，另核该条第四义。"
+  },
+  {
+    "id": "entry-9049b051-3c42-5c5a-812c-867eb9845f69",
+    "mongolian": "ᠰᠠᠴᠤᠯᠢ",
+    "transliteration": "saculi",
+    "from": "сацал",
+    "to": "цацал",
+    "source": "https://mongoltoli.mn/dictionary/detail/123414",
+    "note": "洒奶等祭祀义，另核 #77383。"
+  },
+  {
+    "id": "entry-e71ca026-94c9-5591-b703-e0eb06a2bbf0",
+    "mongolian": "ᠰᠠᠴᠤᠷᠠᠭ",
+    "transliteration": "sacuraG",
+    "from": "сацраг",
+    "to": "цацраг",
+    "source": "https://mongoltoli.mn/dictionary/detail/123450",
+    "note": "辐射、射线，另核 #77389。"
+  },
+  {
+    "id": "entry-d892c091-1bc9-5e21-9e0e-f2b305eaab87",
+    "mongolian": "ᠰᠡᠴᠡᠷᠬᠡᠦ",
+    "transliteration": "secerkeU",
+    "from": "сэцэрхүү",
+    "to": "цэцэрхүү",
+    "source": "https://mongoltoli.mn/dictionary/detail/126566",
+    "note": "自作聪明，另核 #82739。"
+  },
+  {
+    "id": "entry-12a79f12-515b-5301-8363-0dc044c6862d",
+    "mongolian": "ᠲᠣᠭᠲᠠᠨᠢᠯ",
+    "transliteration": "toGtanil",
+    "from": "тогтнил",
+    "to": "тогтнол",
+    "source": "https://mongoltoli.mn/dictionary/detail/86414",
+    "note": "存在、独立，另核 #86412。"
+  },
+  {
+    "id": "entry-921ce451-863c-56ba-8d5b-f2b98e75363a",
+    "mongolian": "ᠤᠬᠢᠯᠠᠬᠤ",
+    "transliteration": "ukilaqu",
+    "from": "ухилах",
+    "to": "уйлах",
+    "source": "https://mongoltoli.mn/dictionary/detail/94971",
+    "note": "哭泣，另核 #98618。"
+  },
+  {
+    "id": "entry-cb65ac2c-b0c5-546f-8dcf-27d51714cf9d",
+    "mongolian": "ᠤᠮᠳᠠ",
+    "transliteration": "umda",
+    "from": "умд",
+    "to": "унд",
+    "source": "https://mongoltoli.mn/dictionary/detail/96042",
+    "note": "饮料义，核对同义参见和原形首义。"
+  },
+  {
+    "id": "entry-cb8ad93d-c78d-586b-a8b3-4898a44c18ee",
+    "mongolian": "ᠤᠮᠵᠠᠳ",
+    "transliteration": "umjad",
+    "from": "умзад",
+    "to": "унзад",
+    "source": "https://mongoltoli.mn/dictionary/detail/96197",
+    "note": "领诵喇嘛，另核 #95798。"
+  },
+  {
+    "id": "entry-e50d1da8-7105-560e-acc3-2f68b5abee73",
+    "mongolian": "ᠶᠥᠭᠡᠵᠡᠷᠢ",
+    "transliteration": "yOgejeri",
+    "from": "егзер",
+    "to": "егзөр",
+    "source": "https://mongoltoli.mn/dictionary/detail/39109",
+    "note": "核对传统词头和宗教义第二项，特指修行者。"
+  },
+  {
+    "id": "entry-70c250fd-8131-59bb-a080-b5ab3b510d0f",
+    "mongolian": "ᠭᠠᠨᠳᠢ",
+    "transliteration": "Gandi /2",
+    "from": "гандь",
+    "to": "ганди",
+    "source": "https://mongoltoli.mn/dictionary/detail/22804",
+    "note": "原参见为黑色鹦鹉，区别于同形宗教响器 #22803。"
+  },
+  {
+    "id": "entry-4efb481f-2b62-5281-9a4c-5588103e5b05",
+    "mongolian": "ᠭᠤᠯᠢᠷ",
+    "transliteration": "Gulir",
+    "from": "гулир",
+    "to": "гурил",
+    "source": "https://mongoltoli.mn/dictionary/detail/26647",
+    "note": "面粉，另核 #26318。"
+  },
+  {
+    "id": "entry-faaaf13d-ca38-5385-98fc-af77a5fca7cc",
+    "mongolian": "ᠱᠠᠪᠠᠢ",
+    "transliteration": "Sabai /1",
+    "from": "шавай",
+    "to": "шаавай",
+    "source": "https://mongoltoli.mn/dictionary/detail/128800",
+    "note": "第二义为敏捷矫健，同形食物与鱼名不改。"
+  },
+  {
+    "id": "entry-ef1bf938-6b2d-5d08-b93d-ed1278bd8897",
+    "mongolian": "ᠦᠨᠦᠭᠦ(᠊ᠨ)",
+    "transliteration": "UnUgU(n)",
+    "from": "үнэг(эн)",
+    "to": "ишиг",
+    "source": "https://mongoltoli.mn/dictionary/detail/53350",
+    "note": "依原参见 ᠢᠰᠢᠭᠡ、传统词头对照及羊羔义，狐狸另外立条。"
+  },
+  {
+    "id": "entry-9434b6db-bea9-56f1-94a2-5342f4b1f66b",
+    "mongolian": "ᠦᠯᠡᠭᠡᠬᠦ",
+    "transliteration": "UlegekU",
+    "from": "үлээх",
+    "to": "үлдээх",
+    "source": "https://mongoltoli.mn/dictionary/detail/100272",
+    "note": "留下、保留，与吹气义分开。"
+  },
+  {
+    "id": "entry-5339163e-3a31-5080-ae48-5bd9ed66473b",
+    "mongolian": "ᠠᠨᠤ",
+    "transliteration": "anu",
+    "source": "https://mongoltoli.mn/dictionary/detail/6021",
+    "note": "第三人称领属书面形式，原 нь 是等义参见。",
+    "from": "нь",
+    "to": "ану"
+  },
+  {
+    "id": "entry-4ec10b0f-e566-5628-b9bc-5e7ee05d99c9",
+    "mongolian": "ᠠᠭᠠᠷᠤ(᠊ᠨ)",
+    "transliteration": "aGaru(n) /1",
+    "source": "https://mongoltoli.mn/dictionary/detail/1453",
+    "note": "沉香义见 агар зандан。木桶同形条保留 агаруу。",
+    "from": "агаруу",
+    "to": "агар"
+  },
+  {
+    "id": "entry-43f8db55-158c-5f7e-aa35-ba3f40824d07",
+    "mongolian": "ᠠᠷᠪᠠᠭᠤᠯᠠ",
+    "transliteration": "arbaGula",
+    "source": "https://mongoltoli.mn/dictionary/detail/6548",
+    "note": "十个一起，核对集合数词词头及原词音标，例句保留其变形。",
+    "from": "арвуулаа",
+    "to": "арвуул"
+  },
+  {
+    "id": "entry-95dca7f8-7ce0-51a4-a3ce-9e35efa1486a",
+    "mongolian": "ᠠᠭᠠᠷᠤ",
+    "transliteration": "aGaru(n) /1",
+    "source": "https://mongoltoli.mn/dictionary/detail/1453",
+    "note": "沉香义见 агар зандан。木桶同形条保留 агаруу。",
+    "from": "агаруу",
+    "to": "агар"
+  },
+  {
+    "id": "entry-99b3fdbc-c072-59fd-88aa-7cbf3c8e7caa",
+    "mongolian": "ᠪᠠᠨᠤ",
+    "transliteration": "banu",
+    "source": "https://mongoltoli.mn/dictionary/detail/11543",
+    "note": "两形均指钟乳石，取与音标 bɑnʊː 末音相合者。另核 #11421。",
+    "from": "бану",
+    "to": "бануу"
+  },
+  {
+    "id": "entry-3f962337-6d4a-5851-9ddb-bbb9475327d9",
+    "mongolian": "ᠪᠠᠷᠠᠯᠭ᠎ᠠ",
+    "transliteration": "baralG_a",
+    "source": "https://mongoltoli.mn/dictionary/detail/12306",
+    "note": "барах 的动作名词，与耗尽义及原读音对应。",
+    "from": "баралга",
+    "to": "барлага"
+  },
+  {
+    "id": "entry-a15e2525-7584-5c72-93a7-e54fcb69b98d",
+    "mongolian": "ᠪᠠᠷᠢᠳᠠᠯ",
+    "transliteration": "baridal",
+    "source": "https://mongoltoli.mn/dictionary/detail/12502",
+    "note": "详解转指 барьц，另核 #12503 及同库抓法义。",
+    "from": "баридал",
+    "to": "барьдал"
+  },
+  {
+    "id": "entry-adf7d71d-d87e-5678-8d3a-571fdfd32221",
+    "mongolian": "ᠳᠤᠭᠤᠢ",
+    "transliteration": "duGui /1",
+    "source": "https://mongoltoli.mn/dictionary/detail/35242",
+    "note": "详解独立同形条释为 Дуугай，符合沉默义，不使用车轮或独木桥义。",
+    "from": "дугай",
+    "to": "дугуй"
+  },
+  {
+    "id": "entry-52c075b6-001f-5d95-a2ff-ac8523f70e02",
+    "mongolian": "ᠳᠥᠷᠪᠡᠯᠵᠢ(᠊ᠨ)",
+    "transliteration": "dOrbelji(n)",
+    "source": "https://mongoltoli.mn/dictionary/detail/34788",
+    "note": "方形、四方形，核对传统词头及词尾 n。",
+    "from": "дөрвөлж",
+    "to": "дөрвөлжин"
+  },
+  {
+    "id": "entry-38f86768-a8f0-54ce-8574-3191bc111272",
+    "mongolian": "ᠢᠯᠠᠭᠤᠨ",
+    "transliteration": "ilaGun",
+    "source": "https://mongoltoli.mn/dictionary/detail/138997",
+    "note": "与原参见 ялгуум 相符，另核 #138990。",
+    "from": "ялуун",
+    "to": "ялгуун"
+  },
+  {
+    "id": "entry-9e7e4429-ca81-57b1-956a-09ffbdef1628",
+    "mongolian": "ᠵᠤᠲᠠᠷᠠᠭᠤ(᠊ᠨ)",
+    "transliteration": "jutaraGu(n)",
+    "source": "https://mongoltoli.mn/dictionary/detail/49455",
+    "note": "本词为形容词，原形为动作名词。",
+    "from": "зутрал",
+    "to": "зутруу"
+  },
+  {
+    "id": "entry-486bdb83-d767-542a-8288-06c82adf2941",
+    "mongolian": "ᠬᠣᠷᠴᠢᠭᠢᠷ",
+    "transliteration": "qorcigir",
+    "source": "https://mongoltoli.mn/dictionary/detail/111167",
+    "note": "第二义明确表示兽皮干缩起皱，与原条干皱的皮子一致。",
+    "from": "хорчгир",
+    "to": "хорчгор"
+  },
+  {
+    "id": "entry-c1b1ea8b-86a3-5910-a113-c93f8196274b",
+    "mongolian": "ᠰᠢᠮᠨᠤ",
+    "transliteration": "simnu",
+    "source": "https://mongoltoli.mn/dictionary/detail/133995",
+    "note": "妖精义与原参见一致，另核同根复数。",
+    "from": "шумна",
+    "to": "шулам"
+  },
+  {
+    "id": "entry-18ea3f5e-444c-5590-9ed8-fcb4f777c82d",
+    "mongolian": "ᠰᠢᠮᠨᠤᠰ",
+    "transliteration": "simnus",
+    "source": "https://mongoltoli.mn/dictionary/detail/133999",
+    "note": "复数，原形在详解回指本词，原参见同义。",
+    "from": "шумнас",
+    "to": "шуламс"
+  },
+  {
+    "id": "entry-4f236eec-9e3d-59fa-90e8-617cd035d3a7",
+    "mongolian": "ᠤᠯᠠᠯᠠᠭ᠎ᠠ(᠊ᠨ)",
+    "transliteration": "ulalaG_a(n)",
+    "source": "https://mongoltoli.mn/dictionary/detail/95601",
+    "note": "绱鞋的动作，区别于绱鞋用线。",
+    "from": "уллаа",
+    "to": "уллагаа"
+  },
+  {
+    "id": "entry-fe764a18-ba7f-571c-9c2a-68f7537b274f",
+    "mongolian": "ᠶᠡᠭᠦᠳᠬᠡᠯ",
+    "transliteration": "yegUdkel",
+    "source": "https://mongoltoli.mn/dictionary/detail/39198",
+    "note": "核对毁灭、死亡两义与传统词形。",
+    "from": "юүтгэл",
+    "to": "егүүтгэл"
+  },
+  {
+    "id": "entry-0c296949-2781-5188-be82-38a57f48ff98",
+    "mongolian": "ᠱᠠᠪᠲᠠᠯ᠎ᠠ",
+    "transliteration": "Sabtal_a",
+    "from": "шавшлага",
+    "to": "шавтал",
+    "source": "https://mongoltoli.mn/dictionary/detail/129213",
+    "note": "柿子义与原词头及读音相符，原西里尔文串至相邻的敷药条 #129322。"
+  },
+  {
+    "id": "entry-138af3a2-317d-50ab-a48d-f0c8e41def54",
+    "mongolian": "ᠱᠤᠤᠷ",
+    "transliteration": "Suur /1",
+    "source": "entry-4d1da755-af51-5ef9-add0-c74e4b14c6f9",
+    "note": "原参见第990页同形第二条，按页码、同形号及传统词形对照定位篦子义。",
+    "from": "шуур",
+    "to": "шүүр"
+  },
+  {
+    "id": "entry-1f7a3223-82c4-5920-852e-ae4ccd32c89b",
+    "mongolian": "ᠠᠨᠢᠰᠬ᠎ᠠ(᠊ᠨ)",
+    "transliteration": "anisq_a(n)",
+    "from": "аньсга",
+    "to": "аньсага",
+    "source": "https://mongoltoli.mn/dictionary/detail/6164",
+    "note": "Batch 095 拼写校正 (аньсга→аньсага)：对齐 MongolToli #6164 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-cfffeb19-d5a6-5757-aa23-8183027db593",
+    "mongolian": "ᠠᠮᠢᠷᠬᠠᠬᠤ",
+    "transliteration": "amirqaqu",
+    "from": "амьрхах",
+    "to": "амирхах",
+    "source": "https://mongoltoli.mn/dictionary/detail/4796",
+    "note": "Batch 095 拼写校正 (амьрхах→амирхах)：对齐 MongolToli #4796 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-a65d8a49-c61e-5a7a-af5b-4b276e557c4f",
+    "mongolian": "ᠠᠰᠤᠷᠢ",
+    "transliteration": "asuri",
+    "from": "асуурь",
+    "to": "асуури",
+    "source": "https://mongoltoli.mn/dictionary/detail/7865",
+    "note": "Batch 095 拼写校正 (асуурь→асуури)：对齐 MongolToli #7865 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-de682b2d-af35-5cfd-b935-e2aaea9751dc",
+    "mongolian": "ᠪᠢᠢᠳᠦᠷᠶ᠎ᠡ",
+    "transliteration": "biidUry_e",
+    "from": "биндэръяа",
+    "to": "биндэрьяа",
+    "source": "https://mongoltoli.mn/dictionary/detail/13460",
+    "note": "Batch 095 拼写校正 (биндэръяа→биндэрьяа)：对齐 MongolToli #13460 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-e8915f87-2a6a-586c-89a8-38fdb2988490",
+    "mongolian": "ᠪᠢᠨᠳᠦᠷᠶ᠎ᠡ",
+    "transliteration": "bindUry_e",
+    "from": "биндэръяа",
+    "to": "биндэрьяа",
+    "source": "https://mongoltoli.mn/dictionary/detail/13460",
+    "note": "Batch 095 拼写校正 (биндэръяа→биндэрьяа)：对齐 MongolToli #13460 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-7cb13921-b8fd-54af-8a8a-d30789b6b1c8",
+    "mongolian": "ᠪᠢᠳᠦᠷᠶ᠎ᠡ(᠊ᠨ)",
+    "transliteration": "bidUry_e(n)",
+    "from": "биндэръяа",
+    "to": "биндэрьяа",
+    "source": "https://mongoltoli.mn/dictionary/detail/13460",
+    "note": "Batch 095 拼写校正 (биндэръяа→биндэрьяа)：对齐 MongolToli #13460 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-9dda2db8-f23e-5852-b9b1-faf0932e85f6",
+    "mongolian": "ᠪᠣᠬᠢᠲᠣᠬᠤ",
+    "transliteration": "bokitoqu",
+    "from": "бохьтох",
+    "to": "бохитох",
+    "source": "https://mongoltoli.mn/dictionary/detail/15694",
+    "note": "Batch 095 拼写校正 (бохьтох→бохитох)：对齐 MongolToli #15694 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-96f67fde-fcc6-5f95-b3d9-89c0fda43ea6",
+    "mongolian": "ᠪᠣᠬᠢᠳᠠᠬᠤ",
+    "transliteration": "bokidaqu",
+    "from": "бохьдох",
+    "to": "бохидох",
+    "source": "https://mongoltoli.mn/dictionary/detail/15630",
+    "note": "Batch 095 拼写校正 (бохьдох→бохидох)：对齐 MongolToli #15630 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-c07fc1eb-90ff-5431-8a58-627515979132",
+    "mongolian": "ᠪᠤᠷᠨᠠᠸᠠᠱᠤ",
+    "transliteration": "burnawaSu",
+    "from": "бурнавас",
+    "to": "бүрнавас",
+    "source": "https://mongoltoli.mn/dictionary/detail/19285",
+    "note": "Batch 095 拼写校正 (бурнавас→бүрнавас)：对齐 MongolToli #19285 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-deef3dbd-2f25-5bda-a244-027609949388",
+    "mongolian": "ᠪᠤᠷᠸᠠᠫᠠᠯᠭᠦᠨᠢ",
+    "transliteration": "burwapalgUni",
+    "from": "бүрвабалгүнь",
+    "to": "бүрвабалгүни",
+    "source": "https://mongoltoli.mn/dictionary/detail/19197",
+    "note": "Batch 095 拼写校正 (бүрвабалгүнь→бүрвабалгүни)：对齐 MongolToli #19197 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-05102e9e-da2c-5d89-b3bb-39970b2da75c",
+    "mongolian": "ᠭᠡᠨᠡᠳᠡᠯᠭᠡ",
+    "transliteration": "genedelge",
+    "from": "гэндлэг",
+    "to": "гэнэдлэг",
+    "source": "https://mongoltoli.mn/dictionary/detail/27991",
+    "note": "Batch 095 拼写校正 (гэндлэг→гэнэдлэг)：对齐 MongolToli #27991 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-689ad972-903c-53a3-a943-ea67f223aa00",
+    "mongolian": "ᠭᠥᠯᠴᠥᠭᠡᠢᠯᠡᠬᠦ",
+    "transliteration": "gOlcOgeilekU /1",
+    "from": "гөлчгийлэх",
+    "to": "гөлчгийлөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/25606",
+    "note": "Batch 095 拼写校正 (гөлчгийлэх→гөлчгийлөх)：对齐 MongolToli #25606 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-78e5f452-cc4d-527f-9844-12fcc3456337",
+    "mongolian": "ᠭᠥᠯᠴᠥᠭᠡᠢᠯᠡᠬᠦ",
+    "transliteration": "gOlcOgeilekU /2",
+    "from": "гөлчгийлэх",
+    "to": "гөлчгийлөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/25606",
+    "note": "Batch 095 拼写校正 (гөлчгийлэх→гөлчгийлөх)：对齐 MongolToli #25606 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-0f285ef3-b654-578a-a57a-8111c08e15e2",
+    "mongolian": "ᠢᠷᠪᠢᠭᠢᠨᠡᠬᠦ",
+    "transliteration": "irbiginekU",
+    "from": "ирвэгнэх",
+    "to": "ирвэгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/52589",
+    "note": "Batch 095 拼写校正 (ирвэгнэх→ирвэгэнэх)：对齐 MongolToli #52589 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-0d306a61-afa3-5ff3-97ec-35d3b01f3976",
+    "mongolian": "ᠵᠢᠷᠪᠢᠭᠢᠨᠡᠭᠦᠷ",
+    "transliteration": "jirbiginegUr",
+    "from": "жирвэгнүүр",
+    "to": "жирвэгэнүүр",
+    "source": "https://mongoltoli.mn/dictionary/detail/43124",
+    "note": "Batch 095 拼写校正 (жирвэгнүүр→жирвэгэнүүр)：对齐 MongolToli #43124 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-9ab27350-9ba9-5670-a573-85e3b31c93a9",
+    "mongolian": "ᠮᠠᠷᠲᠠᠩᠬᠠᠢ",
+    "transliteration": "martangqai",
+    "from": "мартанхай",
+    "to": "мартамхай",
+    "source": "https://mongoltoli.mn/dictionary/detail/56542",
+    "note": "Batch 095 拼写校正 (мартанхай→мартамхай)：对齐 MongolToli #56542 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-65677c49-eb10-5242-b65e-1523460e80b5",
+    "mongolian": "ᠣᠯᠵᠢᠭ᠎ᠠ",
+    "transliteration": "oljiG_a",
+    "from": "олжго",
+    "to": "олжиго",
+    "source": "https://mongoltoli.mn/dictionary/detail/67447",
+    "note": "Batch 095 拼写校正 (олжго→олжиго)：对齐 MongolToli #67447 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-7906b392-ecc5-593f-9c28-6a00e78482f3",
+    "mongolian": "ᠬᠣᠭᠢᠰᠣᠯᠠᠬᠤ",
+    "transliteration": "qogisolaqu",
+    "from": "хогьслох",
+    "to": "хогислох",
+    "source": "https://mongoltoli.mn/dictionary/detail/109084",
+    "note": "Batch 095 拼写校正 (хогьслох→хогислох)：对齐 MongolToli #109084 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-91b2e2a8-80ae-5ba5-a2ae-ae819a0c5966",
+    "mongolian": "ᠰᠠᠨᠳᠤᠷᠤᠩᠬᠠᠢ",
+    "transliteration": "sandurungqai",
+    "from": "сандранхай",
+    "to": "сандрамхай",
+    "source": "https://mongoltoli.mn/dictionary/detail/76680",
+    "note": "Batch 095 拼写校正 (сандранхай→сандрамхай)：对齐 MongolToli #76680 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-1c1e4589-d7ad-5577-b7ea-6957f025d2e1",
+    "mongolian": "ᠰᠠᠳᠤᠮᠰᠠᠭ",
+    "transliteration": "sadumsaG",
+    "from": "садамсаг",
+    "to": "садансаг",
+    "source": "https://mongoltoli.mn/dictionary/detail/75205",
+    "note": "Batch 095 拼写校正 (садамсаг→садансаг)：对齐 MongolToli #75205 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-f1270f9f-9657-5ce7-afa8-423db368d896",
+    "mongolian": "ᠲᠣᠪᠶᠣᠭ",
+    "transliteration": "tobyoG",
+    "from": "товъёг",
+    "to": "товьёг",
+    "source": "https://mongoltoli.mn/dictionary/detail/86254",
+    "note": "Batch 095 拼写校正 (товъёг→товьёг)：对齐 MongolToli #86254 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-f0613f8f-73d8-5179-ae4f-e9178cad4a01",
+    "mongolian": "ᠤᠢᠭᠤᠷᠵᠢᠨ",
+    "transliteration": "uiGurjin",
+    "from": "уйгаржин",
+    "to": "уйгуржин",
+    "source": "https://mongoltoli.mn/dictionary/detail/94921",
+    "note": "Batch 095 拼写校正 (уйгаржин→уйгуржин)：对齐 MongolToli #94921 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-ca0f7b42-3e52-5f5f-bd8e-44243278038c",
+    "mongolian": "ᠧᠦ᠋ᠷᠣᠫᠠᠴᠢᠯᠠᠬᠤ",
+    "transliteration": "EU'ropacilaqu",
+    "from": "европчлох",
+    "to": "европчилох",
+    "source": "https://mongoltoli.mn/dictionary/detail/39106",
+    "note": "Batch 095 拼写校正 (европчлох→европчилох)：对齐 MongolToli #39106 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-c0273a83-10da-5c61-bab5-a27cdd13910e",
+    "mongolian": "ᠥᠶᠥᠬᠡᠢᠯᠡᠬᠦ",
+    "transliteration": "OyOkeilekU",
+    "from": "өехийлэх",
+    "to": "өехийлөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/71193",
+    "note": "Batch 095 拼写校正 (өехийлэх→өехийлөх)：对齐 MongolToli #71193 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-4431a080-957b-5447-9e49-f5a1fa749a5c",
+    "mongolian": "ᠦᠢᠷᠡᠮᠡᠲᠡᠭᠡᠢ",
+    "transliteration": "Uiremetegei",
+    "from": "үйрэнтгий",
+    "to": "үйрэмтгий",
+    "source": "https://mongoltoli.mn/dictionary/detail/100104",
+    "note": "Batch 095 拼写校正 (үйрэнтгий→үйрэмтгий)：对齐 MongolToli #100104 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-9876a6e6-1ce1-597f-b37a-0939a75030e2",
+    "mongolian": "ᠸᠠᠭᠯᠠᠬᠤ",
+    "transliteration": "waGlaqu",
+    "from": "ваагалах",
+    "to": "вааглах",
+    "source": "https://mongoltoli.mn/dictionary/detail/20980",
+    "note": "Batch 095 拼写校正 (ваагалах→вааглах)：对齐 MongolToli #20980 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-fbcad98a-b08f-543e-baa3-6b8e48a5a8d2",
+    "mongolian": "ᠬᠣᠷᠴᠢᠭᠢᠨᠠᠬᠤ",
+    "transliteration": "qorciginaqu",
+    "from": "хорчигнох",
+    "to": "хоржигнох",
+    "source": "https://mongoltoli.mn/dictionary/detail/110773",
+    "note": "Batch 095 拼写校正 (хорчигнох→хоржигнох)：对齐 MongolToli #110773 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-a8b4c343-c60d-544e-b0ef-22cca7128a5a",
+    "mongolian": "ᠨᠣᠮᠣᠬᠠᠴᠢᠯᠠᠬᠤ",
+    "transliteration": "nomoqacilaqu",
+    "from": "номхочлох",
+    "to": "номхчлох",
+    "source": "https://mongoltoli.mn/dictionary/detail/63056",
+    "note": "Batch 095 拼写校正 (номхочлох→номхчлох)：对齐 MongolToli #63056 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-3e67c268-4b45-5c0f-9d32-8630e68d399a",
+    "mongolian": "ᠠᠭᠢᠯᠠᠭᠤᠳᠬᠤ",
+    "transliteration": "agilaGudqu",
+    "from": "агилуутах",
+    "to": "аглиутах",
+    "source": "https://mongoltoli.mn/dictionary/detail/1610",
+    "note": "Batch 095 拼写校正 (агилуутах→аглиутах)：对齐 MongolToli #1610 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-d6cd13fb-49b7-52e3-bf75-c93650a0a7ca",
+    "mongolian": "ᠠᠭᠰᠠᠭ᠎ᠠ",
+    "transliteration": "aGsaG_a /1",
+    "from": "агсга",
+    "to": "агсага",
+    "source": "https://mongoltoli.mn/dictionary/detail/1652",
+    "note": "Batch 095 拼写校正 (агсга→агсага)：对齐 MongolToli #1652 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-c29b0b63-c7b3-5cdb-9d9b-27928a6000c7",
+    "mongolian": "ᠠᠭᠰᠢᠷᠭ᠎ᠠ",
+    "transliteration": "aGsirG_a /1",
+    "from": "агшрага",
+    "to": "агширга",
+    "source": "https://mongoltoli.mn/dictionary/detail/1884",
+    "note": "Batch 095 拼写校正 (агшрага→агширга)：对齐 MongolToli #1884 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-44f9dfac-da8c-5d26-8b82-a805be2303ae",
+    "mongolian": "ᠠᠯᠵᠢᠶᠠᠩᠭᠤ",
+    "transliteration": "aljiyangGu",
+    "from": "алжаангуу",
+    "to": "алжаангуй",
+    "source": "https://mongoltoli.mn/dictionary/detail/3733",
+    "note": "Batch 095 拼写校正 (алжаангуу→алжаангуй)：对齐 MongolToli #3733 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-81adf31d-9d95-57a2-bb06-91c393cc9e7f",
+    "mongolian": "ᠪᠠᠷᠠᠭᠤᠨᠲᠠᠢ",
+    "transliteration": "baraGuntai",
+    "from": "баруунтай",
+    "to": "баруунтаа",
+    "source": "https://mongoltoli.mn/dictionary/detail/12420",
+    "note": "Batch 095 拼写校正 (баруунтай→баруунтаа)：对齐 MongolToli #12420 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-ada7bfba-d0b8-5764-9404-fb17ac24ba89",
+    "mongolian": "ᠪᠣᠳᠠᠰᠴᠢ",
+    "transliteration": "bodasci",
+    "from": "бодосч",
+    "to": "бодисч",
+    "source": "https://mongoltoli.mn/dictionary/detail/14083",
+    "note": "Batch 095 拼写校正 (бодосч→бодисч)：对齐 MongolToli #14083 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-8ab13d75-d969-5311-b730-eb939441c071",
+    "mongolian": "ᠪᠤᠳᠤᠯᠢᠶᠠᠨᠲᠠᠢ",
+    "transliteration": "buduliyantai",
+    "from": "будлиантай",
+    "to": "будилаантай",
+    "source": "https://mongoltoli.mn/dictionary/detail/16843",
+    "note": "Batch 095 拼写校正 (будлиантай→будилаантай)：对齐 MongolToli #16843 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-578df809-9e0e-5c12-9e96-7adfc700e6b0",
+    "mongolian": "ᠪᠤᠳᠤᠯᠢᠶᠠᠨᠲᠤᠬᠤ",
+    "transliteration": "buduliyantuqu",
+    "from": "будлиантах",
+    "to": "будилаантах",
+    "source": "https://mongoltoli.mn/dictionary/detail/16844",
+    "note": "Batch 095 拼写校正 (будлиантах→будилаантах)：对齐 MongolToli #16844 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-cdf1adc1-3db2-54de-9d10-bf636ce0da7c",
+    "mongolian": "ᠪᠥᠬᠡᠵᠢᠭᠦᠯᠬᠦ",
+    "transliteration": "bOkejigUlkU",
+    "from": "бөхжүүлэх",
+    "to": "бэхжүүлэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/20530",
+    "note": "Batch 095 拼写校正 (бөхжүүлэх→бэхжүүлэх)：对齐 MongolToli #20530 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-f12b53b3-926d-593b-8b82-54b5370d42f6",
+    "mongolian": "ᠪᠦᠳᠦᠷᠬᠢᠯᠡᠬᠦ",
+    "transliteration": "bUdUrkilekU～bOdOrkilekU",
+    "from": "бүдэрхлэх",
+    "to": "бүдэрхийлэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/18879",
+    "note": "Batch 095 拼写校正 (бүдэрхлэх→бүдэрхийлэх)：对齐 MongolToli #18879 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-fab62dd0-a506-5317-9893-6ae34c30f493",
+    "mongolian": "ᠴᠠᠳᠤᠭᠤᠷᠠᠬᠤ",
+    "transliteration": "caduGuraqu",
+    "from": "цадуурах",
+    "to": "цадаарах",
+    "source": "https://mongoltoli.mn/dictionary/detail/122453",
+    "note": "Batch 095 拼写校正 (цадуурах→цадаарах)：对齐 MongolToli #122453 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-2356cab1-bf8a-544c-8dbf-8d77e76f3c66",
+    "mongolian": "ᠴᠠᠳᠤᠭᠤᠷᠬᠠᠬᠤ",
+    "transliteration": "caduGurqaqu",
+    "from": "цадуурхах",
+    "to": "цадаархах",
+    "source": "https://mongoltoli.mn/dictionary/detail/122455",
+    "note": "Batch 095 拼写校正 (цадуурхах→цадаархах)：对齐 MongolToli #122455 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-35905531-e24b-5256-9d83-8dc8ffe9a57f",
+    "mongolian": "ᠴᠡᠭᠡᠷᠯᠡᠯᠭᠡ",
+    "transliteration": "cegerlelge",
+    "from": "цээрлэлгээ",
+    "to": "цээрлэлэг",
+    "source": "https://mongoltoli.mn/dictionary/detail/126625",
+    "note": "Batch 095 拼写校正 (цээрлэлгээ→цээрлэлэг)：对齐 MongolToli #126625 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-6e95ce23-b618-5948-895f-7191352b979c",
+    "mongolian": "ᠴᠢᠭᠵᠢᠭᠦᠷᠡᠬᠦ",
+    "transliteration": "cigjigUrekU",
+    "from": "чигжүүрэх",
+    "to": "чигжрэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/127510",
+    "note": "Batch 095 拼写校正 (чигжүүрэх→чигжрэх)：对齐 MongolToli #127510 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-2829b4f3-2c55-5322-8886-703cb550d173",
+    "mongolian": "ᠴᠣᠮᠣᠷᠯᠢᠭᠯᠠᠬᠤ",
+    "transliteration": "comorliGlaqu",
+    "from": "цоморлиглох",
+    "to": "цоморлоглох",
+    "source": "https://mongoltoli.mn/dictionary/detail/123946",
+    "note": "Batch 095 拼写校正 (цоморлиглох→цоморлоглох)：对齐 MongolToli #123946 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-cf4234a4-6d25-50cb-9ba4-4b5af6548825",
+    "mongolian": "ᠴᠣᠮᠣᠷᠯᠢᠭᠲᠣᠬᠤ",
+    "transliteration": "comorliGtoqu",
+    "from": "цоморлигтох",
+    "to": "цоморлогтох",
+    "source": "https://mongoltoli.mn/dictionary/detail/123948",
+    "note": "Batch 095 拼写校正 (цоморлигтох→цоморлогтох)：对齐 MongolToli #123948 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-8ba1cf8d-7244-53c9-a823-bcc41a0603e9",
+    "mongolian": "ᠴᠤᠬᠤᠷᠢᠯᠲᠠ",
+    "transliteration": "cuqurilta",
+    "from": "цухралт",
+    "to": "цөхрөлт",
+    "source": "https://mongoltoli.mn/dictionary/detail/124895",
+    "note": "Batch 095 拼写校正 (цухралт→цөхрөлт)：对齐 MongolToli #124895 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-5fbee04d-2284-5450-b195-caa1e6511d9f",
+    "mongolian": "ᠳᠠᠬᠢᠲᠤᠬᠤ",
+    "transliteration": "dakituqu",
+    "from": "даахьтах",
+    "to": "даахитах",
+    "source": "https://mongoltoli.mn/dictionary/detail/29133",
+    "note": "Batch 095 拼写校正 (даахьтах→даахитах)：对齐 MongolToli #29133 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-8990e7e1-f37c-546c-8564-1df583b19b7a",
+    "mongolian": "ᠳᠡᠭᠡᠳᠦᠴᠢᠯᠡᠬᠦ",
+    "transliteration": "degedUcilekU",
+    "from": "дээдэчлэх",
+    "to": "дээдчилэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/38838",
+    "note": "Batch 095 拼写校正 (дээдэчлэх→дээдчилэх)：对齐 MongolToli #38838 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-d5140629-9425-57ae-a7fa-832dd57bf624",
+    "mongolian": "ᠳᠤᠩᠬᠤᠯ",
+    "transliteration": "dungqul",
+    "from": "дунхал",
+    "to": "донхол",
+    "source": "https://mongoltoli.mn/dictionary/detail/33854",
+    "note": "Batch 095 拼写校正 (дунхал→донхол)：对齐 MongolToli #33854 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-41297431-2053-55bf-b2ba-c94f7458a289",
+    "mongolian": "ᠳᠦᠷᠯᠡᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "dUrlegenekU",
+    "from": "дүрлэгнэх",
+    "to": "дүрэлгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/36902",
+    "note": "Batch 095 拼写校正 (дүрлэгнэх→дүрэлгэнэх)：对齐 MongolToli #36902 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-0dfdf53a-eb86-50d5-af53-026160a67d61",
+    "mongolian": "ᠡᠷᠬᠢᠪᠴᠢᠯᠡᠬᠦ",
+    "transliteration": "erkibcilekU",
+    "from": "эрхэвчилэх",
+    "to": "эрхийвчлэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/137164",
+    "note": "Batch 095 拼写校正 (эрхэвчилэх→эрхийвчлэх)：对齐 MongolToli #137164 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-3888041d-25c3-56cf-8071-5a72bb6e74e5",
+    "mongolian": "ᠭᠥᠯᠴᠢᠭᠡᠨᠡᠬᠦ",
+    "transliteration": "gOlcigenekU",
+    "from": "гөлчигнөх",
+    "to": "гөлчгөнөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/25608",
+    "note": "Batch 095 拼写校正 (гөлчигнөх→гөлчгөнөх)：对齐 MongolToli #25608 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-1cb6639e-2ced-5e9d-8549-6ba39ebfcc40",
+    "mongolian": "ᠭᠦᠷᠦᠮᠡᠯ",
+    "transliteration": "gUrUmel",
+    "from": "гүрмэл",
+    "to": "гөрмөл",
+    "source": "https://mongoltoli.mn/dictionary/detail/25682",
+    "note": "Batch 095 拼写校正 (гүрмэл→гөрмөл)：对齐 MongolToli #25682 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-1c324cd5-ba4c-58cb-a41e-81e53f6d20bd",
+    "mongolian": "ᠢᠯᠴᠢᠭᠢᠨᠡᠬᠦ",
+    "transliteration": "ilciginekU",
+    "from": "илчигнэх",
+    "to": "илчгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/52138",
+    "note": "Batch 095 拼写校正 (илчигнэх→илчгэнэх)：对齐 MongolToli #52138 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-24cce1f7-3305-515b-beed-7d5babdd7354",
+    "mongolian": "ᠢᠴᠡᠩᠭᠦᠷᠡᠬᠦ",
+    "transliteration": "icenggUrekU",
+    "from": "ичингүүрэх",
+    "to": "ичингүйрэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/53277",
+    "note": "Batch 095 拼写校正 (ичингүүрэх→ичингүйрэх)：对齐 MongolToli #53277 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-a5405033-efc9-590b-a1eb-1e7efd130f64",
+    "mongolian": "ᠢᠴᠢᠩᠭᠦᠷᠡᠬᠦ",
+    "transliteration": "icinggUrekU",
+    "from": "ичингүүрэх",
+    "to": "ичингүйрэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/53277",
+    "note": "Batch 095 拼写校正 (ичингүүрэх→ичингүйрэх)：对齐 MongolToli #53277 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-07162d95-b6b4-54bf-aee1-ee07a9fe2c47",
+    "mongolian": "ᠢᠴᠡᠩᠭᠦᠷᠡᠯ",
+    "transliteration": "icenggUrel",
+    "from": "ичингүүрэл",
+    "to": "ичингүйрэл",
+    "source": "https://mongoltoli.mn/dictionary/detail/53276",
+    "note": "Batch 095 拼写校正 (ичингүүрэл→ичингүйрэл)：对齐 MongolToli #53276 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-6821aa0f-f8f4-55b3-ad8a-44c8afe01465",
+    "mongolian": "ᠵᠢᠵᠢᠭᠷᠡᠬᠦ",
+    "transliteration": "jijigrekU",
+    "from": "жижигрэх",
+    "to": "жижгэрэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/42361",
+    "note": "Batch 095 拼写校正 (жижигрэх→жижгэрэх)：对齐 MongolToli #42361 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-8ef3353d-21ba-5231-bfa8-cd10f45bdc05",
+    "mongolian": "ᠬᠥᠨᠲᠥᠷᠭᠡᠳᠡᠬᠦ",
+    "transliteration": "kOntOrgedekU",
+    "from": "хөнтрөгдөх",
+    "to": "хөнтөргөдөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/113092",
+    "note": "Batch 095 拼写校正 (хөнтрөгдөх→хөнтөргөдөх)：对齐 MongolToli #113092 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-676c8aad-da12-54f5-b404-d145a8c5932e",
+    "mongolian": "ᠬᠥᠬᠢᠭᠦᠯᠦᠯ",
+    "transliteration": "kOkigUlUl",
+    "from": "хөхүүлэл",
+    "to": "хөхиүлэл",
+    "source": "https://mongoltoli.mn/dictionary/detail/113962",
+    "note": "Batch 095 拼写校正 (хөхүүлэл→хөхиүлэл)：对齐 MongolToli #113962 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-6aaefad6-8917-5a0c-9bd3-1e788c4a7b31",
+    "mongolian": "ᠮᠠᠨᠵᠢᠯᠭᠠᠯᠠᠬᠤ",
+    "transliteration": "manjilGalaqu",
+    "from": "манжилгалах",
+    "to": "манжлагалах",
+    "source": "https://mongoltoli.mn/dictionary/detail/56206",
+    "note": "Batch 095 拼写校正 (манжилгалах→манжлагалах)：对齐 MongolToli #56206 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-b83bfb2a-90f8-5b44-8e18-af4854a4a135",
+    "mongolian": "ᠮᠠᠭᠰᠢᠯᠭ᠎ᠠ",
+    "transliteration": "maGsilG_a",
+    "from": "магшилга",
+    "to": "магшлага",
+    "source": "https://mongoltoli.mn/dictionary/detail/55438",
+    "note": "Batch 095 拼写校正 (магшилга→магшлага)：对齐 MongolToli #55438 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-d81defad-e7f5-5a65-8d8a-d842ebb12be0",
+    "mongolian": "ᠮᠤᠪᠠᠭ᠎ᠠ",
+    "transliteration": "mubaG_a",
+    "from": "мувага",
+    "to": "мовго",
+    "source": "https://mongoltoli.mn/dictionary/detail/57119",
+    "note": "Batch 095 拼写校正 (мувага→мовго)：对齐 MongolToli #57119 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-95281e82-64ae-5fb1-8cb8-cc4d12421fe7",
+    "mongolian": "ᠮᠤᠯᠲᠤᠭ",
+    "transliteration": "multuG",
+    "from": "мултаг",
+    "to": "молтог",
+    "source": "https://mongoltoli.mn/dictionary/detail/57365",
+    "note": "Batch 095 拼写校正 (мултаг→молтог)：对齐 MongolToli #57365 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-336b1d75-8cc5-5b56-95e6-82e490c60773",
+    "mongolian": "ᠮᠤᠯᠲᠤᠭᠴᠢᠨ",
+    "transliteration": "multuGcin",
+    "from": "мултагчин",
+    "to": "молтогчин",
+    "source": "https://mongoltoli.mn/dictionary/detail/57366",
+    "note": "Batch 095 拼写校正 (мултагчин→молтогчин)：对齐 MongolToli #57366 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-d81eed28-1908-55f5-805f-4273a40176b2",
+    "mongolian": "ᠨᠠᠭᠠᠬᠠᠨᠲᠠᠢ",
+    "transliteration": "naGaqantai",
+    "from": "наахантай",
+    "to": "наахантаа",
+    "source": "https://mongoltoli.mn/dictionary/detail/60542",
+    "note": "Batch 095 拼写校正 (наахантай→наахантаа)：对齐 MongolToli #60542 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-e92d51bc-ab1f-5e0f-8f90-e1454c276598",
+    "mongolian": "ᠨᠠᠮᠠᠨᠴᠢᠯᠠᠭ᠎ᠠ",
+    "transliteration": "namancilaG_a",
+    "from": "наманчлага",
+    "to": "наманчилга",
+    "source": "https://mongoltoli.mn/dictionary/detail/61396",
+    "note": "Batch 095 拼写校正 (наманчлага→наманчилга)：对齐 MongolToli #61396 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-b874b24b-6416-5334-9b7e-4a7ed785a12a",
+    "mongolian": "ᠨᠠᠮᠤᠭᠤᠷᠬᠠᠭ",
+    "transliteration": "namuGurqaG",
+    "from": "намаграхаг",
+    "to": "намгархаг",
+    "source": "https://mongoltoli.mn/dictionary/detail/61474",
+    "note": "Batch 095 拼写校正 (намаграхаг→намгархаг)：对齐 MongolToli #61474 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-da39aae6-4b03-5159-99ab-18d025a2b7e7",
+    "mongolian": "ᠨᠡᠷᠡᠳᠦᠯᠭᠡ",
+    "transliteration": "neredUlge",
+    "from": "нэрдлэг",
+    "to": "нэрийдлэг",
+    "source": "https://mongoltoli.mn/dictionary/detail/65539",
+    "note": "Batch 095 拼写校正 (нэрдлэг→нэрийдлэг)：对齐 MongolToli #65539 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-35d9258f-03a0-534b-aa3f-441d24394679",
+    "mongolian": "ᠣᠩᠬᠣᠯᠢᠬᠤ",
+    "transliteration": "ongqoliqu",
+    "from": "онхлих",
+    "to": "онхилох",
+    "source": "https://mongoltoli.mn/dictionary/detail/68397",
+    "note": "Batch 095 拼写校正 (онхлих→онхилох)：对齐 MongolToli #68397 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-830aedf3-6099-5cbc-b77f-b52ea102f291",
+    "mongolian": "ᠣᠪᠣᠷᠬᠢᠯᠠᠬᠤ",
+    "transliteration": "oborkilaqu",
+    "from": "оворхийлох",
+    "to": "оворхийлэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/66438",
+    "note": "Batch 095 拼写校正 (оворхийлох→оворхийлэх)：对齐 MongolToli #66438 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-ab371614-6363-58c8-b8f3-70916c9684d1",
+    "mongolian": "ᠣᠭᠣᠲᠣᠨᠠᠢ",
+    "transliteration": "oGotonai",
+    "from": "оготной",
+    "to": "оготно",
+    "source": "https://mongoltoli.mn/dictionary/detail/66570",
+    "note": "Batch 095 拼写校正 (оготной→оготно)：对齐 MongolToli #66570 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-e09a3371-6437-5bf7-ab2a-dbcf6f6a828c",
+    "mongolian": "ᠣᠮᠪᠣᠯ",
+    "transliteration": "ombol",
+    "from": "омбол",
+    "to": "омбуул",
+    "source": "https://mongoltoli.mn/dictionary/detail/67789",
+    "note": "Batch 095 拼写校正 (омбол→омбуул)：对齐 MongolToli #67789 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-4ea71559-9d84-5dfd-8f37-c095d1adb1ff",
+    "mongolian": "ᠣᠯᠬᠣᠯᠢᠭ",
+    "transliteration": "olqoliG",
+    "from": "олхлиг",
+    "to": "олхлог",
+    "source": "https://mongoltoli.mn/dictionary/detail/67773",
+    "note": "Batch 095 拼写校正 (олхлиг→олхлог)：对齐 MongolToli #67773 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-6c7b566d-3728-5b02-8c82-252684a0cbc9",
+    "mongolian": "ᠬᠠᠵᠢᠯᠭᠠᠯᠠᠬᠤ",
+    "transliteration": "qajilGalaqu",
+    "from": "хажилгалах",
+    "to": "хажлагалах",
+    "source": "https://mongoltoli.mn/dictionary/detail/103486",
+    "note": "Batch 095 拼写校正 (хажилгалах→хажлагалах)：对齐 MongolToli #103486 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-11b9ca9f-65ad-57b6-9383-97495e075765",
+    "mongolian": "ᠬᠣᠪᠳᠣᠭᠣᠷᠬᠠᠬᠤ",
+    "transliteration": "qobdoGorqaqu",
+    "from": "ховдогрохох",
+    "to": "ховдгорхох",
+    "source": "https://mongoltoli.mn/dictionary/detail/108901",
+    "note": "Batch 095 拼写校正 (ховдогрохох→ховдгорхох)：对齐 MongolToli #108901 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-7a139d87-7919-51a0-bab0-29341875518e",
+    "mongolian": "ᠷᠠᠪᠵᠤᠩ",
+    "transliteration": "rabjung",
+    "from": "равжин",
+    "to": "равжун",
+    "source": "https://mongoltoli.mn/dictionary/detail/74077",
+    "note": "Batch 095 拼写校正 (равжин→равжун)：对齐 MongolToli #74077 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-ff4bf2bb-4b68-5e68-96e5-eeca9dc592cd",
+    "mongolian": "ᠰᠢᠳᠠᠮᠳᠠᠬᠤ",
+    "transliteration": "sidamdaqu",
+    "from": "шийдамдах",
+    "to": "шийдэмдэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/131727",
+    "note": "Batch 095 拼写校正 (шийдамдах→шийдэмдэх)：对齐 MongolToli #131727 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-4fa50ac5-0d28-54c0-9df7-aeb074048cf5",
+    "mongolian": "ᠰᠤᠭᠤᠪᠤᠷ",
+    "transliteration": "suGubur",
+    "from": "сугавар",
+    "to": "согоовор",
+    "source": "https://mongoltoli.mn/dictionary/detail/77625",
+    "note": "Batch 095 拼写校正 (сугавар→согоовор)：对齐 MongolToli #77625 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-5387cdc5-0930-5462-953b-9504d5c59b91",
+    "mongolian": "ᠰᠤᠮᠠᠷᠠᠨᠽᠠ",
+    "transliteration": "sumaranza",
+    "from": "сумранз",
+    "to": "сомронз",
+    "source": "https://mongoltoli.mn/dictionary/detail/78032",
+    "note": "Batch 095 拼写校正 (сумранз→сомронз)：对齐 MongolToli #78032 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-26dbac18-2101-5fab-b4fe-9448a93b82d9",
+    "mongolian": "ᠰᠤᠷᠪᠤᠯᠵᠢᠯᠠᠭ᠎ᠠ",
+    "transliteration": "surbuljilaG_a",
+    "from": "сурвалжлага",
+    "to": "сурвалжилга",
+    "source": "https://mongoltoli.mn/dictionary/detail/79804",
+    "note": "Batch 095 拼写校正 (сурвалжлага→сурвалжилга)：对齐 MongolToli #79804 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-9dcc91f1-207c-5e6a-aaf2-3aaf07631a3c",
+    "mongolian": "ᠲᠠᠬᠢᠮᠯᠢᠭ",
+    "transliteration": "takimlig",
+    "from": "тахимлаг",
+    "to": "тэхимлэг",
+    "source": "https://mongoltoli.mn/dictionary/detail/94066",
+    "note": "Batch 095 拼写校正 (тахимлаг→тэхимлэг)：对齐 MongolToli #94066 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-62e177b8-ccbc-51a6-9496-cc58c3ba3e3c",
+    "mongolian": "ᠲᠠᠯᠮᠢᠶᠠᠲᠤᠬᠤ",
+    "transliteration": "talmiyatuqu",
+    "from": "талмиатах",
+    "to": "талимаатах",
+    "source": "https://mongoltoli.mn/dictionary/detail/84013",
+    "note": "Batch 095 拼写校正 (талмиатах→талимаатах)：对齐 MongolToli #84013 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-5687baf8-c180-5c4f-87f7-a8eafd6ec67b",
+    "mongolian": "ᠲᠠᠯᠮᠢᠶᠠᠷᠠᠬᠤ",
+    "transliteration": "talmiyaraqu",
+    "from": "талмиарах",
+    "to": "талимаарах",
+    "source": "https://mongoltoli.mn/dictionary/detail/84011",
+    "note": "Batch 095 拼写校正 (талмиарах→талимаарах)：对齐 MongolToli #84011 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-0305bf02-d2f6-509b-a963-7184956ec1f5",
+    "mongolian": "ᠲᠠᠰᠢᠶᠠᠷᠠᠮ",
+    "transliteration": "tasiyaram",
+    "from": "ташаарам",
+    "to": "ташрам",
+    "source": "https://mongoltoli.mn/dictionary/detail/85861",
+    "note": "Batch 095 拼写校正 (ташаарам→ташрам)：对齐 MongolToli #85861 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-49e65068-1df5-5053-9730-4fff3677760d",
+    "mongolian": "ᠲᠡᠯᠴᠢᠭᠢᠨᠡᠬᠦ",
+    "transliteration": "telciginekU",
+    "from": "тэлчигнэх",
+    "to": "тэлчгэнэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/92636",
+    "note": "Batch 095 拼写校正 (тэлчигнэх→тэлчгэнэх)：对齐 MongolToli #92636 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-e7443690-f697-501b-ae49-ff9aa15741ca",
+    "mongolian": "ᠲᠣᠬᠣᠨᠢᠯ",
+    "transliteration": "toqonil",
+    "from": "тохнил",
+    "to": "тохинол",
+    "source": "https://mongoltoli.mn/dictionary/detail/87920",
+    "note": "Batch 095 拼写校正 (тохнил→тохинол)：对齐 MongolToli #87920 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-35cf5cbb-1ced-5cac-9f08-e12f9800f752",
+    "mongolian": "ᠲᠤᠤᠹᠢᠯᠠᠩ",
+    "transliteration": "tuufilang",
+    "from": "тууплан",
+    "to": "туйплан",
+    "source": "https://mongoltoli.mn/dictionary/detail/89338",
+    "note": "Batch 095 拼写校正 (тууплан→туйплан)：对齐 MongolToli #89338 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-7c649004-8228-5679-89d9-0416a62c9a9b",
+    "mongolian": "ᠲᠤᠵᠠᠷᠭ᠎ᠠ",
+    "transliteration": "tujarG_a",
+    "from": "тужрага",
+    "to": "тужирга",
+    "source": "https://mongoltoli.mn/dictionary/detail/89237",
+    "note": "Batch 095 拼写校正 (тужрага→тужирга)：对齐 MongolToli #89237 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-f518f192-2433-595a-9b8e-791f9271ac41",
+    "mongolian": "ᠲᠦᠪᠡᠭᠰᠢᠬᠦ",
+    "transliteration": "tUbegsikU～tObegsikU",
+    "from": "түвэгших",
+    "to": "төвөгшөөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/88181",
+    "note": "Batch 095 拼写校正 (түвэгших→төвөгшөөх)：对齐 MongolToli #88181 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-93493a76-2258-5cbe-b6a5-45aa891fd427",
+    "mongolian": "ᠲᠦᠪᠡᠭᠰᠢᠶᠡᠬᠦ",
+    "transliteration": "tUbegsiyekU～tObegsiyekU",
+    "from": "түвэгшээх",
+    "to": "төвөгшөөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/88181",
+    "note": "Batch 095 拼写校正 (түвэгшээх→төвөгшөөх)：对齐 MongolToli #88181 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-f7555d37-a111-54ce-a526-26f08c479f58",
+    "mongolian": "ᠲᠦᠪᠰᠢᠳᠬᠡᠬᠦ",
+    "transliteration": "tUbsidkekU",
+    "from": "түвшитгэх",
+    "to": "төвшитгөх",
+    "source": "https://mongoltoli.mn/dictionary/detail/88232",
+    "note": "Batch 095 拼写校正 (түвшитгэх→төвшитгөх)：对齐 MongolToli #88232 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-41c92607-82cb-5809-aab6-8fd36fecb21c",
+    "mongolian": "ᠶᠣᠪᠣᠷᠬᠢᠯᠠᠬᠤ",
+    "transliteration": "yoborkilaqu",
+    "from": "ёврохилох",
+    "to": "ёворхийлэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/39814",
+    "note": "Batch 095 拼写校正 (ёврохилох→ёворхийлэх)：对齐 MongolToli #39814 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-16364796-fada-577f-9a13-08dbbb2c1702",
+    "mongolian": "ᠭᠤᠢᠪᠠᠩᠭᠤ",
+    "transliteration": "GuibangGu",
+    "from": "гуйванг",
+    "to": "гуйванга",
+    "source": "https://mongoltoli.mn/dictionary/detail/26023",
+    "note": "Batch 095 拼写校正 (гуйванг→гуйванга)：对齐 MongolToli #26023 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-2592db5e-6952-5c54-8eb8-d6ec9bde19da",
+    "mongolian": "ᠭᠤᠸᠠᠪᠤᠷᠬᠠᠨ",
+    "transliteration": "Guwaburqan",
+    "from": "гуавархан",
+    "to": "гувайрхан",
+    "source": "https://mongoltoli.mn/dictionary/detail/25812",
+    "note": "Batch 095 拼写校正 (гуавархан→гувайрхан)：对齐 MongolToli #25812 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-0242ea62-8397-563a-b1e3-09af71b21a7a",
+    "mongolian": "ᠥᠨᠵᠢᠭᠡᠮᠡᠯ",
+    "transliteration": "Onjigemel",
+    "from": "өнжөөмөл",
+    "to": "өнжмөл",
+    "source": "https://mongoltoli.mn/dictionary/detail/72223",
+    "note": "Batch 095 拼写校正 (өнжөөмөл→өнжмөл)：对齐 MongolToli #72223 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-b555f820-47e3-5322-a894-b943c3602d57",
+    "mongolian": "ᠥᠨᠵᠢᠯᠭᠡ(᠊ᠨ)",
+    "transliteration": "Onjilge(n)",
+    "from": "өнжилгө",
+    "to": "өнжлөг",
+    "source": "https://mongoltoli.mn/dictionary/detail/72222",
+    "note": "Batch 095 拼写校正 (өнжилгө→өнжлөг)：对齐 MongolToli #72222 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-580e6980-598e-584b-b9c2-52ccb9cfb838",
+    "mongolian": "ᠥᠭᠭᠥᠯᠭᠡ",
+    "transliteration": "OggOlge",
+    "from": "өгөлгө",
+    "to": "өглөг",
+    "source": "https://mongoltoli.mn/dictionary/detail/70696",
+    "note": "Batch 095 拼写校正 (өгөлгө→өглөг)：对齐 MongolToli #70696 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-f5bbbf74-8fe6-5ac5-a55b-265e6bff97af",
+    "mongolian": "ᠥᠲᠥᠩᠭᠢᠷ",
+    "transliteration": "OtOnggir",
+    "from": "өтөнгир",
+    "to": "өтөнгөр",
+    "source": "https://mongoltoli.mn/dictionary/detail/73478",
+    "note": "Batch 095 拼写校正 (өтөнгир→өтөнгөр)：对齐 MongolToli #73478 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-c01a8bdb-d577-5ba4-a734-db16154d2608",
+    "mongolian": "ᠥᠷᠥᠮᠡᠲᠦᠯ",
+    "transliteration": "OrOmetUl",
+    "from": "өрөмтөл",
+    "to": "өрөмтүүл",
+    "source": "https://mongoltoli.mn/dictionary/detail/73081",
+    "note": "Batch 095 拼写校正 (өрөмтөл→өрөмтүүл)：对齐 MongolToli #73081 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-865c5405-b263-529d-a7a2-53828b1aee6e",
+    "mongolian": "ᠥᠷᠪᠢᠯ",
+    "transliteration": "Orbil",
+    "from": "өрвил",
+    "to": "өрвөл",
+    "source": "https://mongoltoli.mn/dictionary/detail/72743",
+    "note": "Batch 095 拼写校正 (өрвил→өрвөл)：对齐 MongolToli #72743 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-fb378f94-0a15-5253-a558-82b04576d49e",
+    "mongolian": "ᠥᠷᠪᠢᠯᠳᠡᠢ",
+    "transliteration": "Orbildei",
+    "from": "өрвөлдэй",
+    "to": "өрвилдэй",
+    "source": "https://mongoltoli.mn/dictionary/detail/72731",
+    "note": "Batch 095 拼写校正 (өрвөлдэй→өрвилдэй)：对齐 MongolToli #72731 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-be19f514-f273-5757-a65c-7eaa2bc7a2b5",
+    "mongolian": "ᠦᠭᠡᠢᠭᠦᠴᠦᠳ",
+    "transliteration": "UgeigUcUd",
+    "from": "үгээгүүчүүд",
+    "to": "үгээгүйчүүд",
+    "source": "https://mongoltoli.mn/dictionary/detail/99288",
+    "note": "Batch 095 拼写校正 (үгээгүүчүүд→үгээгүйчүүд)：对齐 MongolToli #99288 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-0b6df730-3340-507e-8252-018abf7eba1a",
+    "mongolian": "ᠦᠭᠡᠭᠦᠷᠡᠬᠦ",
+    "transliteration": "UgegUrekU",
+    "from": "үгийгүүрэх",
+    "to": "үгээгүйрэх",
+    "source": "https://mongoltoli.mn/dictionary/detail/99287",
+    "note": "Batch 095 拼写校正 (үгийгүүрэх→үгээгүйрэх)：对齐 MongolToli #99287 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-05cbafcc-92a9-566a-8f31-b584745c20cd",
+    "mongolian": "ᠦᠭᠦᠷᠡᠮᠡᠭ",
+    "transliteration": "UgUremeg",
+    "from": "үүрмэг",
+    "to": "үйрмэг",
+    "source": "https://mongoltoli.mn/dictionary/detail/100088",
+    "note": "Batch 095 拼写校正 (үүрмэг→үйрмэг)：对齐 MongolToli #100088 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-f48b7c47-b772-54c4-9707-13cf53846960",
+    "mongolian": "ᠱᠠᠭᠠᠴᠠᠬᠤ",
+    "transliteration": "SaGacaqu",
+    "from": "шагаацах",
+    "to": "шагайцах",
+    "source": "https://mongoltoli.mn/dictionary/detail/129421",
+    "note": "Batch 095 拼写校正 (шагаацах→шагайцах)：对齐 MongolToli #129421 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-3b7228a4-7a40-5c1d-9145-6cca55de1de4",
+    "mongolian": "ᠮᠠᠭᠠᠳᠯᠠᠭ᠎ᠠ",
+    "transliteration": "maGadlaG_a",
+    "from": "магадлага",
+    "to": "магадалгаа",
+    "source": "https://mongoltoli.mn/dictionary/detail/55302",
+    "note": "Batch 095 拼写校正 (магадлага→магадалгаа)：对齐 MongolToli #55302 标准喀尔喀拼写。"
+  },
+  {
+    "id": "entry-a0858c56-22ff-5d03-b2c7-d0e3722b2d8b",
+    "mongolian": "ᠠᠭᠰᠢᠷᠭ᠎ᠠ",
+    "transliteration": "aGsirG_a /2",
+    "from": "агшрага",
+    "to": "агширга",
+    "source": "Batch 095 cascade",
+    "note": "Batch 095 短语同步 (агшрага→агширга)：随单词拼写校正同步。"
+  },
+  {
+    "id": "entry-1a3088e4-e96f-5352-8fa6-452d62426803",
+    "mongolian": "ᠪᠠᠷᠠᠭᠤᠨᠲᠠᠢᠭᠤᠷ",
+    "transliteration": "baraGuntaiGur",
+    "from": "баруунтайгуур",
+    "to": "баруунтаагуур",
+    "source": "Batch 095 cascade",
+    "note": "Batch 095 短语同步 (баруунтайгуур→баруунтаагуур)：随单词拼写校正同步。"
+  },
+  {
+    "id": "entry-544e8403-e879-5cd7-9986-43875335de97",
+    "mongolian": "ᠢᠴᠡᠩᠭᠦᠷᠡᠯᠲᠡᠢ",
+    "transliteration": "icenggUreltei",
+    "from": "ичингүүрэлтэй",
+    "to": "ичингүйрэлтэй",
+    "source": "Batch 095 cascade",
+    "note": "Batch 095 短语同步 (ичингүүрэлтэй→ичингүйрэлтэй)：随单词拼写校正同步。"
+  },
+  {
+    "id": "entry-b3853501-3831-5c7b-8550-bd0bc75384f9",
+    "mongolian": "ᠢᠴᠢᠩᠭᠦᠷᠡᠯᠲᠡᠢ",
+    "transliteration": "icinggUreltei",
+    "from": "ичингүүрэлтэй",
+    "to": "ичингүйрэлтэй",
+    "source": "Batch 095 cascade",
+    "note": "Batch 095 短语同步 (ичингүүрэлтэй→ичингүйрэлтэй)：随单词拼写校正同步。"
+  },
+  {
+    "id": "entry-8b769d94-c5b0-5476-86c2-9edd97418cd5",
+    "mongolian": "ᠰᠠᠨᠠᠭᠠᠴᠢᠯᠠᠭᠠᠲᠠᠨ",
+    "transliteration": "sanaGacilaGatan",
+    "from": "санаачлагатан",
+    "to": "санаачилгатан",
+    "source": "Batch 095 cascade",
+    "note": "Batch 095 短语同步 (санаачлагатан→санаачилгатан)：随单词拼写校正同步。"
+  },
+  {
+    "id": "entry-9f3d41b1-d506-5db3-8573-8ca250447756",
+    "mongolian": "ᠰᠠᠳᠤᠮᠰᠠᠭᠯᠠᠬᠤ",
+    "transliteration": "sadumsaGlaqu",
+    "from": "садамсаглах",
+    "to": "садансаглах",
+    "source": "Batch 095 cascade",
+    "note": "Batch 095 短语同步 (садамсаглах→садансаглах)：随单词拼写校正同步。"
+  },
+  {
+    "id": "entry-930bd526-f992-58b7-a013-fe9cc79d0717",
+    "mongolian": "ᠲᠠᠰᠢᠶᠠᠷᠠᠮᠵᠢ",
+    "transliteration": "tasiyaramji",
+    "from": "ташаарамж",
+    "to": "ташрамж",
+    "source": "Batch 095 cascade",
+    "note": "Batch 095 短语同步 (ташаарамж→ташрамж)：随单词拼写校正同步。"
   }
 ]

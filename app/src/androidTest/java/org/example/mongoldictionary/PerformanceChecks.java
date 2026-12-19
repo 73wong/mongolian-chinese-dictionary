@@ -16,7 +16,15 @@ public final class PerformanceChecks {
   try(java.io.InputStream in=context.getAssets().open("definition-corrections.json")){
    org.json.JSONArray approved=new org.json.JSONArray(new String(DictionaryStore.read(in,1024*1024),java.nio.charset.StandardCharsets.UTF_8));
    java.util.Map<String,JSONObject> ids=new java.util.HashMap<>();for(JSONObject row:first)if(ids.put(row.optString("id"),row)!=null)throw new AssertionError("Duplicate ID");
-   if(approved.length()!=587)throw new AssertionError("Review count: "+approved.length());
+   if(approved.length()<878)throw new AssertionError("Review count: "+approved.length());
+   String revolution="entry-0db6ab5b-fa91-53f1-bcd8-4419f9269cdf";
+   if(!"qubisqal".equals(ids.get(revolution).getString("transliteration")))throw new AssertionError("Print correction");
+   for(String term:new String[]{"χubisχal","qubisqal","χobisχal","qobisqal","qubisqal～qobisqal"}){
+    boolean expected=term.equals("χubisχal")||term.equals("qubisqal");
+    if(SearchRules.matches(ids.get(revolution),term,2,1,false,false)!=expected
+      ||((IndexedDictionary)first).search(term,2,1,false,false,java.util.Collections.emptySet(),false,()->false).stream().anyMatch(r->revolution.equals(r.optString("id")))!=expected)
+      throw new AssertionError("Transliteration lookup: "+term);
+   }
    String apple="entry-2ed02c3e-eafd-5984-9c14-15c81b94d9fd";
    for(String term:new String[]{"梨","苹果"}){
     if(!SearchRules.matches(ids.get(apple),term,4,1,false)
@@ -27,11 +35,14 @@ public final class PerformanceChecks {
    JSONObject restored=new JSONObject(ids.get(lastId).toString());
    restored.remove("pronunciation_extra");
    ids.put(lastId,restored);
+   JSONObject legacy=new JSONObject(ids.get(revolution).toString()).put("transliteration_aliases","qobisqal / qubisqal～qobisqal");
+   ids.put(revolution,legacy);
    first=new java.util.ArrayList<>(ids.values());
    for(int pass=0;pass<2;pass++){
     for(int i=0;i<approved.length();i++){JSONObject c=approved.getJSONObject(i),row=ids.get(c.getString("id"));if(row==null||!ReferenceDefinitions.text(row).equals(c.getString("definition")))throw new AssertionError("Review failed: "+c.optInt("review_number"));}
     if(pass==0)ReferenceDefinitions.apply(context,first);
    }
+   if(legacy.has("transliteration_aliases"))throw new AssertionError("Obsolete search aliases on import");
    if(!"өөх тос".equals(restored.optString("pronunciation_extra")))throw new AssertionError("Spelling overlay on import");
    if(!ids.get("entry-e735e141-9b6e-5a62-af6e-c14e91cee321").optString("transliteration").equals("tentUr tentUr"))throw new AssertionError("Headword correction");
   }

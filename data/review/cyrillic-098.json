@@ -1,0 +1,74 @@
+[
+  {
+    "id": "entry-5057b6c9-4921-501f-9741-547bb91723d9",
+    "mongolian": "ᠳᠡᠯᠡᠬᠡᠢ ᠳᠡᠬᠢᠨ",
+    "transliteration": "delekei-dekin",
+    "cyrillic": "дэлхий дахин",
+    "source": "https://mongoltoli.mn/dictionary/detail/38145",
+    "note": "全世界、国际；MongolToli 同形词组。"
+  },
+  {
+    "id": "entry-c525b35a-fc71-5933-828d-382041139567",
+    "mongolian": "ᠮᠠᠨ ᠤ᠎ᠬᠢᠨ",
+    "transliteration": "man-u_kin",
+    "cyrillic": "манайхан",
+    "source": "https://mongoltoli.mn/dictionary/detail/55968",
+    "note": "我们的人；MongolToli 同形词头。"
+  },
+  {
+    "id": "entry-460bfd0c-7c57-5a4a-8ca1-df37b92532cd",
+    "mongolian": "ᠲᠠᠨ ᠤ᠎ᠬᠢᠨ",
+    "transliteration": "tan-u_kin",
+    "cyrillic": "танайхан",
+    "source": "https://mongoltoli.mn/dictionary/detail/84334",
+    "note": "你们的人；MongolToli 同形词头。"
+  },
+  {
+    "id": "entry-eeb9ef6f-2476-5179-bbb3-d0def1c6fc68",
+    "mongolian": "ᠬᠥᠨᠳᠡᠯᠡᠨ ᠦ᠎ᠬᠢᠨ",
+    "transliteration": "kOndelen-U_kin",
+    "cyrillic": "хөндлөнгийнхөн",
+    "source": "https://mongoltoli.mn/dictionary/detail/112992",
+    "note": "局外人；按 хөндлөнгийн + -хөн 构词，参 хөндлөнгийн хүн。"
+  },
+  {
+    "id": "entry-ced57e07-2953-57f4-9ea4-4ffe08a53a13",
+    "mongolian": "ᠪᠠᠷᠤᠭ ᠢᠶᠠᠷ ᠢᠶᠠᠨ",
+    "transliteration": "baruG-iyar-iyan",
+    "cyrillic": "барагаараа",
+    "source": "entry-baruG",
+    "note": "大部分都；按本库 ᠪᠠᠷᠤᠭ=бараг 加工具格与反身领属拼写。"
+  },
+  {
+    "id": "entry-5954ec9d-241f-58d4-8783-21dd07f3247e",
+    "mongolian": "ᠠᠪᠤᠨ ᠳᠠᠭᠠᠨ",
+    "transliteration": "abun-daGan",
+    "cyrillic": "авандаа",
+    "source": "entry-abun",
+    "note": "一开始、暂时；按本库 ᠠᠪᠤᠨ=аван 加与位格与反身领属拼写。"
+  },
+  {
+    "id": "entry-a5b56762-f8b3-5487-ba1c-c4d35e76b467",
+    "mongolian": "ᠵᠥᠪᠰᠢ ᠪᠡᠨ",
+    "transliteration": "jObsi-ben",
+    "cyrillic": "зөвшөө",
+    "source": "https://mongoltoli.mn/dictionary/detail/48327",
+    "note": "向右方；MongolToli зөвш(зөв тал руугаа)加反身领属。"
+  },
+  {
+    "id": "entry-7b9dad08-d111-55c6-8d99-e1d8c9b0267d",
+    "mongolian": "ᠱᠣᠷᠣᠨ ᠳᠠᠭᠠᠨ",
+    "transliteration": "Soron-daGan",
+    "cyrillic": "шорондоо",
+    "source": "entry-Sorong",
+    "note": "活该；按本库 ᠱᠣᠷᠣᠩ=шорон(г) 加与位格与反身领属拼写。"
+  },
+  {
+    "id": "entry-6f4e8341-3663-529f-94b2-0572715bdbcc",
+    "mongolian": "ᠴᠤᠭ ᠶᠢᠠᠷ",
+    "transliteration": "cuG-yiar",
+    "cyrillic": "цугаар",
+    "source": "entry-23b27e65-6a03-59b1-975a-2070c961c9e2",
+    "note": "参见目标 ᠴᠤᠭᠭᠠᠷ 已收 цугаар。"
+  }
+]

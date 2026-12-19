@@ -44,8 +44,7 @@ final class SearchFilterSheet {
     private String tr(String value) { return UiText.get(owner, value); }
 
     private void notifyChanged() {
-        if (scope == 0) mode = 3;
-        changed.accept(scope, mode, fuzzy, ignoreCase);
+        changed.accept(scope, scope == 0 ? 3 : mode, fuzzy, ignoreCase);
     }
 
     private TextView sectionHeading(String title) {
@@ -82,25 +81,18 @@ final class SearchFilterSheet {
         return chip;
     }
 
-    private void addScopeGrid() {
-        // Row 1: Full-width All Fields option; Rows 2-3: Symmetric 2x2 grid (zero awkward orphan slot)
-        TextView allChip = scopeChip("全部字段", scope == 0, () -> {
-            scope = 0;
-            notifyChanged();
-            render();
-        });
-        LinearLayout.LayoutParams allLp = new LinearLayout.LayoutParams(-1, -2);
-        allLp.bottomMargin = dp(8);
-        content.addView(allChip, allLp);
+    // Keep persisted field IDs independent of the visual order.
+    static String scopeLabel(int field) {
+        switch (field) {
+            case 1: return "传统蒙古文";
+            case 2: return "转写字母";
+            case 3: return "西里尔蒙古文";
+            default: return "全部字段";
+        }
+    }
 
-        String[][] rows = {
-            {"传统蒙古文", "转写字母"},
-            {"西里尔蒙古文", "中文释义"}
-        };
-        int[][] vals = {
-            {1, 2},
-            {3, 4}
-        };
+    private void addScopeGrid() {
+        int[][] rows = {{1, 2}, {3, 0}};
         for (int r = 0; r < rows.length; r++) {
             LinearLayout row = new LinearLayout(owner);
             row.setOrientation(LinearLayout.HORIZONTAL);
@@ -108,8 +100,8 @@ final class SearchFilterSheet {
             if (r < rows.length - 1) rLp.bottomMargin = dp(8);
             content.addView(row, rLp);
             for (int c = 0; c < rows[r].length; c++) {
-                final int val = vals[r][c];
-                TextView chip = scopeChip(rows[r][c], scope == val, () -> {
+                final int val = rows[r][c];
+                TextView chip = scopeChip(scopeLabel(val), scope == val, () -> {
                     scope = val;
                     notifyChanged();
                     render();
@@ -122,19 +114,17 @@ final class SearchFilterSheet {
     }
 
     private void addMatchSegmentedBar() {
-        boolean enabled = scope != 0;
         LinearLayout bar = new LinearLayout(owner);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setPadding(dp(4), dp(4), dp(4), dp(4));
         bar.setBackground(UiTheme.card(owner, UiTheme.colors(owner).SURFACE, UiTheme.colors(owner).BORDER, UiTheme.RADIUS_CARD));
-        bar.setAlpha(enabled ? 1f : 0.45f);
         content.addView(bar, new LinearLayout.LayoutParams(-1, -2));
 
         String[] labels = {"包含", "开头", "精确", "结尾"};
         int[] vals = {3, 0, 1, 2};
         for (int i = 0; i < labels.length; i++) {
             final int val = vals[i];
-            boolean selected = (enabled ? mode : 3) == val;
+            boolean selected = mode == val;
             TextView seg = new TextView(owner);
             seg.setText(tr(labels[i]));
             seg.setTextSize(14);
@@ -145,28 +135,14 @@ final class SearchFilterSheet {
             seg.setBackground(selected
                 ? UiTheme.rounded(owner, UiTheme.colors(owner).SURFACE_ACTIVE, 9)
                 : UiTheme.rippleGhost(owner, 9));
-            seg.setEnabled(enabled);
-            if (enabled) {
-                seg.setClickable(true);
-                seg.setFocusable(true);
-                seg.setOnClickListener(v -> {
-                    mode = val;
-                    notifyChanged();
-                    render();
-                });
-            }
+            seg.setOnClickListener(v -> {
+                mode = val;
+                notifyChanged();
+                render();
+            });
             LinearLayout.LayoutParams sLp = new LinearLayout.LayoutParams(0, -2, 1);
             if (i > 0) sLp.leftMargin = dp(4);
             bar.addView(seg, sLp);
-        }
-
-        if (!enabled) {
-            TextView hint = new TextView(owner);
-            hint.setText(tr("选择单一字段后可切换匹配方式"));
-            hint.setTextSize(12);
-            hint.setTextColor(UiTheme.colors(owner).INK_MUTED);
-            hint.setPadding(dp(2), dp(6), dp(2), 0);
-            content.addView(hint);
         }
     }
 
@@ -203,13 +179,12 @@ final class SearchFilterSheet {
         }
     }
 
-    private void addToggleRow(LinearLayout card, String title, String subtitle, boolean checked, boolean enabled, ToggleChanged listener) {
+    private void addToggleRow(LinearLayout card, String title, String subtitle, boolean checked, ToggleChanged listener) {
         LinearLayout row = new LinearLayout(owner);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setMinimumHeight(dp(58));
         row.setPadding(dp(16), dp(12), dp(16), dp(12));
-        row.setAlpha(enabled ? 1f : 0.42f);
 
         LinearLayout textCol = new LinearLayout(owner);
         textCol.setOrientation(LinearLayout.VERTICAL);
@@ -234,16 +209,14 @@ final class SearchFilterSheet {
         tLp.leftMargin = dp(12);
         row.addView(toggle, tLp);
 
-        if (enabled) {
-            row.setBackground(UiTheme.rippleGhost(owner, 0));
-            row.setClickable(true);
-            row.setFocusable(true);
-            row.setOnClickListener(v -> {
-                boolean next = !toggle.isChecked();
-                toggle.setChecked(next);
-                listener.onChanged(next);
-            });
-        }
+        row.setBackground(UiTheme.rippleGhost(owner, 0));
+        row.setClickable(true);
+        row.setFocusable(true);
+        row.setOnClickListener(v -> {
+            boolean next = !toggle.isChecked();
+            toggle.setChecked(next);
+            listener.onChanged(next);
+        });
         card.addView(row, new LinearLayout.LayoutParams(-1, -2));
     }
 
@@ -280,28 +253,31 @@ final class SearchFilterSheet {
         sectionHeading("搜索范围");
         addScopeGrid();
 
-        // 2. Match Mode
-        sectionHeading("匹配方式");
-        addMatchSegmentedBar();
+        if (scope != 0) {
+            sectionHeading("匹配方式");
+            addMatchSegmentedBar();
+        }
 
-        // 3. Search Options
-        sectionHeading("搜索选项");
-        LinearLayout optCard = new LinearLayout(owner);
-        optCard.setOrientation(LinearLayout.VERTICAL);
-        optCard.setBackground(UiTheme.card(owner, UiTheme.colors(owner).SURFACE, UiTheme.colors(owner).BORDER, UiTheme.RADIUS_CARD));
-        UiTheme.clipRounded(optCard, UiTheme.RADIUS_CARD);
-        content.addView(optCard, new LinearLayout.LayoutParams(-1, -2));
+        if (scope != 1) {
+            sectionHeading("搜索选项");
+            LinearLayout optCard = new LinearLayout(owner);
+            optCard.setOrientation(LinearLayout.VERTICAL);
+            optCard.setBackground(UiTheme.card(owner, UiTheme.colors(owner).SURFACE, UiTheme.colors(owner).BORDER, UiTheme.RADIUS_CARD));
+            UiTheme.clipRounded(optCard, UiTheme.RADIUS_CARD);
+            content.addView(optCard, new LinearLayout.LayoutParams(-1, -2));
 
-        boolean fuzzyApplicable = (scope == 0 || scope == 2);
-        addToggleRow(optCard, "转写模糊查询", "o/u · ö/ü · t/d · g/k 互通", fuzzy, fuzzyApplicable, on -> {
-            fuzzy = on;
-            notifyChanged();
-        });
-        optCard.addView(UiTheme.hairline(owner));
-        addToggleRow(optCard, "不分大小写", "忽略大小写差异", ignoreCase, true, on -> {
-            ignoreCase = on;
-            notifyChanged();
-        });
+            if (scope == 0 || scope == 2) {
+                addToggleRow(optCard, "转写模糊查询", "o/u · ö/ü · t/d · g/k 互通", fuzzy, on -> {
+                    fuzzy = on;
+                    notifyChanged();
+                });
+                optCard.addView(UiTheme.hairline(owner));
+            }
+            addToggleRow(optCard, "不分大小写", null, ignoreCase, on -> {
+                ignoreCase = on;
+                notifyChanged();
+            });
+        }
 
         // 4. Bottom Action Row: Reset + Done
         LinearLayout actions = new LinearLayout(owner);

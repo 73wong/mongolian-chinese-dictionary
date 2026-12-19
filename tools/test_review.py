@@ -58,7 +58,12 @@ class ReviewTests(unittest.TestCase):
         batch017 = json.loads((OUT / 'cyrillic-017.json').read_text())
         self.assertEqual(len(batch017), 155)
         self.assertEqual(len({r['id'] for r in batch017}), 155)
-        self.assertNotIn('entry-2670dc5e-73a5-5333-ab56-7a2189e1cd4c', additions)
+        soil_id = 'entry-2670dc5e-73a5-5333-ab56-7a2189e1cd4c'
+        self.assertNotIn(soil_id, {r['id'] for r in batch017})
+        self.assertEqual(additions[soil_id]['cyrillic'], 'хар хөрс')
+        self.assertEqual(additions[soil_id]['source'], 'https://mongoltoli.mn/dictionary/detail/105958')
+        heads = {r['id']: r for r in json.loads((ASSETS / 'headword-corrections.json').read_text())}
+        self.assertEqual(heads[soil_id]['transliteration'], 'qar_a kOrOsO')
         for item in batch017:
             self.assertEqual(additions[item['id']], item)
             self.assertEqual(len(item['cyrillic'].split()), 2)
@@ -246,11 +251,14 @@ class ReviewTests(unittest.TestCase):
                 self.assertNotIn('-', item['transliteration'])
                 self.assertNotIn('\u202f', item['mongolian'])
                 self.assertTrue(item['source'].startswith('https://mongoltoli.mn/'))
+                self.assertNotEqual(item['id'], 'entry-662baac4-91cc-5c1a-a935-5e3a2958fd30')
+        phrase = additions['entry-662baac4-91cc-5c1a-a935-5e3a2958fd30']
+        self.assertEqual(phrase['cyrillic'], 'хөнгөн пулемёт')
+        self.assertEqual(phrase['source'], 'https://mongoltoli.mn/dictionary/detail/112864')
         for excl_id in [
             'entry-927e34e9-9dd1-51b2-8d64-e09228bb7464',
             'entry-f1e6dc96-e76c-5b78-af12-c8287b660d25',
             'entry-813bc116-8fa5-5a07-88d6-0b602f968932',
-            'entry-662baac4-91cc-5c1a-a935-5e3a2958fd30',
         ]:
             self.assertNotIn(excl_id, additions)
         self.assertEqual(additions['entry-287d8fe7-7035-5d15-b46a-875eb22694d6']['cyrillic'], 'Халх Монгол')
@@ -468,10 +476,14 @@ class ReviewTests(unittest.TestCase):
                 self.assertNotIn('-', item['transliteration'])
                 self.assertNotIn('\u202f', item['mongolian'])
                 self.assertEqual(item['source'], 'toli_verified_component_composition_2026-12-17')
+                # This phrase was subsequently attested as a whole in batch 097.
+                self.assertNotEqual(item['id'], 'entry-62773cb4-0180-55ce-b4b6-9b040fcabae5')
+        phrase = additions['entry-62773cb4-0180-55ce-b4b6-9b040fcabae5']
+        self.assertEqual(phrase['cyrillic'], 'анхан шат')
+        self.assertEqual(phrase['source'], 'https://mongoltoli.mn/dictionary/detail/130948')
         self.assertEqual(total, 4890)
         for excl_id in [
             'entry-2d8f2470-e624-55bd-a3bc-544fb66b2798',
-            'entry-62773cb4-0180-55ce-b4b6-9b040fcabae5',
             'entry-afd450bf-bf41-5242-9a4a-fc4c26a33830',
             'entry-1a87ad54-2dc4-5a60-ae52-37f040baa914',
             'entry-3927d8ca-cfef-56ea-bf1e-7e9b00969769',
@@ -1370,7 +1382,8 @@ class ReviewTests(unittest.TestCase):
         db = sqlite3.connect(f"file:{ASSETS / 'dictionary.db'}?mode=ro", uri=True)
         try:
             rows = {r[0]: json.loads(r[1]) for r in db.execute('SELECT id, payload FROM entries')}
-            self.assertEqual(len(rows), 52960)
+            self.assertEqual(len(rows), 52749 + len(sup_all))
+            self.assertTrue({r['id'] for r in sup_all}.issubset(rows))
             # Refined 089-092 cards & Pan-Mongolian de-overtagging
             self.assertIn('〈蒙古国〉议会，呼拉尔', rows['entry-4436933f-36cc-5dac-aacf-b36d0caaeb3d']['resolved_definition'])
             self.assertIn('〔形〕〈蒙古国〉〈口〉截然不同的', rows['entry-f3e58847-c349-5208-9e39-9752d88038d0']['resolved_definition'])
@@ -1408,5 +1421,98 @@ class ReviewTests(unittest.TestCase):
                     (cyr,),
                 )]
                 self.assertIn(eid, hits, f'Modern supplemental Cyrillic {cyr} not indexed')
+        finally:
+            db.close()
+
+    def test_batch_094_polysemy_and_modern_wave2(self):
+        import sqlite3
+        from review_dictionary import ASSETS
+        dc_all = {r['id']: r for r in json.loads((ASSETS / 'definition-corrections.json').read_text())}
+        dc094 = json.loads((OUT / 'definition-corrections-094.json').read_text())
+        self.assertEqual(len(dc094), 117)
+        for item in dc094:
+            self.assertEqual(dc_all[item['id']], item)
+        cc_all = {r['id']: r for r in json.loads((ASSETS / 'cyrillic-corrections.json').read_text())}
+        cc009 = json.loads((OUT / 'cyrillic-corrections-009.json').read_text())
+        self.assertEqual(len(cc009), 2)
+        for item in cc009:
+            self.assertEqual(cc_all[item['id']], item)
+        sup_all = json.loads((ASSETS / 'supplemental-entries.json').read_text())
+        sup094 = [r for r in sup_all if r['id'].startswith('entry-modern-094-')]
+        self.assertEqual(len(sup094), 74)
+
+        db = sqlite3.connect(f"file:{ASSETS / 'dictionary.db'}?mode=ro", uri=True)
+        try:
+            rows = {r[0]: json.loads(r[1]) for r in db.execute('SELECT id, payload FROM entries')}
+            self.assertTrue({r['id'] for r in sup094}.issubset(rows))
+            # Representative polysemy upgrades (single words & phrases)
+            self.assertIn('生育，生孩子', rows['entry-579b18dc-0411-571c-8354-df930df62e5b']['resolved_definition'])
+            self.assertIn('装模作样，做戏', rows['entry-9cb76bd9-d2f3-5435-91a1-d5b279cd1712']['resolved_definition'])
+            self.assertIn('卡住，卡壳', rows['entry-0a620550-1947-5cdf-8f15-9378fea24db9']['resolved_definition'])
+            self.assertIn('亲吻，贴面嗅吻', rows['entry-ecc5c1f4-47c3-53fd-a37b-14683d02659a']['resolved_definition'])
+            self.assertIn('〈医〉结石', rows['entry-7bd84219-adad-5183-9e30-c0c3e3b40ab6']['resolved_definition'])
+            self.assertIn('〈电〉电源', rows['entry-49bdfd43-cc1f-553b-b61c-c60f709035f4']['resolved_definition'])
+            self.assertIn('跑题，离题', rows['entry-7ad4b885-962c-59b7-803a-466e1a14b601']['resolved_definition'])
+            self.assertIn('拿乔，摆架子', rows['entry-23203817-98f8-5706-8c16-1ad5ee0124e8']['resolved_definition'])
+            # Synced Cyrillic + sense fixes caught during collision audit
+            self.assertEqual(rows['entry-6bdc41cd-4108-5504-a8e8-5055bb43d712']['pronunciation_extra'], 'өмгөөлөгч')
+            self.assertIn('律师', rows['entry-6bdc41cd-4108-5504-a8e8-5055bb43d712']['resolved_definition'])
+            self.assertEqual(rows['entry-c94c7263-d06f-5fe0-9384-f33f28b7cf6c']['pronunciation_extra'], 'үсчин')
+            self.assertIn('理发店', rows['entry-c94c7263-d06f-5fe0-9384-f33f28b7cf6c']['resolved_definition'])
+            # Wave 2 modern headwords indexed in Cyrillic
+            for cyr, eid in [
+                ('цаг агаар', 'entry-modern-094-tsag-agaar'),
+                ('сэтгүүлч', 'entry-modern-094-setguulch'),
+                ('хөтлөгч', 'entry-modern-094-khotlogch'),
+                ('шүүх хурал', 'entry-modern-094-shuukh-khural'),
+                ('элчин сайдын яам', 'entry-modern-094-elchin-saidiin-yaam'),
+                ('хөрөнгийн бирж', 'entry-modern-094-khorongiin-birj'),
+                ('дархлаа', 'entry-modern-094-darkhlaa'),
+                ('мэс засал', 'entry-modern-094-mes-zasal'),
+                ('цэнэглэгч', 'entry-modern-094-tseneglegch'),
+                ('нийгмийн сүлжээ', 'entry-modern-094-niigmiin-suljee'),
+                ('хямдрал', 'entry-modern-094-khyamdral'),
+                ('супермаркет', 'entry-modern-094-supermarket'),
+            ]:
+                hits = [r[0] for r in db.execute(
+                    'SELECT e.id FROM search_values sv JOIN entries e ON e.pos=sv.pos WHERE sv.field=3 AND sv.c=?',
+                    (cyr,),
+                )]
+                self.assertIn(eid, hits, f'Wave 2 modern Cyrillic {cyr} not indexed')
+        finally:
+            db.close()
+
+    def test_batch_095_orthography_round5_and_single_gaps(self):
+        import sqlite3
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        assets = root / 'app/src/main/assets'
+        corr = json.loads((root / 'data/review/cyrillic-corrections-013.json').read_text())
+        gaps = json.loads((root / 'data/review/cyrillic-098.json').read_text())
+        self.assertEqual(len(corr), 113)
+        self.assertEqual(len(gaps), 9)
+        published = json.loads((assets / 'cyrillic-corrections.json').read_text())
+        self.assertEqual(published[-len(corr):], corr)
+        db = sqlite3.connect(f"file:{assets / 'dictionary.db'}?mode=ro", uri=True)
+        try:
+            rows = {r[0]: json.loads(r[1]) for r in db.execute('SELECT id, payload FROM entries')}
+            for item in corr:
+                self.assertEqual(rows[item['id']]['pronunciation_extra'], item['to'])
+            for item in gaps:
+                self.assertEqual(rows[item['id']]['pronunciation_extra'], item['cyrillic'])
+            indexed = {r[0] for r in db.execute('SELECT n FROM search_values WHERE field=3')}
+            for old in ['санаачлага', 'сурвалжлага', 'хувиарлалт', 'будлиантай', 'бөхжүүлэх',
+                        'уйгаржин', 'түвэгшээх', 'цоморлиг', 'өгөлгө', 'ичингүүрэх', 'аньсга',
+                        'хөхүүлэл', 'цув дэвэл', 'захт дэвэл', 'балар будлиантай']:
+                self.assertNotIn(old, indexed, old)
+            for new in ['санаачилга', 'сурвалжилга', 'хуваарилалт', 'будилаантай', 'бэхжүүлэх',
+                        'уйгуржин', 'төвөгшөөх', 'цоморлог', 'өглөг', 'ичингүйрэх', 'аньсага',
+                        'хөхиүлэл', 'цув дээл', 'захт дээл', 'магадалгаа', 'дэлхий дахин',
+                        'манайхан', 'танайхан', 'хөндлөнгийнхөн', 'барагаараа', 'цугаар']:
+                self.assertIn(new, indexed, new)
+            # Independent MongolToli words must not be cascaded
+            self.assertEqual(rows['entry-c6ee9509-9977-57a1-ad5d-43a76e9c52b5']['pronunciation_extra'], 'дэвэл')
+            self.assertIn('агсганах', indexed)
+            self.assertIn('дунхалзах', indexed)
         finally:
             db.close()

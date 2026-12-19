@@ -6,7 +6,7 @@ import java.util.*;
 import org.json.*;
 
 public final class StorageScaleChecks {
- private static int supplemental(Context app)throws Exception {
+ static int supplemental(Context app)throws Exception {
   try(InputStream in=app.getAssets().open("supplemental-entries.json")){
    return new JSONArray(new String(DictionaryStore.read(in,1024*1024),StandardCharsets.UTF_8)).length();
   }

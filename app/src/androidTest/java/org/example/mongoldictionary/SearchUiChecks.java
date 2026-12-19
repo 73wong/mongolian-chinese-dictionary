@@ -23,23 +23,81 @@ final class SearchUiChecks {
     static String run(Instrumentation i)throws Exception{
         SharedPreferences prefs=i.getTargetContext().getSharedPreferences("ui",0);Map<String,?> before=new HashMap<>(prefs.getAll());MainActivity[] host={null};Dialog[] dialog={null};
         try{
-            prefs.edit().putString("language","zh").putInt("scope",0).putInt("match",0).commit();
+            prefs.edit().putString("language","zh").putInt("scope",4).putInt("match",1).commit();
             host[0]=(MainActivity)i.startActivitySync(new Intent(i.getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));MainActivity a=host[0];
             ui(i,()->{View root=(View)field(a,"root");check(text(root,"Monggol Hitad Toli")!=null,"Home must render before dictionary loading");check(text(root,"蒙汉词典")==null,"Old loading title still visible");((EditText)field(a.results,"search")).setText("kereg");});
             NavigationChecks.await(i,()->(Boolean)field(a,"loaded"));
-            ui(i,()->{View root=(View)field(a,"root");check(text(root,"Monggol Hitad Toli")!=null,"Title missing");check(text(root,"蒙汉词典")==null,"Redundant heading");check((Integer)field(a.results,"matchMode")==3,"Legacy settings not normalized");});
+            ui(i,()->{
+                check(text(a.root,"Monggol Hitad Toli")!=null,"Title missing");
+                check(text(a.root,"蒙汉词典")==null,"Redundant heading");
+                check(text(a.root,"输入指南")==null && text(a.root,"输入与转写指南")==null,"Duplicate guide");
+                check((Integer)field(a.results,"scope")==0 && (Integer)field(a.results,"matchMode")==3,"Legacy Chinese scope not normalized");
+                check(prefs.getInt("scope",-1)==0 && prefs.getInt("match",-1)==3,"Legacy scope persisted");
+            });
             NavigationChecks.await(i,()->!((List<?>)field(a.results,"visible")).isEmpty());
-            ui(i,()->{check("kereg".equals(((EditText)field(a.results,"search")).getText().toString()),"Startup lost pending query");((EditText)field(a.results,"search")).setText("");});
-            ui(i,()->screenshot(a,a.getWindow().getDecorView(),"search-home-zh.png"));
+            ui(i,()->{
+                EditText search=(EditText)field(a.results,"search");
+                check("kereg".contentEquals(search.getText()),"Startup lost pending query");
+                check("搜蒙文、转写或中文".contentEquals(search.getHint()),"Default hint");
+                search.setText("苹果");
+            });
+            NavigationChecks.await(i,()->{
+                for(Object row:(List<?>)field(a.results,"visible"))
+                    if("entry-2ed02c3e-eafd-5984-9c14-15c81b94d9fd".equals(((org.json.JSONObject)row).optString("id")))return true;
+                return false;
+            });
+            ui(i,()->((EditText)field(a.results,"search")).setText(""));
+            ui(i,()->{
+                screenshot(a,a.getWindow().getDecorView(),"search-home-zh.png");
+                a.results.startupMenu.performClick();
+                check(text(a.root,"输入与转写指南")!=null,"Guide missing in settings");
+                a.closeSettings();
+            });
             ui(i,()->dialog[0]=(Dialog)call(a.results,"filters"));
-            ui(i,()->{View root=dialog[0].getWindow().getDecorView();check(text(root,"匹配方式")!=null&&!text(root,"精确").isEnabled()&&!text(root,"精确").performClick(),"Full text must disable modes");click(root,"转写字母");check((Integer)field(a.results,"scope")==2,"Scope not applied immediately");check(text(root,"精确").isEnabled(),"Modes disabled for limited field");});
+            ui(i,()->{
+                View root=dialog[0].getWindow().getDecorView();
+                check(text(root,"中文释义")==null && text(root,"匹配方式")==null && text(root,"精确")==null,"Unexpected all-field controls");
+                check(text(root,"不分大小写")!=null && text(root,"转写模糊查询")!=null,"All-field options");
+                ViewGroup bottom=(ViewGroup)text(root,"全部字段").getParent();
+                check(bottom.getChildCount()==2 && bottom.getChildAt(0)==text(root,"西里尔蒙古文") && bottom.getChildAt(1)==text(root,"全部字段"),"Scope order");
+                bounds(root);
+                screenshot(a,root,"search-all-zh.png");
+                click(root,"传统蒙古文");
+                check(text(root,"匹配方式")!=null && text(root,"搜索选项")==null && text(root,"不分大小写")==null && text(root,"转写模糊查询")==null,"Traditional scope options");
+                check("搜传统蒙古文".contentEquals(((EditText)field(a.results,"search")).getHint()),"Traditional hint");
+            });
+            ui(i,()->{
+                View root=dialog[0].getWindow().getDecorView();
+                screenshot(a,root,"search-traditional-zh.png");
+                click(root,"转写字母");
+                check((Integer)field(a.results,"scope")==2,"Scope not applied immediately");
+                check(text(root,"精确").isEnabled() && text(root,"转写模糊查询")!=null && text(root,"不分大小写")!=null,"Transliteration controls");
+                check("搜转写字母".contentEquals(((EditText)field(a.results,"search")).getHint()),"Transliteration hint");
+            });
             ui(i,()->{View root=dialog[0].getWindow().getDecorView();click(root,"精确");check((Integer)field(a.results,"matchMode")==1,"Exact mode not applied");check(prefs.getInt("match",-1)==1,"Mode not persisted");});
             ui(i,()->{View root=dialog[0].getWindow().getDecorView();screenshot(a,root,"search-filter-zh.png");bounds(root);dialog[0].dismiss();});
             ui(i,()->{TextView tag=(TextView)field(a.results,"filterTag");check(tag.getTextSize()/a.getResources().getDisplayMetrics().scaledDensity<=12.1,"Tag text too large");((View)tag.getParent()).performClick();check((Integer)field(a.results,"scope")==0&&(Integer)field(a.results,"matchMode")==3,"Tag did not restore full text");check(((View)tag.getParent()).getVisibility()==View.GONE,"Tag not hidden");((EditText)field(a.results,"search")).requestFocus();((EditText)field(a.results,"search")).setText("kereg");});
             NavigationChecks.await(i,()->!((List<?>)field(a.results,"visible")).isEmpty());
             ui(i,()->{check((Boolean)field(a.results,"searching"),"Focus did not enter search");screenshot(a,a.getWindow().getDecorView(),"search-results-zh.png");dialog[0]=(Dialog)call(a.results,"filters");});
-            ui(i,()->{View root=dialog[0].getWindow().getDecorView();click(root,"中文释义");check(!((View)text(root,"转写模糊查询").getParent().getParent()).isClickable(),"Fuzzy control active for Chinese");click(root,"恢复默认");check((Integer)field(a.results,"scope")==0&&(Integer)field(a.results,"matchMode")==3,"Reset lost full-text binding");dialog[0].dismiss();prefs.edit().putString("language","en").commit();dialog[0]=(Dialog)call(a.results,"filters");});
-            ui(i,()->{View root=dialog[0].getWindow().getDecorView();check(text(root,"Search filters")!=null,"English title missing");click(root,UiText.get(a,"西里尔蒙古文"));check(text(root,UiText.get(a,"不分大小写"))!=null,"Missing inline options");});
+            ui(i,()->{
+                View root=dialog[0].getWindow().getDecorView();
+                click(root,"西里尔蒙古文");
+                check(text(root,"匹配方式")!=null && text(root,"转写模糊查询")==null && text(root,"不分大小写")!=null,"Cyrillic controls");
+                check("搜西里尔蒙古文".contentEquals(((EditText)field(a.results,"search")).getHint()),"Cyrillic hint");
+                click(root,"恢复默认");
+                check((Integer)field(a.results,"scope")==0 && (Integer)field(a.results,"matchMode")==3,"Reset lost full-text binding");
+                check("搜蒙文、转写或中文".contentEquals(((EditText)field(a.results,"search")).getHint()),"Reset hint");
+                dialog[0].dismiss();
+                prefs.edit().putString("language","en").commit();
+                dialog[0]=(Dialog)call(a.results,"filters");
+            });
+            ui(i,()->{
+                View root=dialog[0].getWindow().getDecorView();
+                check(text(root,"Search filters")!=null && text(root,"Chinese definition")==null && text(root,"Match type")==null,"English all-field controls");
+                click(root,"Cyrillic Mongolian");
+                check(text(root,"Ignore case")!=null,"Missing inline options");
+                check("Cyrillic Mongolian".contentEquals(((EditText)field(a.results,"search")).getHint()),"English hint");
+            });
             ui(i,()->{View root=dialog[0].getWindow().getDecorView();bounds(root);screenshot(a,root,"search-filter-en.png");click(root,"Done");check(!dialog[0].isShowing(),"Done did not close sheet");});
             ui(i,()->{
                 UiTheme.Palette colors=UiTheme.colors(a);
@@ -65,7 +123,7 @@ final class SearchUiChecks {
             prefs.edit().putString("language","zh").commit();
             OptionalNChecks.run(i,a);
             SearchChecks.run();
-            return "PASS: real activity startup, legacy defaults, immediate scope/mode persistence, full-text binding, compact tag clearing, real kereg results, conditional fuzzy controls, reset, Chinese/English button bounds, existing search rules; four bottom sheets, detail rendering and optional-n search, alignment, vertical and horizontal selection handles, system toolbar, cross-column Unicode copy, scrolling and study gestures.";
+            return "PASS: real activity startup, legacy scope migration, Chinese search, settings guide, scope hints, immediate scope/mode persistence, full-text binding, compact tag clearing, real kereg results, conditional fuzzy controls, reset, Chinese/English button bounds, existing search rules; four bottom sheets, detail rendering and optional-n search, alignment, vertical and horizontal selection handles, system toolbar, cross-column Unicode copy, scrolling and study gestures.";
         }finally{
             if(host[0]!=null)ui(i,()->{if(dialog[0]!=null)dialog[0].dismiss();host[0].finish();});
             SharedPreferences.Editor e=prefs.edit().clear();for(Map.Entry<String,?> item:before.entrySet()){Object value=item.getValue();String key=item.getKey();if(value instanceof String)e.putString(key,(String)value);else if(value instanceof Boolean)e.putBoolean(key,(Boolean)value);else if(value instanceof Integer)e.putInt(key,(Integer)value);else if(value instanceof Long)e.putLong(key,(Long)value);else if(value instanceof Float)e.putFloat(key,(Float)value);else if(value instanceof Set)e.putStringSet(key,(Set<String>)value);}e.commit();

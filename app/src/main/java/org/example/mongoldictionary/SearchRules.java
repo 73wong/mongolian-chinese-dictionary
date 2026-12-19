@@ -24,6 +24,11 @@ public final class SearchRules {
     // Keep in sync with search_variants in tools/build_dictionary_db.py.
     static String[] fieldVariants(JSONObject row,int field,boolean ignoreCase){
         String original=prepare(row.optString(FIELDS[field]),ignoreCase);
+        // Explicit, search-only forms from the print review. Keep the headword unchanged.
+        if(field==1 && row.has("transliteration_aliases")){
+            String aliases=prepare(row.optString("transliteration_aliases"),ignoreCase);
+            if(!aliases.isEmpty())return variants(original+" / "+aliases,field);
+        }
         if(field==0){
             OptionalNForms forms=OptionalNForms.get(row);
             if(forms!=null)return original.equals(forms.plain)

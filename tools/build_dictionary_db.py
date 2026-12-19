@@ -65,6 +65,8 @@ def build():
         r=byid.get(c['id'])
         if r and r.get('mongolian')==c['original_mongolian'] and r.get('transliteration')==c['original_transliteration']:
             r.update(mongolian=c['mongolian'],transliteration=c['transliteration'])
+            if c.get('transliteration_aliases'):
+                r['transliteration_aliases']=c['transliteration_aliases']
     for r in rows:r.pop('resolved_definition',None);r.pop('definition_reference',None);r.pop('definition_reference_id',None);r.pop('definition_reference_note',None)
     for c in read('reference-resolutions.json'):
         r,t=byid.get(c['id']),byid.get(c['target_id'])
@@ -91,6 +93,8 @@ def build():
         db.execute('INSERT INTO entries VALUES(?,?,?)',(pos,r['id'],json.dumps(r,ensure_ascii=False,separators=(',',':'))))
         for field,name in enumerate(['mongolian','transliteration','pronunciation_extra','definition'],1):
             v=prepare(r.get(name,''))
+            if field==2 and r.get('transliteration_aliases'):
+                v+=' / '+prepare(r['transliteration_aliases'])
             for n in search_variants(v,field,r.get('resolved_definition',''),nasal):
                 c=n.lower();db.execute('INSERT INTO search_values VALUES(?,?,?,?,?,?)',(pos,field,n,c,fuzzy(n) if field==2 else None,fuzzy(c) if field==2 else None))
     for col in ['n','c','f','fc']:db.execute(f'CREATE INDEX search_{col} ON search_values({col},field,pos)' + (' WHERE field=2' if col in ['f','fc'] else ''))

@@ -1,0 +1,326 @@
+[
+  {
+    "id": "entry-30e7d15c-3002-537d-982c-22113653d74a",
+    "mongolian": "ᠠᠪᠠᠳ",
+    "transliteration": "abad",
+    "from": "авад",
+    "to": "авд",
+    "source": "https://mongoltoli.mn/dictionary/detail/914",
+    "note": "容易地，轻易地，区别于动词变位。"
+  },
+  {
+    "id": "entry-c6df4d2a-4cf4-53d4-8c6b-f0c71e165c70",
+    "mongolian": "ᠠᠬᠠᠷ",
+    "transliteration": "aqar",
+    "from": "ахар",
+    "to": "аахар",
+    "source": "https://mongoltoli.mn/dictionary/detail/505",
+    "note": "词头仅用于本条所示的固定搭配，另核 #506。"
+  },
+  {
+    "id": "entry-501ceca5-2024-5a6f-82cb-31c94c57b201",
+    "mongolian": "ᠪᠠᠨᠳᠢᠳᠠ",
+    "transliteration": "bandida",
+    "from": "бандид",
+    "to": "бандида",
+    "source": "https://mongoltoli.mn/dictionary/detail/11471",
+    "note": "佛教称号班弟达。"
+  },
+  {
+    "id": "entry-bc6270c8-e1f7-5b37-abde-48124071e34c",
+    "mongolian": "ᠪᠠᠳᠮ᠎ᠠ(᠊ᠨ)",
+    "transliteration": "badm_a(n) /1",
+    "from": "бадма(н)",
+    "to": "бадам",
+    "source": "https://mongoltoli.mn/dictionary/detail/10302",
+    "note": "传统词头对照 ECK 与 Mazaalai 均支持 бадам，详解中的 бадам цэцэг 对应莲花。保留传统词形的可选 n。"
+  },
+  {
+    "id": "entry-3e50599e-e2b0-5ba8-be50-404a4a3bd4e8",
+    "mongolian": "ᠪᠡᠢᠯᠡ",
+    "transliteration": "beile",
+    "from": "бээл",
+    "to": "бэйл",
+    "source": "https://mongoltoli.mn/dictionary/detail/19936",
+    "note": "清代爵位贝勒，原形 #20585 直指此条。"
+  },
+  {
+    "id": "entry-9061e3f8-4d9c-5942-9392-14fa6a18566d",
+    "mongolian": "ᠪᠡᠯᠪᠡᠰᠦᠨ",
+    "transliteration": "belbesUn",
+    "from": "бэлбэсэн",
+    "to": "бэлэвсэн",
+    "source": "https://mongoltoli.mn/dictionary/detail/20201",
+    "note": "丧偶的，核对已审同根丧事词。"
+  },
+  {
+    "id": "entry-783c909c-2fb8-5cee-abdb-42e40f43b8e7",
+    "mongolian": "ᠪᠣᠷᠵᠢᠭᠢᠨ",
+    "transliteration": "borjigin",
+    "from": "Боржгин",
+    "to": "Боржигин",
+    "source": "https://mongoltoli.mn/dictionary/detail/15322",
+    "note": "孛儿只斤氏族，保留专名首字母大写。"
+  },
+  {
+    "id": "entry-4376a990-2a9b-5982-b519-461e688d4b3b",
+    "mongolian": "ᠴᠢᠨ",
+    "transliteration": "cin /1",
+    "from": "чин",
+    "to": "цэн",
+    "source": "https://mongoltoli.mn/dictionary/detail/126172",
+    "note": "十分之一两的重量单位，秦及亲王义不改。"
+  },
+  {
+    "id": "entry-0a705c37-e142-5f82-9312-8a70e3fdf89d",
+    "mongolian": "ᠴᠣᠮᠣᠷᠯᠢᠭ",
+    "transliteration": "comorliG",
+    "from": "цоморлиг",
+    "to": "цоморлог",
+    "source": "https://mongoltoli.mn/dictionary/detail/123940",
+    "note": "花蕾与文集两义均相符。"
+  },
+  {
+    "id": "entry-3760debc-4559-5f79-a911-7000530e8e49",
+    "mongolian": "ᠳᠠᠭᠤᠷᠢᠶᠠᠮᠠᠯ",
+    "transliteration": "daGuriyamal",
+    "from": "дууриамал",
+    "to": "дуураймал",
+    "source": "https://mongoltoli.mn/dictionary/detail/36190",
+    "note": "传统词头对照及仿制图画、人造革两例支持此写法。"
+  },
+  {
+    "id": "entry-016b4e32-e1e2-5963-ad3d-c1ebdd8a118a",
+    "mongolian": "ᠡᠨᠡᠭᠰᠢᠯ",
+    "transliteration": "enegsil",
+    "from": "энэгшил",
+    "to": "ээнэгшил",
+    "source": "https://mongoltoli.mn/dictionary/detail/137856",
+    "note": "熟惯亲昵，同参见目标，另核 #136650。"
+  },
+  {
+    "id": "entry-b4b089e4-af66-566b-9752-3cce9306b926",
+    "mongolian": "ᠭᠦᠶᠦᠨ",
+    "transliteration": "gUyUn",
+    "from": "гөен",
+    "to": "гүен",
+    "source": "https://mongoltoli.mn/dictionary/detail/27039",
+    "note": "深浅义，原形 #25491 直指此条。"
+  },
+  {
+    "id": "entry-966b59bc-677b-50fe-989d-081b763239bd",
+    "mongolian": "ᠭᠦᠶᠦᠬᠡᠨ",
+    "transliteration": "gUyUken",
+    "from": "гөехөн",
+    "to": "гүехэн",
+    "source": "https://mongoltoli.mn/dictionary/detail/27050",
+    "note": "浅水及知识浅薄两例。"
+  },
+  {
+    "id": "entry-5b675b9f-108b-50ee-89e2-78aaa857bfbd",
+    "mongolian": "ᠢᠴᠢᠩᠭᠦᠷᠡᠯ",
+    "transliteration": "icinggUrel",
+    "from": "ичингүүрэл",
+    "to": "ичингүйрэл",
+    "source": "https://mongoltoli.mn/dictionary/detail/53276",
+    "note": "羞愧、羞耻，核对传统词形和原参见。"
+  },
+  {
+    "id": "entry-e233b418-dd97-52be-920b-8b4504ec231b",
+    "mongolian": "ᠵᠠᠪᠠᠵᠢ(᠊ᠨ)",
+    "transliteration": "jabaji(n)",
+    "from": "завь",
+    "to": "завж",
+    "source": "https://mongoltoli.mn/dictionary/detail/44647",
+    "note": "人或动物的嘴角，不是船。"
+  },
+  {
+    "id": "entry-a1fd7370-57db-5002-9fda-fc1b20cbbf2c",
+    "mongolian": "ᠬᠥᠯᠯᠡᠭᠡ(᠊ᠨ)",
+    "transliteration": "kOllege(n)",
+    "from": "хөллөг",
+    "to": "хөллөгөө",
+    "source": "https://mongoltoli.mn/dictionary/detail/112563",
+    "note": "挽具，排除路程义，另核 #112560。"
+  },
+  {
+    "id": "entry-27913d30-1590-563d-ab5a-d306ec6c15ec",
+    "mongolian": "ᠮᠡᠨᠡᠬᠡᠢ",
+    "transliteration": "menekei",
+    "from": "мэнэхий",
+    "to": "мэлхий",
+    "source": "https://mongoltoli.mn/dictionary/detail/59750",
+    "note": "蛙，原形 #59870 直指此条。"
+  },
+  {
+    "id": "entry-25d9c762-bcfa-5e12-bcc0-14f8456f1ded",
+    "mongolian": "ᠨᠢᠩ",
+    "transliteration": "ning",
+    "from": "нин",
+    "to": "нян",
+    "source": "https://mongoltoli.mn/dictionary/detail/66069",
+    "note": "传统词头参见 ᠨᠢᠶᠠᠨ，目标条同释细菌，另核 ECK 及 Kaikki。"
+  },
+  {
+    "id": "entry-3ce78e3d-29cc-52f0-9668-79840ac1fc9f",
+    "mongolian": "ᠬᠠᠰᠢ",
+    "transliteration": "qasi",
+    "from": "хааш",
+    "to": "хаш",
+    "source": "https://mongoltoli.mn/dictionary/detail/107849",
+    "note": "蔬菜茄子，同音疑问词不动。"
+  },
+  {
+    "id": "entry-c2b477ab-02d7-5feb-b45c-823e3d1c4e6c",
+    "mongolian": "ᠬᠣᠰᠬᠢᠨᠠᠭ",
+    "transliteration": "qoskinaG",
+    "from": "хошгиног",
+    "to": "хошного",
+    "source": "https://mongoltoli.mn/dictionary/detail/111569",
+    "note": "直肠、肛门，原形 #111529 直指此条。"
+  },
+  {
+    "id": "entry-47b074ce-947d-53bf-8345-7a2a6104b7b8",
+    "mongolian": "ᠬᠤᠯᠤᠩᠰᠤ(᠊ᠨ)",
+    "transliteration": "qulungsu(n)",
+    "from": "хуланс",
+    "to": "хулмас",
+    "source": "https://mongoltoli.mn/dictionary/detail/115231",
+    "note": "狐臭，原形 #115093 直指此条。"
+  },
+  {
+    "id": "entry-af481f70-2740-54e0-aa54-c89149cf7735",
+    "mongolian": "ᠰᠠᠭᠠᠷᠢ",
+    "transliteration": "saGari /1",
+    "from": "сайр",
+    "to": "саарь",
+    "source": "https://mongoltoli.mn/dictionary/detail/74494",
+    "note": "皮肤皲裂，排除砾石地义。"
+  },
+  {
+    "id": "entry-aaf13816-2dfc-57f3-b013-8012133b88f0",
+    "mongolian": "ᠰᠠᠭᠠᠷᠢ",
+    "transliteration": "saGari /2",
+    "from": "сайр",
+    "to": "саарь",
+    "source": "https://mongoltoli.mn/dictionary/detail/74486",
+    "note": "皮革义，另核该条第四义。"
+  },
+  {
+    "id": "entry-9049b051-3c42-5c5a-812c-867eb9845f69",
+    "mongolian": "ᠰᠠᠴᠤᠯᠢ",
+    "transliteration": "saculi",
+    "from": "сацал",
+    "to": "цацал",
+    "source": "https://mongoltoli.mn/dictionary/detail/123414",
+    "note": "洒奶等祭祀义，另核 #77383。"
+  },
+  {
+    "id": "entry-e71ca026-94c9-5591-b703-e0eb06a2bbf0",
+    "mongolian": "ᠰᠠᠴᠤᠷᠠᠭ",
+    "transliteration": "sacuraG",
+    "from": "сацраг",
+    "to": "цацраг",
+    "source": "https://mongoltoli.mn/dictionary/detail/123450",
+    "note": "辐射、射线，另核 #77389。"
+  },
+  {
+    "id": "entry-d892c091-1bc9-5e21-9e0e-f2b305eaab87",
+    "mongolian": "ᠰᠡᠴᠡᠷᠬᠡᠦ",
+    "transliteration": "secerkeU",
+    "from": "сэцэрхүү",
+    "to": "цэцэрхүү",
+    "source": "https://mongoltoli.mn/dictionary/detail/126566",
+    "note": "自作聪明，另核 #82739。"
+  },
+  {
+    "id": "entry-12a79f12-515b-5301-8363-0dc044c6862d",
+    "mongolian": "ᠲᠣᠭᠲᠠᠨᠢᠯ",
+    "transliteration": "toGtanil",
+    "from": "тогтнил",
+    "to": "тогтнол",
+    "source": "https://mongoltoli.mn/dictionary/detail/86414",
+    "note": "存在、独立，另核 #86412。"
+  },
+  {
+    "id": "entry-921ce451-863c-56ba-8d5b-f2b98e75363a",
+    "mongolian": "ᠤᠬᠢᠯᠠᠬᠤ",
+    "transliteration": "ukilaqu",
+    "from": "ухилах",
+    "to": "уйлах",
+    "source": "https://mongoltoli.mn/dictionary/detail/94971",
+    "note": "哭泣，另核 #98618。"
+  },
+  {
+    "id": "entry-cb65ac2c-b0c5-546f-8dcf-27d51714cf9d",
+    "mongolian": "ᠤᠮᠳᠠ",
+    "transliteration": "umda",
+    "from": "умд",
+    "to": "унд",
+    "source": "https://mongoltoli.mn/dictionary/detail/96042",
+    "note": "饮料义，核对同义参见和原形首义。"
+  },
+  {
+    "id": "entry-cb8ad93d-c78d-586b-a8b3-4898a44c18ee",
+    "mongolian": "ᠤᠮᠵᠠᠳ",
+    "transliteration": "umjad",
+    "from": "умзад",
+    "to": "унзад",
+    "source": "https://mongoltoli.mn/dictionary/detail/96197",
+    "note": "领诵喇嘛，另核 #95798。"
+  },
+  {
+    "id": "entry-e50d1da8-7105-560e-acc3-2f68b5abee73",
+    "mongolian": "ᠶᠥᠭᠡᠵᠡᠷᠢ",
+    "transliteration": "yOgejeri",
+    "from": "егзер",
+    "to": "егзөр",
+    "source": "https://mongoltoli.mn/dictionary/detail/39109",
+    "note": "核对传统词头和宗教义第二项，特指修行者。"
+  },
+  {
+    "id": "entry-70c250fd-8131-59bb-a080-b5ab3b510d0f",
+    "mongolian": "ᠭᠠᠨᠳᠢ",
+    "transliteration": "Gandi /2",
+    "from": "гандь",
+    "to": "ганди",
+    "source": "https://mongoltoli.mn/dictionary/detail/22804",
+    "note": "原参见为黑色鹦鹉，区别于同形宗教响器 #22803。"
+  },
+  {
+    "id": "entry-4efb481f-2b62-5281-9a4c-5588103e5b05",
+    "mongolian": "ᠭᠤᠯᠢᠷ",
+    "transliteration": "Gulir",
+    "from": "гулир",
+    "to": "гурил",
+    "source": "https://mongoltoli.mn/dictionary/detail/26647",
+    "note": "面粉，另核 #26318。"
+  },
+  {
+    "id": "entry-faaaf13d-ca38-5385-98fc-af77a5fca7cc",
+    "mongolian": "ᠱᠠᠪᠠᠢ",
+    "transliteration": "Sabai /1",
+    "from": "шавай",
+    "to": "шаавай",
+    "source": "https://mongoltoli.mn/dictionary/detail/128800",
+    "note": "第二义为敏捷矫健，同形食物与鱼名不改。"
+  },
+  {
+    "id": "entry-ef1bf938-6b2d-5d08-b93d-ed1278bd8897",
+    "mongolian": "ᠦᠨᠦᠭᠦ(᠊ᠨ)",
+    "transliteration": "UnUgU(n)",
+    "from": "үнэг(эн)",
+    "to": "ишиг",
+    "source": "https://mongoltoli.mn/dictionary/detail/53350",
+    "note": "依原参见 ᠢᠰᠢᠭᠡ、传统词头对照及羊羔义，狐狸另外立条。"
+  },
+  {
+    "id": "entry-9434b6db-bea9-56f1-94a2-5342f4b1f66b",
+    "mongolian": "ᠦᠯᠡᠭᠡᠬᠦ",
+    "transliteration": "UlegekU",
+    "from": "үлээх",
+    "to": "үлдээх",
+    "source": "https://mongoltoli.mn/dictionary/detail/100272",
+    "note": "留下、保留，与吹气义分开。"
+  }
+]

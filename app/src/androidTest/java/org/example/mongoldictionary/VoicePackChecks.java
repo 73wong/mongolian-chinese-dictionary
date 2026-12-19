@@ -50,7 +50,7 @@ final class VoicePackChecks {
         try {
             DictionaryStore store = new DictionaryStore(isolated);
             IndexedDictionary rows = (IndexedDictionary)store.load();
-            require(rows.size() == 52904, "Incomplete lite dictionary");
+            require(rows.size() == ImportChecks.bundledCount(isolated), "Incomplete lite dictionary");
             JSONObject sample = rows.search("kereg", 2, 1, false, false,
                     Collections.emptySet(), false, () -> false).get(0);
             reject(store.voice, new ByteArrayInputStream(new byte[]{80, 75, 3, 4}));

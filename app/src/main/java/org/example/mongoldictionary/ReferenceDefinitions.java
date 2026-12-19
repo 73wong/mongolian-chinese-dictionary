@@ -26,6 +26,11 @@ final class ReferenceDefinitions {
     if(row!=null&&row.optString("mongolian").equals(c.getString("original_mongolian"))&&row.optString("transliteration").equals(c.getString("original_transliteration"))){
      row.put("mongolian",c.getString("mongolian"));row.put("transliteration",c.getString("transliteration"));
     }
+    // Imported snapshots may already have the corrected headword but obsolete search aliases.
+    if(row!=null&&row.optString("mongolian").equals(c.getString("mongolian"))&&row.optString("transliteration").equals(c.getString("transliteration"))){
+     if(c.has("transliteration_aliases"))row.put("transliteration_aliases",c.getString("transliteration_aliases"));
+     else row.remove("transliteration_aliases");
+    }
    }
   }
   // Read the growing bundled spelling list one entry at a time, including on re-import.

@@ -9,6 +9,10 @@ import java.util.*;
 import java.util.zip.*;
 
 public final class ImportChecks {
+    // Base rows after legacy and optional-n merges, plus every supplemental ID.
+    static int bundledCount(Context app) throws Exception {
+        return 52749 + StorageScaleChecks.supplemental(app);
+    }
     static void require(boolean condition,String message){if(!condition)throw new AssertionError(message);}
     static byte[] zip(String csv, String path,byte[] audio) throws Exception {
         ByteArrayOutputStream bytes=new ByteArrayOutputStream();try(ZipOutputStream zip=new ZipOutputStream(bytes)){
@@ -24,7 +28,7 @@ public final class ImportChecks {
         File directory=new File(app.getCacheDir(),"import-check-"+UUID.randomUUID());require(directory.mkdirs(),"test directory");
         Context isolated=new ContextWrapper(app){@Override public File getFilesDir(){return directory;}};
         try {
-            DictionaryStore store=new DictionaryStore(isolated);List<JSONObject> all=store.load();require(all.size()==52904,"asset count");
+            DictionaryStore store=new DictionaryStore(isolated);List<JSONObject> all=store.load();require(all.size()==ImportChecks.bundledCount(isolated),"asset count");
             // The CSV preview accepts up to 300 files. Exercise a bounded real slice.
             List<JSONObject> original=new ArrayList<>(all.subList(0,75));
             Set<String> ids=new HashSet<>();for(JSONObject row:original)require(ids.add(row.getString("id")),"unique permanent IDs");
