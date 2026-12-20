@@ -129,7 +129,7 @@ final class HomeScreen extends DictionaryScreen {
         landing.addView(wordmark, wmLp);
 
         TextView title = new TextView(host);
-        title.setText("Monggol Hitad Toli");
+        title.setText(R.string.dictionary_title);
         title.setTextSize(26);
         title.setTextColor(UiTheme.colors(host).INK);
         title.setGravity(Gravity.CENTER);
@@ -331,7 +331,7 @@ final class HomeScreen extends DictionaryScreen {
 
     private void updateFavoritesChip() {
         if (favoritesChip == null) return;
-        favoritesChip.setText((onlyFavorites ? "★ " : "☆ ") + tr("收藏生词") + "  " + host.favorites.size());
+        favoritesChip.setText(favoritesChip.getContext().getString(R.string.favorites_count, onlyFavorites ? "★" : "☆", tr("收藏生词"), host.favorites.size()));
         favoritesChip.setTextColor(onlyFavorites ? UiTheme.colors(host).SURFACE : UiTheme.colors(host).INK_SECONDARY);
         favoritesChip.setBackground(UiTheme.ripplePill(
             host,
@@ -481,7 +481,7 @@ final class HomeScreen extends DictionaryScreen {
     void refresh() {
         visible.clear();
         updateFavoritesChip();
-        if (scope != 0) filterTag.setText(tr(SearchFilterSheet.scopeLabel(scope)) + "  ×");
+        if (scope != 0) filterTag.setText(filterTag.getContext().getString(R.string.filter_tag, tr(SearchFilterSheet.scopeLabel(scope))));
         ((View) filterTag.getParent()).setVisibility(scope == 0 ? View.GONE : View.VISIBLE);
         if (loadMoreButton != null) loadMoreButton.setVisibility(View.GONE);
         if (clearHistoryButton != null) clearHistoryButton.setVisibility(View.GONE);

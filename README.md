@@ -6,10 +6,10 @@
 
 ## 下载与使用
 
-本页介绍 **v1.3.0**，实际可下载的版本和文件请以 [Releases](https://github.com/73wong/mongolian-chinese-dictionary/releases) 为准。
+本页介绍 **v1.4.0**，实际可下载的版本和文件请以 [Releases](https://github.com/73wong/mongolian-chinese-dictionary/releases) 为准。
 
-- **轻量版**（19.6 MB）可离线查词。需要读音时下载 `toli-voice-v2.zip`，在「设置 → 数据管理 → 导入离线语音包」中选择该文件，无需解压。
-- **全量版**（256.8 MB）内置 v2 优化录音，装好即可离线播放，无需另装语音包。
+- **轻量版**（20.1 MB）可离线查词。需要读音时下载 `toli-voice-v2.zip`，在「设置 → 数据管理 → 导入离线语音包」中选择该文件，无需解压。
+- **全量版**（257.5 MB）内置 v2 优化录音，装好即可离线播放，无需另装语音包。
 
 两个版本共用应用 ID，选择一个安装即可。更新时请直接覆盖安装。卸载会删除设备上的收藏和已导入的数据。词库 ZIP 不含收藏和旧版学习进度。
 
@@ -30,20 +30,20 @@
 
 转写模糊查询仅合并 `o/u`、`O/U`、`t/d`、`k/g`，不合并 `a/e`。它与系统输入法的键位布局是不同概念。
 
-## 1.3.0 更新内容
+## 1.4.0 更新内容
 
-- 提供轻量版、全量版和独立语音包。v2 语音包从 832.0 MB 缩至 218.7 MB，仍支持全部 25,910 条带录音词条。
-- 带西里尔蒙古文的词条从 26,679 条增至 50,985 条，覆盖率达到 96.37%。部分词头可对照查看隐性 n 的两种词形。
-- 本版校订了 156 条西里尔拼写和 587 条释义，其中 363 条释义含有〈蒙古国〉标注。
-- 界面跟随系统深色模式。长按竖排蒙古文可拖动选区并复制，词库导入与导出菜单仅保留两项操作。
+- 新增 137 条词条，词库共 53,041 条，其中 51,139 条带西里尔蒙古文，覆盖率 96.41%。
+- 校订喀尔喀蒙古语拼写、词组及汉语释义，补充多义词用法。与 v1.3.0 相比，966 条原有词条的西里尔文有调整，1,336 条原有词条的显示释义有调整。
+- 修复部分词头更新后重新导入词库时西里尔文补写可能遗漏的问题。
+- 改善 Android 8.0 导航栏兼容性，减少播放图标绘制时的内存分配。
 
-版本码为 `20`，轻量版为 `1.3.0-lite`，全量版为 `1.3.0-offline`。详见 [v1.3.0 更新说明](docs/releases/v1.3.0.md)。
+版本码为 `21`，轻量版为 `1.4.0-lite`，全量版为 `1.4.0-offline`。详见 [v1.4.0 更新说明](docs/releases/v1.4.0.md)。
 
 ## 词库与语音
 
 | 项目 | 数量 / 说明 |
 | --- | --- |
-| 当前源码应用修正与合并规则后的词条 | 52,904 条（含 25,910 条带语音、50,985 条带西里尔） |
+| 当前源码应用修正与合并规则后的词条 | 53,041 条（含 25,910 条带语音、51,139 条带西里尔） |
 | 原始数据包中的词条 | 53,412 条 |
 | 原始数据清单中带离线语音的词条 | 25,911 条 |
 | 原始数据清单中的音频文件 | 25,903 个，部分词条共用录音 |
@@ -161,14 +161,14 @@ v1.2.0 使用调试签名。后续维护者构建支持签名轮换，Android 13
 
 ### Download
 
-See [Releases](https://github.com/73wong/mongolian-chinese-dictionary/releases) for available downloads. The [v1.3.0 release notes](docs/releases/v1.3.0.md) cover both editions. Choose `toli-full.apk` for built-in v2 recordings or `toli-lite.apk` for offline lookup with optional audio. In the lite edition, open Settings and import `toli-voice-v2.zip` directly.
+See [Releases](https://github.com/73wong/mongolian-chinese-dictionary/releases) for available downloads. The [v1.4.0 release notes](docs/releases/v1.4.0.md) cover both editions. Choose `toli-full.apk` for built-in v2 recordings or `toli-lite.apk` for offline lookup with optional audio. In the lite edition, open Settings and import `toli-voice-v2.zip` directly.
 
 ### Features and data
 
 - Swiss Monochrome UI with pure vector **ᠲᠣᠯᠢ** adaptive launcher icon (`Toli`), vertical traditional Mongolian, unified Altaic / ASCII Roman transliteration, IPA, Cyrillic Mongolian, and in-place cross-reference definitions.
 - Search filters, fuzzy transliteration search, offline audio playback, favorites, recent lookups, and background SQLite indexing.
 - Dictionary import/export, draggable text selection in vertical Mongolian, bilingual input guides, and entry feedback through GitHub Issues.
-- The current compiled dictionary has **52,904 entries** after audited corrections, supplemental entries, and optional-n duplicate merging (25,910 with offline audio; 50,985 with Cyrillic Mongolian, or 96.37%). The original archive contains 53,412 entries, with audio references for 25,911 entries across 25,903 audio files.
+- The current compiled dictionary has **53,041 entries** after audited corrections, supplemental entries, and optional-n duplicate merging (25,910 with offline audio; 51,139 with Cyrillic Mongolian, or 96.41%). The original archive contains 53,412 entries, with audio references for 25,911 entries across 25,903 audio files.
 
 Missing recordings have not been replaced with similar-word recordings or synthetic speech. Favorites and older study records stay on the device and are excluded from dictionary exports.
 

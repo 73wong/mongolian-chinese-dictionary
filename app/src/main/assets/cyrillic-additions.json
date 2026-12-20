@@ -164433,7 +164433,7 @@
     "id": "entry-5b9e5900-f1e5-5cab-8087-cda98abb427c",
     "mongolian": "ᠰᠠᠨᠠᠭᠠᠴᠢᠯᠠᠭ᠎ᠠ ᠶᠢᠨ ᠪᠢᠴᠢᠭ᠌",
     "transliteration": "sanaGacilaG_a-yin bicig",
-    "cyrillic": "санаачлагын бичиг",
+    "cyrillic": "санаачилгын бичиг",
     "source": "Batch 082 (case-round2-toli-exact-and-derived)"
   },
   {
@@ -169624,27 +169624,6 @@
     "source": "Batch 086 (tail-case-declined-eye-audited)"
   },
   {
-    "id": "entry-cd5c20d7-e3bd-5f37-9f39-c34936a1324c",
-    "mongolian": "ᠬᠥᠬᠢᠭᠦᠯᠦᠯ ᠦᠨ ᠪᠢᠴᠢᠭ᠌",
-    "transliteration": "kOkigUlUl-Un bicig",
-    "cyrillic": "хөхиүлэлийн бичиг",
-    "source": "Batch 086 (tail-case-declined-eye-audited)"
-  },
-  {
-    "id": "entry-6ae57762-24df-5bd5-9aa8-5b1585ab6004",
-    "mongolian": "ᠬᠥᠬᠢᠭᠦᠯᠦᠯ ᠦᠨ ᠮᠥᠩᠭᠥ",
-    "transliteration": "kOkigUlUl-Un mOnggO",
-    "cyrillic": "хөхиүлэлийн мөнгө",
-    "source": "Batch 086 (tail-case-declined-eye-audited)"
-  },
-  {
-    "id": "entry-a97085af-35aa-51f1-bb46-a4f55bbc769b",
-    "mongolian": "ᠬᠥᠬᠢᠭᠦᠯᠦᠯ ᠦᠨ ᠲᠡᠮᠳᠡᠭ",
-    "transliteration": "kOkigUlUl-Un temdeg",
-    "cyrillic": "хөхиүлэлийн тэмдэг",
-    "source": "Batch 086 (tail-case-declined-eye-audited)"
-  },
-  {
     "id": "entry-8b5ffadc-1dfa-560a-ac1a-bcf703be117a",
     "mongolian": "ᠬᠥᠯᠥᠰᠥᠨ ᠦ ᠬᠠᠨᠲᠠᠭᠠᠰᠤ",
     "transliteration": "kOlOsOn-U qantaGasu",
@@ -171708,62 +171687,27 @@
     "mongolian": "ᠳᠡᠯᠡᠬᠡᠢ ᠳᠡᠬᠢᠨ",
     "transliteration": "delekei-dekin",
     "cyrillic": "дэлхий дахин",
-    "source": "Batch 095 (single-word-gaps)"
+    "source": "https://mongoltoli.mn/dictionary/detail/38145"
   },
   {
     "id": "entry-c525b35a-fc71-5933-828d-382041139567",
     "mongolian": "ᠮᠠᠨ ᠤ᠎ᠬᠢᠨ",
     "transliteration": "man-u_kin",
     "cyrillic": "манайхан",
-    "source": "Batch 095 (single-word-gaps)"
+    "source": "https://mongoltoli.mn/dictionary/detail/55968"
   },
   {
     "id": "entry-460bfd0c-7c57-5a4a-8ca1-df37b92532cd",
     "mongolian": "ᠲᠠᠨ ᠤ᠎ᠬᠢᠨ",
     "transliteration": "tan-u_kin",
     "cyrillic": "танайхан",
-    "source": "Batch 095 (single-word-gaps)"
-  },
-  {
-    "id": "entry-eeb9ef6f-2476-5179-bbb3-d0def1c6fc68",
-    "mongolian": "ᠬᠥᠨᠳᠡᠯᠡᠨ ᠦ᠎ᠬᠢᠨ",
-    "transliteration": "kOndelen-U_kin",
-    "cyrillic": "хөндлөнгийнхөн",
-    "source": "Batch 095 (single-word-gaps)"
-  },
-  {
-    "id": "entry-ced57e07-2953-57f4-9ea4-4ffe08a53a13",
-    "mongolian": "ᠪᠠᠷᠤᠭ ᠢᠶᠠᠷ ᠢᠶᠠᠨ",
-    "transliteration": "baruG-iyar-iyan",
-    "cyrillic": "барагаараа",
-    "source": "Batch 095 (single-word-gaps)"
-  },
-  {
-    "id": "entry-5954ec9d-241f-58d4-8783-21dd07f3247e",
-    "mongolian": "ᠠᠪᠤᠨ ᠳᠠᠭᠠᠨ",
-    "transliteration": "abun-daGan",
-    "cyrillic": "авандаа",
-    "source": "Batch 095 (single-word-gaps)"
-  },
-  {
-    "id": "entry-a5b56762-f8b3-5487-ba1c-c4d35e76b467",
-    "mongolian": "ᠵᠥᠪᠰᠢ ᠪᠡᠨ",
-    "transliteration": "jObsi-ben",
-    "cyrillic": "зөвшөө",
-    "source": "Batch 095 (single-word-gaps)"
-  },
-  {
-    "id": "entry-7b9dad08-d111-55c6-8d99-e1d8c9b0267d",
-    "mongolian": "ᠱᠣᠷᠣᠨ ᠳᠠᠭᠠᠨ",
-    "transliteration": "Soron-daGan",
-    "cyrillic": "шорондоо",
-    "source": "Batch 095 (single-word-gaps)"
+    "source": "https://mongoltoli.mn/dictionary/detail/84334"
   },
   {
     "id": "entry-6f4e8341-3663-529f-94b2-0572715bdbcc",
     "mongolian": "ᠴᠤᠭ ᠶᠢᠠᠷ",
     "transliteration": "cuG-yiar",
     "cyrillic": "цугаар",
-    "source": "Batch 095 (single-word-gaps)"
+    "source": "entry-23b27e65-6a03-59b1-975a-2070c961c9e2"
   }
 ]

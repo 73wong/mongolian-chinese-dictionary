@@ -18,6 +18,8 @@ final class ReferenceDefinitions {
    }
   }
 
+  // Spelling overlays may be keyed to the pre-correction transcription.
+  Map<String,String> priorTranscriptions=new HashMap<>();
   try(InputStream in=context.getAssets().open("headword-corrections.json")){
    JSONArray corrections=new JSONArray(new String(DictionaryStore.read(in,1024*1024),StandardCharsets.UTF_8));
    Map<String,JSONObject> heads=new HashMap<>();for(JSONObject row:rows)heads.put(row.optString("id"),row);
@@ -28,6 +30,7 @@ final class ReferenceDefinitions {
     }
     // Imported snapshots may already have the corrected headword but obsolete search aliases.
     if(row!=null&&row.optString("mongolian").equals(c.getString("mongolian"))&&row.optString("transliteration").equals(c.getString("transliteration"))){
+     priorTranscriptions.put(c.getString("id"),c.getString("original_transliteration"));
      if(c.has("transliteration_aliases"))row.put("transliteration_aliases",c.getString("transliteration_aliases"));
      else row.remove("transliteration_aliases");
     }
@@ -40,7 +43,10 @@ final class ReferenceDefinitions {
    reader.beginArray();
    while(reader.hasNext()){
     JSONObject c=(JSONObject)DictionaryStore.readValue(reader),row=byIdCyr.get(c.getString("id"));
-    if(row!=null&&row.optString("transliteration").equals(c.getString("transliteration"))&&row.optString("pronunciation_extra").trim().isEmpty()){
+    String spellingKey=c.getString("transliteration");
+    if(row!=null&&row.optString("pronunciation_extra").trim().isEmpty()
+       &&(spellingKey.equals(row.optString("transliteration"))
+          ||spellingKey.equals(priorTranscriptions.get(c.getString("id"))))){
      row.put("pronunciation_extra",c.getString("cyrillic"));
     }
    }

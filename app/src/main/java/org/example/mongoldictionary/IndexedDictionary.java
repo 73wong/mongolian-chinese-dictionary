@@ -60,7 +60,8 @@ final class IndexedDictionary extends AbstractList<JSONObject> {
     static synchronized IndexedDictionary imported(Context context,File source,Loader loader)throws Exception {
         String version;
         try(InputStream in=context.getAssets().open("dictionary-db-version.txt")){version=new String(DictionaryStore.read(in,1024),java.nio.charset.StandardCharsets.UTF_8).trim();}
-        String key=source.getAbsolutePath()+":"+source.lastModified()+":"+source.length()+":"+version;
+        // Rebuild imported indexes after correcting spelling overlay matching.
+        String key="overlay-v2:"+source.getAbsolutePath()+":"+source.lastModified()+":"+source.length()+":"+version;
         if(key.equals(importedKey)&&imported!=null)return imported;
         String digest=DictionaryStore.hex(java.security.MessageDigest.getInstance("SHA-256").digest(key.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
         File directory=new File(context.getFilesDir(),"indexed-dictionary");directory.mkdirs();

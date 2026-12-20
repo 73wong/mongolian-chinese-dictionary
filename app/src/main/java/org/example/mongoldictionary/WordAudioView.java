@@ -74,10 +74,13 @@ final class WordAudioView extends HorizontalScrollView {
  @Override protected void onDetachedFromWindow(){stop();super.onDetachedFromWindow();}
  private final class Speaker extends View {
   private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
-  Speaker(Context c){super(c);setClickable(true);setFocusable(true);GradientDrawable bg=UiTheme.card(c,audio!=null&&audio.isFile()?UiTheme.colors(getContext()).SURFACE_SUBTLE:UiTheme.colors(getContext()).BG,audio!=null&&audio.isFile()?UiTheme.colors(getContext()).BORDER:0,24);setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(UiTheme.colors(getContext()).RIPPLE),bg,null));}
+  private final Path speakerPath=new Path();
+  Speaker(Context c){super(c);
+   speakerPath.moveTo(13,21);speakerPath.lineTo(18,21);speakerPath.lineTo(24,16);speakerPath.lineTo(24,32);speakerPath.lineTo(18,27);speakerPath.lineTo(13,27);speakerPath.close();
+   setClickable(true);setFocusable(true);GradientDrawable bg=UiTheme.card(c,audio!=null&&audio.isFile()?UiTheme.colors(getContext()).SURFACE_SUBTLE:UiTheme.colors(getContext()).BG,audio!=null&&audio.isFile()?UiTheme.colors(getContext()).BORDER:0,24);setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(UiTheme.colors(getContext()).RIPPLE),bg,null));}
   @Override public CharSequence getAccessibilityClassName(){return "android.widget.Button";}
   @Override protected void onDraw(Canvas canvas){super.onDraw(canvas);canvas.save();canvas.scale(getWidth()/48f,getHeight()/48f);paint.setColor(audio!=null&&audio.isFile()?UiTheme.colors(getContext()).INK:UiTheme.colors(getContext()).INK_FAINT);paint.setStrokeWidth(1.8f);paint.setStyle(Paint.Style.STROKE);paint.setStrokeJoin(Paint.Join.ROUND);paint.setStrokeCap(Paint.Cap.ROUND);
-   Path p=new Path();p.moveTo(13,21);p.lineTo(18,21);p.lineTo(24,16);p.lineTo(24,32);p.lineTo(18,27);p.lineTo(13,27);p.close();canvas.drawPath(p,paint);
+   canvas.drawPath(speakerPath,paint);
    if(audio==null||!audio.isFile()){canvas.drawLine(29,21,35,27,paint);canvas.drawLine(35,21,29,27,paint);}else if(active){canvas.drawLine(29,19,29,29,paint);canvas.drawLine(34,19,34,29,paint);}else{canvas.drawArc(23,18,33,30,-55,110,false,paint);canvas.drawArc(21,13,39,35,-50,100,false,paint);}canvas.restore();
   }
  }

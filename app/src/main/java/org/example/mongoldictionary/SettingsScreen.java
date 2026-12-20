@@ -131,7 +131,7 @@ final class SettingsScreen extends DictionaryScreen {
                     if (snapshot != host.entries || audioLabel.getRootView() != host.root.getRootView()
                             || complete != (!BuildConfig.LITE || host.store.voice.installed())) return;
                     audioCount = total;
-                    audioLabel.setText(tr("本地语音：") + total);
+                    audioLabel.setText(audioLabel.getContext().getString(R.string.audio_count, tr("本地语音："), total));
                 });
             }, "audio-count").start();
         }

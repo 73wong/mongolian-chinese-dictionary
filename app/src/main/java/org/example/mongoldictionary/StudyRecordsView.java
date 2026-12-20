@@ -32,7 +32,7 @@ final class StudyRecordsView {
     }
     private int dp(int n){return Math.round(n*context.getResources().getDisplayMetrics().density);}
     private String label(String zh,String en){return UiText.language(context).equals("en")?en:zh;}
-    private LinearLayout box(LinearLayout parent){LinearLayout v=new LinearLayout(context);v.setOrientation(1);v.setPadding(dp(12),dp(12),dp(12),dp(12));v.setBackground(background(UiTheme.colors(context).SURFACE,16));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.setMargins(0,dp(8),0,dp(8));parent.addView(v,lp);return v;}
+    private LinearLayout box(LinearLayout parent){LinearLayout v=new LinearLayout(context);v.setOrientation(LinearLayout.VERTICAL);v.setPadding(dp(12),dp(12),dp(12),dp(12));v.setBackground(background(UiTheme.colors(context).SURFACE,16));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.setMargins(0,dp(8),0,dp(8));parent.addView(v,lp);return v;}
     private GradientDrawable background(int color,int radius){GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(radius));return d;}
     private TextView text(LinearLayout parent,String value,int size){TextView t=new TextView(context);t.setText(value);t.setTextColor(INK);t.setTextSize(size);t.setPadding(0,dp(6),0,dp(6));parent.addView(t);return t;}
     private LinearLayout row(LinearLayout parent){LinearLayout r=new LinearLayout(context);r.setGravity(Gravity.CENTER_VERTICAL);parent.addView(r,new LinearLayout.LayoutParams(-1,-2));return r;}
@@ -58,7 +58,7 @@ final class StudyRecordsView {
             LocalDate date=month.atDay(day);StudyStore.DayStats value=stats.get(date.toString());int count=value==null?0:value.words.size();boolean future=date.isAfter(LocalDate.now()),chosen=date.equals(selected);
             int level=count==0?0:count<5?1:count<10?2:count<20?3:4;
             GradientDrawable bg=background(chosen?INK:COLORS[level],10);if(date.equals(LocalDate.now())&&!chosen)bg.setStroke(dp(2),INK);
-            tile.setBackground(bg);tile.setTextColor(chosen||level>=3?UiTheme.colors(context).SURFACE:INK);tile.setText(day+"\n"+(future?"":count==0?"—":String.valueOf(count)));tile.setAlpha(future?.3f:1f);
+            tile.setBackground(bg);tile.setTextColor(chosen||level>=3?UiTheme.colors(context).SURFACE:INK);tile.setText(tile.getContext().getString(R.string.day_tile, day, future?"":count==0?"—":String.valueOf(count)));tile.setAlpha(future?.3f:1f);
             tile.setContentDescription(date+label("，学习词数 ",", words studied: ")+count);tile.setEnabled(!future);if(!future)tile.setOnClickListener(v->select(date));
         }
         LinearLayout legend=row(grid);text(legend,label("少  ","Less  "),12);for(int color:COLORS){TextView swatch=new TextView(context);swatch.setBackground(background(color,3));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(12),dp(12));lp.setMargins(dp(2),0,dp(2),0);legend.addView(swatch,lp);}text(legend,label("  多 · 描边为今天","  More · Outline: today"),12);

@@ -1080,9 +1080,9 @@ class ReviewTests(unittest.TestCase):
         b086 = json.loads((OUT / 'cyrillic-086.json').read_text())
         self.assertEqual(len(b084), 54)
         self.assertEqual(len(b085), 171)
-        self.assertEqual(len(b086), 276)
+        self.assertEqual(len(b086), 273)
         combined = b084 + b085 + b086
-        self.assertEqual(len({r['id'] for r in combined}), 501)
+        self.assertEqual(len({r['id'] for r in combined}), 498)
         for item in combined:
             self.assertEqual(ca[item['id']], item)
             self.assertNotIn(item['id'], held_ids)
@@ -1490,7 +1490,7 @@ class ReviewTests(unittest.TestCase):
         corr = json.loads((root / 'data/review/cyrillic-corrections-013.json').read_text())
         gaps = json.loads((root / 'data/review/cyrillic-098.json').read_text())
         self.assertEqual(len(corr), 113)
-        self.assertEqual(len(gaps), 9)
+        self.assertEqual(len(gaps), 4)
         published = json.loads((assets / 'cyrillic-corrections.json').read_text())
         self.assertEqual(published[-len(corr):], corr)
         db = sqlite3.connect(f"file:{assets / 'dictionary.db'}?mode=ro", uri=True)
@@ -1498,6 +1498,29 @@ class ReviewTests(unittest.TestCase):
             rows = {r[0]: json.loads(r[1]) for r in db.execute('SELECT id, payload FROM entries')}
             for item in corr:
                 self.assertEqual(rows[item['id']]['pronunciation_extra'], item['to'])
+            withdrawn = {
+                'entry-5954ec9d-241f-58d4-8783-21dd07f3247e',
+                'entry-ced57e07-2953-57f4-9ea4-4ffe08a53a13',
+                'entry-a5b56762-f8b3-5487-ba1c-c4d35e76b467',
+                'entry-eeb9ef6f-2476-5179-bbb3-d0def1c6fc68',
+                'entry-cd5c20d7-e3bd-5f37-9f39-c34936a1324c',
+                'entry-6ae57762-24df-5bd5-9aa8-5b1585ab6004',
+                'entry-a97085af-35aa-51f1-bb46-a4f55bbc769b',
+                'entry-7b9dad08-d111-55c6-8d99-e1d8c9b0267d',
+            }
+            additions = {r['id']: r for r in json.loads((assets / 'cyrillic-additions.json').read_text())}
+            for eid in withdrawn:
+                self.assertNotIn(eid, additions)
+                self.assertFalse(rows[eid].get('pronunciation_extra'))
+                self.assertFalse(db.execute(
+                    'SELECT 1 FROM entries JOIN search_values USING(pos) WHERE id=? AND field=3 AND n<>?', (eid, '')
+                ).fetchone())
+            for gap in gaps:
+                self.assertEqual(additions[gap['id']]['source'], gap['source'])
+                if gap['source'].startswith('entry-'):
+                    self.assertEqual(rows[gap['source']]['pronunciation_extra'], gap['cyrillic'])
+                else:
+                    self.assertRegex(gap['source'], r'^https://mongoltoli\.mn/dictionary/detail/\d+$')
             for item in gaps:
                 self.assertEqual(rows[item['id']]['pronunciation_extra'], item['cyrillic'])
             indexed = {r[0] for r in db.execute('SELECT n FROM search_values WHERE field=3')}
@@ -1508,7 +1531,7 @@ class ReviewTests(unittest.TestCase):
             for new in ['санаачилга', 'сурвалжилга', 'хуваарилалт', 'будилаантай', 'бэхжүүлэх',
                         'уйгуржин', 'төвөгшөөх', 'цоморлог', 'өглөг', 'ичингүйрэх', 'аньсага',
                         'хөхиүлэл', 'цув дээл', 'захт дээл', 'магадалгаа', 'дэлхий дахин',
-                        'манайхан', 'танайхан', 'хөндлөнгийнхөн', 'барагаараа', 'цугаар']:
+                        'манайхан', 'танайхан', 'цугаар']:
                 self.assertIn(new, indexed, new)
             # Independent MongolToli words must not be cascaded
             self.assertEqual(rows['entry-c6ee9509-9977-57a1-ad5d-43a76e9c52b5']['pronunciation_extra'], 'дэвэл')
