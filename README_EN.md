@@ -63,5 +63,5 @@ Both editions use the exact same offline SQLite dictionary (`dictionary.db`), se
 
 Core dictionary records, transliterations, Chahar IPA, and voice recordings derive from Hitoshi Kuribayashi's online *Mongolian–Chinese Dictionary* (<http://hkuri.cneas.tohoku.ac.jp/p01/mongol/list?groupId=12>), originally published in print by Inner Mongolia University Press (1999), cross-referenced against *Монгол хэлний их тайлбар толь*, *Bolor Toli*, and Mongolian Wiktionary.
 
-- **Application Source Code**: An open-source license is pending final confirmation by the repository owner and is intentionally omitted rather than pre-selected here.
-- **Third-Party Data, Audio & Fonts**: Redistribution rights for third-party dictionary corpus and audio files remain unconfirmed; font licenses are preserved in `app/src/main/assets/fonts/`. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [Data Sources](docs/data-sources.md) before redistributing derived bundles.
+- **Application Source Code**: Original Android source code and build tooling in this repository are licensed under the [Apache License 2.0](LICENSE) (`Copyright 2026 73wong`).
+- **Third-Party Data, Audio & Fonts**: The `Apache-2.0` license applies only to original application code and tooling. Redistribution rights for third-party dictionary corpus and audio files remain unconfirmed; font licenses are preserved in `app/src/main/assets/fonts/`. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [Data Sources](docs/data-sources.md) before redistributing derived bundles.
