@@ -8,8 +8,17 @@ from check_asset_limits import preflight_summary
 SOURCES=['dictionary.json','supplemental-entries.json','headword-corrections.json','pronunciation-corrections.json','cyrillic-additions.json','cyrillic-corrections.json','reference-resolutions.json','definition-corrections.json','optional-n-forms.json']
 LEGACY_ALIASES = [('entry-1b99bb94-7b3d-526b-81b2-9657f0014505','entry-7a0b1cc0-12ee-5b61-a9c7-da654c9c8eee'),('entry-34f37f2a-a4d8-5577-bdf5-79dd1684271c','entry-f655db43-3670-55ae-b3f6-3307a1a9dee7'),('entry-e39f1ec0-3c3a-5489-a60b-daf9597936eb','entry-822c4bce-32e8-50c8-93b5-800c3d0bb1db')]
 def read(name): return json.loads((ASSETS/name).read_text())
-def prepare(s): return unicodedata.normalize('NFC',s.strip(''.join(map(chr,range(33)))))
-def fuzzy(s): return s.translate(str.maketrans({'u':'o','U':'O','d':'t','g':'k'}))
+_STRIP_CHARS = ''.join(map(chr, range(33)))
+_FUZZY_TRANS = str.maketrans({'u': 'o', 'U': 'O', 'd': 't', 'g': 'k'})
+_WITH_N_RE = re.compile('[ᠠ-ᡂ][᠋-᠍ᠠ-ᡂ]*᠎?[ᠠ-ᠦ]')
+_SENSE_RE = re.compile(r'[①-⑳]|〔[^〕]+〕')
+_TAG_PAREN_RE = re.compile(r'〈[^〉]+〉|\([^)]*\)')
+_GLOSS_SPLIT_RE = re.compile(r'[：。；（]')
+_REF_MARK_RE = re.compile(r'[⇒→＝]')
+def prepare(s):
+    stripped = s.strip(_STRIP_CHARS)
+    return stripped if stripped.isascii() else unicodedata.normalize('NFC', stripped)
+def fuzzy(s): return s.translate(_FUZZY_TRANS)
 OPTIONAL_N = '(᠊ᠨ)'
 
 def with_n(row, overrides):
@@ -21,7 +30,7 @@ def with_n(row, overrides):
         return ''
     if base in overrides:
         return overrides[base]
-    if not re.fullmatch('[ᠠ-ᡂ][᠋-᠍ᠠ-ᡂ]*᠎?[ᠠ-ᠦ]', base):
+    if not _WITH_N_RE.fullmatch(base):
         return ''
     return base.replace('᠎', '') + 'ᠨ'
 
@@ -30,11 +39,11 @@ def search_variants(value,field,display='',nasal=''):
         return list(dict.fromkeys((value, value.removesuffix(OPTIONAL_N), nasal)))
     # Mirror SearchRules.fieldVariants. Keep the source searchable and exclude examples
     # and usage notes from the short Chinese terms used for exact/prefix matches.
-    if field==4 and display and ('〈蒙古国〉' in display or (not re.search(r'[⇒→＝]',value) and prepare(display)!=value)):
+    if field==4 and display and ('〈蒙古国〉' in display or (not _REF_MARK_RE.search(value) and prepare(display)!=value)):
         display=prepare(display)
         forms=dict.fromkeys((value,display))
-        for sense in re.split(r'[①-⑳]|〔[^〕]+〕',display):
-            gloss=re.split(r'[：。；（]',re.sub(r'〈[^〉]+〉|\([^)]*\)','',sense),1)[0]
+        for sense in _SENSE_RE.split(display):
+            gloss=_GLOSS_SPLIT_RE.split(_TAG_PAREN_RE.sub('',sense),1)[0]
             for term in gloss.split('，'):
                 if term.strip():forms[term.strip()]=None
         return list(forms)
@@ -90,19 +99,22 @@ def build():
     rows=[r for r in rows if r['id'] not in removed]
     target=ASSETS/'dictionary.db';temp=target.with_suffix('.db.tmp');temp.unlink(missing_ok=True)
     db=sqlite3.connect(temp)
+    db.execute('PRAGMA synchronous=OFF')
     db.executescript('CREATE TABLE entries(pos INTEGER PRIMARY KEY,id TEXT UNIQUE NOT NULL,payload TEXT NOT NULL);CREATE TABLE search_values(pos INTEGER,field INTEGER,n TEXT,c TEXT,f TEXT,fc TEXT);')
     overrides = read('optional-n-forms.json')
+    dumps = json.dumps
     for pos,r in enumerate(rows):
         r.pop('with_n', None)
         nasal = with_n(r, overrides)
         if nasal:
             r['with_n'] = nasal
-        db.execute('INSERT INTO entries VALUES(?,?,?)',(pos,r['id'],json.dumps(r,ensure_ascii=False,separators=(',',':'))))
-        for field,name in enumerate(['mongolian','transliteration','pronunciation_extra','definition'],1):
+        db.execute('INSERT INTO entries VALUES(?,?,?)',(pos,r['id'],dumps(r,ensure_ascii=False,separators=(',',':'))))
+        resolved_disp = r.get('resolved_definition','')
+        for field,name in ((1,'mongolian'),(2,'transliteration'),(3,'pronunciation_extra'),(4,'definition')):
             v=prepare(r.get(name,''))
             if field==2 and r.get('transliteration_aliases'):
                 v+=' / '+prepare(r['transliteration_aliases'])
-            for n in search_variants(v,field,r.get('resolved_definition',''),nasal):
+            for n in search_variants(v,field,resolved_disp,nasal):
                 c=n.lower();db.execute('INSERT INTO search_values VALUES(?,?,?,?,?,?)',(pos,field,n,c,fuzzy(n) if field==2 else None,fuzzy(c) if field==2 else None))
     for col in ['n','c','f','fc']:db.execute(f'CREATE INDEX search_{col} ON search_values({col},field,pos)' + (' WHERE field=2' if col in ['f','fc'] else ''))
     db.commit();db.close();temp.replace(target)

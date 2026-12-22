@@ -1,0 +1,119 @@
+import json
+from pathlib import Path
+import sqlite3
+import tempfile
+import unittest
+
+import overlay_batch as ob
+
+
+class OverlayBatchTests(unittest.TestCase):
+    def _fixture(self, root: Path):
+        assets = root / 'assets'
+        review = root / 'review'
+        out = root / 'out'
+        assets.mkdir()
+        review.mkdir()
+        out.mkdir()
+
+        raw_rows = [
+            {
+                'id': 'e1', 'mongolian': 'ᠠ', 'transliteration': 'a',
+                'definition': '①甲：ᠠ 乙 ②旧二。', 'pronunciation_extra': 'хуучин',
+            },
+            {
+                'id': 'e2', 'mongolian': 'ᠡ', 'transliteration': 'e',
+                'definition': '丙：ᠡ 丁。', 'pronunciation_extra': '',
+            },
+            {
+                'id': 'e3', 'mongolian': 'ᠢ', 'transliteration': 'i',
+                'definition': '戊。', 'pronunciation_extra': '',
+            },
+        ]
+        (assets / 'dictionary.json').write_text(json.dumps(raw_rows, ensure_ascii=False), encoding='utf-8')
+        (assets / 'supplemental-entries.json').write_text('[]', encoding='utf-8')
+        (assets / 'headword-corrections.json').write_text('[]', encoding='utf-8')
+        def_corr = [{
+            'id': 'e1', 'mongolian': 'ᠠ', 'transliteration': 'a',
+            'original': '①甲：ᠠ 乙 ②旧二。', 'definition': '①旧译：ᠠ 乙 ②旧二。', 'note': 'prev',
+        }]
+        (assets / 'definition-corrections.json').write_text(json.dumps(def_corr, ensure_ascii=False), encoding='utf-8')
+        (assets / 'cyrillic-corrections.json').write_text('[]', encoding='utf-8')
+        (assets / 'cyrillic-additions.json').write_text(json.dumps([
+            {'id': 'e2', 'mongolian': 'ᠡ', 'transliteration': 'e', 'cyrillic': 'буруу'},
+        ], ensure_ascii=False), encoding='utf-8')
+
+        # Prior archive where "note" happens to appear before "definition" and contains substring trickiness
+        (review / 'definition-corrections-099.json').write_text(json.dumps([
+            {'id': 'e1', 'note': 'prev "definition"', 'definition': '①旧译：ᠠ 乙 ②旧二。', 'original': '①甲：ᠠ 乙 ②旧二。', 'transliteration': 'a', 'mongolian': 'ᠠ'},
+        ], ensure_ascii=False), encoding='utf-8')
+        (review / 'cyrillic-099.json').write_text(json.dumps([
+            {'id': 'e2', 'mongolian': 'ᠡ', 'transliteration': 'e', 'cyrillic': 'буруу'},
+        ], ensure_ascii=False), encoding='utf-8')
+
+        db = sqlite3.connect(assets / 'dictionary.db')
+        db.execute('CREATE TABLE entries(pos INTEGER PRIMARY KEY, id TEXT UNIQUE, payload TEXT)')
+        db.execute('INSERT INTO entries VALUES (0, ?, ?)', ('e1', json.dumps({**raw_rows[0], 'resolved_definition': '①旧译：ᠠ 乙 ②旧二。'}, ensure_ascii=False)))
+        db.execute('INSERT INTO entries VALUES (1, ?, ?)', ('e2', json.dumps({**raw_rows[1], 'pronunciation_extra': 'буруу'}, ensure_ascii=False)))
+        db.execute('INSERT INTO entries VALUES (2, ?, ?)', ('e3', json.dumps(raw_rows[2], ensure_ascii=False)))
+        db.commit()
+        db.close()
+        return assets, review, out
+
+    def test_definition_validation_dry_run_and_archive_sync(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            assets, review, out = self._fixture(Path(tmp))
+            session = ob.OverlayBatchSession(assets_dir=assets, review_dir=review)
+
+            # Reject changed Mongolian token when allow_mongolian_edit=False
+            with self.assertRaises(ValueError):
+                session.apply_definitions([ob.DefinitionEdit('e1', '①新译：ᠡ 乙 ②旧二。', 'bad')], dry_run=True)
+            # Reject raw Cyrillic leak in Chinese gloss
+            with self.assertRaises(ValueError):
+                session.apply_definitions([ob.DefinitionEdit('e3', '戊 савдаг。', 'bad')], dry_run=True)
+
+            # Reload fresh session after dry_run/validation failures and apply valid edits
+            session = ob.OverlayBatchSession(assets_dir=assets, review_dir=review)
+            res = session.apply_definitions([
+                ob.DefinitionEdit('e1', '①新译：ᠠ 乙 ②旧二。', 'batch-110'),
+                ob.DefinitionEdit('e3', '改戊。', 'batch-110'),
+            ], batch_archive=review / 'definition-corrections-110.json', out_dir=out)
+
+            self.assertEqual(res['changed'], 2)
+            self.assertTrue((out / 'before/definition-corrections.json').is_file())
+            self.assertTrue((out / 'changes.csv').is_file())
+
+            # Verify JSON archive synced properly by ID despite reversed keys and substring in note
+            arch99 = json.loads((review / 'definition-corrections-099.json').read_text(encoding='utf-8'))
+            self.assertEqual(arch99[0]['definition'], '①新译：ᠠ 乙 ②旧二。')
+            self.assertEqual(arch99[0]['note'], 'prev；batch-110')
+            arch110 = json.loads((review / 'definition-corrections-110.json').read_text(encoding='utf-8'))
+            self.assertEqual(len(arch110), 2)
+
+    def test_cyrillic_routing_base_in_place_add_and_new_gap(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            assets, review, out = self._fixture(Path(tmp))
+            session = ob.OverlayBatchSession(assets_dir=assets, review_dir=review)
+
+            with self.assertRaises(ValueError):
+                session.apply_cyrillic([ob.CyrillicEdit('e1', 'bad latin', 'fail')], dry_run=True)
+
+            session = ob.OverlayBatchSession(assets_dir=assets, review_dir=review)
+            res = session.apply_cyrillic([
+                ob.CyrillicEdit('e1', 'шинэ', 'fix-base', expected_from='хуучин'),
+                ob.CyrillicEdit('e2', 'зөв', 'fix-add', expected_from='буруу'),
+                ob.CyrillicEdit('e3', 'нэмэх', 'new-gap', expected_from=''),
+            ], corr_archive=review / 'cyrillic-corrections-110.json', add_archive=review / 'cyrillic-110.json', out_dir=out)
+
+            self.assertEqual(res['changed'], 3)
+            self.assertEqual(res['new_corrections'], 1)
+            self.assertEqual(res['in_place_additions'], 1)
+            self.assertEqual(res['new_additions'], 1)
+            adds = {r['id']: r['cyrillic'] for r in json.loads((assets / 'cyrillic-additions.json').read_text(encoding='utf-8'))}
+            self.assertEqual(adds, {'e2': 'зөв', 'e3': 'нэмэх'})
+            arch_add = json.loads((review / 'cyrillic-099.json').read_text(encoding='utf-8'))
+            self.assertEqual(arch_add[0]['cyrillic'], 'зөв')
+
+
+if __name__ == '__main__':
+    unittest.main()
