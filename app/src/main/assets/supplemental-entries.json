@@ -3810,5 +3810,31 @@
     "confirmed_by": "batch_094_modern_vocabulary_wave2",
     "confirmed_date": "2026-12-18",
     "definition_provenance": "Wave 2 everyday interpersonal phrase from verified components ᠨᠠᠢᠵᠠ + ᠵᠠᠯᠠᠭᠤ; GB/T 25914 Unicode."
+  },
+  {
+    "id": "entry-supplement-108-malcid",
+    "mongolian": "ᠮᠠᠯᠴᠢᠳ",
+    "transliteration": "malcid",
+    "pronunciation": "",
+    "pronunciation_extra": "малчид",
+    "definition": "〔名〕(ᠮᠠᠯᠴᠢᠨ 的复数) 牧民们，牧人们。",
+    "references": [],
+    "audio_urls": [],
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-21",
+    "definition_provenance": "Plural of ᠮᠠᠯᠴᠢᠨ (entry-efbe52b6-3747-57bb-a2c8-91cd2697149b)."
+  },
+  {
+    "id": "entry-supplement-109-tariyacid",
+    "mongolian": "ᠲᠠᠷᠢᠶᠠᠴᠢᠳ",
+    "transliteration": "tariyacid",
+    "pronunciation": "",
+    "pronunciation_extra": "тариачид",
+    "definition": "〔名〕(ᠲᠠᠷᠢᠶᠠᠴᠢᠨ 的复数) 农民们，农人们。",
+    "references": [],
+    "audio_urls": [],
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-21",
+    "definition_provenance": "Plural of ᠲᠠᠷᠢᠶᠠᠴᠢᠨ (entry-b9e67dce-5d70-542c-909e-cd270970be91)."
   }
 ]

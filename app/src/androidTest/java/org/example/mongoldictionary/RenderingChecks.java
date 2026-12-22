@@ -24,9 +24,10 @@ public class RenderingChecks extends LocalImport {
     private boolean storageOnly;
     private boolean searchOnly;
     private boolean navigationOnly;
+    private boolean streamingOnly;
     @Override public void onCreate(Bundle arguments) {
         transfersOnly = arguments != null && "true".equals(arguments.getString("transfersOnly"));
-        voiceOnly=arguments!=null&&"true".equals(arguments.getString("voiceOnly")); indexedOnly=arguments!=null&&"true".equals(arguments.getString("indexedOnly")); searchUiOnly=arguments!=null&&"true".equals(arguments.getString("searchUiOnly")); navigationOnly=arguments!=null&&"true".equals(arguments.getString("navigationOnly")); performanceOnly=arguments!=null&&"true".equals(arguments.getString("performanceOnly")); studyOnly=arguments!=null&&"true".equals(arguments.getString("studyOnly")); offlineOnly=arguments!=null&&"true".equals(arguments.getString("offlineOnly")); searchOnly=arguments!=null&&"true".equals(arguments.getString("searchOnly")); storageOnly=arguments!=null&&"true".equals(arguments.getString("storageOnly")); guideOnly=arguments!=null&&"true".equals(arguments.getString("guideOnly")); importMode=arguments!=null&&arguments.containsKey("token"); super.onCreate(arguments==null?new Bundle():arguments); }
+        voiceOnly=arguments!=null&&"true".equals(arguments.getString("voiceOnly")); indexedOnly=arguments!=null&&"true".equals(arguments.getString("indexedOnly")); searchUiOnly=arguments!=null&&"true".equals(arguments.getString("searchUiOnly")); navigationOnly=arguments!=null&&"true".equals(arguments.getString("navigationOnly")); streamingOnly=arguments!=null&&"true".equals(arguments.getString("streamingOnly")); performanceOnly=arguments!=null&&"true".equals(arguments.getString("performanceOnly")); studyOnly=arguments!=null&&"true".equals(arguments.getString("studyOnly")); offlineOnly=arguments!=null&&"true".equals(arguments.getString("offlineOnly")); searchOnly=arguments!=null&&"true".equals(arguments.getString("searchOnly")); storageOnly=arguments!=null&&"true".equals(arguments.getString("storageOnly")); guideOnly=arguments!=null&&"true".equals(arguments.getString("guideOnly")); importMode=arguments!=null&&arguments.containsKey("token"); super.onCreate(arguments==null?new Bundle():arguments); }
     @Override public void onStart() {
         if(importMode){super.onStart();return;}
         Bundle result = new Bundle();
@@ -38,6 +39,7 @@ public class RenderingChecks extends LocalImport {
                 return;
             }
             if(voiceOnly){result.putString("stream",VoicePackChecks.run(getTargetContext())+"\n");finish(Activity.RESULT_OK,result);return;}
+            if(streamingOnly){result.putString("stream","PASS: "+OverlayStreamingChecks.run(getTargetContext())+"\n");finish(Activity.RESULT_OK,result);return;}
             if(indexedOnly){result.putString("stream",IndexedDictionaryChecks.run(getTargetContext())+"\n");finish(Activity.RESULT_OK,result);return;}
             if(searchUiOnly){result.putString("stream",SearchUiChecks.run(this)+"\n");finish(Activity.RESULT_OK,result);return;}
             if(studyOnly)EntryAliasesChecks.run();

@@ -48,6 +48,7 @@ final class IndexedDictionaryChecks {
    DictionaryStore.Plan preview=ImportChecks.preview(store,second,csv);if(preview.updated!=1)throw new AssertionError("CSV preview failed");store.commit(preview);
    if(((IndexedDictionary)store.load()).search("import-csv",4,1,false,false,Collections.emptySet(),false,()->false).size()!=1)throw new AssertionError("CSV index refresh failed");
   }finally{ImportChecks.delete(dir);}
-  return "PASS: "+legacy.size()+" complete rows identical; "+cases+" search comparisons; lazy study map and imported index invalidation/CSV update. db_open_ms="+open+" legacy_load_ms="+legacyTime+" indexed_queries_ms="+sqlMs+" legacy_queries_ms="+scanMs;
+  String streaming = OverlayStreamingChecks.run(context);
+  return "PASS: "+legacy.size()+" complete rows identical; "+cases+" search comparisons; lazy study map and imported index invalidation/CSV update; "+streaming+". db_open_ms="+open+" legacy_load_ms="+legacyTime+" indexed_queries_ms="+sqlMs+" legacy_queries_ms="+scanMs;
  }
 }

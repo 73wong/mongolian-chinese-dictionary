@@ -48,7 +48,15 @@ class Batch096Tests(unittest.TestCase):
                         self.assertIn(eid, reviewed)
                         self.assertEqual(row['definition'], item['original'])
                         self.assertEqual(row['resolved_definition'], value)
-                        self.assertEqual(re.findall('[᠀-᡿\u202f]+', item['original']),
+                        expected = item['original']
+                        # Batch 107 replaces this bilingual example only. Keep checking every token.
+                        if eid == 'entry-8f541bee-e7c4-558d-90f4-7ebdd1af7979':
+                            old = 'ᠲᠡᠷᠰᠯᠡᠭᠦᠦ ᠪᠦᠯᠦᠭ 反动派'
+                            new = 'ᠤᠯᠤᠰ ᠲᠥᠷᠥ ᠶᠢᠨ ᠪᠦᠯᠦᠭ 政治集团'
+                            self.assertEqual(expected.count(old), 1)
+                            self.assertEqual(value.count(new), 1)
+                            expected = expected.replace(old, new)
+                        self.assertEqual(re.findall('[᠀-᡿\u202f]+', expected),
                                          re.findall('[᠀-᡿\u202f]+', value))
                         column = 4
                     else:

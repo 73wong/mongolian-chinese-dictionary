@@ -7,9 +7,9 @@ import org.json.*;
 
 public final class StorageScaleChecks {
  static int supplemental(Context app)throws Exception {
-  try(InputStream in=app.getAssets().open("supplemental-entries.json")){
-   return new JSONArray(new String(DictionaryStore.read(in,1024*1024),StandardCharsets.UTF_8)).length();
-  }
+  int[] count={0};
+  ReferenceDefinitions.streamArray(app,"supplemental-entries.json","Trailing supplemental data",ignored->count[0]++);
+  return count[0];
  }
  public static String run(Context app)throws Exception {
   File dir=new File(app.getCacheDir(),"storage-scale-"+UUID.randomUUID());if(!dir.mkdirs())throw new IOException("test directory");

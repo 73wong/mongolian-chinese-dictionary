@@ -31,8 +31,12 @@ final class OptionalNForms {
     // Keep in sync with tools/build_dictionary_db.py. An imported row may have changed
     // since its last export, so never reuse an old derived spelling.
     static void apply(Context context, List<JSONObject> rows) throws Exception {
+        apply(name -> context.getAssets().open(name), rows);
+    }
+
+    static void apply(ReferenceDefinitions.AssetOpener assets, List<JSONObject> rows) throws Exception {
         JSONObject special;
-        try (InputStream stream = context.getAssets().open("optional-n-forms.json")) {
+        try (InputStream stream = assets.open("optional-n-forms.json")) {
             special = new JSONObject(new String(DictionaryStore.read(stream, 1024 * 1024), StandardCharsets.UTF_8));
         }
         for (JSONObject row : rows) {

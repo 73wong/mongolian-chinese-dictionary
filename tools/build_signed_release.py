@@ -11,6 +11,7 @@ import tempfile
 from zipfile import ZipFile
 
 from build_full_assets import ASSETS, DEFAULT_PACK, verify_pack
+from check_asset_limits import preflight_summary
 
 ROOT = Path(__file__).resolve().parents[1]
 KEYS = Path.home() / '.android/toli-signing'
@@ -97,6 +98,11 @@ def main():
     for path in (SIGNER, KEYS / 'legacy.p12', KEYS / 'release.p12', KEYS / 'lineage.bin'):
         if not path.is_file():
             raise SystemExit(f'Missing {path}. See docs/signing.md')
+    _, preflight_errors, preflight_lines = preflight_summary(ASSETS, verify_java=True, show_all=False)
+    for line in preflight_lines:
+        print('Preflight:', line)
+    if preflight_errors:
+        raise SystemExit('\n'.join(preflight_errors))
     gradle = [ROOT / 'gradlew'] + (['--offline'] if args.offline else [])
     subprocess.run([*gradle, ':app:assembleRelease'], cwd=ROOT, check=True)
     subprocess.run([*gradle, '--project-cache-dir', '.gradle/lite-project',

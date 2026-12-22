@@ -4,6 +4,7 @@ import json, sqlite3, unicodedata, hashlib, re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'app/src/main/assets'
+from check_asset_limits import preflight_summary
 SOURCES=['dictionary.json','supplemental-entries.json','headword-corrections.json','pronunciation-corrections.json','cyrillic-additions.json','cyrillic-corrections.json','reference-resolutions.json','definition-corrections.json','optional-n-forms.json']
 LEGACY_ALIASES = [('entry-1b99bb94-7b3d-526b-81b2-9657f0014505','entry-7a0b1cc0-12ee-5b61-a9c7-da654c9c8eee'),('entry-34f37f2a-a4d8-5577-bdf5-79dd1684271c','entry-f655db43-3670-55ae-b3f6-3307a1a9dee7'),('entry-e39f1ec0-3c3a-5489-a60b-daf9597936eb','entry-822c4bce-32e8-50c8-93b5-800c3d0bb1db')]
 def read(name): return json.loads((ASSETS/name).read_text())
@@ -45,6 +46,12 @@ def search_variants(value,field,display='',nasal=''):
         if form.endswith('(n)') and len(form)>3:forms.extend([form[:-3],form[:-3]+'n'])
     return list(dict.fromkeys(forms))
 def build():
+    _, preflight_errors, preflight_lines = preflight_summary(ASSETS, verify_java=False, show_all=False)
+    if preflight_errors:
+        raise ValueError('; '.join(preflight_errors))
+    for line in preflight_lines:
+        if '[CRITICAL]' in line or '[WARN]' in line:
+            print('Preflight:', line)
     rows=read('dictionary.json'); ids={r['id'] for r in rows}; heads={(r.get('mongolian'),r.get('transliteration')) for r in rows}
     for r in read('supplemental-entries.json'):
         head=(r.get('mongolian'),r.get('transliteration'))
