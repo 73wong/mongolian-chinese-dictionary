@@ -5,16 +5,24 @@ import java.util.Locale;
 /** Optional transliteration equivalences; other fields and Mongolian controls remain literal. */
 public final class SearchRules {
     public static final String[] FIELDS={"mongolian","transliteration","pronunciation_extra","definition"};
-    public static String prepare(String s,boolean ignoreCase){String n=Normalizer.normalize(s.trim(),Normalizer.Form.NFC);return ignoreCase?n.toLowerCase(Locale.ROOT):n;}
+    public static String prepare(String s,boolean ignoreCase){
+        StringBuilder b=new StringBuilder(s.length());
+        for(int i=0;i<s.length();i++){char c=s.charAt(i);b.append((c>='\u2010'&&c<='\u2015')||c=='\u2212'||c=='\uFF0D'?'-':c);}
+        String n=Normalizer.normalize(b.toString().trim(),Normalizer.Form.NFC);
+        return ignoreCase?n.toLowerCase(Locale.ROOT):n;
+    }
     // Only a spaced slash denotes alternatives; slash-number homonym labels stay literal.
     public static String[] variants(String value,int field){
         if(field==2)return value.split("\\n");
         if(field==1){
             java.util.LinkedHashSet<String> forms=new java.util.LinkedHashSet<>();
             for(String form:value.split(" / ")){
-                forms.add(form);
-                if(form.endsWith("(n)")&&form.length()>3){
-                    String stem=form.substring(0,form.length()-3);forms.add(stem);forms.add(stem+"n");
+                String[] expanded=(form.startsWith("-")&&form.length()>1)?new String[]{form,form.substring(1)}:new String[]{form};
+                for(String item:expanded){
+                    forms.add(item);
+                    if(item.endsWith("(n)")&&item.length()>3){
+                        String stem=item.substring(0,item.length()-3);forms.add(stem);forms.add(stem+"n");
+                    }
                 }
             }
             return forms.toArray(new String[0]);

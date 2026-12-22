@@ -114,6 +114,29 @@ class OverlayBatchTests(unittest.TestCase):
             arch_add = json.loads((review / 'cyrillic-099.json').read_text(encoding='utf-8'))
             self.assertEqual(arch_add[0]['cyrillic'], 'зөв')
 
+    def test_headword_pronunciation_and_definition_translit_sync(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            assets, review, out = self._fixture(Path(tmp))
+            (assets / 'pronunciation-corrections.json').write_text('[]', encoding='utf-8')
+            session = ob.OverlayBatchSession(assets_dir=assets, review_dir=review)
+            res = session.apply_headwords_and_pronunciations(
+                hw_edits=[ob.HeadwordEdit('e1', 'ᠠ', 'aNew', note='hw-110', confirmed_by='user', confirmed_date='2026-12-23')],
+                pron_edits=[ob.PronunciationEdit('e1', 'ɑ', 'single-ipa', expected_from='')],
+                hw_archive=review / 'hw-110.json',
+                pron_archive=review / 'pron-110.json',
+                out_dir=out,
+            )
+            self.assertEqual(res['headwords'], 1)
+            self.assertEqual(res['pronunciations'], 1)
+            defs = json.loads((assets / 'definition-corrections.json').read_text(encoding='utf-8'))
+            self.assertEqual(defs[0]['transliteration'], 'aNew')
+            arch99 = json.loads((review / 'definition-corrections-099.json').read_text(encoding='utf-8'))
+            self.assertEqual(arch99[0]['transliteration'], 'aNew')
+            prons = json.loads((assets / 'pronunciation-corrections.json').read_text(encoding='utf-8'))
+            self.assertEqual(prons[0]['to'], 'ɑ')
+            self.assertTrue((out / 'headword-changes.csv').is_file())
+            self.assertTrue((out / 'pronunciation-changes.csv').is_file())
+
 
 if __name__ == '__main__':
     unittest.main()

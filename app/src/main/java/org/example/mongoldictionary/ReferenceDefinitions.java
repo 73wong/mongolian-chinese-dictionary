@@ -79,7 +79,8 @@ final class ReferenceDefinitions {
 
   streamArray(assets,"cyrillic-corrections.json","Trailing cyrillic correction data",c->{
    JSONObject row=byId.get(c.getString("id"));
-   if(row!=null&&row.optString("transliteration").equals(c.getString("transliteration"))&&row.optString("pronunciation_extra").equals(c.getString("from"))){
+   String corrKey=c.getString("transliteration");
+   if(row!=null&&(corrKey.equals(row.optString("transliteration"))||corrKey.equals(priorTranscriptions.get(c.getString("id"))))&&row.optString("pronunciation_extra").equals(c.getString("from"))){
     row.put("pronunciation_extra",c.getString("to"));
    }
   });
@@ -96,7 +97,8 @@ final class ReferenceDefinitions {
 
   streamArray(assets,"definition-corrections.json","Trailing definition correction data",c->{
    JSONObject row=byId.get(c.getString("id"));
-   if(row!=null&&row.optString("transliteration").equals(c.getString("transliteration"))&&row.optString("definition").equals(c.getString("original"))){
+   String defKey=c.getString("transliteration");
+   if(row!=null&&(defKey.equals(row.optString("transliteration"))||defKey.equals(priorTranscriptions.get(c.getString("id"))))&&row.optString("definition").equals(c.getString("original"))){
     row.put("resolved_definition",c.getString("definition"));
    }
   });

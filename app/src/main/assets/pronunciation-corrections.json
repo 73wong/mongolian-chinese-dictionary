@@ -241,49 +241,49 @@
     "id": "entry-74dfec07-5b10-5530-9676-ccc2589b89e8",
     "transliteration": "numu(n)～nomo(n)",
     "from": "nʊm～",
-    "to": "nʊm～nɔm",
-    "reason": "Restore second variant IPA reading leaked onto first line of pronunciation_extra, 2026-12-17"
+    "to": "nʊm",
+    "reason": "Batch 110：经纸质《蒙汉词典》核实，词头为 numu(n)，音标为单音标 nʊm（不再保留 nomo/nɔm 两读）。"
   },
   {
     "id": "entry-1f58405f-66ed-5d4e-adc7-69df855a51b1",
     "transliteration": "numubci～nomobci",
     "from": "nʊmɑ̆btʃ～",
-    "to": "nʊmɑ̆btʃ～nɔmɔ̆btʃ",
-    "reason": "Restore second variant IPA reading leaked onto first line of pronunciation_extra, 2026-12-17"
+    "to": "nʊmɑ̆btʃ",
+    "reason": "Batch 110：随 numu(n) 纸本核实收敛为弓类衍生单音标 nʊmɑ̆btʃ（T63990/T63993 钻弓、弓形锥）。"
   },
   {
     "id": "entry-2b1e6043-3af1-593f-890a-0723bdaa2724",
     "transliteration": "numulaqu～nomolaqu",
     "from": "nʊmlɑ̆x～",
-    "to": "nʊmlɑ̆x～nɔmlɔ̆x",
-    "reason": "Restore second variant IPA reading leaked onto first line of pronunciation_extra, 2026-12-17"
+    "to": "nʊmlɑ̆x",
+    "reason": "Batch 110：随 numu(n) 纸本核实收敛为弓类衍生单音标 nʊmlɑ̆x（T64002 (用弓)丈量）。"
   },
   {
     "id": "entry-33868f3f-eeba-5609-afdf-5f593c56d4d7",
     "transliteration": "numuljin～nomoljin",
     "from": "nʊmɑ̆ldʒɪn～",
-    "to": "nʊmɑ̆ldʒɪn～nɔmɔ̆ldʒɪn",
-    "reason": "Restore second variant IPA reading leaked onto first line of pronunciation_extra, 2026-12-17"
+    "to": "nʊmɑ̆ldʒɪn",
+    "reason": "Batch 110：随 numu(n) 纸本核实收敛为弓类衍生单音标 nʊmɑ̆ldʒɪn（T63995 弓形）。"
   },
   {
     "id": "entry-2e85ce93-4d2b-5218-82f2-6b6e8fa5eb11",
     "transliteration": "numudaqu～nomodaqu",
     "from": "nʊmdɑ̆x～",
-    "to": "nʊmdɑ̆x～nɔmdɔ̆x",
-    "reason": "Restore second variant IPA reading leaked onto first line of pronunciation_extra, 2026-12-17"
+    "to": "nʊmdɑ̆x",
+    "reason": "Batch 110：随 numu(n) 纸本核实收敛为弓类衍生单音标 nʊmdɑ̆x（T63999 (用弓子)弹棉花羊毛）。"
   },
   {
     "id": "entry-0fc6ca38-00a2-50a6-95c5-c894364ef41e",
     "transliteration": "numudaGur～nomodaGur",
     "from": "nʊmdʊːr～",
-    "to": "nʊmdʊːr～nɔmdʊːr",
-    "reason": "Restore second variant IPA reading leaked onto first line of pronunciation_extra, 2026-12-17"
+    "to": "nʊmdʊːr",
+    "reason": "Batch 110：随 numu(n) 纸本核实收敛为弓类衍生单音标 nʊmdʊːr（T64001 弹花机、弹毛机）。"
   },
   {
     "id": "entry-e4be2f3e-bf2d-5bd1-9d9a-462e886db266",
     "transliteration": "numuci～nomoci",
     "from": "nʊmtʃ～",
-    "to": "nʊmtʃ～nɔmtʃ",
-    "reason": "Restore second variant IPA reading leaked onto first line of pronunciation_extra, 2026-12-17"
+    "to": "nʊmtʃ",
+    "reason": "Batch 110：随 numu(n) 纸本核实收敛为弓类衍生单音标 nʊmtʃ（T64012 弓匠、弹羊毛的人）。"
   }
 ]

@@ -16,7 +16,7 @@ final class IndexedDictionaryChecks {
    JSONObject a=legacy.get(n),b=indexed.get(n);if(a.length()!=b.length())throw new AssertionError("Column mismatch "+a.optString("id"));
    for(Iterator<String> keys=a.keys();keys.hasNext();){String k=keys.next();if(!a.optString(k).equals(b.optString(k)))throw new AssertionError("Data mismatch "+a.optString("id")+" "+k);}
   }
-  String[] queries={"kereg","o","U","马","хэрэг","ᠮᠣ","%","_","a","mend","mand","Goriy_a(n)"};
+  String[] queries={"kereg","o","U","马","хэрэг","ᠮᠣ","%","_","a","mend","mand","Goriy_a(n)","-dUger","\u2011dUger","uu","-uu"};
   long sqlMs=0,scanMs=0;int cases=0;
   for(int n=0;n<queries.length;n++)for(int variant=0;variant<2;variant++){
    String query=queries[n];int scope=n%5,mode=n%4;boolean folded=variant==1,fuzzy=n%2==0;

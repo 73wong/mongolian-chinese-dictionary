@@ -48,6 +48,26 @@ class CyrillicEdit:
     expected_from: Optional[str] = None
 
 
+@dataclass(frozen=True)
+class HeadwordEdit:
+    id: str
+    mongolian: str
+    transliteration: str
+    note: str = ''
+    source: str = ''
+    confirmed_by: str = ''
+    confirmed_date: str = ''
+    transliteration_aliases: Optional[str] = None
+
+
+@dataclass(frozen=True)
+class PronunciationEdit:
+    id: str
+    to: str
+    reason: str
+    expected_from: Optional[str] = None
+
+
 def dump_json_bytes(obj) -> bytes:
     return (json.dumps(obj, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
@@ -97,17 +117,23 @@ class OverlayBatchSession:
         self.db_path = Path(db_path) if db_path else self.assets_dir / 'dictionary.db'
 
         self.raw_rows = json.loads((self.assets_dir / 'dictionary.json').read_text(encoding='utf-8'))
-        for r in json.loads((self.assets_dir / 'supplemental-entries.json').read_text(encoding='utf-8')):
+        for r in self._load_json_list(self.assets_dir / 'supplemental-entries.json'):
             self.raw_rows.append(r)
         self.raw_by_id = {r['id']: r for r in self.raw_rows}
 
         with closing(sqlite3.connect(self.db_path.resolve().as_uri() + '?mode=ro&immutable=1', uri=True)) as db:
             self.eff_by_id = {i: json.loads(p) for i, p in db.execute('SELECT id, payload FROM entries')}
 
-        self.def_corr = json.loads((self.assets_dir / 'definition-corrections.json').read_text(encoding='utf-8'))
-        self.cyr_corr = json.loads((self.assets_dir / 'cyrillic-corrections.json').read_text(encoding='utf-8'))
-        self.cyr_add = json.loads((self.assets_dir / 'cyrillic-additions.json').read_text(encoding='utf-8'))
+        self.def_corr = self._load_json_list(self.assets_dir / 'definition-corrections.json')
+        self.cyr_corr = self._load_json_list(self.assets_dir / 'cyrillic-corrections.json')
+        self.cyr_add = self._load_json_list(self.assets_dir / 'cyrillic-additions.json')
+        self.hw_corr = self._load_json_list(self.assets_dir / 'headword-corrections.json')
+        self.pron_corr = self._load_json_list(self.assets_dir / 'pronunciation-corrections.json')
         self.cyr_add_ids = {c['id'] for c in self.cyr_add}
+
+    @staticmethod
+    def _load_json_list(path: Path) -> list:
+        return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else []
 
     def cyrillic_origin(self, entry_id: str) -> str:
         raw = self.raw_by_id.get(entry_id)
@@ -349,6 +375,176 @@ class OverlayBatchSession:
             'new_corrections': len(new_corr),
             'in_place_additions': len(in_place_add),
             'new_additions': len(new_add),
+            'synced_archives': [p.name for p in staged_reviews],
+            'dry_run': dry_run,
+        }
+
+    def apply_headwords_and_pronunciations(
+        self,
+        hw_edits: Iterable[HeadwordEdit] = (),
+        pron_edits: Iterable[PronunciationEdit] = (),
+        *,
+        hw_archive: Optional[Path] = None,
+        pron_archive: Optional[Path] = None,
+        sync_definition_overlays: bool = True,
+        out_dir: Optional[Path] = None,
+        dry_run: bool = False,
+        allow_critical: bool = False,
+    ) -> dict:
+        hw_by_id = {item['id']: item for item in self.hw_corr}
+        pron_by_id = {item['id']: item for item in self.pron_corr}
+        new_hw = []
+        new_pron = []
+        changed_tr: dict[str, str] = {}
+        hw_changes = []
+        pron_changes = []
+        seen_hw = set()
+        seen_pron = set()
+
+        for edit in hw_edits:
+            if edit.id in seen_hw:
+                raise ValueError(f'Duplicate headword edit ID: {edit.id}')
+            seen_hw.add(edit.id)
+            row = self.eff_by_id.get(edit.id)
+            raw = self.raw_by_id.get(edit.id)
+            if not row or not raw:
+                raise ValueError(f'Unknown entry ID: {edit.id}')
+            cur_m, cur_t = row['mongolian'], row['transliteration']
+            if cur_m == edit.mongolian and cur_t == edit.transliteration:
+                continue
+            item = hw_by_id.get(edit.id)
+            if item is None:
+                rec = {
+                    'id': edit.id,
+                    'original_mongolian': raw['mongolian'],
+                    'original_transliteration': raw['transliteration'],
+                    'mongolian': edit.mongolian,
+                    'transliteration': edit.transliteration,
+                }
+                if edit.transliteration_aliases:
+                    rec['transliteration_aliases'] = edit.transliteration_aliases
+                if edit.confirmed_by:
+                    rec['confirmed_by'] = edit.confirmed_by
+                if edit.confirmed_date:
+                    rec['confirmed_date'] = edit.confirmed_date
+                if edit.source:
+                    rec['source'] = edit.source
+                if edit.note:
+                    rec['note'] = edit.note
+                self.hw_corr.append(rec)
+                hw_by_id[edit.id] = rec
+            else:
+                if item.get('original_mongolian') != raw['mongolian'] or item.get('original_transliteration') != raw['transliteration']:
+                    raise ValueError(f'Headword anchor mismatch for {edit.id}')
+                item['mongolian'] = edit.mongolian
+                item['transliteration'] = edit.transliteration
+                if edit.transliteration_aliases:
+                    item['transliteration_aliases'] = edit.transliteration_aliases
+                else:
+                    item.pop('transliteration_aliases', None)
+                if edit.note:
+                    item['note'] = edit.note
+                rec = item
+            new_hw.append(rec)
+            if edit.transliteration != cur_t:
+                changed_tr[edit.id] = edit.transliteration
+            hw_changes.append([edit.id, cur_m, cur_t, edit.mongolian, edit.transliteration, edit.note])
+
+        for edit in pron_edits:
+            if edit.id in seen_pron:
+                raise ValueError(f'Duplicate pronunciation edit ID: {edit.id}')
+            seen_pron.add(edit.id)
+            row = self.eff_by_id.get(edit.id)
+            raw = self.raw_by_id.get(edit.id)
+            if not row or not raw:
+                raise ValueError(f'Unknown entry ID: {edit.id}')
+            cur_ipa = row.get('pronunciation', '')
+            if edit.expected_from is not None and cur_ipa != edit.expected_from:
+                raise ValueError(f'Expected IPA {edit.expected_from!r}, found {cur_ipa!r} for {edit.id}')
+            if cur_ipa == edit.to:
+                continue
+            item = pron_by_id.get(edit.id)
+            if item is None:
+                rec = {
+                    'id': edit.id,
+                    'transliteration': raw['transliteration'],
+                    'from': raw.get('pronunciation', ''),
+                    'to': edit.to,
+                    'reason': edit.reason,
+                }
+                self.pron_corr.append(rec)
+                pron_by_id[edit.id] = rec
+            else:
+                if item.get('transliteration') != raw['transliteration'] or item.get('from') != raw.get('pronunciation', ''):
+                    raise ValueError(f'Pronunciation anchor mismatch for {edit.id}')
+                item['to'] = edit.to
+                item['reason'] = edit.reason
+                rec = item
+            new_pron.append(rec)
+            pron_changes.append([edit.id, raw['transliteration'], cur_ipa, edit.to, edit.reason])
+
+        staged_assets: dict[Path, bytes] = {}
+        staged_reviews: dict[Path, bytes] = {}
+        if new_hw:
+            b = dump_json_bytes(self.hw_corr)
+            cal.check_candidate_write('headword-corrections.json', b, assets_dir=self.assets_dir, allow_critical=allow_critical)
+            staged_assets[self.assets_dir / 'headword-corrections.json'] = b
+            if hw_archive:
+                staged_reviews[Path(hw_archive)] = dump_json_bytes(new_hw)
+        if new_pron:
+            b = dump_json_bytes(self.pron_corr)
+            cal.check_candidate_write('pronunciation-corrections.json', b, assets_dir=self.assets_dir, allow_critical=allow_critical)
+            staged_assets[self.assets_dir / 'pronunciation-corrections.json'] = b
+            if pron_archive:
+                staged_reviews[Path(pron_archive)] = dump_json_bytes(new_pron)
+
+        # Keep definition-corrections transliteration aligned so review_dictionary.py stays conflict-free.
+        if sync_definition_overlays and changed_tr:
+            touched_def = False
+            for rec in self.def_corr:
+                if rec.get('id') in changed_tr and rec.get('transliteration') != changed_tr[rec['id']]:
+                    rec['transliteration'] = changed_tr[rec['id']]
+                    touched_def = True
+            if touched_def:
+                b = dump_json_bytes(self.def_corr)
+                cal.check_candidate_write('definition-corrections.json', b, assets_dir=self.assets_dir, allow_critical=allow_critical)
+                staged_assets[self.assets_dir / 'definition-corrections.json'] = b
+            if self.review_dir.is_dir():
+                for path in sorted(self.review_dir.glob('definition-*.json')):
+                    items = json.loads(path.read_text(encoding='utf-8'))
+                    if not isinstance(items, list):
+                        continue
+                    touched = False
+                    for rec in items:
+                        if isinstance(rec, dict) and rec.get('id') in changed_tr and rec.get('transliteration') != changed_tr[rec['id']]:
+                            rec['transliteration'] = changed_tr[rec['id']]
+                            touched = True
+                    if touched:
+                        staged_reviews[path] = dump_json_bytes(items)
+
+        if not dry_run:
+            if out_dir:
+                before_dir = Path(out_dir) / 'before'
+                before_dir.mkdir(parents=True, exist_ok=True)
+                for p in list(staged_assets) + list(staged_reviews):
+                    if p.is_file() and not (before_dir / p.name).exists():
+                        atomic_write(before_dir / p.name, p.read_bytes())
+                if hw_changes:
+                    with (Path(out_dir) / 'headword-changes.csv').open('w', encoding='utf-8-sig', newline='') as fp:
+                        w = csv.writer(fp)
+                        w.writerow(['ID', '原蒙文', '原转写', '新蒙文', '新转写', '说明'])
+                        w.writerows(hw_changes)
+                if pron_changes:
+                    with (Path(out_dir) / 'pronunciation-changes.csv').open('w', encoding='utf-8-sig', newline='') as fp:
+                        w = csv.writer(fp)
+                        w.writerow(['ID', '原转写', '原音标', '新音标', '原因'])
+                        w.writerows(pron_changes)
+            for p, data in {**staged_assets, **staged_reviews}.items():
+                atomic_write(p, data)
+
+        return {
+            'headwords': len(hw_changes),
+            'pronunciations': len(pron_changes),
             'synced_archives': [p.name for p in staged_reviews],
             'dry_run': dry_run,
         }

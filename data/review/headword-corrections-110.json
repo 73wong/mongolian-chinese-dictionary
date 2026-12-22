@@ -1,0 +1,142 @@
+[
+  {
+    "id": "entry-7b5b5cf4-9443-54f5-8351-86256f9758c5",
+    "original_mongolian": "ᠬᠥᠮᠦᠰ",
+    "original_transliteration": "kOmUs～kUmUs",
+    "mongolian": "ᠬᠥᠮᠦᠰ",
+    "transliteration": "kOmUs",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-23",
+    "note": "Batch 110：拉丁转写统一按书面正字 kOmU- 收敛，口语连读后音节 ü 同化由音标 [xumuːs] 与西里尔 хүмүүс 体现。"
+  },
+  {
+    "id": "entry-70d65421-c6ed-5766-9a60-4bf5bcbe1389",
+    "original_mongolian": "ᠬᠥᠮᠦᠵᠢᠬᠦ",
+    "original_transliteration": "kOmUjikU～kUmUjikU",
+    "mongolian": "ᠬᠥᠮᠦᠵᠢᠬᠦ",
+    "transliteration": "kOmUjikU",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-23",
+    "note": "Batch 110：拉丁转写统一按书面正字 kOmU- 收敛，音标 [xumuːdʒix] 与西里尔 хүмүүжих 保持不变。"
+  },
+  {
+    "id": "entry-cdb6d096-8a84-5b6e-9e19-8ad37ed8e3b0",
+    "original_mongolian": "ᠬᠥᠮᠦᠵᠢᠭᠦᠯᠦᠭᠴᠢ",
+    "original_transliteration": "kOmUjigUlUgci～kUmUjigUlUgci",
+    "mongolian": "ᠬᠥᠮᠦᠵᠢᠭᠦᠯᠦᠭᠴᠢ",
+    "transliteration": "kOmUjigUlUgci",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-23",
+    "note": "Batch 110：拉丁转写统一按书面正字 kOmU- 收敛，音标与西里尔 хүмүүжүүлэгч 保持不变。"
+  },
+  {
+    "id": "entry-8bfbb818-70a9-57b7-9244-91d11cfa1e7d",
+    "original_mongolian": "ᠬᠥᠮᠦᠵᠢᠭᠦᠯᠦᠯ",
+    "original_transliteration": "kOmUjigUlUl～kUmUjigUlUl",
+    "mongolian": "ᠬᠥᠮᠦᠵᠢᠭᠦᠯᠦᠯ",
+    "transliteration": "kOmUjigUlUl",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-23",
+    "note": "Batch 110：拉丁转写统一按书面正字 kOmU- 收敛，音标与西里尔 хүмүүжүүлэл 保持不变。"
+  },
+  {
+    "id": "entry-9c65a5e6-1a24-56b7-9c4d-18a2843deb33",
+    "original_mongolian": "ᠬᠥᠮᠦᠵᠢᠭᠦᠯᠬᠦ",
+    "original_transliteration": "kOmUjigUlkU～kUmUjigUlkU",
+    "mongolian": "ᠬᠥᠮᠦᠵᠢᠭᠦᠯᠬᠦ",
+    "transliteration": "kOmUjigUlkU",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-23",
+    "note": "Batch 110：拉丁转写统一按书面正字 kOmU- 收敛，音标与西里尔 хүмүүжүүлэх 保持不变。"
+  },
+  {
+    "id": "entry-35b76d91-a670-59e2-a02c-46dd7b93040b",
+    "original_mongolian": "ᠬᠥᠮᠦᠵᠢᠯ",
+    "original_transliteration": "kOmUjil～kUmUjil",
+    "mongolian": "ᠬᠥᠮᠦᠵᠢᠯ",
+    "transliteration": "kOmUjil",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-23",
+    "note": "Batch 110：拉丁转写统一按书面正字 kOmU- 收敛，音标与西里尔 хүмүүжил 保持不变。"
+  },
+  {
+    "id": "entry-74dfec07-5b10-5530-9676-ccc2589b89e8",
+    "original_mongolian": "ᠨᠤᠮᠤ(᠊ᠨ)",
+    "original_transliteration": "numu(n)～nomo(n)",
+    "mongolian": "ᠨᠤᠮᠤ(᠊ᠨ)",
+    "transliteration": "numu(n)",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-23",
+    "note": "Batch 110：经纸质《蒙汉词典》核实，词头确定为 numu(n)，音标同步收敛为单音标 nʊm。"
+  },
+  {
+    "id": "entry-273dfce2-17d2-5da8-bb58-3fe2f03b42be",
+    "original_mongolian": "ᠨᠤᠮᠤ",
+    "original_transliteration": "numu(n) ～ nomo(n)",
+    "mongolian": "ᠨᠤᠮᠤ",
+    "transliteration": "numu(n)",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-23",
+    "note": "Batch 110：经纸质《蒙汉词典》核实，跟随主词条 ᠨᠤᠮᠤ(᠊ᠨ) 收敛为 numu(n)。"
+  },
+  {
+    "id": "entry-1f58405f-66ed-5d4e-adc7-69df855a51b1",
+    "original_mongolian": "ᠨᠤᠮᠤᠪᠴᠢ",
+    "original_transliteration": "numubci～nomobci",
+    "mongolian": "ᠨᠤᠮᠤᠪᠴᠢ",
+    "transliteration": "numubci",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-23",
+    "note": "Batch 110：核对词义确系 numu(n) 弓类衍生词（T63990/T63993 钻弓、弓形锥），随主词条收敛为 numubci 与单音标 nʊmɑ̆btʃ。"
+  },
+  {
+    "id": "entry-2b1e6043-3af1-593f-890a-0723bdaa2724",
+    "original_mongolian": "ᠨᠤᠮᠤᠯᠠᠬᠤ",
+    "original_transliteration": "numulaqu～nomolaqu",
+    "mongolian": "ᠨᠤᠮᠤᠯᠠᠬᠤ",
+    "transliteration": "numulaqu",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-23",
+    "note": "Batch 110：核对词义确系 numu(n) 弓类衍生词（T64002 (用弓)丈量），随主词条收敛为 numulaqu 与单音标 nʊmlɑ̆x。"
+  },
+  {
+    "id": "entry-33868f3f-eeba-5609-afdf-5f593c56d4d7",
+    "original_mongolian": "ᠨᠤᠮᠤᠯᠵᠢᠨ",
+    "original_transliteration": "numuljin～nomoljin",
+    "mongolian": "ᠨᠤᠮᠤᠯᠵᠢᠨ",
+    "transliteration": "numuljin",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-23",
+    "note": "Batch 110：核对词义确系 numu(n) 弓类衍生词（T63995 弓形），随主词条收敛为 numuljin 与单音标 nʊmɑ̆ldʒɪn。"
+  },
+  {
+    "id": "entry-2e85ce93-4d2b-5218-82f2-6b6e8fa5eb11",
+    "original_mongolian": "ᠨᠤᠮᠤᠳᠠᠬᠤ",
+    "original_transliteration": "numudaqu～nomodaqu",
+    "mongolian": "ᠨᠤᠮᠤᠳᠠᠬᠤ",
+    "transliteration": "numudaqu",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-23",
+    "note": "Batch 110：核对词义确系 numu(n) 弓类衍生词（T63999 (用弓子)弹棉花羊毛），随主词条收敛为 numudaqu 与单音标 nʊmdɑ̆x。"
+  },
+  {
+    "id": "entry-0fc6ca38-00a2-50a6-95c5-c894364ef41e",
+    "original_mongolian": "ᠨᠤᠮᠤᠳᠠᠭᠤᠷ",
+    "original_transliteration": "numudaGur～nomodaGur",
+    "mongolian": "ᠨᠤᠮᠤᠳᠠᠭᠤᠷ",
+    "transliteration": "numudaGur",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-23",
+    "note": "Batch 110：核对词义确系 numu(n) 弓类衍生词（T64001 弹花机、弹毛机），随主词条收敛为 numudaGur 与单音标 nʊmdʊːr。"
+  },
+  {
+    "id": "entry-e4be2f3e-bf2d-5bd1-9d9a-462e886db266",
+    "original_mongolian": "ᠨᠤᠮᠤᠴᠢ",
+    "original_transliteration": "numuci～nomoci",
+    "mongolian": "ᠨᠤᠮᠤᠴᠢ",
+    "transliteration": "numuci",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-23",
+    "note": "Batch 110：核对词义确系 numu(n) 弓类衍生词（T64012 弓匠、弹羊毛的人），随主词条收敛为 numuci 与单音标 nʊmtʃ。"
+  }
+]

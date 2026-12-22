@@ -9,6 +9,7 @@ SOURCES=['dictionary.json','supplemental-entries.json','headword-corrections.jso
 LEGACY_ALIASES = [('entry-1b99bb94-7b3d-526b-81b2-9657f0014505','entry-7a0b1cc0-12ee-5b61-a9c7-da654c9c8eee'),('entry-34f37f2a-a4d8-5577-bdf5-79dd1684271c','entry-f655db43-3670-55ae-b3f6-3307a1a9dee7'),('entry-e39f1ec0-3c3a-5489-a60b-daf9597936eb','entry-822c4bce-32e8-50c8-93b5-800c3d0bb1db')]
 def read(name): return json.loads((ASSETS/name).read_text())
 _STRIP_CHARS = ''.join(map(chr, range(33)))
+_HYPHEN_TRANS = str.maketrans({chr(c): '-' for c in (*range(0x2010, 0x2016), 0x2212, 0xFF0D)})
 _FUZZY_TRANS = str.maketrans({'u': 'o', 'U': 'O', 'd': 't', 'g': 'k'})
 _WITH_N_RE = re.compile('[ᠠ-ᡂ][᠋-᠍ᠠ-ᡂ]*᠎?[ᠠ-ᠦ]')
 _SENSE_RE = re.compile(r'[①-⑳]|〔[^〕]+〕')
@@ -16,7 +17,7 @@ _TAG_PAREN_RE = re.compile(r'〈[^〉]+〉|\([^)]*\)')
 _GLOSS_SPLIT_RE = re.compile(r'[：。；（]')
 _REF_MARK_RE = re.compile(r'[⇒→＝]')
 def prepare(s):
-    stripped = s.strip(_STRIP_CHARS)
+    stripped = s.translate(_HYPHEN_TRANS).strip(_STRIP_CHARS)
     return stripped if stripped.isascii() else unicodedata.normalize('NFC', stripped)
 def fuzzy(s): return s.translate(_FUZZY_TRANS)
 OPTIONAL_N = '(᠊ᠨ)'
@@ -51,8 +52,9 @@ def search_variants(value,field,display='',nasal=''):
     if field!=2:return [value]
     forms=[]
     for form in value.split(' / '):
-        forms.append(form)
-        if form.endswith('(n)') and len(form)>3:forms.extend([form[:-3],form[:-3]+'n'])
+        for item in (form,form[1:]) if form.startswith('-') and len(form)>1 else (form,):
+            forms.append(item)
+            if item.endswith('(n)') and len(item)>3:forms.extend([item[:-3],item[:-3]+'n'])
     return list(dict.fromkeys(forms))
 def build():
     _, preflight_errors, preflight_lines = preflight_summary(ASSETS, verify_java=False, show_all=False)
@@ -69,20 +71,25 @@ def build():
     for c in read('pronunciation-corrections.json'):
         r=byid.get(c['id'])
         if r and r.get('transliteration')==c['transliteration'] and r.get('pronunciation')==c['from']:r['pronunciation']=c['to']
-    for c in read('cyrillic-additions.json'):
-        r=byid.get(c['id'])
-        if r and r.get('transliteration')==c['transliteration'] and not (r.get('pronunciation_extra') or '').strip():
-            r['pronunciation_extra']=c['cyrillic']
-    for c in read('cyrillic-corrections.json'):
-        r=byid.get(c['id'])
-        if r and r.get('transliteration')==c['transliteration'] and r.get('pronunciation_extra')==c['from']:
-            r['pronunciation_extra']=c['to']
+    prior={}
     for c in read('headword-corrections.json'):
         r=byid.get(c['id'])
         if r and r.get('mongolian')==c['original_mongolian'] and r.get('transliteration')==c['original_transliteration']:
             r.update(mongolian=c['mongolian'],transliteration=c['transliteration'])
+        if r and r.get('mongolian')==c['mongolian'] and r.get('transliteration')==c['transliteration']:
+            prior[c['id']]=c['original_transliteration']
             if c.get('transliteration_aliases'):
                 r['transliteration_aliases']=c['transliteration_aliases']
+            else:
+                r.pop('transliteration_aliases',None)
+    for c in read('cyrillic-additions.json'):
+        r=byid.get(c['id'])
+        if r and c['transliteration'] in (r.get('transliteration'), prior.get(c['id'])) and not (r.get('pronunciation_extra') or '').strip():
+            r['pronunciation_extra']=c['cyrillic']
+    for c in read('cyrillic-corrections.json'):
+        r=byid.get(c['id'])
+        if r and c['transliteration'] in (r.get('transliteration'), prior.get(c['id'])) and r.get('pronunciation_extra')==c['from']:
+            r['pronunciation_extra']=c['to']
     for r in rows:r.pop('resolved_definition',None);r.pop('definition_reference',None);r.pop('definition_reference_id',None);r.pop('definition_reference_note',None)
     for c in read('reference-resolutions.json'):
         r,t=byid.get(c['id']),byid.get(c['target_id'])
@@ -90,7 +97,7 @@ def build():
             r['resolved_definition']=c.get('resolved_definition') or t['definition']
     for c in read('definition-corrections.json'):
         r=byid.get(c['id'])
-        if r and r.get('transliteration')==c['transliteration'] and r.get('definition')==c['original']:
+        if r and c['transliteration'] in (r.get('transliteration'), prior.get(c['id'])) and r.get('definition')==c['original']:
             r['resolved_definition']=c['definition']
     for old,keep in LEGACY_ALIASES:
         if keep in byid:rows=[r for r in rows if r['id']!=old]

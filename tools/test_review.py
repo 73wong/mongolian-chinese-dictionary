@@ -518,7 +518,8 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(len({r['id'] for r in cyr_corr}), len(cyr_corr))
         self.assertNotIn('entry-aaa7453b-c140-5e7d-b1a5-35568cb0a2fc', {r['id'] for r in cyr_corr})
         pron_corr = {r['id']: r for r in json.loads((ASSETS / 'pronunciation-corrections.json').read_text())}
-        self.assertEqual(pron_corr['entry-74dfec07-5b10-5530-9676-ccc2589b89e8']['to'], 'nʊm～nɔm')
+        # Converged to single IPA 'nʊm' in Batch 110 after printed dictionary check.
+        self.assertEqual(pron_corr['entry-74dfec07-5b10-5530-9676-ccc2589b89e8']['to'], 'nʊm')
         db = sqlite3.connect(ASSETS / 'dictionary.db')
         try:
             for item in cyr_corr:
@@ -1537,5 +1538,87 @@ class ReviewTests(unittest.TestCase):
             self.assertEqual(rows['entry-c6ee9509-9977-57a1-ad5d-43a76e9c52b5']['pronunciation_extra'], 'дэвэл')
             self.assertIn('агсганах', indexed)
             self.assertIn('дунхалзах', indexed)
+        finally:
+            db.close()
+
+    def test_suffix_hyphen_and_particle_uu_search(self):
+        import sqlite3
+        from pathlib import Path
+        assets = Path(__file__).resolve().parents[1] / 'app/src/main/assets'
+        db = sqlite3.connect(f"file:{assets / 'dictionary.db'}?mode=ro", uri=True)
+        try:
+            row_uu = json.loads(db.execute("SELECT payload FROM entries WHERE id=?", ('entry-question-particle-uu',)).fetchone()[0])
+            self.assertEqual(row_uu['transliteration'], '-uu / -UU')
+            for term, expected_id in [
+                ('-uu', 'entry-question-particle-uu'),
+                ('uu', 'entry-question-particle-uu'),
+                ('-UU', 'entry-question-particle-uu'),
+                ('UU', 'entry-question-particle-uu'),
+                ('-dUger', 'entry-a1-supplement-a1-195-1'),
+                ('dUger', 'entry-a1-supplement-a1-195-1'),
+                ('-duGar', 'entry-a1-supplement-a1-195-1'),
+                ('duGar', 'entry-a1-supplement-a1-195-1'),
+            ]:
+                hits = [r[0] for r in db.execute(
+                    'SELECT e.id FROM search_values sv JOIN entries e ON e.pos=sv.pos WHERE sv.field=2 AND sv.n=?',
+                    (term,),
+                )]
+                self.assertIn(expected_id, hits, term)
+        finally:
+            db.close()
+
+    def test_batch_110_komu_headword_convergence(self):
+        import sqlite3
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        assets = root / 'app/src/main/assets'
+        batch = json.loads((root / 'data/review/headword-corrections-110.json').read_text())
+        self.assertEqual(len(batch), 14)
+        db = sqlite3.connect(f"file:{assets / 'dictionary.db'}?mode=ro", uri=True)
+        try:
+            rows = {r[0]: json.loads(r[1]) for r in db.execute('SELECT id, payload FROM entries')}
+            expected_cyr = {
+                'entry-7b5b5cf4-9443-54f5-8351-86256f9758c5': 'хүмүүс',
+                'entry-70d65421-c6ed-5766-9a60-4bf5bcbe1389': 'хүмүүжих',
+                'entry-cdb6d096-8a84-5b6e-9e19-8ad37ed8e3b0': 'хүмүүжүүлэгч',
+                'entry-8bfbb818-70a9-57b7-9244-91d11cfa1e7d': 'хүмүүжүүлэл',
+                'entry-9c65a5e6-1a24-56b7-9c4d-18a2843deb33': 'хүмүүжүүлэх',
+                'entry-35b76d91-a670-59e2-a02c-46dd7b93040b': 'хүмүүжил',
+                'entry-74dfec07-5b10-5530-9676-ccc2589b89e8': 'нум',
+                'entry-273dfce2-17d2-5da8-bb58-3fe2f03b42be': 'нум',
+                'entry-1f58405f-66ed-5d4e-adc7-69df855a51b1': 'нумавч',
+                'entry-2b1e6043-3af1-593f-890a-0723bdaa2724': 'нумлах',
+                'entry-33868f3f-eeba-5609-afdf-5f593c56d4d7': 'нумалжин',
+                'entry-2e85ce93-4d2b-5218-82f2-6b6e8fa5eb11': 'нумдах',
+                'entry-0fc6ca38-00a2-50a6-95c5-c894364ef41e': 'нумдуур',
+                'entry-e4be2f3e-bf2d-5bd1-9d9a-462e886db266': 'нумч',
+            }
+            expected_ipa = {
+                'entry-74dfec07-5b10-5530-9676-ccc2589b89e8': 'nʊm',
+                'entry-273dfce2-17d2-5da8-bb58-3fe2f03b42be': '',
+                'entry-1f58405f-66ed-5d4e-adc7-69df855a51b1': 'nʊmɑ̆btʃ',
+                'entry-2b1e6043-3af1-593f-890a-0723bdaa2724': 'nʊmlɑ̆x',
+                'entry-33868f3f-eeba-5609-afdf-5f593c56d4d7': 'nʊmɑ̆ldʒɪn',
+                'entry-2e85ce93-4d2b-5218-82f2-6b6e8fa5eb11': 'nʊmdɑ̆x',
+                'entry-0fc6ca38-00a2-50a6-95c5-c894364ef41e': 'nʊmdʊːr',
+                'entry-e4be2f3e-bf2d-5bd1-9d9a-462e886db266': 'nʊmtʃ',
+            }
+            for item in batch:
+                eid = item['id']
+                row = rows[eid]
+                self.assertEqual(row['transliteration'], item['transliteration'])
+                self.assertNotIn('～', row['transliteration'])
+                self.assertNotIn('transliteration_aliases', row)
+                self.assertEqual(row['pronunciation_extra'], expected_cyr[eid])
+                if eid in expected_ipa:
+                    self.assertEqual(row.get('pronunciation', ''), expected_ipa[eid])
+                    self.assertNotIn('～', row.get('pronunciation', ''))
+                search_term = item['transliteration'][:-3] if item['transliteration'].endswith('(n)') else item['transliteration']
+                hits = [r[0] for r in db.execute(
+                    'SELECT e.id FROM search_values sv JOIN entries e ON e.pos=sv.pos WHERE sv.field=2 AND sv.n=?',
+                    (search_term,),
+                )]
+                self.assertIn(eid, hits)
+            self.assertIn('用弓弹羊毛的人', rows['entry-e4be2f3e-bf2d-5bd1-9d9a-462e886db266'].get('resolved_definition', ''))
         finally:
             db.close()
