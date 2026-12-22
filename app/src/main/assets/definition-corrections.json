@@ -815,9 +815,11 @@
     "id": "entry-bd21f5da-5e56-5e58-9a6c-b4ad884f89a6",
     "transliteration": "kitad",
     "original": "〔名〕①汉(族) ②汉人 ③汉语，汉文：ᠲᠡᠷᠡ ᠬᠢᠲᠠᠳ ᠲᠠᠭᠠᠨ ᠰᠠᠢᠨ 他汉语讲得很好。",
-    "definition": "〔名〕①汉(族) ②汉人 ③汉语，汉文：ᠲᠡᠷᠡ ᠬᠢᠲᠠᠳ ᠲᠠᠭᠠᠨ ᠰᠠᠢᠨ 他汉语讲得很好 ④〈蒙古国〉中国，汉语，中国人。",
+    "definition": "〔名〕①汉(族) ②汉人 ③汉语，汉文：ᠲᠡᠷᠡ ᠬᠢᠲᠠᠳ ᠲᠠᠭᠠᠨ ᠰᠠᠢᠨ 他汉语讲得很好 ④〈蒙古国〉中国。",
     "confirmed_by": "a1_vocabulary_crosscheck_and_user_review",
-    "confirmed_date": "2026-12-14"
+    "confirmed_date": "2026-12-14",
+    "note": "去掉与②汉人、③汉语重合的冗余释义，仅保留〈蒙古国〉中国",
+    "source": "手工审校"
   },
   {
     "id": "entry-0f7c8715-99ad-5f1d-87e1-b2dd21e1c7c4",
