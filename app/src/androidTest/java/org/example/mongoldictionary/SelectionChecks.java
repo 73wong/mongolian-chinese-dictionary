@@ -181,9 +181,10 @@ final class SelectionChecks {
                     corners[0]=v.getLayout().getPrimaryHorizontal(v.getSelectionStart());
                     corners[1]=v.getLayout().getPrimaryHorizontal(v.getSelectionEnd());
                 });
-                drag(i,pos[0]+corners[0],pos[1],UiTheme.dp(a,15),0);
+                int handleY=pos[1]+v.getHeight()+UiTheme.dp(a,10);
+                drag(i,pos[0]+corners[0]-UiTheme.dp(a,6),handleY,UiTheme.dp(a,18),0);
                 ui(i,()->check(v.getLayout().getPrimaryHorizontal(v.getSelectionStart())>corners[0],"Horizontal start handle"));
-                drag(i,pos[0]+corners[1],pos[1]+v.getHeight(),-UiTheme.dp(a,12),0);
+                drag(i,pos[0]+corners[1]+UiTheme.dp(a,6),handleY,-UiTheme.dp(a,14),0);
                 ui(i,()->check(v.getLayout().getPrimaryHorizontal(v.getSelectionEnd())<corners[1],"Horizontal end handle"));
             }
             String[] part={null};

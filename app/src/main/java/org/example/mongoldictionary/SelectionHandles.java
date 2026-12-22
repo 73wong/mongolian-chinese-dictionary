@@ -2,22 +2,26 @@ package org.example.mongoldictionary;
 
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.PointF;
 import android.graphics.Rect;
+import android.os.Build;
 import android.view.ActionMode;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewTreeObserver;
 import android.widget.HorizontalScrollView;
+import android.widget.Magnifier;
 import android.widget.PopupWindow;
 import android.widget.ScrollView;
 
-/** Shared draggable corners. The anchor tracks the text, the corner sits outside the highlight. */
+/** Teardrop selection handles and native API 28+ magnifier for vertical Canvas text. */
 abstract class SelectionHandles extends ActionMode.Callback2 implements ViewTreeObserver.OnPreDrawListener {
     private final View view;
-    private final boolean vertical;
-    private final Paint ink = new Paint();
+    private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Path dropPath = new Path();
     private final int[] location = new int[2];
     private Handle first, last;
     final Rect visible = new Rect();
@@ -25,8 +29,12 @@ abstract class SelectionHandles extends ActionMode.Callback2 implements ViewTree
 
     SelectionHandles(View view, boolean vertical) {
         this.view = view;
-        this.vertical = vertical;
-        ink.setColor(UiTheme.colors(view.getContext()).INK);
+        UiTheme.Palette colors = UiTheme.colors(view.getContext());
+        fill.setColor(colors.INK);
+        fill.setStyle(Paint.Style.FILL);
+        stroke.setColor(colors.SURFACE);
+        stroke.setStyle(Paint.Style.STROKE);
+        stroke.setStrokeWidth(Math.max(1.5f, view.getResources().getDisplayMetrics().density));
     }
 
     abstract void position(boolean start, PointF anchor, PointF corner);
@@ -68,9 +76,9 @@ abstract class SelectionHandles extends ActionMode.Callback2 implements ViewTree
     private final class Handle extends View implements Runnable {
         private final boolean start;
         private final PopupWindow popup;
-        // The touch target stays large even when the visible strokes are thin.
         private final int size = dp(44);
         private final PointF anchor = new PointF(), corner = new PointF();
+        private final Object magnifier;
         private boolean dragging;
         private float fingerX, fingerY, anchorDx, anchorDy;
         private int left, top;
@@ -83,19 +91,44 @@ abstract class SelectionHandles extends ActionMode.Callback2 implements ViewTree
             popup.setAnimationStyle(0);
             popup.setInputMethodMode(PopupWindow.INPUT_METHOD_NOT_NEEDED);
             setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+            magnifier = Build.VERSION.SDK_INT >= 28 ? createMagnifier() : null;
+        }
+
+        private Object createMagnifier() {
+            if (Build.VERSION.SDK_INT >= 29) {
+                return new Magnifier.Builder(view)
+                        .setSize(dp(96), dp(64))
+                        .setCornerRadius(dp(12))
+                        .setInitialZoom(1.35f)
+                        .setDefaultSourceToMagnifierOffset(0, -dp(56))
+                        .build();
+            }
+            return new Magnifier(view);
+        }
+
+        private void showMagnifier(float vx, float vy) {
+            if (magnifier == null || Build.VERSION.SDK_INT < 28 || view.getWidth() <= 0 || view.getHeight() <= 0) return;
+            float cx = Math.max(1f, Math.min(view.getWidth() - 1f, vx));
+            float cy = Math.max(1f, Math.min(view.getHeight() - 1f, vy));
+            ((Magnifier) magnifier).show(cx, cy);
+        }
+
+        private void hideMagnifier() {
+            if (magnifier != null && Build.VERSION.SDK_INT >= 28) {
+                ((Magnifier) magnifier).dismiss();
+            }
         }
 
         void place() {
             position(start, anchor, corner);
-            // The caret after the last glyph can lie exactly on a layout edge.
             if (!dragging && (!view.hasWindowFocus() || visible.isEmpty()
                     || anchor.x < visible.left || anchor.x > visible.right
                     || anchor.y < visible.top || anchor.y > visible.bottom)) {
                 popup.dismiss();
                 return;
             }
-            int l = Math.round(location[0] + corner.x) - size/2;
-            int t = Math.round(location[1] + corner.y) - size/2;
+            int l = Math.round(location[0] + corner.x) - size / 2;
+            int t = Math.round(location[1] + corner.y) - size / 2;
             if (!popup.isShowing()) popup.showAtLocation(view, Gravity.LEFT | Gravity.TOP, l, t);
             else if (l != left || t != top) popup.update(l, t, size, size);
             left = l;
@@ -105,18 +138,25 @@ abstract class SelectionHandles extends ActionMode.Callback2 implements ViewTree
         void close() {
             dragging = false;
             removeCallbacks(this);
+            hideMagnifier();
             popup.dismiss();
         }
 
         @Override protected void onDraw(Canvas c) {
-            int sign = start ? 1 : -1;
-            int origin = size/2 - sign * dp(2);
-            int stroke = Math.max(1, Math.round(1.5f * getResources().getDisplayMetrics().density));
+            // Classic tilted teardrop pin: tip meets text corner, bulb extends cleanly outside column.
+            float r = dp(7);
+            float dist = dp(10);
+            float cx = size / 2f;
             c.save();
-            c.translate(origin, origin);
-            c.scale(sign, sign);
-            c.drawRect(0, 0, dp(vertical ? 12 : 5), stroke, ink);
-            c.drawRect(0, stroke, stroke, dp(vertical ? 5 : 12), ink);
+            c.translate(cx, cx);
+            c.rotate(start ? 135f : -45f);
+            dropPath.reset();
+            dropPath.moveTo(0f, 0f);
+            dropPath.lineTo(-r, dist);
+            dropPath.arcTo(-r, dist - r, r, dist + r, 180f, -180f, false);
+            dropPath.close();
+            c.drawPath(dropPath, fill);
+            c.drawPath(dropPath, stroke);
             c.restore();
         }
 
@@ -131,6 +171,7 @@ abstract class SelectionHandles extends ActionMode.Callback2 implements ViewTree
                     anchorDy = anchor.y + location[1] - fingerY;
                     dragging = true;
                     mode.hide(-1);
+                    showMagnifier(anchor.x, anchor.y);
                     break;
                 case MotionEvent.ACTION_MOVE:
                     removeCallbacks(this);
@@ -140,6 +181,7 @@ abstract class SelectionHandles extends ActionMode.Callback2 implements ViewTree
                 case MotionEvent.ACTION_CANCEL:
                     dragging = false;
                     removeCallbacks(this);
+                    hideMagnifier();
                     mode.hide(0);
                     update();
                     break;
@@ -155,12 +197,16 @@ abstract class SelectionHandles extends ActionMode.Callback2 implements ViewTree
             if (!dragging || !active() || !view.getLocalVisibleRect(visible)) return;
             view.getLocationOnScreen(location);
             float x = fingerX + anchorDx - location[0], y = fingerY + anchorDy - location[1];
-            if (move(start, x, y)) update();
+            if (move(start, x, y)) {
+                update();
+                position(start, anchor, corner);
+            }
+            showMagnifier(anchor.x, anchor.y);
             int dx = edge(x, visible.left, visible.right);
             int dy = edge(y, visible.top, visible.bottom);
             boolean scrolled = false;
             for (android.view.ViewParent parent = view.getParent(); parent instanceof View; parent = parent.getParent()) {
-                View v = (View)parent;
+                View v = (View) parent;
                 if (dx != 0 && v instanceof HorizontalScrollView && v.canScrollHorizontally(dx)) {
                     v.scrollBy(dx, 0);
                     scrolled = true;

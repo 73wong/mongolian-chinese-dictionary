@@ -7,9 +7,5 @@
         <item name="android:colorAccent">#111111</item>
         <item name="android:colorPrimary">#111111</item>
     </style>
-    <style name="CornerSelection">
-        <item name="android:textSelectHandleLeft">@android:color/transparent</item>
-        <item name="android:textSelectHandleRight">@android:color/transparent</item>
-    </style>
     <style name="AppTheme" parent="AppThemeBase" />
 </resources>
