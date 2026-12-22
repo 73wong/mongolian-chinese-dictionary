@@ -4,7 +4,7 @@ set -eu
 : "${ANDROID_SERIAL:?Set ANDROID_SERIAL to an isolated emulator}"
 runner=org.example.mongoldictionary.test/org.example.mongoldictionary.RenderingChecks
 if [ "$#" = 0 ]; then
-    set -- default searchOnly guideOnly studyOnly searchUiOnly navigationOnly offlineOnly performanceOnly indexedOnly storageOnly
+    set -- default searchOnly guideOnly searchUiOnly navigationOnly offlineOnly performanceOnly indexedOnly storageOnly
 fi
 status=0
 for suite do

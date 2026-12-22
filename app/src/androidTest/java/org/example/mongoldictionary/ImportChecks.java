@@ -120,7 +120,6 @@ public final class ImportChecks {
                 if(row.optString("family_id").equals("mori"))moriCount++;
             }
             require(moriId!=null&&moriCount>30,"optional-n group exists");
-            require(WordFamilies.expand(Collections.singleton(moriId),rows).size()==moriCount,"optional-n phrases included");
             try(InputStream in=tests.getAssets().open("expansion-batch-01.zip")){
                 DictionaryStore.Plan again=store.preview(in,plan.rows);require(again.added==0&&again.updated==0&&again.unchanged==286,"repeat import idempotent");
             }

@@ -1,11 +1,26 @@
-# 数据与第三方资源
+# 许可说明与第三方资源声明 / Notices & Third-Party Resources
 
-词典数据和录音来源：[东北大学蒙古语词典网站](http://hkuri.cneas.tohoku.ac.jp/p01/mongol/list?groupId=12)。词条保留原文、转写、释义、页码和语音 URL（如有）。完整数据在同版本 Release 中提供。
+本文档区分应用源码与第三方数据/资源的权利归属，不对任何第三方资源作出超出原授权范围的许可声明。
 
-原站数据的再发布许可尚未确认；来源声明不替代许可，也不把第三方数据声明为自有或 MIT 授权。
+## 1. Android 应用源代码
 
-- Liberation Serif：保留 `app/src/main/assets/fonts/LICENSE` 的 SIL Open Font License 1.1。
-- Mongolian Universal White：保留 `app/src/main/assets/fonts/NOTICE.txt`。字体来源、版权方及字体内 GPL 2.0 条目均见该文件；完整适用条款和源文件提供要求仍需确认。
-- 输入指南基于[原网站说明](http://hkuri.cneas.tohoku.ac.jp/guide/p01/)。中英文图片和图标由项目所有者提供。
+- 当前状态：**项目整体开源许可证尚待仓库所有者正式选定**（目前未附加通用源码 `LICENSE` 文件，保留现有版权状态，不擅自代选许可证）。
+- 应用界面采用原生 Android Java 编写，无外部第三方 Java/Kotlin 运行时依赖。
 
-本次未为应用源码选择整体开源许可证，也未更改第三方许可。
+## 2. 词库与语音数据（第三方来源）
+
+- **主体词库与真人语音**：主要采集自[栗林均在线《蒙汉词典（增订本）》](http://hkuri.cneas.tohoku.ac.jp/p01/mongol/list?groupId=12)（原纸本由内蒙古大学出版社 1999 年出版），保留原文、转写、释义、页码及来源链接元数据。
+- **授权状态**：原站词库文本及真人录音的再发布（Redistribution）许可**尚未获权属方书面确认**；公开来源标注与致谢不替代原始授权，也不将第三方词典或录音声明为项目自有或开源许可。
+- **其他校对参考来源**（用于交叉核对西里尔拼写及蒙古国现行用法）：
+  - [《蒙古语大详解词典》（Монгол хэлний их тайлбар толь）](https://mongoltoli.mn/) — 蒙古国科学院语言文学研究所
+  - [《水晶词典》（Bolor Toli）](https://bolor-toli.com/) — Bolorsoft LLC
+  - [维基词典蒙古语词条（Wiktionary）](https://mn.wiktionary.org/)
+
+## 3. 第三方字体
+
+- **Liberation Serif**：随 `app/src/main/assets/fonts/LICENSE` 分发，适用 **SIL Open Font License 1.1**。
+- **Mongolian Universal White（Version 1.00）**：© Copyright Almas Inc. & Delehi Co. Ltd. 2011–2014。字体内嵌名称表标注 `GPL 2.0`，原始说明见 `app/src/main/assets/fonts/NOTICE.txt`。**公开对外分发前，仍需由项目所有者最终核确认该字体的完整适用条款与字体源文件提供义务。**
+
+## 4. 界面图标与输入指南
+
+- 中英文输入指南结构及说明参考[原词典网站输入指南](http://hkuri.cneas.tohoku.ac.jp/guide/p01/)；对应引导图与纯矢量应用图标由项目所有者整理制作。

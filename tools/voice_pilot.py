@@ -129,7 +129,7 @@ def inventory(workers):
 
 
 def review_flags():
-    with (ROOT / "data/review/audio.csv").open(encoding="utf-8-sig") as f:
+    with (ROOT / "data/voice-v2-protected.csv").open(encoding="utf-8-sig") as f:
         return {r["file"] for r in csv.DictReader(f)}
 
 

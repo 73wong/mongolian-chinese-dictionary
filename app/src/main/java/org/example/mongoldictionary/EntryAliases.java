@@ -20,29 +20,4 @@ final class EntryAliases {
   for(String[] pair:PAIRS)if(present.contains(pair[1]))removed.add(pair[0]);
   rows.removeIf(row->removed.contains(row.optString("id")));
  }
- static boolean migrate(JSONObject data)throws Exception{
-  boolean changed=false;for(String[] pair:PAIRS)changed=migrate(data,pair[0],pair[1])||changed;return changed;
- }
- private static boolean migrate(JSONObject data,String OLD,String KEEP)throws Exception{
-  JSONObject cards=data.getJSONObject("cards"),old=cards.optJSONObject(OLD);
-  if(old==null)return false;
-  JSONObject keep=cards.optJSONObject(KEEP);
-  if(keep==null)cards.put(KEEP,old);
-  else{
-   JSONObject merged=new JSONObject((old.optLong("last")>keep.optLong("last")?old:keep).toString());
-   merged.put("seen",old.optLong("seen")+keep.optLong("seen"));
-   merged.put("lapses",old.optLong("lapses")+keep.optLong("lapses"));
-   cards.put(KEEP,merged);
-  }
-  cards.remove(OLD);
-  JSONArray history=data.optJSONArray("history");
-  if(history!=null)for(int i=0;i<history.length();i++){JSONObject event=history.getJSONObject(i);if(OLD.equals(event.optString("id")))event.put("id",KEEP);}
-  JSONObject round=data.optJSONObject("round");
-  if(round!=null){
-   JSONArray ids=round.optJSONArray("ids"),revised=new JSONArray(),results=round.optJSONArray("results"),revisedResults=new JSONArray();Set<String> seen=new HashSet<>();int index=0;
-   if(ids!=null)for(int i=0;i<ids.length();i++){String id=ids.getString(i);if(OLD.equals(id))id=KEEP;if(seen.add(id)){revised.put(id);if(i<round.optInt("index")){index++;JSONObject event=results==null?null:results.optJSONObject(i);if(event!=null){event.put("id",id);revisedResults.put(event);}}}}
-   round.put("ids",revised).put("index",index).put("results",revisedResults);
-  }
-  return true;
- }
 }

@@ -36,7 +36,6 @@ ASSET_SPECS = {
 EXTERNAL_LIMITS = {
     'DictionaryStore.preview (ZIP entry)': 20 * 1024 * 1024,
     'DictionaryStore.preview (ZIP total)': 64 * 1024 * 1024,
-    'StudyStore (study-v1.json)': 10 * 1024 * 1024,
 }
 
 

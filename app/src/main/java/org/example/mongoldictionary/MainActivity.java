@@ -43,7 +43,6 @@ public class MainActivity extends Activity {
     }
 
     void closeSettings() {
-        boolean fromStudy = "settings".equals(getIntent().getStringExtra("destination"));
         settingsOpen = false;
         getIntent().removeExtra("destination");
         if (beforeSettingsView != null && beforeSettings != null
@@ -58,7 +57,6 @@ public class MainActivity extends Activity {
         }
         beforeSettings = null;
         beforeSettingsView = null;
-        if (fromStudy) AppNavigation.open(this, StudyActivity.class, null);
     }
 
     private void loadHistory() {

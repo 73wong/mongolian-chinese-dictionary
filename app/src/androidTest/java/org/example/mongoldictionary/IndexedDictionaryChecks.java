@@ -34,7 +34,7 @@ final class IndexedDictionaryChecks {
    for(int i=0;i<page.items.size();i++)if(!ids.get(i).equals(page.items.get(i).getString("id")))throw new AssertionError("Unstable page "+query);
    cases++;
   }
-  Map<String,JSONObject> map=indexed.byId();if(map.size()!=legacy.size()||!map.get(legacy.get(0).getString("id")).optString("id").equals(legacy.get(0).getString("id")))throw new AssertionError("Lazy study map mismatch");
+  Map<String,JSONObject> map=indexed.byId();if(map.size()!=legacy.size()||!map.get(legacy.get(0).getString("id")).optString("id").equals(legacy.get(0).getString("id")))throw new AssertionError("Lazy ID map mismatch");
   java.io.File dir=new java.io.File(context.getCacheDir(),"indexed-import-"+UUID.randomUUID());dir.mkdirs();
   Context isolated=new android.content.ContextWrapper(context){@Override public java.io.File getFilesDir(){return dir;}};
   try {
@@ -49,6 +49,6 @@ final class IndexedDictionaryChecks {
    if(((IndexedDictionary)store.load()).search("import-csv",4,1,false,false,Collections.emptySet(),false,()->false).size()!=1)throw new AssertionError("CSV index refresh failed");
   }finally{ImportChecks.delete(dir);}
   String streaming = OverlayStreamingChecks.run(context);
-  return "PASS: "+legacy.size()+" complete rows identical; "+cases+" search comparisons; lazy study map and imported index invalidation/CSV update; "+streaming+". db_open_ms="+open+" legacy_load_ms="+legacyTime+" indexed_queries_ms="+sqlMs+" legacy_queries_ms="+scanMs;
+  return "PASS: "+legacy.size()+" complete rows identical; "+cases+" search comparisons; lazy ID map and imported index invalidation/CSV update; "+streaming+". db_open_ms="+open+" legacy_load_ms="+legacyTime+" indexed_queries_ms="+sqlMs+" legacy_queries_ms="+scanMs;
  }
 }

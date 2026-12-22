@@ -1,42 +1,83 @@
 # Build output and machine configuration
 .gradle/
 **/build/
+build/
 .idea/
 local.properties
 *.iml
 .DS_Store
 __pycache__/
 *.py[cod]
-.downloads/
+.pytest_cache/
 .ruff_cache/
-# Local handoffs, correspondence and promotional media
+.venv/
+venv/
+env/
+
+# AI handoffs, internal notes, and correspondence (never ignore *.md/json/html globally)
 /*_HANDOFF.md
+HANDOFF*.md
+CLAUDE.md
+AGENTS.md
+INTERNAL_*.md
+correspondence/
+letters/
+*.eml
 /docs/mongoltoli-request.md
+/.gemini/
+/.claude/
+/.codex/
+/.cursor/
+model-config*.json
+
+# Promotional media and design sources
 /promo/
-# Workstation state and generated reports. Keep test fixtures and evidence.
-/data/review/workstation-*.json
-/data/review/optional-n-decisions*.json
-/data/review/review-[0-9]*.md
-!/data/review/review-00[2-7].md
-!/data/review/review-004-senses.md
-/data/review/definitions.csv
-/data/review/homographs.csv
-/data/review/overlay-differences.csv
-# Local crawler data, personal records and recovery material
+*.mp4
+*.mov
+*.fcpxml
+*.prproj
+*.drp
+
+# Local crawler, lexicon review, scans, OCR, and temporary workbenches
 collection/
 verification/
 automation/
+scans/
+raw-scans/
+ocr/
+*.ocr.json
+/data/review/
+/data/reference-audit.json
+workstation-*.json
+decisions-*.json
+*-triage.csv
+*-workstation*.html
+optional-n-review*.html
 import-examples/audio-cache/
 import-examples/audio-report.json
+
 # Distributed separately in GitHub Releases
 release/
 *.apk
 *.aab
+*.apks
 /toli-voice-*.zip
 /dictionary-data.zip
 app/src/main/assets/audio/
 app/src/main/assets/dictionary.json
-# Signing credentials and local secrets
+
+# Generated runtime database & backups; rebuilt from offline archive + overlays
+app/src/main/assets/dictionary.db
+app/src/main/assets/dictionary.db.tmp
+app/src/main/assets/dictionary-db-version.txt
+*.db.bak
+*.sqlite
+*.sqlite3
+*.sqlite.bak
+backup/
+backups/
+
+# Signing credentials, hosts, and secrets
 *.jks
 *.keystore
 *.p12
@@ -48,7 +89,6 @@ key.properties
 signing.properties
 .env
 .env.*
-# Generated runtime database; rebuilt from restored offline data and audited overlays
-app/src/main/assets/dictionary.db
-app/src/main/assets/dictionary.db.tmp
-app/src/main/assets/dictionary-db-version.txt
+*.secret.json
+hosts.json
+ssh-config

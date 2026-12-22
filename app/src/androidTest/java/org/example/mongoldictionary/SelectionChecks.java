@@ -156,7 +156,6 @@ final class SelectionChecks {
         ui(i,()->check(!head[0].selecting() && a.hasWindowFocus(),"Dismiss opened a new sheet"));
         horizontal(i,a);
         phrase(i,a);
-        studyCard(i,a);
     }
 
     private static void horizontal(Instrumentation i,MainActivity a)throws Exception {
@@ -249,34 +248,6 @@ final class SelectionChecks {
             a.onBackPressed();
             check(!sample[0].selecting() && sample[0].isAttachedToWindow(),"Back left the page");
         });
-    }
-
-    private static void studyCard(Instrumentation i,MainActivity a)throws Exception {
-        WordAudioView[] card={null};
-        VerticalTextView[] head={null};
-        int[] pos=new int[2],undos={0};
-        ui(i,()->{
-            card[0]=new WordAudioView(a,"ᠮᠣᠷᠢ",38,180,null,null);
-            card[0].centerHeadword();
-            card[0].setUndoSwipe(()->undos[0]++);
-            a.addContentView(card[0],new android.widget.FrameLayout.LayoutParams(-1,-2,Gravity.CENTER));
-            head[0]=(VerticalTextView)((LinearLayout)card[0].getChildAt(0)).getChildAt(1);
-        });
-        try {
-            ui(i,()->head[0].getLocationOnScreen(pos));
-            float x=pos[0]+head[0].getWidth()/2f,y=pos[1]+UiTheme.dp(a,25);
-            press(i,x,y,true);
-            ui(i,()->check(head[0].selecting(),"Study card did not select"));
-            drag(i,x,y,UiTheme.dp(a,80),0);
-            ui(i,()->{
-                check(undos[0]==0,"Selection triggered study undo");
-                VerticalSelection.dismiss(a);
-            });
-            drag(i,x,y,UiTheme.dp(a,80),0);
-            ui(i,()->check(undos[0]==1,"Ordinary undo swipe broken"));
-        } finally {
-            ui(i,()->((ViewGroup)card[0].getParent()).removeView(card[0]));
-        }
     }
 
     private static VerticalTextView findDefinition(View v) {
