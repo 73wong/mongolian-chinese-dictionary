@@ -67,5 +67,50 @@ final class OptionalNChecks {
         JSONObject paper = find(db, "ᠴᠠᠭᠠᠰᠤᠨ", "caGasu(n)");
         ui(instrumentation, () -> host.detailScreen.detail(paper));
         ui(instrumentation, () -> screenshot(host,host.getWindow().getDecorView(),"optional-n-paper.png"));
+        JSONObject numu = db.byId().get("entry-273dfce2-17d2-5da8-bb58-3fe2f03b42be");
+        check(numu != null, "Missing numu(n) reference entry");
+        ui(instrumentation, () -> host.detailScreen.detail(numu));
+        ui(instrumentation, () -> {
+            check(text(host.root, "[nʊm]") != null, "Reference entry missing target IPA fallback");
+            if (!BuildConfig.LITE || host.store.voice.installed()) {
+                check(text(host.root, "朗读词条") != null, "Reference entry missing target audio fallback");
+            }
+            VerticalTextView def = findDefinitionView(host.root);
+            check(def != null, "Missing definition view");
+            VerticalTextView.Piece pos1 = findPiece(def, "〔", 0);
+            VerticalTextView.Piece pos1Close = findPiece(def, "〕", 0);
+            VerticalTextView.Piece s1 = findPiece(def, "①", 0);
+            VerticalTextView.Piece s2 = findPiece(def, "②", 0);
+            VerticalTextView.Piece s3 = findPiece(def, "③", 0);
+            VerticalTextView.Piece pos2 = findPiece(def, "〔", s3.start + 1);
+            VerticalTextView.Piece bow = findPiece(def, "弓", pos2.start + 1);
+            check(pos1 != null && pos1Close != null && s1 != null && s2 != null && s3 != null && pos2 != null && bow != null, "Missing numu pieces");
+            check(pos1.x == pos1Close.x || Math.abs(pos1.x - pos1Close.x) < 12f, "POS tag must stay in one column");
+            check(s1.x > pos1Close.x && s2.x > s1.x && s3.x > s2.x && pos2.x > s3.x && bow.x > pos2.x,
+                    "Expected POS column separated from parallel senses");
+            check(Math.abs(s1.y - s2.y) < 1f && Math.abs(s2.y - s3.y) < 1f && Math.abs(s1.y - bow.y) < 1f,
+                    "Numbered senses and post-POS column must align at top");
+            check((pos2.x - s3.x) > (s2.x - s1.x), "Expected wider gap before new POS section");
+            screenshot(host, host.getWindow().getDecorView(), "numu-layout-detail.png");
+        });
+    }
+
+    private static VerticalTextView findDefinitionView(View v) {
+        if (v instanceof VerticalTextView && ((VerticalTextView)v).source.startsWith("〔名〕")) return (VerticalTextView)v;
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup)v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                VerticalTextView found = findDefinitionView(g.getChildAt(i));
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
+    private static VerticalTextView.Piece findPiece(VerticalTextView v, String text, int minStart) {
+        for (VerticalTextView.Piece p : v.pieces) {
+            if (p.start >= minStart && text.equals(p.text)) return p;
+        }
+        return null;
     }
 }

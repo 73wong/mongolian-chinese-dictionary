@@ -423,6 +423,14 @@ public final class VerticalTextView extends View {
         if (first.equals("\n") || isWhitespace(first)) return i + 1;
 
         // 1. Consume any non-line-ending prefix tokens: sense numbers, 〔...〕, 〈...〉, opening brackets
+        if (highlightSyntax && first.equals("〔")) {
+            int j = i + 1;
+            int limit = Math.min(n, start + 12);
+            while (j < limit && !pieces.get(j).text.equals("〕")) j++;
+            if (j < limit && pieces.get(j).text.equals("〕")) {
+                return j + 1;
+            }
+        }
         boolean consumedPrefix = false;
         int prefixLimit = Math.min(n, start + 12);
         while (i < prefixLimit) {
@@ -490,6 +498,7 @@ public final class VerticalTextView extends View {
         maxColumnBottom = inset;
         List<Piece> column = new ArrayList<>();
         int groupLimit = 0;
+        boolean breakAfterPos = false;
         for (int i = 0; i < pieces.size(); i++) {
             Piece piece = pieces.get(i);
             boolean beginning = i >= groupLimit;
@@ -503,31 +512,47 @@ public final class VerticalTextView extends View {
                 }
             }
             boolean newline = piece.text.equals("\n");
+            if (newline || isWhitespace(piece.text)) {
+                if (newline) {
+                    center(column, x, breadth);
+                    maxColumnBottom = Math.max(maxColumnBottom, y);
+                    x += Math.max(breadth, textSizePx) + gap;
+                    y = inset;
+                    breadth = 0;
+                    column.clear();
+                    breakAfterPos = false;
+                } else if (y > inset && !breakAfterPos) {
+                    y += paint.measureText(" ");
+                }
+                continue;
+            }
+            boolean startPosSection = highlightSyntax && beginning && piece.text.equals("〔") && y > inset;
+            boolean breakForPos = highlightSyntax && breakAfterPos;
             boolean breakForSense = false;
-            if (highlightSyntax && beginning && y > inset + textSizePx * 1.5f) {
+            if (highlightSyntax && beginning && !breakForPos && y > inset + textSizePx * 1.2f) {
                 int cp = piece.text.codePointAt(0);
-                // Start a fresh column for new numbered senses (②-⑩) or subsequent POS blocks (〔...〕)
-                if ((cp >= 0x2461 && cp <= 0x2473) || piece.text.equals("〔")) {
+                // Start a fresh column for numbered senses (①-⑳) so parallel senses align cleanly.
+                if (cp >= 0x2460 && cp <= 0x2473) {
                     breakForSense = true;
                 }
             }
-            if (newline || breakForSense || (beginning && y > inset && y + required > contentHeight - inset)) {
+            if (breakForPos || startPosSection || breakForSense || (beginning && y > inset && y + required > contentHeight - inset)) {
                 center(column, x, breadth);
                 maxColumnBottom = Math.max(maxColumnBottom, y);
-                x += Math.max(breadth, textSizePx) + gap;
+                float columnGap = startPosSection ? gap * 2.1f : gap;
+                x += Math.max(breadth, textSizePx) + columnGap;
                 y = inset;
                 breadth = 0;
                 column.clear();
-            }
-            if (newline) continue;
-            if (isWhitespace(piece.text)) {
-                if (y > inset) y += paint.measureText(" ");
-                continue;
+                breakAfterPos = false;
             }
             piece.y = y;
             y += piece.advance;
             breadth = Math.max(breadth, piece.breadth);
             column.add(piece);
+            if (highlightSyntax && piece.text.equals("〕")) {
+                breakAfterPos = true;
+            }
         }
         center(column, x, breadth);
         maxColumnBottom = Math.max(maxColumnBottom, y);
