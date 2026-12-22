@@ -12,27 +12,6 @@ import org.json.*;
 final class DetailScreen extends DictionaryScreen {
     DetailScreen(MainActivity host) { super(host); }
 
-    android.app.Dialog showCopyDialog(JSONObject e) {
-        OptionalNForms forms = OptionalNForms.get(e);
-        BottomSheet sheet = new BottomSheet(host, tr("复制词条"));
-        String head = field(e, "mongolian");
-        if (forms == null) {
-            sheet.action(tr("蒙古文"), false, () -> TextCopy.copy(host, head));
-        } else {
-            sheet.copyAction(tr("不带 n"), forms.plain);
-            sheet.copyAction(tr("带 n"), forms.nasal);
-        }
-        String transcription = TransliterationDisplay.format(host, field(e, "transliteration"));
-        String definition = field(e, "definition");
-        sheet.action(tr("转写"), false, () -> TextCopy.copy(host, transcription));
-        sheet.action(tr("释义与例句"), false, () -> TextCopy.copy(host, definition));
-        sheet.action(tr("整个词条"), false, () -> TextCopy.copy(host,
-                head + "\n" + transcription + "\n" + definition));
-        sheet.cancel();
-        sheet.open();
-        return sheet.dialog;
-    }
-
     void detail(JSONObject e) {
         host.detailId = key(e);
         host.recordHistory(key(e));

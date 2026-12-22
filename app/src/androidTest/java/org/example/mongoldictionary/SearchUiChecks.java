@@ -104,8 +104,9 @@ final class SearchUiChecks {
                 boolean night=(a.getResources().getConfiguration().uiMode & 48)==32;
                 check(colors.BG==(night?Color.BLACK:0xfff6f6f6),"Unexpected canvas color");
                 check(text(a.root,"Monggol Hitad Toli").getCurrentTextColor()==colors.INK,"Title contrast");
+                check(((ListView)field(a.results,"list")).getOnItemLongClickListener()==null,"Unexpected search result long-click listener");
                 org.json.JSONObject entry=a.entries.get(0);
-                Dialog[] sheets={a.detailScreen.showCopyDialog(entry),a.settings.languagePicker(),
+                Dialog[] sheets={a.settings.languagePicker(),
                         a.settings.transliterationPicker(),a.transfers.packages()};
                 View transfers = sheets[sheets.length-1].getWindow().getDecorView();
                 check(text(transfers, UiText.get(a,"导入词库 ZIP（先预览）"))!=null
@@ -123,7 +124,7 @@ final class SearchUiChecks {
             prefs.edit().putString("language","zh").commit();
             OptionalNChecks.run(i,a);
             SearchChecks.run();
-            return "PASS: real activity startup, legacy scope migration, Chinese search, settings guide, scope hints, immediate scope/mode persistence, full-text binding, compact tag clearing, real kereg results, conditional fuzzy controls, reset, Chinese/English button bounds, existing search rules; four bottom sheets, detail rendering and optional-n search, alignment, vertical and horizontal selection handles, system toolbar, cross-column Unicode copy and scrolling.";
+            return "PASS: real activity startup, legacy scope migration, Chinese search, settings guide, scope hints, immediate scope/mode persistence, full-text binding, compact tag clearing, real kereg results, conditional fuzzy controls, reset, Chinese/English button bounds, existing search rules; three bottom sheets, detail rendering and optional-n search, alignment, vertical and horizontal selection handles, system toolbar, cross-column Unicode copy and scrolling.";
         }finally{
             if(host[0]!=null)ui(i,()->{if(dialog[0]!=null)dialog[0].dismiss();host[0].finish();});
             SharedPreferences.Editor e=prefs.edit().clear();for(Map.Entry<String,?> item:before.entrySet()){Object value=item.getValue();String key=item.getKey();if(value instanceof String)e.putString(key,(String)value);else if(value instanceof Boolean)e.putBoolean(key,(Boolean)value);else if(value instanceof Integer)e.putInt(key,(Integer)value);else if(value instanceof Long)e.putLong(key,(Long)value);else if(value instanceof Float)e.putFloat(key,(Float)value);else if(value instanceof Set)e.putStringSet(key,(Set<String>)value);}e.commit();

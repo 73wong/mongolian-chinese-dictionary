@@ -115,15 +115,6 @@ final class BottomSheet {
         return sheet.dialog;
     }
 
-    void copyAction(String label, String value) {
-        TextView row = action(label, false, () -> TextCopy.copy(owner, value));
-        row.setText(DictionaryFont.apply(owner, value + "    " + label));
-        android.graphics.drawable.Drawable icon = owner.getDrawable(R.drawable.ic_copy).mutate();
-        icon.setTint(UiTheme.colors(owner).INK_MUTED);
-        row.setCompoundDrawablePadding(dp(8));
-        row.setCompoundDrawablesWithIntrinsicBounds(null, null, icon, null);
-    }
-
     void cancel() {
         TextView cancel = label(UiText.get(owner, "取消"), 15);
         cancel.setGravity(Gravity.CENTER);

@@ -1,9 +1,6 @@
 package org.example.mongoldictionary;
 
-import android.app.Dialog;
 import android.app.Instrumentation;
-import android.content.ClipboardManager;
-import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -19,11 +16,6 @@ final class OptionalNChecks {
         List<JSONObject> rows = db.search(word, 1, 1, false, false, Collections.emptySet(), false, () -> false);
         for (JSONObject row : rows) if (transcription.equals(row.optString("transliteration"))) return row;
         throw new AssertionError("Missing exact form " + word);
-    }
-
-    private static String contents(MainActivity host) {
-        ClipboardManager manager = (ClipboardManager)host.getSystemService(Context.CLIPBOARD_SERVICE);
-        return manager.getPrimaryClip().getItemAt(0).getText().toString();
     }
 
     static void run(Instrumentation instrumentation, MainActivity host) throws Exception {
@@ -59,11 +51,6 @@ final class OptionalNChecks {
             VerticalSelection.dismiss(host);
         });
         SelectionChecks.gestures(instrumentation, host);
-        ui(instrumentation, () -> {
-            Dialog all = host.detailScreen.showCopyDialog(entry);
-            click(all.getWindow().getDecorView(), "ᠮᠣᠷᠢ    不带 n");
-            check("ᠮᠣᠷᠢ".equals(contents(host)), "Copy sheet plain form");
-        });
         JSONObject paper = find(db, "ᠴᠠᠭᠠᠰᠤᠨ", "caGasu(n)");
         ui(instrumentation, () -> host.detailScreen.detail(paper));
         ui(instrumentation, () -> screenshot(host,host.getWindow().getDecorView(),"optional-n-paper.png"));

@@ -277,10 +277,6 @@ final class HomeScreen extends DictionaryScreen {
             host.hideKeyboard();
             host.detailScreen.detail(visible.get(position));
         });
-        list.setOnItemLongClickListener((parent, view, position, id) -> {
-            host.detailScreen.showCopyDialog(visible.get(position));
-            return true;
-        });
 
         search.setOnFocusChangeListener((v, focus) -> {
             searchBar.setBackground(focus
