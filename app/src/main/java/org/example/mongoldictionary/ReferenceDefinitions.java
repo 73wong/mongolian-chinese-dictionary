@@ -14,6 +14,14 @@ final class ReferenceDefinitions {
  interface EntryConsumer { void accept(JSONObject entry) throws Exception; }
 
  static String text(JSONObject row){return row.optString("resolved_definition",row.optString("definition"));}
+ static String ipa(JSONObject row){
+  String v=row.optString("pronunciation").trim();
+  return v.isEmpty()?row.optString("resolved_pronunciation").trim():v;
+ }
+ static String audioFile(JSONObject row){
+  String v=row.optString("audio_file").trim();
+  return v.isEmpty()?row.optString("resolved_audio_file").trim():v;
+ }
 
  static void streamArray(Context context,String asset,String trailingError,EntryConsumer consumer)throws Exception {
   streamArray(name->context.getAssets().open(name),asset,trailingError,consumer);
@@ -47,7 +55,8 @@ final class ReferenceDefinitions {
 
   Map<String,JSONObject> byId=new HashMap<>(rows.size()*2);
   for(JSONObject row:rows){
-   row.remove("resolved_definition");row.remove("definition_reference");row.remove("definition_reference_id");row.remove("definition_reference_note");
+   row.remove("resolved_definition");row.remove("resolved_pronunciation");row.remove("resolved_audio_file");
+   row.remove("definition_reference");row.remove("definition_reference_id");row.remove("definition_reference_note");
    byId.put(row.optString("id"),row);
   }
 
@@ -93,6 +102,13 @@ final class ReferenceDefinitions {
    for(int j=0;j<chain.length();j++)if(!byId.containsKey(chain.getString(j))||!byId.get(chain.getString(j)).optString("definition").equals(m.getJSONArray("chain_definitions").getString(j)))return;
    String resolved=m.optString("resolved_definition");
    row.put("resolved_definition",resolved.isEmpty()?target.getString("definition"):resolved);
+   String rowTr=row.optString("transliteration"),targetTr=target.optString("transliteration");
+   if(row.optString("definition").trim().startsWith("⇒")&&(targetTr.equals(rowTr)||targetTr.equals(priorTranscriptions.get(row.optString("id"))))){
+    if(row.optString("pronunciation").trim().isEmpty()&&!target.optString("pronunciation").trim().isEmpty())
+     row.put("resolved_pronunciation",target.getString("pronunciation"));
+    if(row.optString("audio_file").trim().isEmpty()&&!target.optString("audio_file").trim().isEmpty())
+     row.put("resolved_audio_file",target.getString("audio_file"));
+   }
   });
 
   streamArray(assets,"definition-corrections.json","Trailing definition correction data",c->{

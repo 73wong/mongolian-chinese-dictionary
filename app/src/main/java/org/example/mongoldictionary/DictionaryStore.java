@@ -32,7 +32,8 @@ public final class DictionaryStore {
     }
     private List<JSONObject> loadUncached() throws Exception {
         InputStream source;
-        try { source=database.openRead(); } catch(FileNotFoundException e) { source=assets.open("dictionary.json"); }
+        boolean bundled = false;
+        try { source=database.openRead(); } catch(FileNotFoundException e) { source=assets.open("dictionary.json"); bundled = true; }
         try(android.util.JsonReader reader=new android.util.JsonReader(new InputStreamReader(source,StandardCharsets.UTF_8))) {
             List<JSONObject> rows=new ArrayList<>();reader.beginArray();
             while(reader.hasNext())rows.add((JSONObject)readValue(reader));
@@ -40,6 +41,9 @@ public final class DictionaryStore {
             if(reader.peek()!=android.util.JsonToken.END_DOCUMENT)throw new IOException("Trailing dictionary data");
             applyPronunciationCorrections(rows);
             ReferenceDefinitions.apply(assets,rows);
+            if(bundled){
+                for(JSONObject row:rows){row.remove("audio_urls");row.remove("references");row.remove("saved_page");row.remove("audio_source");}
+            }
             return rows;
         }
     }
@@ -185,7 +189,7 @@ public final class DictionaryStore {
     private File localAudio(String name) { return new File(context.getFilesDir(), "audio/" + name); }
 
     public boolean hasAudio(JSONObject row) {
-        String name = row.optString("audio_file");
+        String name = ReferenceDefinitions.audioFile(row);
         if (!AUDIO_NAME.matcher(name).matches()) return false;
         if (localAudio(name).isFile()) return true;
         if (BuildConfig.LITE) return voice.installed() && name.endsWith(".mp3");
@@ -202,7 +206,7 @@ public final class DictionaryStore {
     }
 
     public synchronized File audio(JSONObject row) {
-        String name = row.optString("audio_file");
+        String name = ReferenceDefinitions.audioFile(row);
         if (!AUDIO_NAME.matcher(name).matches()) return null;
         try (ZipFile pack = BuildConfig.LITE ? voice.open() : null) {
             String actual = voice.resolve(pack, name);

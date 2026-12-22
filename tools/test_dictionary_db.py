@@ -79,6 +79,15 @@ class DictionaryDbTests(unittest.TestCase):
             self.assertEqual(rows[eid]['transliteration'], tr)
             self.assertEqual(rows[eid].get('pronunciation', ''), ipa)
 
+        numu = rows['entry-273dfce2-17d2-5da8-bb58-3fe2f03b42be']
+        self.assertEqual(numu.get('resolved_pronunciation'), 'nʊm')
+        self.assertEqual(numu.get('resolved_audio_file'), rows['entry-74dfec07-5b10-5530-9676-ccc2589b89e8']['audio_file'])
+        self.assertNotIn('audio_file', numu)
+        self.assertNotIn('audio_urls', numu)
+        self.assertNotIn('references', numu)
+        self.assertNotIn('saved_page', numu)
+        self.assertNotIn('audio_source', numu)
+
 
 if __name__ == '__main__':
     unittest.main()

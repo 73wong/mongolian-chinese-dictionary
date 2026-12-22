@@ -90,11 +90,18 @@ def build():
         r=byid.get(c['id'])
         if r and c['transliteration'] in (r.get('transliteration'), prior.get(c['id'])) and r.get('pronunciation_extra')==c['from']:
             r['pronunciation_extra']=c['to']
-    for r in rows:r.pop('resolved_definition',None);r.pop('definition_reference',None);r.pop('definition_reference_id',None);r.pop('definition_reference_note',None)
+    for r in rows:
+        r.pop('resolved_definition',None);r.pop('resolved_pronunciation',None);r.pop('resolved_audio_file',None)
+        r.pop('definition_reference',None);r.pop('definition_reference_id',None);r.pop('definition_reference_note',None)
     for c in read('reference-resolutions.json'):
         r,t=byid.get(c['id']),byid.get(c['target_id'])
         if r and t and r.get('definition')==c['original'] and t.get('definition')==c['target_definition'] and all(byid.get(k,{}).get('definition')==d for k,d in zip(c['chain'],c['chain_definitions'])):
             r['resolved_definition']=c.get('resolved_definition') or t['definition']
+            if (r.get('definition') or '').strip().startswith('⇒') and t.get('transliteration') in (r.get('transliteration'), prior.get(r['id'])):
+                if not (r.get('pronunciation') or '').strip() and (t.get('pronunciation') or '').strip():
+                    r['resolved_pronunciation']=t['pronunciation']
+                if not (r.get('audio_file') or '').strip() and (t.get('audio_file') or '').strip():
+                    r['resolved_audio_file']=t['audio_file']
     for c in read('definition-corrections.json'):
         r=byid.get(c['id'])
         if r and c['transliteration'] in (r.get('transliteration'), prior.get(c['id'])) and r.get('definition')==c['original']:
@@ -115,6 +122,8 @@ def build():
         nasal = with_n(r, overrides)
         if nasal:
             r['with_n'] = nasal
+        for dead_key in ('audio_urls', 'references', 'saved_page', 'audio_source'):
+            r.pop(dead_key, None)
         db.execute('INSERT INTO entries VALUES(?,?,?)',(pos,r['id'],dumps(r,ensure_ascii=False,separators=(',',':'))))
         resolved_disp = r.get('resolved_definition','')
         for field,name in ((1,'mongolian'),(2,'transliteration'),(3,'pronunciation_extra'),(4,'definition')):

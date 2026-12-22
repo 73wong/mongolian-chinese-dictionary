@@ -75,11 +75,7 @@ final class DetailScreen extends DictionaryScreen {
         String mongolianHead = field(e, "mongolian");
         String trFormatted = TransliterationDisplay.format(host, field(e, "transliteration"));
         String cyr = field(e, "pronunciation_extra").replace("\n", ", ").trim();
-        String ipaRaw = field(e, "pronunciation").trim();
-        JSONObject referenceSource = resolveReferenceFallback(e);
-        if (ipaRaw.isEmpty() && referenceSource != null) {
-            ipaRaw = referenceSource.optString("pronunciation").trim();
-        }
+        String ipaRaw = ReferenceDefinitions.ipa(e);
 
         int screenWidthDp = host.getResources().getConfiguration().screenWidthDp;
         int columnWidthPx = screenWidthDp >= 720 ? dp(680) : host.getResources().getDisplayMetrics().widthPixels;
@@ -199,9 +195,7 @@ final class DetailScreen extends DictionaryScreen {
             metaCol.addView(ipaView, ipaLp);
         }
 
-        final JSONObject audioEntry = (!host.store.hasAudio(e) && referenceSource != null && host.store.hasAudio(referenceSource))
-                ? referenceSource : e;
-        final boolean hasAudio = host.store.hasAudio(audioEntry);
+        final boolean hasAudio = host.store.hasAudio(e);
         final LinearLayout audioPill = new LinearLayout(host);
         audioPill.setOrientation(LinearLayout.HORIZONTAL);
         audioPill.setGravity(Gravity.CENTER_VERTICAL);
@@ -223,9 +217,9 @@ final class DetailScreen extends DictionaryScreen {
         if (hasAudio) {
             audioPill.setClickable(true);
             audioPill.setFocusable(true);
-            audioPill.setOnClickListener(v -> host.audio.toggleEntryAudio(audioEntry, audioPill, audioIcon, audioText, true));
+            audioPill.setOnClickListener(v -> host.audio.toggleEntryAudio(e, audioPill, audioIcon, audioText, true));
         }
-        if (!hasAudio && BuildConfig.LITE && !audioEntry.optString("audio_file").isEmpty() && !host.store.voice.installed()) {
+        if (!hasAudio && BuildConfig.LITE && !ReferenceDefinitions.audioFile(e).isEmpty() && !host.store.voice.installed()) {
             audioText.setText(tr("导入离线语音包"));
             audioText.setTextColor(UiTheme.colors(host).INK);
             audioPill.setOnClickListener(v -> host.settingsPage());
@@ -270,36 +264,6 @@ final class DetailScreen extends DictionaryScreen {
             }
         });
         defCard.addView(panel, new LinearLayout.LayoutParams(-1, -2));
-    }
-
-    private JSONObject resolveReferenceFallback(JSONObject e) {
-        if (e == null || !e.has("resolved_definition")) return null;
-        String rawDef = e.optString("definition").trim();
-        if (!rawDef.startsWith("⇒")) return null;
-        boolean needIpa = e.optString("pronunciation").trim().isEmpty();
-        boolean needAudio = !host.store.hasAudio(e);
-        if (!needIpa && !needAudio) return null;
-        if (!(host.entries instanceof IndexedDictionary)) return null;
-        String target = rawDef.substring(1).trim();
-        if (target.isEmpty()) return null;
-        List<JSONObject> hits = ((IndexedDictionary) host.entries).search(
-                target, 1, 1, false, false, Collections.emptySet(), false, () -> false);
-        String resolved = e.optString("resolved_definition");
-        String trRaw = e.optString("transliteration");
-        JSONObject fallback = null;
-        for (JSONObject row : hits) {
-            if (row == null || key(row).equals(key(e))) continue;
-            if (!target.equals(row.optString("mongolian"))) continue;
-            String rowDef = row.optString("definition").trim();
-            if (rowDef.startsWith("⇒")) continue;
-            if (!resolved.isEmpty() && ReferenceDefinitions.text(row).equals(resolved)) {
-                return row;
-            }
-            if (fallback == null && !trRaw.isEmpty() && trRaw.equals(row.optString("transliteration"))) {
-                fallback = row;
-            }
-        }
-        return fallback;
     }
 
     private void updateDetailStar(ImageView btn, JSONObject e) {

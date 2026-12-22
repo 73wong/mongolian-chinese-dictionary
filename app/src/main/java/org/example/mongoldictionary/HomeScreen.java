@@ -360,7 +360,7 @@ final class HomeScreen extends DictionaryScreen {
         String trText = TransliterationDisplay.format(host, field(e, "transliteration"));
         String mon = field(e, "mongolian");
         String cyr = field(e, "pronunciation_extra").replace("\n", ", ").trim();
-        String ipa = field(e, "pronunciation").trim();
+        String ipa = ReferenceDefinitions.ipa(e);
         android.text.SpannableStringBuilder meta = new android.text.SpannableStringBuilder();
         if (!cyr.isEmpty()) meta.append(cyr);
         if (!ipa.isEmpty()) {
