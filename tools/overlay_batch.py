@@ -386,6 +386,7 @@ class OverlayBatchSession:
         *,
         hw_archive: Optional[Path] = None,
         pron_archive: Optional[Path] = None,
+        append_archive: bool = False,
         sync_definition_overlays: bool = True,
         out_dir: Optional[Path] = None,
         dry_run: bool = False,
@@ -458,7 +459,7 @@ class OverlayBatchSession:
             raw = self.raw_by_id.get(edit.id)
             if not row or not raw:
                 raise ValueError(f'Unknown entry ID: {edit.id}')
-            cur_ipa = row.get('pronunciation', '')
+            cur_ipa = row.get('pronunciation') or ''
             if edit.expected_from is not None and cur_ipa != edit.expected_from:
                 raise ValueError(f'Expected IPA {edit.expected_from!r}, found {cur_ipa!r} for {edit.id}')
             if cur_ipa == edit.to:
@@ -468,20 +469,41 @@ class OverlayBatchSession:
                 rec = {
                     'id': edit.id,
                     'transliteration': raw['transliteration'],
-                    'from': raw.get('pronunciation', ''),
+                    'from': raw.get('pronunciation') or '',
                     'to': edit.to,
                     'reason': edit.reason,
                 }
                 self.pron_corr.append(rec)
                 pron_by_id[edit.id] = rec
             else:
-                if item.get('transliteration') != raw['transliteration'] or item.get('from') != raw.get('pronunciation', ''):
+                if item.get('transliteration') != raw['transliteration'] or item.get('from') != (raw.get('pronunciation') or ''):
                     raise ValueError(f'Pronunciation anchor mismatch for {edit.id}')
                 item['to'] = edit.to
                 item['reason'] = edit.reason
                 rec = item
             new_pron.append(rec)
             pron_changes.append([edit.id, raw['transliteration'], cur_ipa, edit.to, edit.reason])
+
+        def merge_archive_bytes(archive_path: Path, recs: list[dict]) -> bytes:
+            if not append_archive or not archive_path.is_file():
+                return dump_json_bytes(recs)
+            existing = json.loads(archive_path.read_text(encoding='utf-8'))
+            by_id = {x['id']: i for i, x in enumerate(existing) if isinstance(x, dict) and 'id' in x}
+            for rec in recs:
+                if rec['id'] in by_id:
+                    existing[by_id[rec['id']]] = rec
+                else:
+                    by_id[rec['id']] = len(existing)
+                    existing.append(rec)
+            return dump_json_bytes(existing)
+
+        def sync_tr_records(records: list, mapping: dict[str, str]) -> bool:
+            touched = False
+            for rec in records:
+                if isinstance(rec, dict) and rec.get('id') in mapping and rec.get('transliteration') != mapping[rec['id']]:
+                    rec['transliteration'] = mapping[rec['id']]
+                    touched = True
+            return touched
 
         staged_assets: dict[Path, bytes] = {}
         staged_reviews: dict[Path, bytes] = {}
@@ -490,37 +512,31 @@ class OverlayBatchSession:
             cal.check_candidate_write('headword-corrections.json', b, assets_dir=self.assets_dir, allow_critical=allow_critical)
             staged_assets[self.assets_dir / 'headword-corrections.json'] = b
             if hw_archive:
-                staged_reviews[Path(hw_archive)] = dump_json_bytes(new_hw)
+                staged_reviews[Path(hw_archive)] = merge_archive_bytes(Path(hw_archive), new_hw)
         if new_pron:
             b = dump_json_bytes(self.pron_corr)
             cal.check_candidate_write('pronunciation-corrections.json', b, assets_dir=self.assets_dir, allow_critical=allow_critical)
             staged_assets[self.assets_dir / 'pronunciation-corrections.json'] = b
             if pron_archive:
-                staged_reviews[Path(pron_archive)] = dump_json_bytes(new_pron)
+                staged_reviews[Path(pron_archive)] = merge_archive_bytes(Path(pron_archive), new_pron)
 
-        # Keep definition-corrections transliteration aligned so review_dictionary.py stays conflict-free.
+        # Keep downstream overlays and review archives aligned so archives and review_dictionary.py stay conflict-free.
         if sync_definition_overlays and changed_tr:
-            touched_def = False
-            for rec in self.def_corr:
-                if rec.get('id') in changed_tr and rec.get('transliteration') != changed_tr[rec['id']]:
-                    rec['transliteration'] = changed_tr[rec['id']]
-                    touched_def = True
-            if touched_def:
-                b = dump_json_bytes(self.def_corr)
-                cal.check_candidate_write('definition-corrections.json', b, assets_dir=self.assets_dir, allow_critical=allow_critical)
-                staged_assets[self.assets_dir / 'definition-corrections.json'] = b
-            if self.review_dir.is_dir():
-                for path in sorted(self.review_dir.glob('definition-*.json')):
-                    items = json.loads(path.read_text(encoding='utf-8'))
-                    if not isinstance(items, list):
-                        continue
-                    touched = False
-                    for rec in items:
-                        if isinstance(rec, dict) and rec.get('id') in changed_tr and rec.get('transliteration') != changed_tr[rec['id']]:
-                            rec['transliteration'] = changed_tr[rec['id']]
-                            touched = True
-                    if touched:
-                        staged_reviews[path] = dump_json_bytes(items)
+            downstream = (
+                (self.def_corr, 'definition-corrections.json', 'definition-*.json'),
+                (self.cyr_corr, 'cyrillic-corrections.json', 'cyrillic-corrections-*.json'),
+                (self.cyr_add, 'cyrillic-additions.json', 'cyrillic-[0-9]*.json'),
+            )
+            for records, asset_name, review_glob in downstream:
+                if sync_tr_records(records, changed_tr):
+                    b = dump_json_bytes(records)
+                    cal.check_candidate_write(asset_name, b, assets_dir=self.assets_dir, allow_critical=allow_critical)
+                    staged_assets[self.assets_dir / asset_name] = b
+                if self.review_dir.is_dir():
+                    for path in sorted(self.review_dir.glob(review_glob)):
+                        items = json.loads(path.read_text(encoding='utf-8'))
+                        if isinstance(items, list) and sync_tr_records(items, changed_tr):
+                            staged_reviews[path] = dump_json_bytes(items)
 
         if not dry_run:
             if out_dir:

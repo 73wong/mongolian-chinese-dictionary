@@ -118,24 +118,72 @@ class OverlayBatchTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             assets, review, out = self._fixture(Path(tmp))
             (assets / 'pronunciation-corrections.json').write_text('[]', encoding='utf-8')
+            cc_rec = [{'id': 'e1', 'mongolian': 'ᠠ', 'transliteration': 'a', 'from': 'хуучин', 'to': 'шинэ'}]
+            (assets / 'cyrillic-corrections.json').write_text(json.dumps(cc_rec, ensure_ascii=False), encoding='utf-8')
+            (review / 'cyrillic-corrections-099.json').write_text(json.dumps(cc_rec, ensure_ascii=False), encoding='utf-8')
             session = ob.OverlayBatchSession(assets_dir=assets, review_dir=review)
             res = session.apply_headwords_and_pronunciations(
-                hw_edits=[ob.HeadwordEdit('e1', 'ᠠ', 'aNew', note='hw-110', confirmed_by='user', confirmed_date='2026-12-23')],
+                hw_edits=[
+                    ob.HeadwordEdit('e1', 'ᠠ', 'aNew', note='hw-110', confirmed_by='user', confirmed_date='2026-12-23'),
+                    ob.HeadwordEdit('e2', 'ᠡ', 'eNew', note='hw-110', confirmed_by='user', confirmed_date='2026-12-23'),
+                ],
                 pron_edits=[ob.PronunciationEdit('e1', 'ɑ', 'single-ipa', expected_from='')],
                 hw_archive=review / 'hw-110.json',
                 pron_archive=review / 'pron-110.json',
                 out_dir=out,
             )
-            self.assertEqual(res['headwords'], 1)
+            self.assertEqual(res['headwords'], 2)
             self.assertEqual(res['pronunciations'], 1)
             defs = json.loads((assets / 'definition-corrections.json').read_text(encoding='utf-8'))
             self.assertEqual(defs[0]['transliteration'], 'aNew')
+            cyrs = json.loads((assets / 'cyrillic-corrections.json').read_text(encoding='utf-8'))
+            self.assertEqual(cyrs[0]['transliteration'], 'aNew')
+            adds = json.loads((assets / 'cyrillic-additions.json').read_text(encoding='utf-8'))
+            self.assertEqual(adds[0]['transliteration'], 'eNew')
             arch99 = json.loads((review / 'definition-corrections-099.json').read_text(encoding='utf-8'))
             self.assertEqual(arch99[0]['transliteration'], 'aNew')
+            arch_c99 = json.loads((review / 'cyrillic-corrections-099.json').read_text(encoding='utf-8'))
+            self.assertEqual(arch_c99[0]['transliteration'], 'aNew')
+            arch_a99 = json.loads((review / 'cyrillic-099.json').read_text(encoding='utf-8'))
+            self.assertEqual(arch_a99[0]['transliteration'], 'eNew')
             prons = json.loads((assets / 'pronunciation-corrections.json').read_text(encoding='utf-8'))
             self.assertEqual(prons[0]['to'], 'ɑ')
+            self.assertEqual(prons[0]['from'], '')
             self.assertTrue((out / 'headword-changes.csv').is_file())
             self.assertTrue((out / 'pronunciation-changes.csv').is_file())
+
+    def test_build_dictionary_db_applies_pronunciation_when_key_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            import build_dictionary_db as bdb
+            root = Path(tmp)
+            assets = root / 'app/src/main/assets'
+            assets.mkdir(parents=True)
+            # Raw entry omits the 'pronunciation' key completely (like G2b cross-ref entries)
+            (assets / 'dictionary.json').write_text(json.dumps([
+                {'id': 'p1', 'mongolian': 'ᠪᠦᠰᠡ', 'transliteration': 'bUse～bOse', 'definition': '⇒ ᠪᠦᠰᠡ(᠊ᠨ)'}
+            ], ensure_ascii=False), encoding='utf-8')
+            for name in (
+                'supplemental-entries.json', 'headword-corrections.json', 'cyrillic-additions.json',
+                'cyrillic-corrections.json', 'reference-resolutions.json', 'definition-corrections.json',
+                'optional-n-aliases.json', 'optional-n-forms.json', 'ui-en.json', 'input-guide.json',
+            ):
+                (assets / name).write_text('[]' if name != 'optional-n-forms.json' else '{}', encoding='utf-8')
+            (assets / 'dictionary-db-version.txt').write_text('0\n', encoding='utf-8')
+            (assets / 'pronunciation-corrections.json').write_text(json.dumps([
+                {'id': 'p1', 'transliteration': 'bUse～bOse', 'from': '', 'to': 'bus', 'reason': 'add-ipa'}
+            ], ensure_ascii=False), encoding='utf-8')
+            orig_root, orig_assets = bdb.ROOT, bdb.ASSETS
+            try:
+                bdb.ROOT, bdb.ASSETS = root, assets
+                bdb.build()
+            finally:
+                bdb.ROOT, bdb.ASSETS = orig_root, orig_assets
+            db = sqlite3.connect(assets / 'dictionary.db')
+            try:
+                row = json.loads(db.execute('SELECT payload FROM entries WHERE id=?', ('p1',)).fetchone()[0])
+                self.assertEqual(row['pronunciation'], 'bus')
+            finally:
+                db.close()
 
 
 if __name__ == '__main__':

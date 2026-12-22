@@ -1082,7 +1082,7 @@
   {
     "id": "entry-b83801a2-caac-5914-9109-08d6a5cc6be4",
     "mongolian": "ᠥᠭᠦᠯᠡᠰᠢ",
-    "transliteration": "OgUlesi～UgUlesi",
+    "transliteration": "OgUlesi",
     "from": "өгүүлэш",
     "to": "өгүүлш",
     "category": "khalkha_orthography",
@@ -1162,7 +1162,7 @@
   {
     "id": "entry-a07bd56a-d0a9-5bae-8cf6-f7c8973ecd1d",
     "mongolian": "ᠪᠦᠲᠡᠨᠢᠬᠦ",
-    "transliteration": "bUtenikU～bOtenikU",
+    "transliteration": "bUtenikU",
     "from": "бүтних",
     "to": "бүтнэх",
     "category": "khalkha_orthography",
@@ -1222,7 +1222,7 @@
   {
     "id": "entry-c8b857df-4382-5f30-8d3e-82c2a1249d52",
     "mongolian": "ᠭᠦᠪᠢᠭᠦᠷ",
-    "transliteration": "gUbigUr～gObigUr",
+    "transliteration": "gObigUr",
     "from": "гүвүүр",
     "to": "гөвүүр",
     "category": "khalkha_orthography",
@@ -1232,7 +1232,7 @@
   {
     "id": "entry-c82cb1b3-6d64-597f-ab85-86732c66a4a2",
     "mongolian": "ᠭᠦᠪᠢᠭᠦᠷᠳᠡᠬᠦ",
-    "transliteration": "gUbigUrdekU～gObigUrdekU",
+    "transliteration": "gObigUrdekU",
     "from": "гүвүүрдэх",
     "to": "гөвүүрдэх",
     "category": "khalkha_orthography",

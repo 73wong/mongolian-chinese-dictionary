@@ -344,35 +344,35 @@
   },
   {
     "id": "entry-ee5becbd-cd89-50ae-98d2-97c5fd62fadd",
-    "transliteration": "bUgkUlte(n) ～ bOgkOlte(n)",
+    "transliteration": "bUggUlte(n)",
     "mongolian": "ᠪᠦᠭᠬᠦᠯᠲᠡ",
     "cyrillic": "бүгэлт",
     "source": "alias_inherit_dictionary_db"
   },
   {
     "id": "entry-26b11aa9-03ce-523d-9d2e-10a4b410b934",
-    "transliteration": "bUse(n) /1 ～ bOse",
+    "transliteration": "bUse(n) /1",
     "mongolian": "ᠪᠦᠰᠡ",
     "cyrillic": "бүс(эн)",
     "source": "alias_inherit_dictionary_db"
   },
   {
     "id": "entry-0c023185-9bbd-56db-ad8d-ac2d746073a7",
-    "transliteration": "bUtegelge(n) ～ bOtegelge(n)",
+    "transliteration": "bUtegelge(n)",
     "mongolian": "ᠪᠦᠲᠡᠭᠡᠯᠭᠡ",
     "cyrillic": "бүтээлэг",
     "source": "alias_inherit_dictionary_db"
   },
   {
     "id": "entry-7763f6fb-0ce2-5657-afac-35efc7cd3fa5",
-    "transliteration": "bUriy_e(n) /1 ～ bOriy_e(n)",
+    "transliteration": "bUriy_e(n) /1",
     "mongolian": "ᠪᠦᠷᠢᠶ᠎ᠡ",
     "cyrillic": "бүрээ",
     "source": "alias_inherit_dictionary_db"
   },
   {
     "id": "entry-c2883626-33e4-51cb-8c11-9431768c2ffe",
-    "transliteration": "bUriy_e(n) /2 ～ bOriy_e(n)",
+    "transliteration": "bUriy_e(n) /2",
     "mongolian": "ᠪᠦᠷᠢᠶ᠎ᠡ",
     "cyrillic": "бүрээ",
     "source": "alias_inherit_dictionary_db"
@@ -792,7 +792,7 @@
   },
   {
     "id": "entry-da717116-8356-5705-9c68-10b28c61ee10",
-    "transliteration": "qosiGu(n) /1 ～ qusiGu(n)",
+    "transliteration": "qosiGu(n) /1",
     "mongolian": "ᠬᠣᠰᠢᠭᠤ",
     "cyrillic": "хошуу(н)",
     "source": "alias_inherit_dictionary_db"
@@ -827,7 +827,7 @@
   },
   {
     "id": "entry-0be347e7-a87d-5ecb-8524-0555915d59b5",
-    "transliteration": "qubi(n) ～ qobi",
+    "transliteration": "qubi(n)",
     "mongolian": "ᠬᠤᠪᠢ",
     "cyrillic": "хувь",
     "source": "alias_inherit_dictionary_db"
@@ -939,21 +939,21 @@
   },
   {
     "id": "entry-16e80178-d399-5517-a39c-92890d58d613",
-    "transliteration": "sUbe(n) ～ sObe(n)",
+    "transliteration": "sUbe(n)",
     "mongolian": "ᠰᠦᠪᠡ",
     "cyrillic": "сүв",
     "source": "alias_inherit_dictionary_db"
   },
   {
     "id": "entry-c2143ef1-168e-5ef7-9e0e-eeadebc83050",
-    "transliteration": "sUbege(n) ～ sObege(n)",
+    "transliteration": "sUbege(n)",
     "mongolian": "ᠰᠦᠪᠡᠭᠡ",
     "cyrillic": "сүвээ",
     "source": "alias_inherit_dictionary_db"
   },
   {
     "id": "entry-975e4457-fbf5-52cf-b8e8-9ba3c0eb0f62",
-    "transliteration": "sUlbege(n) ～ sOlbege(n)",
+    "transliteration": "sUlbege(n)",
     "mongolian": "ᠰᠦᠯᠪᠡᠭᠡ",
     "cyrillic": "сүлбээ",
     "source": "alias_inherit_dictionary_db"
@@ -79067,7 +79067,7 @@
   {
     "id": "entry-88ec5521-c2d6-5c4e-80c8-86b5c1f9aa3a",
     "mongolian": "ᠴᠡᠷᠢᠭ ᠪᠦᠭᠬᠦᠬᠦ",
-    "transliteration": "cerig bUgkUkU",
+    "transliteration": "cerig bUggUkU",
     "cyrillic": "цэрэг бүгэх",
     "source": "toli_verified_component_composition_2026-12-17"
   },
@@ -108124,7 +108124,7 @@
   {
     "id": "entry-b2fbf8da-7963-5915-b631-52c7bfcb972a",
     "mongolian": "ᠪᠦᠭᠬᠦᠭᠰᠡᠨ ᠴᠡᠷᠢᠭ",
-    "transliteration": "bUgkUgsen cerig",
+    "transliteration": "bUggUgsen cerig",
     "cyrillic": "бүгсэн цэрэг",
     "source": "Batch 073 (tier2-converb-toli-exact)"
   },
@@ -110364,7 +110364,7 @@
   {
     "id": "entry-eea1119f-8f4e-5294-ba03-1b1cd8bcf599",
     "mongolian": "ᠪᠦᠭᠬᠦᠨ ᠳᠠᠭᠠᠷᠢᠬᠤ",
-    "transliteration": "bUgkUn daGariqu",
+    "transliteration": "bUggUn daGariqu",
     "cyrillic": "бүгэн дайрах",
     "source": "Batch 074 (tier2-converb-toli-corpus)"
   },
@@ -169115,7 +169115,7 @@
   {
     "id": "entry-606f50f4-5258-5b7f-96d0-63a1ec3a30f4",
     "mongolian": "ᠪᠦᠭᠬᠦᠯᠲᠡ ᠶᠢᠨ ᠪᠠᠢᠯᠳᠤᠭᠠᠨ",
-    "transliteration": "bUgkUlte-yin bailduGan",
+    "transliteration": "bUggUlte-yin bailduGan",
     "cyrillic": "бүгэлтийн байлдаан",
     "source": "Batch 086 (tail-case-declined-eye-audited)"
   },

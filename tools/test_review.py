@@ -1568,12 +1568,15 @@ class ReviewTests(unittest.TestCase):
             db.close()
 
     def test_batch_110_komu_headword_convergence(self):
+        import re
         import sqlite3
         from pathlib import Path
         root = Path(__file__).resolve().parents[1]
         assets = root / 'app/src/main/assets'
         batch = json.loads((root / 'data/review/headword-corrections-110.json').read_text())
-        self.assertEqual(len(batch), 14)
+        prons = json.loads((root / 'data/review/pronunciation-corrections-110.json').read_text())
+        self.assertEqual(len(batch), 369)
+        self.assertEqual(len(prons), 356)
         db = sqlite3.connect(f"file:{assets / 'dictionary.db'}?mode=ro", uri=True)
         try:
             rows = {r[0]: json.loads(r[1]) for r in db.execute('SELECT id, payload FROM entries')}
@@ -1592,33 +1595,126 @@ class ReviewTests(unittest.TestCase):
                 'entry-2e85ce93-4d2b-5218-82f2-6b6e8fa5eb11': 'нумдах',
                 'entry-0fc6ca38-00a2-50a6-95c5-c894364ef41e': 'нумдуур',
                 'entry-e4be2f3e-bf2d-5bd1-9d9a-462e886db266': 'нумч',
+                'entry-2277eca8-01ea-56bc-9a92-ce084fadcb6f': 'бөлгөө',
+                'entry-b8e4d1c8-ea04-523b-a3bb-849323040497': 'дөхөм',
+                'entry-86e0d8ec-c72f-59cb-bafc-a26c327a6af3': 'совин',
+                'entry-f518f192-2433-595a-9b8e-791f9271ac41': 'төвөгшөөх',
+                'entry-848ef29f-64d9-5973-9290-b6ec1b89b0d3': 'гоёч',
+                'entry-26b11aa9-03ce-523d-9d2e-10a4b410b934': 'бүс(эн)',
+                'entry-0be347e7-a87d-5ecb-8524-0555915d59b5': 'хувь',
+                'entry-16e80178-d399-5517-a39c-92890d58d613': 'сүв',
+                'entry-189313a2-5321-532b-a3d9-847d3c0eca71': 'өмөн',
             }
-            expected_ipa = {
-                'entry-74dfec07-5b10-5530-9676-ccc2589b89e8': 'nʊm',
-                'entry-273dfce2-17d2-5da8-bb58-3fe2f03b42be': '',
-                'entry-1f58405f-66ed-5d4e-adc7-69df855a51b1': 'nʊmɑ̆btʃ',
-                'entry-2b1e6043-3af1-593f-890a-0723bdaa2724': 'nʊmlɑ̆x',
-                'entry-33868f3f-eeba-5609-afdf-5f593c56d4d7': 'nʊmɑ̆ldʒɪn',
-                'entry-2e85ce93-4d2b-5218-82f2-6b6e8fa5eb11': 'nʊmdɑ̆x',
-                'entry-0fc6ca38-00a2-50a6-95c5-c894364ef41e': 'nʊmdʊːr',
-                'entry-e4be2f3e-bf2d-5bd1-9d9a-462e886db266': 'nʊmtʃ',
-            }
+            expected_ipa = {p['id']: p['to'] for p in prons}
+            expected_ipa['entry-273dfce2-17d2-5da8-bb58-3fe2f03b42be'] = ''
+            expected_ipa['entry-d25f66b0-736a-5f78-ad22-7cccf413584a'] = 'gɔjtʃlɔ̆x'
+            expected_ipa['entry-8de3b723-c17e-5b9b-9ca3-e7be3786ac61'] = 'xʏbɪlmɑ̆l'
             for item in batch:
                 eid = item['id']
                 row = rows[eid]
                 self.assertEqual(row['transliteration'], item['transliteration'])
+                self.assertEqual(row['mongolian'], item['mongolian'])
                 self.assertNotIn('～', row['transliteration'])
                 self.assertNotIn('transliteration_aliases', row)
-                self.assertEqual(row['pronunciation_extra'], expected_cyr[eid])
+                if eid in expected_cyr:
+                    self.assertEqual(row['pronunciation_extra'], expected_cyr[eid])
                 if eid in expected_ipa:
                     self.assertEqual(row.get('pronunciation', ''), expected_ipa[eid])
                     self.assertNotIn('～', row.get('pronunciation', ''))
-                search_term = item['transliteration'][:-3] if item['transliteration'].endswith('(n)') else item['transliteration']
+                exact_key = item['transliteration'][:-3] if item['transliteration'].endswith('(n)') else item['transliteration']
                 hits = [r[0] for r in db.execute(
                     'SELECT e.id FROM search_values sv JOIN entries e ON e.pos=sv.pos WHERE sv.field=2 AND sv.n=?',
-                    (search_term,),
+                    (exact_key,),
                 )]
                 self.assertIn(eid, hits)
+                prefix_term = re.sub(r'\(n\)', '', re.sub(r'\s*/\d+$', '', item['transliteration']))
+                prefix_hits = [r[0] for r in db.execute(
+                    'SELECT e.id FROM search_values sv JOIN entries e ON e.pos=sv.pos WHERE sv.field=2 AND sv.c LIKE ?',
+                    (prefix_term.lower() + '%',),
+                )]
+                self.assertIn(eid, prefix_hits)
+            # Added IPAs on previously empty-IPA G2b entries + kept harmonic particle la～le
+            self.assertEqual(rows['entry-0be347e7-a87d-5ecb-8524-0555915d59b5']['pronunciation'], 'xuwʲ')
+            self.assertEqual(rows['entry-16e80178-d399-5517-a39c-92890d58d613']['pronunciation'], 'suw')
+            self.assertEqual(rows['entry-c2143ef1-168e-5ef7-9e0e-eeadebc83050']['pronunciation'], 'suwəː')
+            self.assertEqual(rows['entry-975e4457-fbf5-52cf-b8e8-9ba3c0eb0f62']['pronunciation'], 'sulwəː')
+            self.assertEqual(rows['entry-87484696-f288-5792-b7aa-2cdcdbcc7304']['transliteration'], 'la～le')
+            self.assertEqual(rows['entry-87484696-f288-5792-b7aa-2cdcdbcc7304']['pronunciation'], 'l')
+            # Related bUgg* family fix (all 8 entries converged from bUgk/bOgk)
+            for eid_bg, tr_bg, ipa_bg in [
+                ('entry-ee5becbd-cd89-50ae-98d2-97c5fd62fadd', 'bUggUlte(n)', 'bugə̆lt'),
+                ('entry-7000369a-2c07-5401-9a10-726c5e9152ac', 'bUggUlte(n)', 'bugə̆lt'),
+                ('entry-a8c2b899-7ba2-5526-8c00-96f2c859a5fd', 'bUggUkU', 'bugə̆x'),
+                ('entry-c5592b04-5890-509d-a2b6-045588514ae6', 'bUggUmel', 'bugmə̆l'),
+                ('entry-eea1119f-8f4e-5294-ba03-1b1cd8bcf599', 'bUggUn daGariqu', ''),
+                ('entry-b2fbf8da-7963-5915-b631-52c7bfcb972a', 'bUggUgsen cerig', ''),
+                ('entry-606f50f4-5258-5b7f-96d0-63a1ec3a30f4', 'bUggUlte-yin bailduGan', ''),
+                ('entry-88ec5521-c2d6-5c4e-80c8-86b5c1f9aa3a', 'cerig bUggUkU', ''),
+            ]:
+                self.assertEqual(rows[eid_bg]['transliteration'], tr_bg)
+                self.assertEqual(rows[eid_bg].get('pronunciation', ''), ipa_bg)
+            self.assertFalse(any(re.search(r'b[UO]gk', r['transliteration']) for r in rows.values()))
+            # Round 5: soyol* family, non-palatalized -ljekU/-cekU/-ceg reduced vowels, and sUmbUrlekU missing-m fix
+            for eid_r5, tr_r5, ipa_r5 in [
+                ('entry-935fd818-b20c-5abe-8f62-9c15980d03c3', 'soyol', 'sɔjɔ̆l'),
+                ('entry-74289c45-5398-5656-baca-580ceb96b0da', 'soyoltan', 'sɔjɔ̆ltɔ̆n'),
+                ('entry-d5e2865f-5d15-5a98-93cb-13102cca3fad', 'soyoljiqu', 'sɔjɔ̆ldʒɪx'),
+                ('entry-540c314a-5486-5069-8d5e-d74f9a573d38', 'soyoljiGulqu', 'sɔjɔ̆ldʒʊːlɑ̆x'),
+                ('entry-3fde89e0-67a3-5e50-9be1-4e5dafbc6c7d', 'gUberceg', 'gubə̆rtʃə̆g'),
+                ('entry-99e06e07-edf3-579d-b14b-55ed482890bb', 'bUrUljekU', 'burə̆ldʒə̆x'),
+                ('entry-b43df82c-cf83-542c-9964-760d95ba73a9', 'bUlkUljekU', 'bulxə̆ldʒə̆x'),
+                ('entry-1590698e-5a6b-5126-ae0c-2d77b9fb7318', 'bUlteljekU', 'bultə̆ldʒə̆x'),
+                ('entry-ec999797-3de5-5591-baa0-19fb49444510', 'bUrUgeljekU', 'burgə̆ldʒə̆x'),
+                ('entry-23f7f811-3ef7-5d7b-8d22-9f88851a1de7', 'kelmegeljekU', 'xələ̆mgə̆ldʒə̆x'),
+                ('entry-8078613b-5192-5376-bb47-6af72ad7618b', 'bUliyecekU', 'buliətʃə̆x'),
+                ('entry-6f2c18f2-384b-59b6-a31e-b3f489b9540c', 'sUmbUrlekU', 'sumbə̆rlə̆x'),
+            ]:
+                self.assertEqual(rows[eid_r5]['transliteration'], tr_r5)
+                self.assertEqual(rows[eid_r5].get('pronunciation', ''), ipa_r5)
+                self.assertNotIn(' ', rows[eid_r5].get('pronunciation', ''))
             self.assertIn('用弓弹羊毛的人', rows['entry-e4be2f3e-bf2d-5bd1-9d9a-462e886db266'].get('resolved_definition', ''))
+            defs = {x['id']: x for x in json.loads((assets / 'definition-corrections.json').read_text())}
+            cyrs = {x['id']: x for x in json.loads((assets / 'cyrillic-corrections.json').read_text())}
+            adds = {x['id']: x for x in json.loads((assets / 'cyrillic-additions.json').read_text())}
+            self.assertEqual(defs['entry-3ac5ff1a-e930-5351-bc97-8afc4d7c5d6b']['transliteration'], 'sobilal')
+            self.assertEqual(cyrs['entry-f518f192-2433-595a-9b8e-791f9271ac41']['transliteration'], 'tObegsikU')
+            self.assertEqual(adds['entry-ee5becbd-cd89-50ae-98d2-97c5fd62fadd']['transliteration'], 'bUggUlte(n)')
+        finally:
+            db.close()
+
+    def test_batch_111_palatal_assimilation_normalization(self):
+        import sqlite3
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        assets = root / 'app/src/main/assets'
+        prons111 = json.loads((root / 'data/review/pronunciation-corrections-111.json').read_text())
+        self.assertEqual(len(prons111), 1374)
+        runtime_prons = json.loads((assets / 'pronunciation-corrections.json').read_text())
+        runtime_ids = [x['id'] for x in runtime_prons]
+        self.assertEqual(len(runtime_ids), len(set(runtime_ids)))
+        db = sqlite3.connect(f"file:{assets / 'dictionary.db'}?mode=ro", uri=True)
+        try:
+            rows = {r[0]: json.loads(r[1]) for r in db.execute('SELECT id, payload FROM entries')}
+            for eid, tr, ipa in [
+                ('entry-4ec457cb-9d50-50f2-8baf-742d80469129', 'soyombo', 'sɔjɔ̆mbɔ̆'),
+                ('entry-56883f42-7458-55af-bcc9-a700aaf97248', 'soyoqu', 'sɔjɔ̆x'),
+                ('entry-1856232c-25ee-5431-a369-01e19dc6d061', 'ebUcel', 'obtʃə̆l'),
+                ('entry-fac4f84b-cf1e-5339-881d-4db9cd6ff5ce', 'ebUceldUkU', 'obtʃŏldŏx'),
+                ('entry-aab8c8ff-188a-5a6e-ac79-3a75c7b1134c', 'qoyadaGci', 'xojɔ̆rdɔ̆gtʃ'),
+                ('entry-de425c51-b202-5bea-b237-0f9597799baf', 'Goyolkilaqu', 'gɔjɔ̆lxiːlə̆x'),
+                ('entry-104aa13e-90e0-536d-afc0-4b1ae18b60e2', 'cen_e', 'tʃən'),
+                ('entry-c16e2662-8d99-5b81-a614-dcd24d9763ba', 'ceceg', 'tʃətʃə̆ɡ'),
+                ('entry-45ad344f-9d4b-5a24-8a9b-eb71603d9a17', 'cembeljekU', 'tʃəmbə̆ldʒə̆x'),
+                ('entry-81234b77-e9ad-5b9f-bad8-1ad684975f0c', 'cacuqu', 'tʃɑtʃɑ̆x'),
+                ('entry-9a3cb391-eeae-5a13-a045-5c8f6c7d48a5', 'ecUs', 'ətʃə̆s'),
+                ('entry-800bbc2f-ba0e-5561-bf19-c71572bcf884', 'ayancin', 'ɑjɑ̆ntʃɪn'),
+                ('entry-bab2af50-ed3b-5145-9960-aab1f9bac716', 'barciljaqu', 'bɑrtʃɪldʒɑ̆x'),
+                ('entry-a5147667-3eb5-54ae-bb95-0756f63e1006', 'Ujegcid', 'udʒə̆ɡtʃid'),
+                ('entry-6fdebe07-f2fb-5c36-b4c3-315b1ee5211b', 'bOjOng', 'bodʒiŋ'),
+                ('entry-d2c24a22-c909-5531-9d66-4eb426a58fec', 'buljaqu', 'bʊldʒɪx'),
+                ('entry-7a139d87-7919-51a0-bab0-29341875518e', 'rabjung', 'rɑbdʒɪŋ'),
+            ]:
+                self.assertEqual(rows[eid]['transliteration'], tr)
+                self.assertEqual(rows[eid].get('pronunciation', ''), ipa)
         finally:
             db.close()

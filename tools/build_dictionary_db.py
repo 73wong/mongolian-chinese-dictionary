@@ -70,7 +70,7 @@ def build():
     byid={r['id']:r for r in rows}
     for c in read('pronunciation-corrections.json'):
         r=byid.get(c['id'])
-        if r and r.get('transliteration')==c['transliteration'] and r.get('pronunciation')==c['from']:r['pronunciation']=c['to']
+        if r and r.get('transliteration')==c['transliteration'] and (r.get('pronunciation') or '')==c['from']:r['pronunciation']=c['to']
     prior={}
     for c in read('headword-corrections.json'):
         r=byid.get(c['id'])
