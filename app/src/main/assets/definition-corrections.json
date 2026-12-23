@@ -925,9 +925,11 @@
     "id": "entry-a1-supplement-a1-039-1",
     "transliteration": "aruGsi",
     "original": "〔时位〕向后，往后。（内蒙古词典近形词：ᠠᠷᠤᠨᠰᠢ。）",
-    "definition": "〔时位〕〈蒙古国〉向后，往后（内蒙古词典近形词为 ᠠᠷᠤᠨᠰᠢ）。",
+    "definition": "〔时位〕向后，往后（参见 ᠠᠷᠤᠨᠰᠢ）。",
     "confirmed_by": "regional_format_review",
-    "confirmed_date": "2026-12-16"
+    "confirmed_date": "2026-12-16",
+    "note": "Batch 119：去掉〈蒙古国〉与生硬的“内蒙古词典近形词为”备注，改为规范参见",
+    "source": "手工审校"
   },
   {
     "id": "entry-a1-supplement-a1-105-1",
@@ -941,9 +943,11 @@
     "id": "entry-a1-supplement-a1-143-1",
     "transliteration": "Gar utasu",
     "original": "〔名〕手机。（内蒙古亦作：ᠬᠠᠷᠮᠠᠨ ᠳ᠋ᠢᠶᠠᠩᠬᠤᠸᠠ。）",
-    "definition": "〔名〕〈蒙古国〉手机（内蒙古亦作 ᠬᠠᠷᠮᠠᠨ ᠳ᠋ᠢᠶᠠᠩᠬᠤᠸᠠ）。",
+    "definition": "〔名〕手机（亦作 ᠬᠠᠷᠮᠠᠨ ᠳ᠋ᠢᠶᠠᠩᠬᠤᠸᠠ）。",
     "confirmed_by": "regional_format_review",
-    "confirmed_date": "2026-12-16"
+    "confirmed_date": "2026-12-16",
+    "note": "Batch 119：手机(гар утас)全蒙通用，去掉冗余〈蒙古国〉与内蒙古限制说明",
+    "source": "手工审校"
   },
   {
     "id": "entry-a1-supplement-a1-178-1",
@@ -1013,9 +1017,11 @@
     "id": "entry-a1-supplement-a1-537-1",
     "transliteration": "usun UjUm",
     "original": "〔名〕葡萄（鲜葡萄）。（内蒙古常用 ᠦᠵᠦᠮ 直指鲜葡萄。）",
-    "definition": "〔名〕〈蒙古国〉鲜葡萄（内蒙古常用 ᠦᠵᠦᠮ 表示鲜葡萄）。",
+    "definition": "〔名〕〈蒙古国〉鲜葡萄（内蒙古多单称 ᠦᠵᠦᠮ）。",
     "confirmed_by": "regional_format_review",
-    "confirmed_date": "2026-12-16"
+    "confirmed_date": "2026-12-16",
+    "note": "Batch 119：去掉括号里重复的“表示鲜葡萄”",
+    "source": "手工审校"
   },
   {
     "id": "entry-a1-supplement-a1-590-1",
