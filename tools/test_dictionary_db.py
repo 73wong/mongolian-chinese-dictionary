@@ -87,6 +87,11 @@ class DictionaryDbTests(unittest.TestCase):
         self.assertNotIn('references', numu)
         self.assertNotIn('saved_page', numu)
         self.assertNotIn('audio_source', numu)
+        self.assertEqual(rows['entry-c2675730-67bb-516a-9db8-402712c0dae2']['mongolian'], 'ᠠᠰᠫᠢᠷᠠᠨᠲ')
+        self.assertEqual(rows['entry-74ce878b-8c20-5fa7-a200-dcb764444884']['mongolian'], 'ᠥ')
+        self.assertEqual(rows['entry-6ee1dece-ba7b-5d4a-af92-ffe8c8919e68']['mongolian'], 'ᠦ')
+        self.assertEqual(bdb.prepare('ᠹᠷᠣᠨᠲ\u180b'), 'ᠹᠷᠣᠨᠲ')
+        self.assertEqual(bdb.prepare('ᠨᠠᠢ\u180dᠮᠠᠨ'), 'ᠨᠠᠢᠮᠠᠨ')
 
 
 if __name__ == '__main__':

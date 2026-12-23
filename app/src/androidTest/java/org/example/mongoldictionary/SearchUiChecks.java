@@ -8,22 +8,56 @@ import android.widget.*;
 import java.lang.reflect.*;
 import java.util.*;
 
-/** Runtime regression coverage for search controls and localized layout. */
+/** Runtime regression coverage for single morphing filter trigger, context-aware drawer, and localization. */
 final class SearchUiChecks {
     interface Work {void run()throws Exception;}
     static void ui(Instrumentation i,Work work)throws Exception{Throwable[] error={null};i.runOnMainSync(()->{try{work.run();}catch(Throwable e){error[0]=e;}});if(error[0]!=null)throw new AssertionError(error[0]);i.waitForIdleSync();}
     static void check(boolean ok,String message){if(!ok)throw new AssertionError(message);}
     static Object field(Object object,String name)throws Exception{return NavigationChecks.field(object,name);}
     static Object call(Object object,String name)throws Exception{Method m=object.getClass().getDeclaredMethod(name);m.setAccessible(true);return m.invoke(object);}
-    static void put(Object object,String name,Object value)throws Exception{Field f=object.getClass().getDeclaredField(name);f.setAccessible(true);f.set(object,value);}
     static TextView text(View root,String label){if(root instanceof TextView&&label.contentEquals(((TextView)root).getText()))return (TextView)root;if(root instanceof ViewGroup){ViewGroup g=(ViewGroup)root;for(int n=0;n<g.getChildCount();n++){TextView t=text(g.getChildAt(n),label);if(t!=null)return t;}}return null;}
+    static TextView shownText(View root,String label){if(root.getVisibility()!=View.VISIBLE)return null;if(root instanceof TextView&&label.contentEquals(((TextView)root).getText()))return (TextView)root;if(root instanceof ViewGroup){ViewGroup g=(ViewGroup)root;for(int n=0;n<g.getChildCount();n++){TextView t=shownText(g.getChildAt(n),label);if(t!=null)return t;}}return null;}
+    static TextView shownContains(View root,String part){if(root.getVisibility()!=View.VISIBLE)return null;if(root instanceof TextView&&((TextView)root).getText().toString().contains(part))return (TextView)root;if(root instanceof ViewGroup){ViewGroup g=(ViewGroup)root;for(int n=0;n<g.getChildCount();n++){TextView t=shownContains(g.getChildAt(n),part);if(t!=null)return t;}}return null;}
+    static View desc(View root,String label){if(root.getContentDescription()!=null&&label.contentEquals(root.getContentDescription()))return root;if(root instanceof ViewGroup){ViewGroup g=(ViewGroup)root;for(int n=0;n<g.getChildCount();n++){View v=desc(g.getChildAt(n),label);if(v!=null)return v;}}return null;}
     static void click(View root,String label){TextView view=text(root,label);check(view!=null,"Missing control: "+label);check(view.performClick(),"Unclickable: "+label);}
+    static void clickDesc(View root,String label){View view=desc(root,label);check(view!=null,"Missing control by desc: "+label);check(view.performClick(),"Unclickable: "+label);}
+    static void dragSegment(SearchFilterSheet.SegmentedSliderBar bar,int fromIdx,int toIdx){
+        LinearLayout row=(LinearLayout)bar.getChildAt(0);
+        View from=row.getChildAt(fromIdx),to=row.getChildAt(toIdx);
+        float y=row.getTop()+row.getHeight()*0.5f;
+        float x0=row.getLeft()+from.getLeft()+from.getWidth()*0.5f;
+        float x1=row.getLeft()+to.getLeft()+to.getWidth()*0.5f;
+        long down=android.os.SystemClock.uptimeMillis();
+        MotionEvent d=MotionEvent.obtain(down,down,MotionEvent.ACTION_DOWN,x0,y,0);
+        bar.dispatchTouchEvent(d);d.recycle();
+        for(int s=1;s<=6;s++){
+            MotionEvent m=MotionEvent.obtain(down,down+s*16L,MotionEvent.ACTION_MOVE,x0+(x1-x0)*(s/6f),y,0);
+            bar.dispatchTouchEvent(m);m.recycle();
+        }
+        MotionEvent u=MotionEvent.obtain(down,down+112L,MotionEvent.ACTION_UP,x1,y,0);
+        bar.dispatchTouchEvent(u);u.recycle();
+    }
+    static void dragToggle(View toggle,boolean toChecked){
+        float y=toggle.getHeight()*0.5f;
+        float x0=toChecked?toggle.getWidth()*0.2f:toggle.getWidth()*0.8f;
+        float x1=toChecked?toggle.getWidth()*0.85f:toggle.getWidth()*0.15f;
+        long down=android.os.SystemClock.uptimeMillis();
+        MotionEvent d=MotionEvent.obtain(down,down,MotionEvent.ACTION_DOWN,x0,y,0);
+        toggle.dispatchTouchEvent(d);d.recycle();
+        for(int s=1;s<=4;s++){
+            MotionEvent m=MotionEvent.obtain(down,down+s*16L,MotionEvent.ACTION_MOVE,x0+(x1-x0)*(s/4f),y,0);
+            toggle.dispatchTouchEvent(m);m.recycle();
+        }
+        MotionEvent u=MotionEvent.obtain(down,down+80L,MotionEvent.ACTION_UP,x1,y,0);
+        toggle.dispatchTouchEvent(u);u.recycle();
+    }
     static void screenshot(Activity a,View view,String name)throws Exception{check(view.getWidth()>0&&view.getHeight()>0,"Unlaid-out screenshot");Bitmap image=Bitmap.createBitmap(view.getWidth(),view.getHeight(),Bitmap.Config.ARGB_8888);view.draw(new Canvas(image));try(java.io.FileOutputStream out=a.openFileOutput(name,0)){image.compress(Bitmap.CompressFormat.PNG,100,out);}image.recycle();}
+    static void settle(Instrumentation i)throws Exception{android.os.SystemClock.sleep(260);i.waitForIdleSync();}
     static void bounds(View v){if(v.getVisibility()!=View.VISIBLE)return;if(v instanceof TextView && v.isClickable()){TextView t=(TextView)v;check(t.getHeight()>=40*v.getResources().getDisplayMetrics().density,"Small tap target: "+t.getText()+" height="+t.getHeight()+" density="+v.getResources().getDisplayMetrics().density);if(t.getLayout()!=null)check(t.getLayout().getHeight()<=t.getHeight()-t.getCompoundPaddingTop()-t.getCompoundPaddingBottom(),"Clipped button: "+t.getText());}if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int n=0;n<g.getChildCount();n++)bounds(g.getChildAt(n));}}
     static String run(Instrumentation i)throws Exception{
-        SharedPreferences prefs=i.getTargetContext().getSharedPreferences("ui",0);Map<String,?> before=new HashMap<>(prefs.getAll());MainActivity[] host={null};Dialog[] dialog={null};
+        SharedPreferences prefs=i.getTargetContext().getSharedPreferences("ui",0);Map<String,?> before=new HashMap<>(prefs.getAll());MainActivity[] host={null};
         try{
-            prefs.edit().putString("language","zh").putInt("scope",4).putInt("match",1).commit();
+            prefs.edit().putString("language","zh").putString(TransliterationDisplay.PREF_KEY,TransliterationDisplay.STYLE_ALTAIC).putInt("scope",4).putInt("match",1).commit();
             host[0]=(MainActivity)i.startActivitySync(new Intent(i.getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));MainActivity a=host[0];
             ui(i,()->{View root=(View)field(a,"root");check(text(root,"Monggol Hitad Toli")!=null,"Home must render before dictionary loading");check(text(root,"蒙汉词典")==null,"Old loading title still visible");((EditText)field(a.results,"search")).setText("kereg");});
             NavigationChecks.await(i,()->(Boolean)field(a,"loaded"));
@@ -33,6 +67,8 @@ final class SearchUiChecks {
                 check(text(a.root,"输入指南")==null && text(a.root,"输入与转写指南")==null,"Duplicate guide");
                 check((Integer)field(a.results,"scope")==0 && (Integer)field(a.results,"matchMode")==3,"Legacy Chinese scope not normalized");
                 check(prefs.getInt("scope",-1)==0 && prefs.getInt("match",-1)==3,"Legacy scope persisted");
+                check(((View)field(a.results,"filterDrawerHolder")).getVisibility()==View.GONE,"Inline drawer should default closed");
+                check(((View)field(a.results,"activeSummaryText")).getVisibility()==View.GONE,"Trigger label should default hidden");
             });
             NavigationChecks.await(i,()->!((List<?>)field(a.results,"visible")).isEmpty());
             ui(i,()->{
@@ -46,59 +82,102 @@ final class SearchUiChecks {
                     if("entry-2ed02c3e-eafd-5984-9c14-15c81b94d9fd".equals(((org.json.JSONObject)row).optString("id")))return true;
                 return false;
             });
-            ui(i,()->((EditText)field(a.results,"search")).setText(""));
+            ui(i,()->((EditText)field(a.results,"search")).setText("ХЯТАД"));
+            NavigationChecks.await(i,()->!((List<?>)field(a.results,"visible")).isEmpty());
             ui(i,()->{
+                ((EditText)field(a.results,"search")).setText("");
                 screenshot(a,a.getWindow().getDecorView(),"search-home-zh.png");
+                bounds(a.root);
                 a.results.startupMenu.performClick();
                 check(text(a.root,"输入与转写指南")!=null,"Guide missing in settings");
                 a.closeSettings();
             });
-            ui(i,()->dialog[0]=(Dialog)call(a.results,"filters"));
             ui(i,()->{
-                View root=dialog[0].getWindow().getDecorView();
-                check(text(root,"中文释义")==null && text(root,"匹配方式")==null && text(root,"精确")==null,"Unexpected all-field controls");
-                check(text(root,"不分大小写")!=null && text(root,"转写模糊查询")!=null,"All-field options");
-                ViewGroup bottom=(ViewGroup)text(root,"全部字段").getParent();
-                check(bottom.getChildCount()==2 && bottom.getChildAt(0)==text(root,"西里尔蒙古文") && bottom.getChildAt(1)==text(root,"全部字段"),"Scope order");
-                bounds(root);
-                screenshot(a,root,"search-all-zh.png");
-                click(root,"传统蒙古文");
-                check(text(root,"匹配方式")!=null && text(root,"搜索选项")==null && text(root,"不分大小写")==null && text(root,"转写模糊查询")==null,"Traditional scope options");
+                EditText search=(EditText)field(a.results,"search");
+                search.requestFocus();
+                clickDesc(a.root,"搜索筛选");
+                check(search.hasFocus(),"Opening inline drawer must not drop keyboard focus");
+                View drawer=(View)field(a.results,"filterDrawerHolder");
+                check(drawer.getVisibility()==View.VISIBLE,"Inline drawer did not open");
+                check(text(drawer,"恢复默认")==null && text(drawer,"重置")==null && text(drawer,"搜索范围")==null && text(drawer,"不分大小写")==null,"Redundant labels inside inline drawer");
+                check(text(drawer,"全部")!=null && desc(drawer,"传统蒙古文")!=null && text(drawer,"mong\u0263ol")!=null && text(drawer,"\u043c\u043e\u043d\u0433\u043e\u043b")!=null,"Scope bar incomplete");
+                check(shownText(drawer,"整词")==null && shownContains(drawer,"转写模糊")!=null,"All scope should show only fuzzy switch, not match row");
+            });
+            settle(i);
+            ui(i,()->{
+                bounds(a.root);
+                screenshot(a,a.getWindow().getDecorView(),"search-all-zh.png");
+                View drawer=(View)field(a.results,"filterDrawerHolder");
+                clickDesc(drawer,"传统蒙古文");
+                check(shownText(drawer,"包含")!=null && shownText(drawer,"整词")!=null && shownContains(drawer,"转写模糊")==null,"Traditional scope options mismatch");
                 check("搜传统蒙古文".contentEquals(((EditText)field(a.results,"search")).getHint()),"Traditional hint");
             });
+            settle(i);
             ui(i,()->{
-                View root=dialog[0].getWindow().getDecorView();
-                screenshot(a,root,"search-traditional-zh.png");
-                click(root,"转写字母");
+                TextView triggerText=(TextView)field(a.results,"activeSummaryText");
+                check(triggerText.getVisibility()==View.VISIBLE && "\u182e\u1823\u1829\u182d\u1823\u182f".contentEquals(triggerText.getText().toString()),"Morphing button should show horizontal mongol word");
+                screenshot(a,a.getWindow().getDecorView(),"search-traditional-zh.png");
+                View drawer=(View)field(a.results,"filterDrawerHolder");
+                clickDesc(drawer,"转写字母");
                 check((Integer)field(a.results,"scope")==2,"Scope not applied immediately");
-                check(text(root,"精确").isEnabled() && text(root,"转写模糊查询")!=null && text(root,"不分大小写")!=null,"Transliteration controls");
+                check(shownContains(drawer,"转写模糊")!=null && shownText(drawer,"整词")!=null,"Transliteration controls missing");
                 check("搜转写字母".contentEquals(((EditText)field(a.results,"search")).getHint()),"Transliteration hint");
+                click(drawer,"整词");
+                check((Integer)field(a.results,"matchMode")==1 && prefs.getInt("match",-1)==1,"Whole mode not persisted");
             });
-            ui(i,()->{View root=dialog[0].getWindow().getDecorView();click(root,"精确");check((Integer)field(a.results,"matchMode")==1,"Exact mode not applied");check(prefs.getInt("match",-1)==1,"Mode not persisted");});
-            ui(i,()->{View root=dialog[0].getWindow().getDecorView();screenshot(a,root,"search-filter-zh.png");bounds(root);dialog[0].dismiss();});
-            ui(i,()->{TextView tag=(TextView)field(a.results,"filterTag");check(tag.getTextSize()/a.getResources().getDisplayMetrics().scaledDensity<=12.1,"Tag text too large");((View)tag.getParent()).performClick();check((Integer)field(a.results,"scope")==0&&(Integer)field(a.results,"matchMode")==3,"Tag did not restore full text");check(((View)tag.getParent()).getVisibility()==View.GONE,"Tag not hidden");((EditText)field(a.results,"search")).requestFocus();((EditText)field(a.results,"search")).setText("kereg");});
+            settle(i);
+            ui(i,()->{
+                bounds(a.root);
+                screenshot(a,a.getWindow().getDecorView(),"search-filter-zh.png");
+                check("mong\u0263ol · 整词".contentEquals(((TextView)field(a.results,"activeSummaryText")).getText()),"Morphing trigger pill mismatch");
+                SearchFilterSheet sheet=(SearchFilterSheet)field(a.results,"filterDrawer");
+                SearchFilterSheet.SegmentedSliderBar scopeBar=(SearchFilterSheet.SegmentedSliderBar)field(sheet,"scopeBar");
+                SearchFilterSheet.SegmentedSliderBar matchBar=(SearchFilterSheet.SegmentedSliderBar)field(sheet,"matchBar");
+                View fuzzyToggle=(View)field(sheet,"fuzzyToggle");
+                dragSegment(scopeBar,2,3);
+                check((Integer)field(a.results,"scope")==3,"Dragging scope bar failed to switch to Cyrillic");
+                dragSegment(matchBar,2,3);
+                check((Integer)field(a.results,"matchMode")==2,"Dragging match bar failed to switch to Ends-with");
+                dragSegment(scopeBar,3,2);
+                check((Integer)field(a.results,"scope")==2,"Dragging scope bar back failed");
+                dragToggle(fuzzyToggle,false);
+                check(!(Boolean)field(a.results,"fuzzy"),"Dragging fuzzy switch off failed");
+                dragToggle(fuzzyToggle,true);
+                check((Boolean)field(a.results,"fuzzy"),"Dragging fuzzy switch on failed");
+                dragSegment(matchBar,3,2);
+                check((Integer)field(a.results,"matchMode")==1,"Dragging match bar back to Whole failed");
+                clickDesc(a.root,"搜索筛选");
+                check(((View)field(a.results,"filterDrawerHolder")).getVisibility()==View.GONE,"Inline drawer did not close");
+                ((EditText)field(a.results,"search")).setText("kereg");
+            });
             NavigationChecks.await(i,()->!((List<?>)field(a.results,"visible")).isEmpty());
-            ui(i,()->{check((Boolean)field(a.results,"searching"),"Focus did not enter search");screenshot(a,a.getWindow().getDecorView(),"search-results-zh.png");dialog[0]=(Dialog)call(a.results,"filters");});
             ui(i,()->{
-                View root=dialog[0].getWindow().getDecorView();
-                click(root,"西里尔蒙古文");
-                check(text(root,"匹配方式")!=null && text(root,"转写模糊查询")==null && text(root,"不分大小写")!=null,"Cyrillic controls");
-                check("搜西里尔蒙古文".contentEquals(((EditText)field(a.results,"search")).getHint()),"Cyrillic hint");
-                click(root,"恢复默认");
-                check((Integer)field(a.results,"scope")==0 && (Integer)field(a.results,"matchMode")==3,"Reset lost full-text binding");
-                check("搜蒙文、转写或中文".contentEquals(((EditText)field(a.results,"search")).getHint()),"Reset hint");
-                dialog[0].dismiss();
+                screenshot(a,a.getWindow().getDecorView(),"search-results-zh.png");
+                clickDesc(a.root,"搜索筛选");
+                check(((View)field(a.results,"filterDrawerHolder")).getVisibility()==View.VISIBLE,"Tapping morphing trigger pill did not reopen drawer");
+                View drawer=(View)field(a.results,"filterDrawerHolder");
+                click(drawer,"全部");
+                check((Integer)field(a.results,"scope")==0 && (Integer)field(a.results,"matchMode")==3,"Returning to All did not reset matchMode to 3");
+                check(shownText(drawer,"整词")==null,"All scope should collapse match bar");
+                check(((View)field(a.results,"activeSummaryText")).getVisibility()==View.GONE,"Morphing button did not collapse back to icon-only on defaults");
+                clickDesc(a.root,"搜索筛选");
                 prefs.edit().putString("language","en").commit();
-                dialog[0]=(Dialog)call(a.results,"filters");
+                call(a,"home");
+                clickDesc(a.root,"Search filters");
             });
             ui(i,()->{
-                View root=dialog[0].getWindow().getDecorView();
-                check(text(root,"Search filters")!=null && text(root,"Chinese definition")==null && text(root,"Match type")==null,"English all-field controls");
-                click(root,"Cyrillic Mongolian");
-                check(text(root,"Ignore case")!=null,"Missing inline options");
+                View drawer=(View)field(a.results,"filterDrawerHolder");
+                check(text(drawer,"All")!=null && text(drawer,"Reset")==null && text(drawer,"Search in")==null,"English drawer has redundant text");
+                clickDesc(drawer,"Cyrillic Mongolian");
+                check(shownText(drawer,"Exact")!=null && shownContains(drawer,"Fuzzy")==null,"Cyrillic English controls mismatch");
                 check("Cyrillic Mongolian".contentEquals(((EditText)field(a.results,"search")).getHint()),"English hint");
             });
-            ui(i,()->{View root=dialog[0].getWindow().getDecorView();bounds(root);screenshot(a,root,"search-filter-en.png");click(root,"Done");check(!dialog[0].isShowing(),"Done did not close sheet");});
+            settle(i);
+            ui(i,()->{
+                bounds(a.root);
+                screenshot(a,a.getWindow().getDecorView(),"search-filter-en.png");
+                clickDesc(a.root,"Search filters");
+            });
             ui(i,()->{
                 UiTheme.Palette colors=UiTheme.colors(a);
                 boolean night=(a.getResources().getConfiguration().uiMode & 48)==32;
@@ -124,9 +203,9 @@ final class SearchUiChecks {
             prefs.edit().putString("language","zh").commit();
             OptionalNChecks.run(i,a);
             SearchChecks.run();
-            return "PASS: real activity startup, legacy scope migration, Chinese search, settings guide, scope hints, immediate scope/mode persistence, full-text binding, compact tag clearing, real kereg results, conditional fuzzy controls, reset, Chinese/English button bounds, existing search rules; three bottom sheets, detail rendering and optional-n search, alignment, vertical and horizontal selection handles, system toolbar, cross-column Unicode copy and scrolling.";
+            return "PASS: single morphing filter trigger, zero-bloat All scope, context-aware whole-word row, horizontal mongol pill, overlay order parity, keyboard preservation, Chinese/English bounds, and detail rendering.";
         }finally{
-            if(host[0]!=null)ui(i,()->{if(dialog[0]!=null)dialog[0].dismiss();host[0].finish();});
+            if(host[0]!=null)ui(i,()->host[0].finish());
             SharedPreferences.Editor e=prefs.edit().clear();for(Map.Entry<String,?> item:before.entrySet()){Object value=item.getValue();String key=item.getKey();if(value instanceof String)e.putString(key,(String)value);else if(value instanceof Boolean)e.putBoolean(key,(Boolean)value);else if(value instanceof Integer)e.putInt(key,(Integer)value);else if(value instanceof Long)e.putLong(key,(Long)value);else if(value instanceof Float)e.putFloat(key,(Float)value);else if(value instanceof Set)e.putStringSet(key,(Set<String>)value);}e.commit();
         }
     }

@@ -10,7 +10,7 @@ import android.text.style.MetricAffectingSpan;
 final class DictionaryFont {
     private static Typeface mongolian;
     static Typeface get(Context context) {
-        if (mongolian == null) mongolian = Typeface.createFromAsset(context.getAssets(), "fonts/MongolianUniversalWhite.ttf");
+        if (mongolian == null) mongolian = Typeface.createFromAsset(context.getAssets(), "fonts/MongolianBaiti.ttf");
         return mongolian;
     }
     static boolean part(char c) {

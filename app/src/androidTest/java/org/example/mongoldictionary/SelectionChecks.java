@@ -164,7 +164,10 @@ final class SelectionChecks {
         ui(i,()->{
             TextView cyr=text(a.root,"морь(морин)");
             ViewGroup group=(ViewGroup)cyr.getParent();
-            for(int j=0;j<3;j++)labels[j]=(TextView)group.getChildAt(j);
+            View first=group.getChildAt(0);
+            labels[0]=first instanceof TextView ? (TextView)first : (TextView)((ViewGroup)first).getChildAt(0);
+            labels[1]=cyr;
+            labels[2]=(TextView)group.getChildAt(2);
         });
         String[] names={"selection-tr","selection-horizontal","selection-ipa"};
         for(int j : new int[]{1,0,2}){

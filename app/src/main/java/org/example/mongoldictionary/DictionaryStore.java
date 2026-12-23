@@ -39,19 +39,11 @@ public final class DictionaryStore {
             while(reader.hasNext())rows.add((JSONObject)readValue(reader));
             reader.endArray();
             if(reader.peek()!=android.util.JsonToken.END_DOCUMENT)throw new IOException("Trailing dictionary data");
-            applyPronunciationCorrections(rows);
             ReferenceDefinitions.apply(assets,rows);
             if(bundled){
                 for(JSONObject row:rows){row.remove("audio_urls");row.remove("references");row.remove("saved_page");row.remove("audio_source");}
             }
             return rows;
-        }
-    }
-    private void applyPronunciationCorrections(List<JSONObject> rows)throws Exception {
-        Map<String,JSONObject> byId=new HashMap<>();
-        ReferenceDefinitions.streamArray(assets,"pronunciation-corrections.json","Trailing pronunciation data",c->byId.put(c.getString("id"),c));
-        for(JSONObject row:rows){JSONObject c=byId.get(row.optString("id"));
-            if(c!=null&&c.getString("transliteration").equals(row.optString("transliteration"))&&c.getString("from").equals(row.optString("pronunciation")))row.put("pronunciation",c.getString("to"));
         }
     }
     static Object readValue(android.util.JsonReader reader)throws Exception {

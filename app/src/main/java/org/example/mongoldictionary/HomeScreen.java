@@ -25,12 +25,18 @@ final class HomeScreen extends DictionaryScreen {
     private TextView count;
     private ListView list;
     private Button loadMoreButton;
-    private TextView favoritesChip, clearHistoryButton;
-    private boolean onlyFavorites = false;
-    private String query = "";
-    boolean searching = false, ignoreCase = false, fuzzy = true;
-    private int scope = 0, matchMode = 0, resultPosition = 0, resultTop = 0, searchLimit = PAGE_SIZE;
-    private TextView filterTag;
+    private LinearLayout favoritesChip;
+    private ImageView favoritesStar;
+    private TextView favoritesLabel, clearHistoryButton;
+    private boolean onlyFavorites = false, lastRefreshStars = false;
+    private String query = "", lastRefreshQuery = null;
+    boolean searching = false, ignoreCase = false, fuzzy = true, drawerOpen = false;
+    private int scope = 0, matchMode = 3, resultPosition = 0, resultTop = 0, searchLimit = PAGE_SIZE;
+    private SearchFilterSheet filterDrawer;
+    private View filterDrawerHolder;
+    private LinearLayout filterTrigger, filterTriggerPill;
+    private ImageView filterTriggerIcon;
+    private TextView activeSummaryText;
     ImageButton startupMenu;
 
     private final android.os.Handler searchHandler = new android.os.Handler(android.os.Looper.getMainLooper());
@@ -57,10 +63,13 @@ final class HomeScreen extends DictionaryScreen {
         // Older versions exposed definition-only search (4). Chinese is covered by all fields.
         if (scope < 0 || scope > 3) {
             scope = 0;
+            matchMode = 3;
             options.edit().putInt("scope", 0).putInt("match", 3).apply();
+        } else {
+            matchMode = scope == 0 ? 3 : options.getInt("match", 3);
+            if (matchMode < 0 || matchMode > 3) matchMode = 3;
         }
-        matchMode = scope == 0 ? 3 : options.getInt("match", 0);
-        ignoreCase = options.getBoolean("ignoreCase", false);
+        ignoreCase = false;
         fuzzy = options.getBoolean("fuzzyTransliteration", true);
         if (state != null) {
             searching = state.getBoolean("searching");
@@ -116,6 +125,31 @@ final class HomeScreen extends DictionaryScreen {
         startupMenu.setOnClickListener(v -> host.settingsPage());
         startupMenu.setEnabled(host.loaded);
         topBar.addView(startupMenu, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        topBar.addView(new View(host), new LinearLayout.LayoutParams(0, 1, 1));
+
+        favoritesChip = new LinearLayout(host);
+        favoritesChip.setOrientation(LinearLayout.HORIZONTAL);
+        favoritesChip.setGravity(Gravity.CENTER);
+        favoritesChip.setMinimumHeight(dp(40));
+        favoritesChip.setPadding(dp(12), 0, dp(12), 0);
+        favoritesChip.setClickable(true);
+        favoritesChip.setFocusable(true);
+        favoritesChip.setOnClickListener(v -> {
+            onlyFavorites = !onlyFavorites;
+            resultPosition = 0;
+            resultTop = 0;
+            searchLimit = PAGE_SIZE;
+            refresh();
+        });
+        favoritesStar = new ImageView(host);
+        LinearLayout.LayoutParams starLp = new LinearLayout.LayoutParams(dp(15), dp(15));
+        starLp.rightMargin = dp(6);
+        favoritesChip.addView(favoritesStar, starLp);
+        favoritesLabel = new TextView(host);
+        favoritesLabel.setTextSize(13);
+        favoritesLabel.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        favoritesChip.addView(favoritesLabel, new LinearLayout.LayoutParams(-2, -2));
+        topBar.addView(favoritesChip, new LinearLayout.LayoutParams(-2, dp(40)));
 
         // Collapsible Swiss Editorial Masthead
         final LinearLayout landing = new LinearLayout(host);
@@ -177,49 +211,54 @@ final class HomeScreen extends DictionaryScreen {
         clear.setClickable(true);
         clear.setFocusable(true);
         clear.setOnClickListener(v -> search.setText(""));
-        searchBar.addView(clear, new LinearLayout.LayoutParams(dp(40), dp(44)));
+        searchBar.addView(clear, new LinearLayout.LayoutParams(dp(36), dp(44)));
 
-        ImageButton filter = new ImageButton(host);
-        filter.setImageResource(R.drawable.ic_settings_controls);
-        filter.setColorFilter(UiTheme.colors(host).INK);
-        filter.setScaleType(ImageView.ScaleType.CENTER);
-        filter.setBackground(UiTheme.rippleGhost(host, 20));
-        filter.setContentDescription(tr("搜索筛选"));
-        filter.setOnClickListener(v -> filters());
-        searchBar.addView(filter, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        filterTrigger = new LinearLayout(host);
+        filterTrigger.setOrientation(LinearLayout.HORIZONTAL);
+        filterTrigger.setGravity(Gravity.CENTER);
+        filterTrigger.setMinimumWidth(dp(42));
+        filterTrigger.setMinimumHeight(dp(44));
+        filterTrigger.setPadding(dp(2), 0, dp(2), 0);
+        filterTrigger.setClickable(true);
+        filterTrigger.setFocusable(true);
+        filterTrigger.setContentDescription(tr("搜索筛选"));
+        filterTrigger.setOnClickListener(v -> filters());
 
-        // Subtle Utility Strip: Active Scope Filter + Saved Words Toggle
-        LinearLayout tools = new LinearLayout(host);
-        tools.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout.LayoutParams toolsLp = new LinearLayout.LayoutParams(-1, -2);
-        toolsLp.topMargin = dp(10);
-        toolsLp.bottomMargin = dp(4);
-        host.root.addView(tools, toolsLp);
+        filterTriggerPill = new LinearLayout(host);
+        filterTriggerPill.setOrientation(LinearLayout.HORIZONTAL);
+        filterTriggerPill.setGravity(Gravity.CENTER);
+        filterTriggerPill.setMinimumHeight(dp(34));
+        filterTrigger.addView(filterTriggerPill, new LinearLayout.LayoutParams(-2, -2));
 
-        FrameLayout tagTarget = new FrameLayout(host);
-        tools.addView(tagTarget, new LinearLayout.LayoutParams(-2, dp(36)));
-        filterTag = new TextView(host);
-        filterTag.setTextSize(12);
-        filterTag.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        filterTag.setTextColor(UiTheme.colors(host).SURFACE);
-        filterTag.setPadding(dp(11), dp(6), dp(11), dp(6));
-        filterTag.setBackground(UiTheme.ripplePill(host, UiTheme.colors(host).SURFACE_ACTIVE, 0, 18, true));
-        FrameLayout.LayoutParams tagLayout = new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER_VERTICAL);
-        tagLayout.rightMargin = dp(8);
-        tagTarget.addView(filterTag, tagLayout);
-        tagTarget.setContentDescription(tr("清除搜索范围筛选"));
-        tagTarget.setOnClickListener(v -> { scope = 0; matchMode = 3; saveSearchOptions(); refresh(); });
+        filterTriggerIcon = new ImageView(host);
+        filterTriggerIcon.setImageResource(R.drawable.ic_settings_controls);
+        filterTriggerIcon.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        filterTriggerIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        filterTriggerPill.addView(filterTriggerIcon, new LinearLayout.LayoutParams(dp(20), dp(20)));
 
-        favoritesChip = new TextView(host);
-        favoritesChip.setTextSize(13);
-        favoritesChip.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        favoritesChip.setGravity(Gravity.CENTER);
-        favoritesChip.setMinHeight(dp(34));
-        favoritesChip.setPadding(dp(12), dp(6), dp(12), dp(6));
-        favoritesChip.setClickable(true);
-        favoritesChip.setFocusable(true);
-        tools.addView(favoritesChip, new LinearLayout.LayoutParams(-2, -2));
-        favoritesChip.setOnClickListener(v -> { onlyFavorites = !onlyFavorites; resultPosition = 0; resultTop = 0; searchLimit = PAGE_SIZE; refresh(); });
+        activeSummaryText = new TextView(host);
+        activeSummaryText.setTextSize(12f);
+        activeSummaryText.setSingleLine(true);
+        activeSummaryText.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        activeSummaryText.setTextColor(UiTheme.colors(host).SURFACE);
+        activeSummaryText.setVisibility(View.GONE);
+        LinearLayout.LayoutParams astLp = new LinearLayout.LayoutParams(-2, -2);
+        astLp.leftMargin = dp(5);
+        filterTriggerPill.addView(activeSummaryText, astLp);
+
+        searchBar.addView(filterTrigger, new LinearLayout.LayoutParams(-2, dp(44)));
+
+        // Expandable single-copy inline filter drawer directly beneath the search bar
+        filterDrawer = SearchFilterSheet.createInline(host, scope, matchMode, fuzzy, (field, mode, ambiguous) -> {
+            scope = field; matchMode = mode; fuzzy = ambiguous;
+            saveSearchOptions();
+            refresh();
+        });
+        filterDrawerHolder = filterDrawer.root;
+        filterDrawerHolder.setVisibility(drawerOpen ? View.VISIBLE : View.GONE);
+        LinearLayout.LayoutParams fdLp = new LinearLayout.LayoutParams(-1, -2);
+        fdLp.topMargin = dp(8);
+        host.root.addView(filterDrawerHolder, fdLp);
 
         // Editorial Section Header Row (Recent / Saved / Result count + Clear History)
         LinearLayout statusRow = new LinearLayout(host);
@@ -237,9 +276,11 @@ final class HomeScreen extends DictionaryScreen {
         clearHistoryButton = new TextView(host);
         clearHistoryButton.setText(tr("清空历史"));
         clearHistoryButton.setTextSize(12);
+        clearHistoryButton.setGravity(Gravity.CENTER_VERTICAL);
+        clearHistoryButton.setMinHeight(dp(40));
         clearHistoryButton.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         clearHistoryButton.setTextColor(UiTheme.colors(host).INK_SECONDARY);
-        clearHistoryButton.setPadding(dp(10), dp(6), dp(2), dp(6));
+        clearHistoryButton.setPadding(dp(10), 0, dp(4), 0);
         clearHistoryButton.setBackground(UiTheme.rippleGhost(host, 8));
         clearHistoryButton.setVisibility(View.GONE);
         clearHistoryButton.setOnClickListener(v -> host.clearHistory());
@@ -316,24 +357,96 @@ final class HomeScreen extends DictionaryScreen {
         resultTop = 0;
     }
 
-    private android.app.Dialog filters() {
-        host.hideKeyboard();
-        return SearchFilterSheet.show(host, scope, matchMode, fuzzy, ignoreCase, (field, mode, ambiguous, folded) -> {
-            scope = field; matchMode = mode; fuzzy = ambiguous; ignoreCase = folded;
-            saveSearchOptions();
-            refresh();
-        });
+    private void toggleDrawer(boolean open) {
+        if (drawerOpen == open) return;
+        drawerOpen = open;
+        if (filterDrawerHolder != null) {
+            if (host.root.isAttachedToWindow()) {
+                android.transition.TransitionSet tr = new android.transition.TransitionSet()
+                    .setOrdering(android.transition.TransitionSet.ORDERING_TOGETHER);
+                tr.addTransition(new android.transition.Fade(android.transition.Fade.OUT).setDuration(100));
+                tr.addTransition(new android.transition.ChangeBounds().setDuration(165));
+                tr.addTransition(new android.transition.Fade(android.transition.Fade.IN).setDuration(135));
+                tr.setInterpolator(new android.view.animation.DecelerateInterpolator(2.0f));
+                tr.excludeTarget(filterTrigger, true);
+                tr.excludeChildren(filterTrigger, true);
+                tr.excludeChildren(search, true);
+                tr.excludeChildren(list, true);
+                android.transition.TransitionManager.beginDelayedTransition(host.root, tr);
+            }
+            filterDrawerHolder.setVisibility(open ? View.VISIBLE : View.GONE);
+            if (open && filterDrawer != null) filterDrawer.sync(scope, matchMode, fuzzy, false);
+        }
+        updateQuickFilterBar();
+    }
+
+    private View filters() {
+        boolean next = !drawerOpen;
+        SearchFilterSheet.hapticToggle(filterTrigger, next);
+        toggleDrawer(next);
+        return filterDrawerHolder;
+    }
+
+    private void updateQuickFilterBar() {
+        if (filterTrigger == null || filterTriggerPill == null || filterTriggerIcon == null || activeSummaryText == null) return;
+
+        boolean ascii = TransliterationDisplay.STYLE_ASCII.equals(TransliterationDisplay.style(host));
+        StringBuilder suffix = new StringBuilder();
+        if (scope == 1) suffix.append("\u182e\u1823\u1829\u182d\u1823\u182f");
+        else if (scope == 2) suffix.append(ascii ? "mongGol" : "mong\u0263ol");
+        else if (scope == 3) suffix.append("\u043c\u043e\u043d\u0433\u043e\u043b");
+
+        if (scope != 0 && matchMode != 3) {
+            if (suffix.length() > 0) suffix.append(" · ");
+            suffix.append(matchMode == 0 ? tr("开头") : matchMode == 1 ? tr("整词") : tr("结尾"));
+        }
+        if ((scope == 0 || scope == 2) && !fuzzy) {
+            if (suffix.length() > 0) suffix.append(" · ");
+            suffix.append(tr("严拼"));
+        }
+
+        boolean isCustom = suffix.length() > 0;
+        LinearLayout.LayoutParams iconLp = (LinearLayout.LayoutParams) filterTriggerIcon.getLayoutParams();
+        int targetIconDim = dp(isCustom ? 14 : 20);
+        int targetPadH = dp(isCustom ? 10 : 9);
+        int targetPadV = dp(isCustom ? 4 : 7);
+        if (isCustom) {
+            if (activeSummaryText.getVisibility() != View.VISIBLE) activeSummaryText.setVisibility(View.VISIBLE);
+            String summary = suffix.toString();
+            if (!summary.equals(activeSummaryText.getText().toString())) {
+                activeSummaryText.setText(DictionaryFont.apply(host, summary));
+            }
+            filterTriggerIcon.setColorFilter(UiTheme.colors(host).SURFACE);
+            filterTriggerPill.setBackground(UiTheme.ripplePill(host, UiTheme.colors(host).SURFACE_ACTIVE, 0, 17, true));
+        } else {
+            if (activeSummaryText.getVisibility() != View.GONE) activeSummaryText.setVisibility(View.GONE);
+            filterTriggerIcon.setColorFilter(UiTheme.colors(host).INK);
+            filterTriggerPill.setBackground(drawerOpen
+                ? UiTheme.rounded(host, UiTheme.colors(host).SURFACE_SUBTLE, 10)
+                : UiTheme.rippleGhost(host, 18));
+        }
+        if (filterTriggerPill.getPaddingLeft() != targetPadH || filterTriggerPill.getPaddingTop() != targetPadV) {
+            filterTriggerPill.setPadding(targetPadH, targetPadV, targetPadH, targetPadV);
+        }
+        if (iconLp.width != targetIconDim || iconLp.height != targetIconDim) {
+            iconLp.width = targetIconDim;
+            iconLp.height = targetIconDim;
+            filterTriggerIcon.setLayoutParams(iconLp);
+        }
     }
 
     private void updateFavoritesChip() {
-        if (favoritesChip == null) return;
-        favoritesChip.setText(favoritesChip.getContext().getString(R.string.favorites_count, onlyFavorites ? "★" : "☆", tr("收藏生词"), host.favorites.size()));
-        favoritesChip.setTextColor(onlyFavorites ? UiTheme.colors(host).SURFACE : UiTheme.colors(host).INK_SECONDARY);
+        if (favoritesChip == null || favoritesStar == null || favoritesLabel == null) return;
+        int fg = onlyFavorites ? UiTheme.colors(host).SURFACE : UiTheme.colors(host).INK_SECONDARY;
+        favoritesStar.setImageResource(onlyFavorites ? R.drawable.ic_star_filled : R.drawable.ic_star_outline);
+        favoritesStar.setColorFilter(fg);
+        favoritesLabel.setText(tr("收藏生词") + " " + host.favorites.size());
+        favoritesLabel.setTextColor(fg);
         favoritesChip.setBackground(UiTheme.ripplePill(
             host,
             onlyFavorites ? UiTheme.colors(host).SURFACE_ACTIVE : UiTheme.colors(host).SURFACE,
             onlyFavorites ? 0 : UiTheme.colors(host).BORDER,
-            18,
+            20,
             onlyFavorites
         ));
     }
@@ -363,7 +476,7 @@ final class HomeScreen extends DictionaryScreen {
             if (meta.length() > 0) meta.append("  ·  ");
             int start = meta.length();
             meta.append(PronunciationDisplay.format(ipa));
-            meta.setSpan(new android.text.style.TypefaceSpan("serif"), start, meta.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            meta.setSpan(UiTheme.serifSpan(host), start, meta.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         String def = field(e, "definition").replace("\n", " ").trim();
         boolean hasAudio = host.store.hasAudio(e);
@@ -371,8 +484,8 @@ final class HomeScreen extends DictionaryScreen {
     }
 
     private static final class RowHolder {
-        TextView headword, star, meta, definition;
-        ImageView audioBtn;
+        TextView headword, meta, definition;
+        ImageView star, audioBtn;
     }
 
     private void bindList(List<JSONObject> rows, List<RowItem> items) {
@@ -404,12 +517,15 @@ final class HomeScreen extends DictionaryScreen {
                     h.headword.setEllipsize(TextUtils.TruncateAt.END);
                     topRow.addView(h.headword, new LinearLayout.LayoutParams(0, -2, 1));
 
-                    h.star = new TextView(host);
-                    h.star.setText("★");
-                    h.star.setTextSize(13);
-                    h.star.setTextColor(UiTheme.colors(host).INK);
-                    h.star.setPadding(dp(8), 0, dp(4), 0);
-                    topRow.addView(h.star);
+                    h.star = new ImageView(host);
+                    h.star.setImageResource(R.drawable.ic_star_filled);
+                    h.star.setColorFilter(UiTheme.colors(host).INK);
+                    h.star.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                    h.star.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+                    LinearLayout.LayoutParams rowStarLp = new LinearLayout.LayoutParams(dp(14), dp(14));
+                    rowStarLp.leftMargin = dp(8);
+                    rowStarLp.rightMargin = dp(4);
+                    topRow.addView(h.star, rowStarLp);
 
                     h.audioBtn = new ImageView(host);
                     h.audioBtn.setScaleType(ImageView.ScaleType.CENTER);
@@ -455,7 +571,7 @@ final class HomeScreen extends DictionaryScreen {
                     boolean playingThis = key(entry).equals(host.audio.activeAudioEntryId);
                     host.audio.styleListAudioButton(h.audioBtn, playingThis);
                     h.audioBtn.setVisibility(View.VISIBLE);
-                    h.audioBtn.setOnClickListener(v -> host.audio.toggleEntryAudio(entry, h.audioBtn, h.audioBtn, null, false));
+                    h.audioBtn.setOnClickListener(v -> host.audio.toggleEntryAudio(entry, h.audioBtn, false));
                 } else {
                     h.audioBtn.setVisibility(View.GONE);
                     h.audioBtn.setOnClickListener(null);
@@ -475,29 +591,46 @@ final class HomeScreen extends DictionaryScreen {
     }
 
     void refresh() {
-        visible.clear();
         updateFavoritesChip();
-        if (scope != 0) filterTag.setText(filterTag.getContext().getString(R.string.filter_tag, tr(SearchFilterSheet.scopeLabel(scope))));
-        ((View) filterTag.getParent()).setVisibility(scope == 0 ? View.GONE : View.VISIBLE);
-        if (loadMoreButton != null) loadMoreButton.setVisibility(View.GONE);
-        if (clearHistoryButton != null) clearHistoryButton.setVisibility(View.GONE);
+        updateQuickFilterBar();
 
         final int generation = ++searchGeneration;
         searchHandler.removeCallbacksAndMessages(null);
         final String requested = query;
         final int selectedScope = scope, selectedMode = matchMode, limit = searchLimit;
-        final boolean folded = selectedScope != 1 && ignoreCase;
+        final boolean folded = selectedScope == 3;
+        final boolean foldCyrillic = selectedScope == 0 || selectedScope == 3;
         final boolean ambiguous = (selectedScope == 0 || selectedScope == 2) && fuzzy;
         final boolean starsOnly = onlyFavorites;
         final Set<String> stars = new HashSet<>(host.favorites);
         final List<String> recentIds = new ArrayList<>(host.history);
         final List<JSONObject> snapshot = host.entries;
-        list.setAdapter(null);
 
-        if (!host.loaded) { count.setText(tr("正在准备离线词库…")); return; }
+        if (!host.loaded) {
+            lastRefreshQuery = null;
+            visible.clear();
+            list.setAdapter(null);
+            if (loadMoreButton != null) loadMoreButton.setVisibility(View.GONE);
+            if (clearHistoryButton != null) clearHistoryButton.setVisibility(View.GONE);
+            count.setText(tr("正在准备离线词库…"));
+            return;
+        }
+
+        boolean keepCurrentList = lastRefreshQuery != null
+            && !requested.trim().isEmpty()
+            && requested.equals(lastRefreshQuery)
+            && starsOnly == lastRefreshStars;
+        lastRefreshQuery = requested;
+        lastRefreshStars = starsOnly;
+        if (!keepCurrentList) {
+            visible.clear();
+            list.setAdapter(null);
+        }
 
         if (requested.trim().isEmpty()) {
+            if (loadMoreButton != null) loadMoreButton.setVisibility(View.GONE);
             if (starsOnly) {
+                if (clearHistoryButton != null) clearHistoryButton.setVisibility(View.GONE);
                 searchWorker.execute(() -> {
                     List<JSONObject> favRows = new ArrayList<>();
                     List<RowItem> items = new ArrayList<>();
@@ -515,7 +648,13 @@ final class HomeScreen extends DictionaryScreen {
                 });
                 return;
             }
-            if (recentIds.isEmpty()) { count.setText(""); return; }
+            if (recentIds.isEmpty()) {
+                visible.clear();
+                list.setAdapter(null);
+                if (clearHistoryButton != null) clearHistoryButton.setVisibility(View.GONE);
+                count.setText("");
+                return;
+            }
             searchWorker.execute(() -> {
                 List<JSONObject> histRows = new ArrayList<>();
                 List<RowItem> items = new ArrayList<>();
@@ -535,6 +674,7 @@ final class HomeScreen extends DictionaryScreen {
             return;
         }
 
+        if (clearHistoryButton != null) clearHistoryButton.setVisibility(View.GONE);
         count.setText("…");
         searchHandler.postDelayed(() -> searchWorker.execute(() -> {
             long started = android.os.SystemClock.elapsedRealtime();
@@ -543,7 +683,7 @@ final class HomeScreen extends DictionaryScreen {
             boolean hasMore = false;
             if (snapshot instanceof IndexedDictionary) {
                 IndexedDictionary.SearchPage page = ((IndexedDictionary) snapshot).searchPage(
-                    requested, selectedScope, selectedMode, folded, ambiguous, stars, starsOnly, limit, () -> generation != searchGeneration);
+                    requested, selectedScope, selectedMode, folded, ambiguous, foldCyrillic, stars, starsOnly, limit, () -> generation != searchGeneration);
                 hasMore = page.hasMore;
                 for (JSONObject e : page.items) {
                     if (generation != searchGeneration || Thread.currentThread().isInterrupted()) return;
@@ -553,7 +693,7 @@ final class HomeScreen extends DictionaryScreen {
             } else {
                 for (JSONObject e : snapshot) {
                     if (generation != searchGeneration || Thread.currentThread().isInterrupted()) return;
-                    if ((!starsOnly || stars.contains(key(e))) && SearchRules.matches(e, requested, selectedScope, selectedMode, folded, ambiguous)) {
+                    if ((!starsOnly || stars.contains(key(e))) && SearchRules.matches(e, requested, selectedScope, selectedMode, folded, ambiguous, foldCyrillic)) {
                         if (matches.size() >= limit) { hasMore = true; break; }
                         matches.add(e);
                         items.add(buildRowItem(e, stars));

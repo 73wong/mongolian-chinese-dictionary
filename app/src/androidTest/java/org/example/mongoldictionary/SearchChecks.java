@@ -47,6 +47,12 @@ public final class SearchChecks {
   check(SearchRules.matches(r,"bolqu",2,2,false));check(SearchRules.matches(r,"reg bol",2,3,false));
   check(!SearchRules.matches(r,"KEREG",2,0,false));check(SearchRules.matches(r,"KEREG",2,0,true));
   check(!SearchRules.matches(r,"kereg",1,3,true));check(SearchRules.matches(r,"өөр",3,1,false));
+  check(SearchRules.matches(r,"ХЭРЭГ",0,1,false,true,true));
+  check(SearchRules.matches(r,"ХЭРЭГ",3,1,false,false,true));
+  check(!SearchRules.matches(new JSONObject().put("transliteration","mongGol"),"monggol",0,1,false,true,true));
   check(!SearchRules.matches(r,"ᠬᠡᠷᠡᠭ ᠢᠶᠡᠨ",1,1,false));
+  check(SearchRules.matches(new JSONObject().put("mongolian","ᠹᠷᠣᠨᠲ"),"ᠹᠷᠣᠨᠲ\u180b",1,1,false));
+  check(SearchRules.matches(new JSONObject().put("mongolian","ᠨᠠᠢ\u180dᠮᠠᠨ"),"ᠨᠠᠢᠮᠠᠨ",1,1,false));
+  check(SearchRules.matches(new JSONObject().put("mongolian","ᠥ"),"ᠥ\u180c",1,1,false));
  }
 }

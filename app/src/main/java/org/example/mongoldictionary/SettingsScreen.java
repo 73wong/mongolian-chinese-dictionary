@@ -94,8 +94,8 @@ final class SettingsScreen extends DictionaryScreen {
         settingsRow(prefCard, tr("界面语言"), langSub, () -> languagePicker());
         prefCard.addView(UiTheme.hairline(host));
         String trSub = TransliterationDisplay.STYLE_ASCII.equals(TransliterationDisplay.style(host))
-                ? tr("栗林均转写（qaGan · kereg · mOnggO）")
-                : tr("阿尔泰转写（χaɣan · xereg · mönggö）");
+                ? tr("栗林均转写（mongGol · mOnggO · qaGan）")
+                : tr("阿尔泰转写（mongɣol · mönggö · χaɣan）");
         settingsRow(prefCard, tr("转写显示"), trSub, () -> transliterationPicker());
         prefCard.addView(UiTheme.hairline(host));
         settingsRow(prefCard, tr("输入与转写指南"), null, () -> host.openInputGuide());
@@ -185,7 +185,7 @@ final class SettingsScreen extends DictionaryScreen {
     }
 
     android.app.Dialog transliterationPicker() {
-        String[] names = {tr("阿尔泰转写（χaɣan · xereg · mönggö）"), tr("栗林均转写（qaGan · kereg · mOnggO）")};
+        String[] names = {tr("阿尔泰转写（mongɣol · mönggö · χaɣan）"), tr("栗林均转写（mongGol · mOnggO · qaGan）")};
         int index = TransliterationDisplay.STYLE_ASCII.equals(TransliterationDisplay.style(host)) ? 1 : 0;
         return BottomSheet.choices(host, tr("转写显示"), names, index, w -> {
                 host.getSharedPreferences("ui", host.MODE_PRIVATE).edit()

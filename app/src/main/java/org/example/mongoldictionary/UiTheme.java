@@ -60,9 +60,17 @@ final class UiTheme {
 
     static Typeface serif(Context context) {
         if (serifFace == null) {
-            serifFace = Typeface.createFromAsset(context.getAssets(), "fonts/LiberationSerif-Regular.ttf");
+            serifFace = Typeface.createFromAsset(context.getAssets(), "fonts/CharisSIL-Regular.ttf");
         }
         return serifFace;
+    }
+
+    static android.text.style.MetricAffectingSpan serifSpan(Context context) {
+        final Typeface face = serif(context);
+        return new android.text.style.MetricAffectingSpan() {
+            @Override public void updateDrawState(android.text.TextPaint paint) { paint.setTypeface(face); }
+            @Override public void updateMeasureState(android.text.TextPaint paint) { paint.setTypeface(face); }
+        };
     }
 
     static int dp(Context context, int value) {

@@ -15,8 +15,8 @@ android {
         testInstrumentationRunner "org.example.mongoldictionary.RenderingChecks"
         minSdk 26
         targetSdk 34
-        versionCode 21
-        versionName '1.4.0' + (lite ? '-lite' : '-offline')
+        versionCode 22
+        versionName '1.5.0' + (lite ? '-lite' : '-offline')
         buildConfigField 'boolean', 'LITE', lite.toString()
         buildConfigField 'String', 'VOICE_SHA256', '"' + voice.sha256 + '"'
         buildConfigField 'long', 'VOICE_BYTES', voice.bytes.toString() + 'L'

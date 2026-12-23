@@ -102,4 +102,4 @@
 
 - **应用源码**：本项目自研 Android 应用源代码及构建工具脚本采用 [Apache License 2.0](LICENSE) 开源（`Copyright 2026 73wong`）。
 - **词典语料与录音**：源于第三方学术公开站点，原编纂方与录音声权归属方并未对“打包再分发”给出明确的通用开源授权；`Apache-2.0` 仅适用于应用代码，请勿将本项目内置或引用的第三方词库与录音视为可自由再分发的开源数据。
-- **内嵌字体**：分别按各自附带的 `LICENSE`（SIL OFL 1.1）及 `NOTICE.txt` 所载信息提供；详情请参阅 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- **内嵌字体**：`Charis SIL` 按随附 `app/src/main/assets/fonts/LICENSE`（SIL OFL 1.1）提供，传统蒙古文字体授权说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

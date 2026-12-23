@@ -309,7 +309,7 @@ public final class VerticalTextView extends View {
         float density = getResources().getDisplayMetrics().density;
         TextView label = new TextView(getContext());
         label.setText(PronunciationDisplay.format(piece.ipa));
-        label.setTypeface(android.graphics.Typeface.SERIF);
+        label.setTypeface(UiTheme.serif(getContext()));
         label.setTextSize(22);
         label.setTextColor(UiTheme.colors(getContext()).INK);
         int pad = (int) (14 * density);

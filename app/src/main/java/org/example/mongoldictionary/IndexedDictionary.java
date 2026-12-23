@@ -61,7 +61,7 @@ final class IndexedDictionary extends AbstractList<JSONObject> {
         String version;
         try(InputStream in=context.getAssets().open("dictionary-db-version.txt")){version=new String(DictionaryStore.read(in,1024),java.nio.charset.StandardCharsets.UTF_8).trim();}
         // Rebuild imported indexes after correcting spelling overlay matching.
-        String key="overlay-v2:"+source.getAbsolutePath()+":"+source.lastModified()+":"+source.length()+":"+version;
+        String key="overlay-v3:"+source.getAbsolutePath()+":"+source.lastModified()+":"+source.length()+":"+version;
         if(key.equals(importedKey)&&imported!=null)return imported;
         String digest=DictionaryStore.hex(java.security.MessageDigest.getInstance("SHA-256").digest(key.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
         File directory=new File(context.getFilesDir(),"indexed-dictionary");directory.mkdirs();
@@ -113,6 +113,10 @@ final class IndexedDictionary extends AbstractList<JSONObject> {
 
     /** Fast ranked search using single-query JOINs and bounded page size (eliminates N+1 queries). */
     SearchPage searchPage(String query,int scope,int mode,boolean folded,boolean ambiguous,Set<String> favorites,boolean starsOnly,int limit,java.util.function.BooleanSupplier cancelled){
+        return searchPage(query,scope,mode,folded,ambiguous,false,favorites,starsOnly,limit,cancelled);
+    }
+
+    SearchPage searchPage(String query,int scope,int mode,boolean folded,boolean ambiguous,boolean foldCyrillic,Set<String> favorites,boolean starsOnly,int limit,java.util.function.BooleanSupplier cancelled){
         String q=SearchRules.prepare(query,folded);
         if(q.isEmpty())return new SearchPage(Collections.emptyList(),false);
 
@@ -123,11 +127,12 @@ final class IndexedDictionary extends AbstractList<JSONObject> {
             for(String id:favorites){
                 if(cancelled.getAsBoolean())return new SearchPage(Collections.emptyList(),false);
                 JSONObject row=lookup.get(id);
-                if(row!=null&&SearchRules.matches(row,query,scope,mode,folded,ambiguous))favHits.add(row);
+                if(row!=null&&SearchRules.matches(row,query,scope,mode,folded,ambiguous,foldCyrillic))favHits.add(row);
             }
             return new SearchPage(favHits,false);
         }
 
+        String cyrQuery=foldCyrillic&&!folded?SearchRules.prepare(query,true):q;
         String tq=SearchRules.prepare(TransliterationDisplay.toSearchAscii(query),folded);
         String litColumn=folded?"c":"n";
         String transColumn=ambiguous?(folded?"fc":"f"):litColumn;
@@ -142,7 +147,7 @@ final class IndexedDictionary extends AbstractList<JSONObject> {
             if(cancelled.getAsBoolean())return new SearchPage(Collections.emptyList(),false);
             int remaining=limit-collected.size();
             if(remaining<=0){hasMore=true;break;}
-            if(collectStage(query,scope,mode,folded,ambiguous,q,transQuery,litColumn,transColumn,stage,remaining+1,collected,cancelled)){
+            if(collectStage(query,scope,mode,folded,ambiguous,foldCyrillic,q,cyrQuery,transQuery,litColumn,transColumn,stage,remaining+1,collected,cancelled)){
                 hasMore=true;
             }
             if(collected.size()>limit){
@@ -159,15 +164,27 @@ final class IndexedDictionary extends AbstractList<JSONObject> {
         return new SearchPage(items,hasMore);
     }
 
-    private boolean collectStage(String rawQuery,int scope,int requestedMode,boolean folded,boolean ambiguous,String q,String transQuery,String litColumn,String transColumn,int sqlMode,int fetchLimit,LinkedHashMap<Integer,JSONObject> collected,java.util.function.BooleanSupplier cancelled){
+    private boolean collectStage(String rawQuery,int scope,int requestedMode,boolean folded,boolean ambiguous,boolean foldCyrillic,String q,String cyrQuery,String transQuery,String litColumn,String transColumn,int sqlMode,int fetchLimit,LinkedHashMap<Integer,JSONObject> collected,java.util.function.BooleanSupplier cancelled){
         List<String> args=new ArrayList<>();
         String where;
         if(scope==2){
             where="sv.field=? AND ("+predicate("sv."+transColumn,sqlMode)+")";
             args.add("2");addArgs(args,transQuery,sqlMode);
+        }else if(scope==3){
+            String cyrCol=(folded||foldCyrillic)?"c":"n";
+            where="sv.field=? AND ("+predicate("sv."+cyrCol,sqlMode)+")";
+            args.add("3");addArgs(args,cyrQuery,sqlMode);
         }else if(scope!=0){
             where="sv.field=? AND ("+predicate("sv."+litColumn,sqlMode)+")";
             args.add(String.valueOf(scope));addArgs(args,q,sqlMode);
+        }else if(foldCyrillic&&!folded){
+            if(!ambiguous&&transQuery.equals(q)){
+                where="((sv.field=3 AND "+predicate("sv.c",sqlMode)+") OR (sv.field<>3 AND "+predicate("sv.n",sqlMode)+"))";
+                addArgs(args,cyrQuery,sqlMode);addArgs(args,q,sqlMode);
+            }else{
+                where="((sv.field=2 AND "+predicate("sv."+transColumn,sqlMode)+") OR (sv.field=3 AND "+predicate("sv.c",sqlMode)+") OR (sv.field IN (1,4) AND "+predicate("sv.n",sqlMode)+"))";
+                addArgs(args,transQuery,sqlMode);addArgs(args,cyrQuery,sqlMode);addArgs(args,q,sqlMode);
+            }
         }else if(!ambiguous&&transQuery.equals(q)){
             where=predicate("sv."+litColumn,sqlMode);
             addArgs(args,q,sqlMode);
@@ -193,7 +210,7 @@ final class IndexedDictionary extends AbstractList<JSONObject> {
                     try{row=new JSONObject(cursor.getString(1));cache.put(pos,row);}
                     catch(org.json.JSONException ignored){continue;}
                 }
-                if(SearchRules.matches(row,rawQuery,scope,requestedMode,folded,ambiguous)){
+                if(SearchRules.matches(row,rawQuery,scope,requestedMode,folded,ambiguous,foldCyrillic)){
                     collected.put(pos,row);
                     if(collected.size()>=targetSize)break;
                 }

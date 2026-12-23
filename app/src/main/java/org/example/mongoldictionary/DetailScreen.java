@@ -64,6 +64,10 @@ final class DetailScreen extends DictionaryScreen {
         // Reserve 25dp divider + at least 184dp for translit/Cyrillic/IPA so side-by-side never cramps right metadata
         int sideMaxMonW = Math.max(dp(84), Math.min((int) (sideInnerW * 0.40f), sideInnerW - dp(25) - dp(184)));
 
+        final boolean hasAudio = host.store.hasAudio(e);
+        final boolean showVoiceImport = !hasAudio && BuildConfig.LITE && !ReferenceDefinitions.audioFile(e).isEmpty() && !host.store.voice.installed();
+        final boolean showAudioBtn = hasAudio || showVoiceImport;
+
         OptionalNForms forms = OptionalNForms.get(e);
         View headMon;
         int desiredMonW;
@@ -76,7 +80,7 @@ final class DetailScreen extends DictionaryScreen {
             measure.setTextSize(android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP,
                     20, host.getResources().getDisplayMetrics()));
             measure.setTypeface(UiTheme.serif(host));
-            float metaWidth = Math.max(measure.measureText(trFormatted), measure.measureText(ipaRaw));
+            float metaWidth = Math.max(measure.measureText(trFormatted) + (showAudioBtn ? dp(44) : 0), measure.measureText(ipaRaw));
             measure.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             metaWidth = Math.max(metaWidth, measure.measureText(cyr));
             stacked = desiredMonW + dp(25) + Math.max(dp(114), metaWidth + dp(4)) > sideInnerW;
@@ -84,7 +88,7 @@ final class DetailScreen extends DictionaryScreen {
             VerticalTextView single = new VerticalTextView(host, mongolianHead, 36, 168, false)
                     .setTrimHeight(96).setCenterVertically(true);
             desiredMonW = (int)Math.ceil(single.getContentWidth());
-            boolean longMeta = trFormatted.length() > 24 || cyr.length() > 24 || ipaRaw.length() > 26;
+            boolean longMeta = trFormatted.length() > (showAudioBtn ? 18 : 24) || cyr.length() > 24 || ipaRaw.length() > 26;
             stacked = desiredMonW > sideMaxMonW || (desiredMonW > dp(104) && longMeta);
             if (stacked && desiredMonW > stackedInnerW) {
                 int fittedSp = Math.max(22, (int)Math.floor(36f * stackedInnerW / desiredMonW));
@@ -139,8 +143,12 @@ final class DetailScreen extends DictionaryScreen {
             heroCard.addView(metaCol, new LinearLayout.LayoutParams(-1, -2));
         }
 
-        // Keep transliteration, Cyrillic, and IPA strictly the same font size (20sp)
+        // Keep transliteration, Cyrillic, and IPA strictly the same font size (20sp), with icon-only audio on top row
         final float metaSizeSp = 20f;
+
+        LinearLayout topMetaRow = new LinearLayout(host);
+        topMetaRow.setOrientation(LinearLayout.HORIZONTAL);
+        topMetaRow.setGravity(Gravity.CENTER_VERTICAL);
 
         TextView headTr = HorizontalSelection.create(host);
         headTr.setText(trFormatted);
@@ -148,7 +156,24 @@ final class DetailScreen extends DictionaryScreen {
         headTr.setTextSize(metaSizeSp);
         headTr.setLineSpacing(0, 1.15f);
         headTr.setTextColor(UiTheme.colors(host).INK);
-        metaCol.addView(headTr);
+        topMetaRow.addView(headTr, new LinearLayout.LayoutParams(0, -2, 1));
+
+        if (showAudioBtn) {
+            final ImageView audioBtn = new ImageView(host);
+            audioBtn.setScaleType(ImageView.ScaleType.CENTER);
+            audioBtn.setClickable(true);
+            audioBtn.setFocusable(true);
+            host.audio.styleDetailAudioButton(audioBtn, hasAudio, false);
+            if (hasAudio) {
+                audioBtn.setOnClickListener(v -> host.audio.toggleEntryAudio(e, audioBtn, true));
+            } else {
+                audioBtn.setOnClickListener(v -> host.settingsPage());
+            }
+            LinearLayout.LayoutParams abLp = new LinearLayout.LayoutParams(dp(36), dp(36));
+            abLp.leftMargin = dp(8);
+            topMetaRow.addView(audioBtn, abLp);
+        }
+        metaCol.addView(topMetaRow, new LinearLayout.LayoutParams(-1, -2));
 
         if (!cyr.isEmpty()) {
             TextView cyrView = HorizontalSelection.create(host);
@@ -165,7 +190,7 @@ final class DetailScreen extends DictionaryScreen {
         if (!ipaRaw.isEmpty()) {
             TextView ipaView = HorizontalSelection.create(host);
             ipaView.setText(PronunciationDisplay.format(ipaRaw));
-            ipaView.setTypeface(Typeface.SERIF);
+            ipaView.setTypeface(UiTheme.serif(host));
             ipaView.setTextSize(metaSizeSp);
             ipaView.setLineSpacing(0, 1.15f);
             ipaView.setTextColor(UiTheme.colors(host).INK_MUTED);
@@ -173,39 +198,6 @@ final class DetailScreen extends DictionaryScreen {
             ipaLp.topMargin = dp(6);
             metaCol.addView(ipaView, ipaLp);
         }
-
-        final boolean hasAudio = host.store.hasAudio(e);
-        final LinearLayout audioPill = new LinearLayout(host);
-        audioPill.setOrientation(LinearLayout.HORIZONTAL);
-        audioPill.setGravity(Gravity.CENTER_VERTICAL);
-        audioPill.setMinimumHeight(dp(36));
-        audioPill.setPadding(dp(13), dp(7), dp(15), dp(7));
-
-        final ImageView audioIcon = new ImageView(host);
-        LinearLayout.LayoutParams aiLp = new LinearLayout.LayoutParams(dp(16), dp(16));
-        aiLp.rightMargin = dp(7);
-        audioPill.addView(audioIcon, aiLp);
-
-        final TextView audioText = new TextView(host);
-        audioText.setTextSize(13);
-        audioText.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        audioPill.addView(audioText);
-
-        host.audio.styleDetailAudioPill(audioPill, audioIcon, audioText, hasAudio, false);
-
-        if (hasAudio) {
-            audioPill.setClickable(true);
-            audioPill.setFocusable(true);
-            audioPill.setOnClickListener(v -> host.audio.toggleEntryAudio(e, audioPill, audioIcon, audioText, true));
-        }
-        if (!hasAudio && BuildConfig.LITE && !ReferenceDefinitions.audioFile(e).isEmpty() && !host.store.voice.installed()) {
-            audioText.setText(tr("导入离线语音包"));
-            audioText.setTextColor(UiTheme.colors(host).INK);
-            audioPill.setOnClickListener(v -> host.settingsPage());
-        }
-        LinearLayout.LayoutParams audioLp = new LinearLayout.LayoutParams(-2, -2);
-        audioLp.topMargin = dp(14);
-        metaCol.addView(audioPill, audioLp);
 
         // 2. Editorial Definition & Examples Card (dynamic viewport height + trimmed fit avoids both premature breaks and empty voids)
         LinearLayout defCard = host.cardContainer(content, 12);

@@ -12,46 +12,54 @@ final class EntryAudio extends DictionaryScreen {
 
     private MediaPlayer player;
     String activeAudioEntryId;
-    private View activeAudioContainer;
     private ImageView activeAudioIcon;
-    private TextView activeAudioLabel;
     private boolean activeAudioIsDetail;
     private int audioGeneration;
+
     void styleListAudioButton(ImageView btn, boolean playing) {
         if (playing) {
             btn.setBackground(UiTheme.ripplePill(host, UiTheme.colors(host).SURFACE_ACTIVE, 0, 18, true));
             btn.setImageResource(R.drawable.ic_audio_stop);
             btn.setColorFilter(UiTheme.colors(host).SURFACE);
+            String desc = tr("正在播放");
+            btn.setContentDescription(desc);
+            btn.setTooltipText(desc);
         } else {
             btn.setBackground(UiTheme.rippleGhost(host, 18));
             btn.setImageResource(R.drawable.ic_audio);
             btn.setColorFilter(UiTheme.colors(host).INK_SECONDARY);
+            String desc = tr("朗读词条");
+            btn.setContentDescription(desc);
+            btn.setTooltipText(desc);
         }
     }
 
-    void styleDetailAudioPill(View container, ImageView icon, TextView label, boolean hasAudio, boolean playing) {
+    void styleDetailAudioButton(ImageView btn, boolean hasAudio, boolean playing) {
         if (!hasAudio) {
-            container.setBackground(UiTheme.rounded(host, UiTheme.colors(host).BG, 20));
-            icon.setImageResource(R.drawable.ic_audio);
-            icon.setColorFilter(UiTheme.colors(host).INK_FAINT);
-            label.setText(tr("暂无录音"));
-            label.setTextColor(UiTheme.colors(host).INK_FAINT);
+            btn.setBackground(UiTheme.ripplePill(host, UiTheme.colors(host).BG, UiTheme.colors(host).BORDER, 18, false));
+            btn.setImageResource(R.drawable.ic_audio);
+            btn.setColorFilter(UiTheme.colors(host).INK_MUTED);
+            String desc = tr("导入离线语音包");
+            btn.setContentDescription(desc);
+            btn.setTooltipText(desc);
         } else if (playing) {
-            container.setBackground(UiTheme.ripplePill(host, UiTheme.colors(host).SURFACE_ACTIVE, 0, 20, true));
-            icon.setImageResource(R.drawable.ic_audio_stop);
-            icon.setColorFilter(UiTheme.colors(host).SURFACE);
-            label.setText(tr("正在播放"));
-            label.setTextColor(UiTheme.colors(host).SURFACE);
+            btn.setBackground(UiTheme.ripplePill(host, UiTheme.colors(host).SURFACE_ACTIVE, 0, 18, true));
+            btn.setImageResource(R.drawable.ic_audio_stop);
+            btn.setColorFilter(UiTheme.colors(host).SURFACE);
+            String desc = tr("正在播放");
+            btn.setContentDescription(desc);
+            btn.setTooltipText(desc);
         } else {
-            container.setBackground(UiTheme.ripplePill(host, UiTheme.colors(host).SURFACE_SUBTLE, UiTheme.colors(host).BORDER, 20, false));
-            icon.setImageResource(R.drawable.ic_audio);
-            icon.setColorFilter(UiTheme.colors(host).INK);
-            label.setText(tr("朗读词条"));
-            label.setTextColor(UiTheme.colors(host).INK);
+            btn.setBackground(UiTheme.ripplePill(host, UiTheme.colors(host).SURFACE_SUBTLE, UiTheme.colors(host).BORDER, 18, false));
+            btn.setImageResource(R.drawable.ic_audio);
+            btn.setColorFilter(UiTheme.colors(host).INK);
+            String desc = tr("朗读词条");
+            btn.setContentDescription(desc);
+            btn.setTooltipText(desc);
         }
     }
 
-    void toggleEntryAudio(JSONObject entry, View containerView, ImageView iconView, TextView labelView, boolean isDetail) {
+    void toggleEntryAudio(JSONObject entry, ImageView btn, boolean isDetail) {
         String id = key(entry);
         if (id.equals(activeAudioEntryId)) {
             stopAudio();
@@ -60,14 +68,11 @@ final class EntryAudio extends DictionaryScreen {
         stopAudio();
         final int gen = ++audioGeneration;
         activeAudioEntryId = id;
-        activeAudioContainer = containerView;
-        activeAudioIcon = iconView;
-        activeAudioLabel = labelView;
+        activeAudioIcon = btn;
         activeAudioIsDetail = isDetail;
-        if (isDetail && containerView != null && iconView != null && labelView != null) {
-            styleDetailAudioPill(containerView, iconView, labelView, true, true);
-        } else if (iconView != null) {
-            styleListAudioButton(iconView, true);
+        if (btn != null) {
+            if (isDetail) styleDetailAudioButton(btn, true, true);
+            else styleListAudioButton(btn, true);
         }
         new Thread(() -> {
             File file = host.store.audio(entry);
@@ -101,14 +106,11 @@ final class EntryAudio extends DictionaryScreen {
         audioGeneration++;
         if (player != null) { player.release(); player = null; }
         activeAudioEntryId = null;
-        if (activeAudioIsDetail && activeAudioContainer != null && activeAudioIcon != null && activeAudioLabel != null) {
-            styleDetailAudioPill(activeAudioContainer, activeAudioIcon, activeAudioLabel, true, false);
-        } else if (activeAudioIcon != null) {
-            styleListAudioButton(activeAudioIcon, false);
+        if (activeAudioIcon != null) {
+            if (activeAudioIsDetail) styleDetailAudioButton(activeAudioIcon, true, false);
+            else styleListAudioButton(activeAudioIcon, false);
         }
-        activeAudioContainer = null;
         activeAudioIcon = null;
-        activeAudioLabel = null;
         activeAudioIsDetail = false;
     }
 

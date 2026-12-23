@@ -2,12 +2,19 @@ package org.example.mongoldictionary;
 import org.json.JSONObject;
 import java.text.Normalizer;
 import java.util.Locale;
-/** Optional transliteration equivalences; other fields and Mongolian controls remain literal. */
+/** Optional transliteration equivalences; FVS/joiners fold for search while NNBSP/MVS stay distinct. */
 public final class SearchRules {
     public static final String[] FIELDS={"mongolian","transliteration","pronunciation_extra","definition"};
+    private static boolean isMongolSearchControl(char c){
+        return (c>='\u180b'&&c<='\u180d')||c=='\u180f'||c=='\u200c'||c=='\u200d';
+    }
     public static String prepare(String s,boolean ignoreCase){
         StringBuilder b=new StringBuilder(s.length());
-        for(int i=0;i<s.length();i++){char c=s.charAt(i);b.append((c>='\u2010'&&c<='\u2015')||c=='\u2212'||c=='\uFF0D'?'-':c);}
+        for(int i=0;i<s.length();i++){
+            char c=s.charAt(i);
+            if(isMongolSearchControl(c))continue;
+            b.append((c>='\u2010'&&c<='\u2015')||c=='\u2212'||c=='\uFF0D'?'-':c);
+        }
         String n=Normalizer.normalize(b.toString().trim(),Normalizer.Form.NFC);
         return ignoreCase?n.toLowerCase(Locale.ROOT):n;
     }
@@ -39,9 +46,12 @@ public final class SearchRules {
         }
         if(field==0){
             OptionalNForms forms=OptionalNForms.get(row);
-            if(forms!=null)return original.equals(forms.plain)
-                    ?new String[]{original,forms.nasal}
-                    :new String[]{original,forms.plain,forms.nasal};
+            if(forms!=null){
+                String plain=prepare(forms.plain,ignoreCase),nasal=prepare(forms.nasal,ignoreCase);
+                return original.equals(plain)
+                        ?new String[]{original,nasal}
+                        :new String[]{original,plain,nasal};
+            }
         }
         if(field!=3)return variants(original,field);
         String display=row.optString("resolved_definition");
@@ -63,13 +73,19 @@ public final class SearchRules {
         return matches(row,query,scope,mode,ignoreCase,false);
     }
     public static boolean matches(JSONObject row,String query,int scope,int mode,boolean ignoreCase,boolean fuzzy){
-        String q=prepare(query,ignoreCase);if(q.isEmpty())return false;
+        return matches(row,query,scope,mode,ignoreCase,fuzzy,false);
+    }
+    public static boolean matches(JSONObject row,String query,int scope,int mode,boolean ignoreCase,boolean fuzzy,boolean foldCyrillic){
+        String rawTrimmed=prepare(query,false);if(rawTrimmed.isEmpty())return false;
+        String q=ignoreCase?prepare(query,true):rawTrimmed;
+        String cyrQ=foldCyrillic&&!ignoreCase?prepare(query,true):q;
         String tq=prepare(TransliterationDisplay.toSearchAscii(query),ignoreCase);
         for(int i=0;i<FIELDS.length;i++){
             if(scope!=0&&scope!=i+1)continue;
-            String target=i==1?tq:q;
+            boolean fieldFold=ignoreCase||(foldCyrillic&&i==2);
+            String target=i==1?tq:(i==2?cyrQ:q);
             // Multiple Cyrillic variants are independent alternatives, not a joined word.
-            String[] variants=fieldVariants(row,i,ignoreCase);
+            String[] variants=fieldVariants(row,i,fieldFold);
             for(String v:variants)if(fuzzy&&i==1?transliterationMatches(v,target,mode):(mode==0?v.startsWith(target):mode==1?v.equals(target):mode==2?v.endsWith(target):v.contains(target)))return true;
         }return false;
     }

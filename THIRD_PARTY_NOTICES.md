@@ -18,9 +18,10 @@
 
 ## 3. 第三方字体
 
-- **Liberation Serif**：随 `app/src/main/assets/fonts/LICENSE` 分发，适用 **SIL Open Font License 1.1**。
-- **Mongolian Universal White（Version 1.00）**：© Copyright Almas Inc. & Delehi Co. Ltd. 2011–2014。字体内嵌名称表标注 `GPL 2.0`，原始说明见 `app/src/main/assets/fonts/NOTICE.txt`。**公开对外分发前，仍需由项目所有者最终核确认该字体的完整适用条款与字体源文件提供义务。**
+- **Charis SIL（Version 6.101）**：Copyright © 1997–2022 SIL International，随 `app/src/main/assets/fonts/LICENSE` 分发，适用 **SIL Open Font License 1.1**，用于国际音标及拉丁/阿尔泰转写衬线排版。
+- **Mongolian Baiti for TH-Fonts（Version 1.00）**：用于传统蒙古文竖排与检索触发词排版（`app/src/main/assets/fonts/MongolianBaiti.ttf`）。该字体文件内嵌名称表仅包含名称与版本标识，未附带明确的开源许可声明；**公开对外分发前，仍需由项目所有者最终核确认其授权范围与再分发条件。**
 
 ## 4. 界面图标与输入指南
 
-- 中英文输入指南结构及说明参考[原词典网站输入指南](http://hkuri.cneas.tohoku.ac.jp/guide/p01/)；对应引导图与纯矢量应用图标由项目所有者整理制作。
+- 界面线性矢量图标基于开源图标库 **[Lucide](https://github.com/lucide-icons/lucide)**（**ISC License**）几何路径绘制并适配为 Android VectorDrawable。
+- 中英文输入指南结构及说明参考[原词典网站输入指南](http://hkuri.cneas.tohoku.ac.jp/guide/p01/)，对应引导图由项目所有者整理制作。

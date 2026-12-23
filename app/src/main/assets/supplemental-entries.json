@@ -34,11 +34,11 @@
   },
   {
     "id": "entry-question-particle-uu",
-    "mongolian": "‍ᠤᠤ",
+    "mongolian": "ᠤᠤ",
     "transliteration": "-uu / -UU",
     "pronunciation": "ʊː, uː, jʊː, juː",
     "pronunciation_extra": "уу\nүү\nюу\nюү",
-    "definition": "〔语〕用于句末，表示疑问，相当于“吗”。阳性词后读 [ʊː]，阴性词后读 [uː]；前词以长元音或复合元音结尾时，分别读 [jʊː]、[juː]。\n例句：ᠲᠠ ᠮᠣᠩᠭᠣᠯ ᠬᠣᠭᠣᠯᠠ ᠢᠳᠡᠬᠦ ᠳᠤᠷᠠᠲᠠᠢ ‍ᠤᠤ?\n你喜欢吃蒙古餐吗？",
+    "definition": "〔语〕用于句末，表示疑问，相当于“吗”。阳性词后读 [ʊː]，阴性词后读 [uː]；前词以长元音或复合元音结尾时，分别读 [jʊː]、[juː]。\n例句：ᠲᠠ ᠮᠣᠩᠭᠣᠯ ᠬᠣᠭᠣᠯᠠ ᠢᠳᠡᠬᠦ ᠳᠤᠷᠠᠲᠠᠢ ᠤᠤ?\n你喜欢吃蒙古餐吗？",
     "references": [],
     "audio_urls": [],
     "confirmed_by": "user",
@@ -70,7 +70,7 @@
     "definition_provenance": "User-supplied independent adjective gloss; source headword has no standalone definition."
   },
   {
-    "mongolian": "‍ᠬᠣᠢ ᠬᠣᠢᠨ᠎ᠠ",
+    "mongolian": "ᠬᠣᠢ ᠬᠣᠢᠨ᠎ᠠ",
     "transliteration": "qoi qoin_a",
     "pronunciation": "",
     "pronunciation_extra": "",
@@ -404,7 +404,7 @@
   },
   {
     "id": "entry-a1-supplement-a1-181-1",
-    "mongolian": "ᠳ᠋ᠣᠺᠲ᠋ᠣᠷᠠᠨᠲ᠋",
+    "mongolian": "ᠳ᠋ᠣᠺᠲ᠋ᠣᠷᠠᠨᠲ",
     "transliteration": "DoKToranT",
     "pronunciation": "",
     "pronunciation_extra": "докторант",
@@ -521,7 +521,7 @@
   },
   {
     "id": "entry-a1-supplement-a1-300-1",
-    "mongolian": "ᠮᠠᠭᠢᠰᠲ᠋ᠷᠠᠨᠲ᠋",
+    "mongolian": "ᠮᠠᠭᠢᠰᠲ᠋ᠷᠠᠨᠲ",
     "transliteration": "magisTranT",
     "pronunciation": "",
     "pronunciation_extra": "магистрант",
@@ -703,7 +703,7 @@
   },
   {
     "id": "entry-a1-supplement-a1-441-1",
-    "mongolian": "ᠰᠫᠣᠷᠲ᠋",
+    "mongolian": "ᠰᠫᠣᠷᠲ",
     "transliteration": "sporT",
     "pronunciation": "",
     "pronunciation_extra": "спорт",
@@ -2029,7 +2029,7 @@
   },
   {
     "id": "entry-modern-093-internet",
-    "mongolian": "ᠢᠨᠲ᠋ᠧᠷᠨᠧᠲ᠋",
+    "mongolian": "ᠢᠨᠲ᠋ᠧᠷᠨᠧᠲ",
     "transliteration": "inTErnET",
     "pronunciation": "",
     "pronunciation_extra": "интернэт",
@@ -2120,7 +2120,7 @@
   },
   {
     "id": "entry-modern-093-robot",
-    "mongolian": "ᠷᠣᠪᠣᠲ᠋",
+    "mongolian": "ᠷᠣᠪᠣᠲ",
     "transliteration": "roboT",
     "pronunciation": "",
     "pronunciation_extra": "робот",
@@ -2211,7 +2211,7 @@
   },
   {
     "id": "entry-modern-093-valyut",
-    "mongolian": "ᠸᠠᠯᠢᠦ᠋ᠲ᠋",
+    "mongolian": "ᠸᠠᠯᠢᠦ᠋ᠲ",
     "transliteration": "waliU'T",
     "pronunciation": "",
     "pronunciation_extra": "валют",
@@ -2250,7 +2250,7 @@
   },
   {
     "id": "entry-modern-093-eksport",
-    "mongolian": "ᠧᠺᠰᠫᠣᠷᠲ᠋",
+    "mongolian": "ᠧᠺᠰᠫᠣᠷᠲ",
     "transliteration": "EKsporT",
     "pronunciation": "",
     "pronunciation_extra": "экспорт",
@@ -2263,7 +2263,7 @@
   },
   {
     "id": "entry-modern-093-import",
-    "mongolian": "ᠢᠮᠫᠣᠷᠲ᠋",
+    "mongolian": "ᠢᠮᠫᠣᠷᠲ",
     "transliteration": "imporT",
     "pronunciation": "",
     "pronunciation_extra": "импорт",
@@ -2289,7 +2289,7 @@
   },
   {
     "id": "entry-modern-093-menejment",
-    "mongolian": "ᠮᠧᠨᠧᠵᠮᠧᠨᠲ᠋",
+    "mongolian": "ᠮᠧᠨᠧᠵᠮᠧᠨᠲ",
     "transliteration": "mEnEjmEnT",
     "pronunciation": "",
     "pronunciation_extra": "менежмент",
@@ -2380,7 +2380,7 @@
   },
   {
     "id": "entry-modern-093-parlament",
-    "mongolian": "ᠫᠠᠷᠯᠠᠮᠧᠨᠲ᠋",
+    "mongolian": "ᠫᠠᠷᠯᠠᠮᠧᠨᠲ",
     "transliteration": "parlamEnT",
     "pronunciation": "",
     "pronunciation_extra": "парламент",
@@ -2484,7 +2484,7 @@
   },
   {
     "id": "entry-modern-093-lift",
-    "mongolian": "ᠯᠢᠹᠲ᠋",
+    "mongolian": "ᠯᠢᠹᠲ",
     "transliteration": "lifT",
     "pronunciation": "",
     "pronunciation_extra": "лифт",
@@ -2929,7 +2929,7 @@
   },
   {
     "id": "entry-modern-094-supermarket",
-    "mongolian": "ᠰᠦ᠋ᠫᠧᠷᠮᠠᠷᠺᠧᠲ᠋",
+    "mongolian": "ᠰᠦ᠋ᠫᠧᠷᠮᠠᠷᠺᠧᠲ",
     "transliteration": "sU'pErmarKET",
     "pronunciation": "",
     "pronunciation_extra": "супермаркет",
@@ -3111,7 +3111,7 @@
   },
   {
     "id": "entry-modern-094-programmist",
-    "mongolian": "ᠫᠷᠣᠭᠷᠠᠮᠮᠢᠰᠲ᠋",
+    "mongolian": "ᠫᠷᠣᠭᠷᠠᠮᠮᠢᠰᠲ",
     "transliteration": "programmisT",
     "pronunciation": "",
     "pronunciation_extra": "программист",
@@ -3150,7 +3150,7 @@
   },
   {
     "id": "entry-modern-094-anket",
-    "mongolian": "ᠠᠩᠺᠧᠲ᠋",
+    "mongolian": "ᠠᠩᠺᠧᠲ",
     "transliteration": "angKET",
     "pronunciation": "",
     "pronunciation_extra": "анкет",
@@ -3189,7 +3189,7 @@
   },
   {
     "id": "entry-modern-094-vebsait",
-    "mongolian": "ᠸᠧᠪᠰᠠᠢᠲ᠋",
+    "mongolian": "ᠸᠧᠪᠰᠠᠢᠲ",
     "transliteration": "wEbsaiT",
     "pronunciation": "",
     "pronunciation_extra": "вэбсайт",
@@ -3215,7 +3215,7 @@
   },
   {
     "id": "entry-modern-094-podkast",
-    "mongolian": "ᠫᠣᠳ᠋ᠺᠠᠰᠲ᠋",
+    "mongolian": "ᠫᠣᠳ᠋ᠺᠠᠰᠲ",
     "transliteration": "poDKasT",
     "pronunciation": "",
     "pronunciation_extra": "подкаст",
@@ -3475,7 +3475,7 @@
   },
   {
     "id": "entry-modern-094-zeeliin-kart",
-    "mongolian": "ᠵᠡᠭᠡᠯᠢ ᠶᠢᠨ ᠺᠠᠷᠲ᠋",
+    "mongolian": "ᠵᠡᠭᠡᠯᠢ ᠶᠢᠨ ᠺᠠᠷᠲ",
     "transliteration": "jegeli-yin KarT",
     "pronunciation": "",
     "pronunciation_extra": "зээлийн карт",

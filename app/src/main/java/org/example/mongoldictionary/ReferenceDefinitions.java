@@ -60,6 +60,13 @@ final class ReferenceDefinitions {
    byId.put(row.optString("id"),row);
   }
 
+  streamArray(assets,"pronunciation-corrections.json","Trailing pronunciation data",c->{
+   JSONObject row=byId.get(c.getString("id"));
+   if(row!=null&&row.optString("transliteration").equals(c.getString("transliteration"))&&row.optString("pronunciation").equals(c.getString("from"))){
+    row.put("pronunciation",c.getString("to"));
+   }
+  });
+
   // Spelling overlays may be keyed to the pre-correction transcription.
   Map<String,String> priorTranscriptions=new HashMap<>();
   streamArray(assets,"headword-corrections.json","Trailing headword correction data",c->{

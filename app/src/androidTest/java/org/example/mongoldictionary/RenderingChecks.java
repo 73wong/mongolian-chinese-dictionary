@@ -97,6 +97,7 @@ public class RenderingChecks extends LocalImport {
     }
     private void checkPixels(String text) {
         TextView nativeText = new TextView(getTargetContext());
+        nativeText.setPaintFlags(nativeText.getPaintFlags() | android.graphics.Paint.SUBPIXEL_TEXT_FLAG);
         nativeText.setTextSize(34);
         nativeText.setIncludeFontPadding(false);
         nativeText.setTextColor(UiTheme.colors(getTargetContext()).INK);

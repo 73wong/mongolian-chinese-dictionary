@@ -59,8 +59,9 @@ final class OptionalNChecks {
         ui(instrumentation, () -> host.detailScreen.detail(numu));
         ui(instrumentation, () -> {
             check(text(host.root, "[nʊm]") != null, "Reference entry missing target IPA fallback");
+            check(text(host.root, "朗读词条") == null && text(host.root, "暂无录音") == null, "Detail audio must be icon-only");
             if (!BuildConfig.LITE || host.store.voice.installed()) {
-                check(text(host.root, "朗读词条") != null, "Reference entry missing target audio fallback");
+                check(desc(host.root, "朗读词条") != null, "Reference entry missing target audio fallback");
             }
             VerticalTextView def = findDefinitionView(host.root);
             check(def != null, "Missing definition view");

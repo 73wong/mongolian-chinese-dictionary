@@ -10,6 +10,7 @@ LEGACY_ALIASES = [('entry-1b99bb94-7b3d-526b-81b2-9657f0014505','entry-7a0b1cc0-
 def read(name): return json.loads((ASSETS/name).read_text())
 _STRIP_CHARS = ''.join(map(chr, range(33)))
 _HYPHEN_TRANS = str.maketrans({chr(c): '-' for c in (*range(0x2010, 0x2016), 0x2212, 0xFF0D)})
+_MONGOL_CTRL_TRANS = str.maketrans('', '', '\u180b\u180c\u180d\u180f\u200c\u200d')
 _FUZZY_TRANS = str.maketrans({'u': 'o', 'U': 'O', 'd': 't', 'g': 'k'})
 _WITH_N_RE = re.compile('[ᠠ-ᡂ][᠋-᠍ᠠ-ᡂ]*᠎?[ᠠ-ᠦ]')
 _SENSE_RE = re.compile(r'[①-⑳]|〔[^〕]+〕')
@@ -17,7 +18,7 @@ _TAG_PAREN_RE = re.compile(r'〈[^〉]+〉|\([^)]*\)')
 _GLOSS_SPLIT_RE = re.compile(r'[：。；（]')
 _REF_MARK_RE = re.compile(r'[⇒→＝]')
 def prepare(s):
-    stripped = s.translate(_HYPHEN_TRANS).strip(_STRIP_CHARS)
+    stripped = s.translate(_HYPHEN_TRANS).translate(_MONGOL_CTRL_TRANS).strip(_STRIP_CHARS)
     return stripped if stripped.isascii() else unicodedata.normalize('NFC', stripped)
 def fuzzy(s): return s.translate(_FUZZY_TRANS)
 OPTIONAL_N = '(᠊ᠨ)'
@@ -126,11 +127,12 @@ def build():
             r.pop(dead_key, None)
         db.execute('INSERT INTO entries VALUES(?,?,?)',(pos,r['id'],dumps(r,ensure_ascii=False,separators=(',',':'))))
         resolved_disp = r.get('resolved_definition','')
+        nasal_key = prepare(nasal) if nasal else ''
         for field,name in ((1,'mongolian'),(2,'transliteration'),(3,'pronunciation_extra'),(4,'definition')):
             v=prepare(r.get(name,''))
             if field==2 and r.get('transliteration_aliases'):
                 v+=' / '+prepare(r['transliteration_aliases'])
-            for n in search_variants(v,field,resolved_disp,nasal):
+            for n in search_variants(v,field,resolved_disp,nasal_key):
                 c=n.lower();db.execute('INSERT INTO search_values VALUES(?,?,?,?,?,?)',(pos,field,n,c,fuzzy(n) if field==2 else None,fuzzy(c) if field==2 else None))
     for col in ['n','c','f','fc']:db.execute(f'CREATE INDEX search_{col} ON search_values({col},field,pos)' + (' WHERE field=2' if col in ['f','fc'] else ''))
     db.commit();db.close();temp.replace(target)
