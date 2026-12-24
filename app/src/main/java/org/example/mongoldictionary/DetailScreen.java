@@ -47,113 +47,102 @@ final class DetailScreen extends DictionaryScreen {
         scroll.addView(content);
         host.root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
-        // 1. Swiss Architectural Hero Headword Card
-        // Single-instance layout that dynamically follows the vertical Mongolian script's actual footprint:
-        // narrow (1-2 cols) stays compact side-by-side; wider (3+ cols or long metadata) expands to full-width stacked
-        // at full 36sp so future Cyrillic + IPA always have generous room, with zero throwaway View allocations.
-        String mongolianHead = field(e, "mongolian");
+        // 1. Unified Figure-1 Sheet Card:
+        // Tall vertical Traditional Mongolian pillar on the left | full-height divider | right tier (Latin/Cyrillic/IPA) — horizontal divider — tall vertical definition
+        String mongolianHead = field(e, "mongolian").trim();
         String trFormatted = TransliterationDisplay.format(host, field(e, "transliteration"));
         String cyr = field(e, "pronunciation_extra").replace("\n", ", ").trim();
         String ipaRaw = ReferenceDefinitions.ipa(e);
 
         int screenWidthDp = host.getResources().getConfiguration().screenWidthDp;
+        int screenHeightDp = host.getResources().getConfiguration().screenHeightDp;
         int columnWidthPx = screenWidthDp >= 720 ? dp(680) : host.getResources().getDisplayMetrics().widthPixels;
         int cardTotalW = Math.max(dp(260), columnWidthPx - dp(36));
-        int sideInnerW = cardTotalW - dp(30);    // 12dp left + 18dp right (VerticalTextView already has 12dp inset)
-        int stackedInnerW = cardTotalW - dp(32); // 16dp left + 16dp right
-        // Reserve 25dp divider + at least 184dp for translit/Cyrillic/IPA so side-by-side never cramps right metadata
-        int sideMaxMonW = Math.max(dp(84), Math.min((int) (sideInnerW * 0.40f), sideInnerW - dp(25) - dp(184)));
+        int minRightW = Math.max(dp(196), (int) (cardTotalW * 0.56f));
+        int maxRailW = Math.max(dp(84), cardTotalW - dp(26) - minRightW - dp(21));
+        int defHeightDp = Math.max(320, Math.min(540, screenHeightDp - 290));
+        int railHeightDp = Math.max(240, Math.min(480, screenHeightDp - 220));
 
         final boolean hasAudio = host.store.hasAudio(e);
         final boolean showVoiceImport = !hasAudio && BuildConfig.LITE && !ReferenceDefinitions.audioFile(e).isEmpty() && !host.store.voice.installed();
         final boolean showAudioBtn = hasAudio || showVoiceImport;
 
         OptionalNForms forms = OptionalNForms.get(e);
-        View headMon;
-        int desiredMonW;
-        boolean stacked;
+        View headMon = null;
+        int desiredMonW = 0;
         if (forms != null) {
-            OptionalNHead pair = new OptionalNHead(host, forms);
+            OptionalNHead pair = new OptionalNHead(host, forms, 36, 56);
+            if (pair.desiredWidth > maxRailW) {
+                pair = new OptionalNHead(host, forms, 32, 48);
+            }
             headMon = pair;
             desiredMonW = pair.desiredWidth;
-            android.text.TextPaint measure = new android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-            measure.setTextSize(android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP,
-                    20, host.getResources().getDisplayMetrics()));
-            measure.setTypeface(UiTheme.serif(host));
-            float metaWidth = Math.max(measure.measureText(trFormatted) + (showAudioBtn ? dp(44) : 0), measure.measureText(ipaRaw));
-            measure.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-            metaWidth = Math.max(metaWidth, measure.measureText(cyr));
-            stacked = desiredMonW + dp(25) + Math.max(dp(114), metaWidth + dp(4)) > sideInnerW;
-        } else {
-            VerticalTextView single = new VerticalTextView(host, mongolianHead, 36, 168, false)
-                    .setTrimHeight(96).setCenterVertically(true);
-            desiredMonW = (int)Math.ceil(single.getContentWidth());
-            boolean longMeta = trFormatted.length() > (showAudioBtn ? 18 : 24) || cyr.length() > 24 || ipaRaw.length() > 26;
-            stacked = desiredMonW > sideMaxMonW || (desiredMonW > dp(104) && longMeta);
-            if (stacked && desiredMonW > stackedInnerW) {
-                int fittedSp = Math.max(22, (int)Math.floor(36f * stackedInnerW / desiredMonW));
-                single = new VerticalTextView(host, mongolianHead, fittedSp, 196, false)
-                        .setTrimHeight(96).setCenterVertically(true);
-                desiredMonW = (int)Math.ceil(single.getContentWidth());
+        } else if (!mongolianHead.isEmpty()) {
+            String[] words = mongolianHead.split("\\s+");
+            int wordCount = words.length;
+            int maxCols = wordCount <= 2 ? 1 : (wordCount <= 5 ? 2 : 3);
+            int[] sizes = wordCount <= 3 ? new int[]{36, 32, 28, 24} : new int[]{32, 28, 25, 22};
+            int railMaxH = dp(railHeightDp);
+            VerticalTextView chosen = null;
+            for (int i = 0; i < sizes.length; i++) {
+                int sp = sizes[i];
+                float gapDp = Math.max(8f, sp * 0.34f);
+                VerticalTextView cand = VerticalTextView.createHeadRail(host, mongolianHead, sp, railHeightDp, maxCols, 6f, gapDp, 0.36f);
+                chosen = cand;
+                if (cand.getContentWidth() <= maxRailW && cand.getContentHeight() <= railMaxH) {
+                    break;
+                }
             }
-            headMon = single;
+            headMon = chosen;
+            desiredMonW = (int) Math.ceil(chosen.getContentWidth());
         }
 
-        LinearLayout heroCard = host.cardContainer(content, 2);
-        heroCard.setBaselineAligned(false);
+        LinearLayout sheetCard = host.cardContainer(content, 2);
+        sheetCard.setOrientation(LinearLayout.HORIZONTAL);
+        sheetCard.setBaselineAligned(false);
+        sheetCard.setPadding(dp(12), dp(14), dp(14), dp(16));
 
-        LinearLayout metaCol = new LinearLayout(host);
-        metaCol.setOrientation(LinearLayout.VERTICAL);
-
-        if (!stacked) {
-            heroCard.setOrientation(LinearLayout.HORIZONTAL);
-            heroCard.setGravity(Gravity.CENTER_VERTICAL);
-            heroCard.setPadding(dp(12), dp(14), dp(18), dp(14));
-            int monBoxW = Math.max(dp(56), desiredMonW);
-            heroCard.addView(headMon, new LinearLayout.LayoutParams(monBoxW, -2));
+        if (headMon != null) {
+            FrameLayout leftRail = new FrameLayout(host);
+            leftRail.setMinimumWidth(dp(56));
+            int railSlotW = desiredMonW > maxRailW ? maxRailW : Math.max(dp(56), desiredMonW);
+            if (desiredMonW > maxRailW) {
+                HorizontalScrollView railScroll = new HorizontalScrollView(host);
+                railScroll.setHorizontalScrollBarEnabled(false);
+                railScroll.addView(headMon, new FrameLayout.LayoutParams(desiredMonW, -2));
+                FrameLayout.LayoutParams sLp = new FrameLayout.LayoutParams(maxRailW, -2);
+                sLp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+                sLp.topMargin = dp(4);
+                leftRail.addView(railScroll, sLp);
+            } else {
+                FrameLayout.LayoutParams mLp = new FrameLayout.LayoutParams(desiredMonW, -2);
+                mLp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+                mLp.topMargin = dp(4);
+                leftRail.addView(headMon, mLp);
+            }
+            sheetCard.addView(leftRail, new LinearLayout.LayoutParams(railSlotW, -1));
 
             View vDivider = new View(host);
             vDivider.setBackgroundColor(UiTheme.colors(host).HAIRLINE);
-            LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(dp(1), -1);
-            divLp.setMargins(dp(8), dp(6), dp(16), dp(6));
-            heroCard.addView(vDivider, divLp);
-
-            metaCol.setGravity(Gravity.CENTER_VERTICAL);
-            heroCard.addView(metaCol, new LinearLayout.LayoutParams(0, -2, 1));
-        } else {
-            heroCard.setOrientation(LinearLayout.VERTICAL);
-            heroCard.setPadding(dp(16), dp(10), dp(16), dp(18));
-            if (desiredMonW > stackedInnerW) {
-                HorizontalScrollView fallbackScroll = new HorizontalScrollView(host);
-                fallbackScroll.setHorizontalScrollBarEnabled(true);
-                fallbackScroll.addView(headMon, new FrameLayout.LayoutParams(desiredMonW, -2));
-                heroCard.addView(fallbackScroll, new LinearLayout.LayoutParams(-1, -2));
-            } else {
-                LinearLayout.LayoutParams monLp = new LinearLayout.LayoutParams(desiredMonW, -2);
-                monLp.gravity = Gravity.CENTER_HORIZONTAL;
-                heroCard.addView(headMon, monLp);
-            }
-
-            View hDivider = UiTheme.hairline(host);
-            LinearLayout.LayoutParams hDivLp = new LinearLayout.LayoutParams(-1, dp(1));
-            hDivLp.setMargins(0, dp(8), 0, dp(14));
-            heroCard.addView(hDivider, hDivLp);
-
-            metaCol.setGravity(Gravity.START);
-            heroCard.addView(metaCol, new LinearLayout.LayoutParams(-1, -2));
+            LinearLayout.LayoutParams vDivLp = new LinearLayout.LayoutParams(dp(1), -1);
+            vDivLp.setMargins(dp(8), dp(2), dp(12), dp(2));
+            sheetCard.addView(vDivider, vDivLp);
         }
 
-        // Keep transliteration, Cyrillic, and IPA strictly the same font size (20sp), with icon-only audio on top row
-        final float metaSizeSp = 20f;
+        LinearLayout rightCol = new LinearLayout(host);
+        rightCol.setOrientation(LinearLayout.VERTICAL);
+        rightCol.setGravity(Gravity.TOP);
+        sheetCard.addView(rightCol, new LinearLayout.LayoutParams(0, -2, 1));
 
+        // Top-right metadata block in natural language order: Latin -> Cyrillic -> [IPA]
         LinearLayout topMetaRow = new LinearLayout(host);
         topMetaRow.setOrientation(LinearLayout.HORIZONTAL);
-        topMetaRow.setGravity(Gravity.CENTER_VERTICAL);
+        topMetaRow.setGravity(Gravity.TOP);
 
         TextView headTr = HorizontalSelection.create(host);
         headTr.setText(trFormatted);
         headTr.setTypeface(UiTheme.serif(host));
-        headTr.setTextSize(metaSizeSp);
+        headTr.setTextSize(19f);
         headTr.setLineSpacing(0, 1.15f);
         headTr.setTextColor(UiTheme.colors(host).INK);
         topMetaRow.addView(headTr, new LinearLayout.LayoutParams(0, -2, 1));
@@ -169,44 +158,47 @@ final class DetailScreen extends DictionaryScreen {
             } else {
                 audioBtn.setOnClickListener(v -> host.settingsPage());
             }
-            LinearLayout.LayoutParams abLp = new LinearLayout.LayoutParams(dp(36), dp(36));
+            LinearLayout.LayoutParams abLp = new LinearLayout.LayoutParams(dp(34), dp(34));
             abLp.leftMargin = dp(8);
             topMetaRow.addView(audioBtn, abLp);
         }
-        metaCol.addView(topMetaRow, new LinearLayout.LayoutParams(-1, -2));
+        rightCol.addView(topMetaRow, new LinearLayout.LayoutParams(-1, -2));
 
         if (!cyr.isEmpty()) {
             TextView cyrView = HorizontalSelection.create(host);
             cyrView.setText(cyr);
-            cyrView.setTextSize(metaSizeSp);
+            cyrView.setTextSize(18f);
             cyrView.setLineSpacing(0, 1.15f);
-            cyrView.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            cyrView.setTypeface(Typeface.DEFAULT);
             cyrView.setTextColor(UiTheme.colors(host).INK_BODY);
-            LinearLayout.LayoutParams cyrLp = new LinearLayout.LayoutParams(-2, -2);
-            cyrLp.topMargin = dp(6);
-            metaCol.addView(cyrView, cyrLp);
+            LinearLayout.LayoutParams cyrLp = new LinearLayout.LayoutParams(-1, -2);
+            cyrLp.topMargin = dp(5);
+            rightCol.addView(cyrView, cyrLp);
         }
 
         if (!ipaRaw.isEmpty()) {
             TextView ipaView = HorizontalSelection.create(host);
             ipaView.setText(PronunciationDisplay.format(ipaRaw));
             ipaView.setTypeface(UiTheme.serif(host));
-            ipaView.setTextSize(metaSizeSp);
+            ipaView.setTextSize(16.5f);
             ipaView.setLineSpacing(0, 1.15f);
             ipaView.setTextColor(UiTheme.colors(host).INK_MUTED);
-            LinearLayout.LayoutParams ipaLp = new LinearLayout.LayoutParams(-2, -2);
-            ipaLp.topMargin = dp(6);
-            metaCol.addView(ipaView, ipaLp);
+            LinearLayout.LayoutParams ipaLp = new LinearLayout.LayoutParams(-1, -2);
+            ipaLp.topMargin = dp(5);
+            rightCol.addView(ipaView, ipaLp);
         }
 
-        // 2. Editorial Definition & Examples Card (dynamic viewport height + trimmed fit avoids both premature breaks and empty voids)
-        LinearLayout defCard = host.cardContainer(content, 12);
+        View hDivider = UiTheme.hairline(host);
+        LinearLayout.LayoutParams hDivLp = new LinearLayout.LayoutParams(-1, dp(1));
+        hDivLp.setMargins(0, dp(12), 0, dp(8));
+        rightCol.addView(hDivider, hDivLp);
+
         LinearLayout defHeader = new LinearLayout(host);
         defHeader.setGravity(Gravity.CENTER_VERTICAL);
-        defHeader.setPadding(dp(18), dp(12), dp(18), dp(11));
+        defHeader.setPadding(0, 0, 0, dp(4));
         TextView defTitle = new TextView(host);
         defTitle.setText(tr("释义与例句"));
-        defTitle.setTextSize(12);
+        defTitle.setTextSize(11);
         defTitle.setLetterSpacing(0.08f);
         defTitle.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         defTitle.setTextColor(UiTheme.colors(host).INK_MUTED);
@@ -217,24 +209,21 @@ final class DetailScreen extends DictionaryScreen {
         swipeHint.setTextColor(UiTheme.colors(host).INK_MUTED);
         swipeHint.setVisibility(View.GONE);
         defHeader.addView(swipeHint);
-        defCard.addView(defHeader);
-        defCard.addView(UiTheme.hairline(host));
+        rightCol.addView(defHeader, new LinearLayout.LayoutParams(-1, -2));
 
         final HorizontalScrollView panel = new HorizontalScrollView(host);
         panel.setHorizontalScrollBarEnabled(true);
-        panel.setPadding(dp(8), dp(6), dp(8), dp(10));
-        int screenHeightDp = host.getResources().getConfiguration().screenHeightDp;
-        int defHeightDp = Math.max(320, Math.min(540, screenHeightDp - 290));
-        final VerticalTextView defView = new VerticalTextView(host, field(e, "definition"), 22, defHeightDp, true)
-                .setTrimHeight(120)
+        panel.setPadding(0, dp(2), dp(2), dp(4));
+        final VerticalTextView defView = new VerticalTextView(host, field(e, "definition"), 20, defHeightDp, true)
+                .setTrimHeight(96)
                 .annotate(e);
         panel.addView(defView, new ViewGroup.LayoutParams(-2, -2));
         panel.post(() -> {
-            if (defView.getContentWidth() > panel.getWidth() - dp(16)) {
+            if (defView.getContentWidth() > panel.getWidth() - dp(4)) {
                 swipeHint.setVisibility(View.VISIBLE);
             }
         });
-        defCard.addView(panel, new LinearLayout.LayoutParams(-1, -2));
+        rightCol.addView(panel, new LinearLayout.LayoutParams(-1, -2));
     }
 
     private void updateDetailStar(ImageView btn, JSONObject e) {

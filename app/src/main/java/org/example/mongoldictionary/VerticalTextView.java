@@ -44,6 +44,7 @@ public final class VerticalTextView extends View {
     private float maxColumnBottom;
     private float minTrimHeight;
     private boolean centerVertically;
+    private boolean interactive = true;
     private final boolean useVertPunct;
 
     static final class Piece {
@@ -139,6 +140,16 @@ public final class VerticalTextView extends View {
     }
 
     public VerticalTextView(Context context, String text, int sizeSp, int heightDp, boolean highlightSyntax) {
+        this(context, text, sizeSp, heightDp, highlightSyntax, 12f, 10f, 0, 0f);
+    }
+
+    /** Creates a compact, balanced-column vertical Mongolian rail for list and detail headers. */
+    static VerticalTextView createHeadRail(Context context, String text, int sizeSp, int maxHeightDp, int maxCols, float insetDp, float gapDp, float wordGapRatio) {
+        return new VerticalTextView(context, text, sizeSp, Math.round(maxHeightDp), false, insetDp, gapDp, maxCols, wordGapRatio);
+    }
+
+    private VerticalTextView(Context context, String text, int sizeSp, int heightDp, boolean highlightSyntax,
+                             float insetDp, float gapDp, int balancedMaxCols, float customWordGapRatio) {
         super(context);
         this.highlightSyntax = highlightSyntax;
         source = text;
@@ -163,12 +174,13 @@ public final class VerticalTextView extends View {
         ipaMarkerPaint.setStrokeWidth(density);
         ipaMarkerPaint.setPathEffect(new DashPathEffect(new float[]{5, 4}, 0));
 
-        inset = 12 * density;
-        gap = 10 * density;
+        inset = insetDp * density;
+        gap = gapDp * density;
 
         boolean inPos = false, inDomain = false;
         int offset = 0;
-        for (String token : tokens(text)) {
+        List<String> tokenList = balancedMaxCols > 0 ? headRailTokens(text) : tokens(text);
+        for (String token : tokenList) {
             int cp = token.codePointAt(0);
             int color = UiTheme.colors(getContext()).INK;
             boolean bold = false;
@@ -186,25 +198,43 @@ public final class VerticalTextView extends View {
                 if (token.equals("〕")) inPos = false;
                 else if (token.equals("〉")) inDomain = false;
             }
-            Piece piece = new Piece(context, token, isSideways(cp), paint, mongolPaint, uprightHeight, baselineOffset, textSizePx, color, bold, useVertPunct);
+            boolean sideways = balancedMaxCols > 0 ? (!"\n".equals(token) && !isWhitespace(token)) : isSideways(cp);
+            Piece piece = new Piece(context, token, sideways, paint, mongolPaint, uprightHeight, baselineOffset, textSizePx, color, bold, useVertPunct);
             piece.start = offset;
             offset += token.length();
             pieces.add(piece);
         }
 
-        contentHeight = heightDp * density;
-        for (Piece piece : pieces) contentHeight = Math.max(contentHeight, piece.advance + 2 * inset);
-        for (int i = 0; i < pieces.size();) {
-            int end = groupEnd(i);
-            float height = 0;
-            for (int j = i; j < end; j++) height += pieces.get(j).advance;
-            contentHeight = Math.max(contentHeight, height + 2 * inset);
-            i = end;
+        if (balancedMaxCols > 0) {
+            arrangeBalanced(heightDp * density, balancedMaxCols,
+                    customWordGapRatio > 0f ? textSizePx * customWordGapRatio : paint.measureText(" "));
+        } else {
+            contentHeight = heightDp * density;
+            for (Piece piece : pieces) contentHeight = Math.max(contentHeight, piece.advance + 2 * inset);
+            for (int i = 0; i < pieces.size();) {
+                int end = groupEnd(i);
+                float height = 0;
+                for (int j = i; j < end; j++) height += pieces.get(j).advance;
+                contentHeight = Math.max(contentHeight, height + 2 * inset);
+                i = end;
+            }
+            arrange();
         }
-        arrange();
-        setOnLongClickListener(v -> selectWord(downX, downY));
+        setOnLongClickListener(v -> interactive && selectWord(downX, downY));
         setContentDescription(text);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
+    }
+
+    /** Disables selection gestures when embedded inside clickable list rows. */
+    VerticalTextView setInteractive(boolean interactive) {
+        this.interactive = interactive;
+        if (!interactive) {
+            setOnLongClickListener(null);
+            setLongClickable(false);
+            setClickable(false);
+            setFocusable(false);
+        }
+        return this;
     }
 
     public VerticalTextView setCenterVertically(boolean center) {
@@ -276,6 +306,7 @@ public final class VerticalTextView extends View {
     }
 
     @Override public boolean onTouchEvent(MotionEvent event) {
+        if (!interactive) return false;
         if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
             dismissing = selecting();
             downX = event.getX();
@@ -389,12 +420,35 @@ public final class VerticalTextView extends View {
         return result;
     }
 
+    /** Keeps Mongolian headwords and optional -(᠊n) endings in single MongolianBaiti shaping runs. */
+    private static List<String> headRailTokens(String text) {
+        List<String> result = new ArrayList<>();
+        int start = 0;
+        while (start < text.length()) {
+            char ch = text.charAt(start);
+            if (ch == ' ' || ch == '\t' || ch == '\n') {
+                result.add(String.valueOf(ch));
+                start++;
+            } else {
+                int end = start + 1;
+                while (end < text.length()) {
+                    char next = text.charAt(end);
+                    if (next == ' ' || next == '\t' || next == '\n') break;
+                    end++;
+                }
+                result.add(text.substring(start, end));
+                start = end;
+            }
+        }
+        return result;
+    }
+
     private static boolean mongolian(String value) {
         boolean letter = false;
         for (int i = 0; i < value.length();) {
             int cp = value.codePointAt(i);
             if (cp >= 0x1800 && cp <= 0x18af) letter = true;
-            else if (cp != 0x202f && cp != 0x200d && cp != 0x200c) return false;
+            else if (cp != 0x202f && cp != 0x200d && cp != 0x200c && cp != '(' && cp != ')') return false;
             i += Character.charCount(cp);
         }
         return letter;
@@ -491,6 +545,131 @@ public final class VerticalTextView extends View {
             i++;
         }
         return Math.max(start + 1, i);
+    }
+
+    private void arrangeBalanced(float targetHeightPx, int maxCols, float wordGap) {
+        List<List<Piece>> segments = new ArrayList<>();
+        List<Piece> current = new ArrayList<>();
+        for (Piece p : pieces) {
+            if (isWhitespace(p.text) || p.text.equals("\n")) {
+                if (!current.isEmpty()) {
+                    segments.add(current);
+                    current = new ArrayList<>();
+                }
+            } else {
+                current.add(p);
+            }
+        }
+        if (!current.isEmpty()) segments.add(current);
+        if (segments.isEmpty()) {
+            maxColumnBottom = inset;
+            contentHeight = Math.max(inset * 2, textSizePx + inset * 2);
+            contentWidth = textSizePx + inset * 2;
+            return;
+        }
+        int n = segments.size();
+        float[] segH = new float[n];
+        float[] segW = new float[n];
+        for (int i = 0; i < n; i++) {
+            float h = 0f, w = 0f;
+            for (Piece p : segments.get(i)) {
+                h += p.advance;
+                w = Math.max(w, p.breadth);
+            }
+            segH[i] = h;
+            segW[i] = w;
+        }
+
+        int capCols = Math.max(1, Math.min(maxCols, n));
+        int[] bestSplit = null;
+        float bestMaxH = Float.MAX_VALUE;
+        for (int cols = 1; cols <= capCols; cols++) {
+            int[] split = partitionBalanced(segH, cols, wordGap);
+            float maxH = 0f;
+            for (int c = 0; c < cols; c++) {
+                float ch = spanHeight(segH, split[c], split[c + 1], wordGap);
+                if (ch > maxH) maxH = ch;
+            }
+            bestSplit = split;
+            bestMaxH = maxH;
+            if (maxH <= targetHeightPx - 2 * inset) break;
+        }
+
+        float density = getResources().getDisplayMetrics().density;
+        Paint.FontMetrics mFm = mongolPaint.getFontMetrics();
+        float leftOverhang = Math.max(0f, (mFm.bottom - mFm.descent) - mongolSpineShift);
+        float rightOverhang = Math.max(0f, (mFm.ascent - mFm.top) + mongolSpineShift);
+        float hInset = Math.max(inset, Math.max(leftOverhang, rightOverhang) + 3f * density);
+
+        int colsCount = bestSplit.length - 1;
+        float x = hInset;
+        maxColumnBottom = inset;
+        for (int c = 0; c < colsCount; c++) {
+            float y = inset;
+            float breadth = textSizePx;
+            List<Piece> colPieces = new ArrayList<>();
+            for (int s = bestSplit[c]; s < bestSplit[c + 1]; s++) {
+                if (s > bestSplit[c]) y += wordGap;
+                for (Piece p : segments.get(s)) {
+                    p.y = y;
+                    y += p.advance;
+                    breadth = Math.max(breadth, p.breadth);
+                    colPieces.add(p);
+                }
+            }
+            center(colPieces, x, breadth);
+            maxColumnBottom = Math.max(maxColumnBottom, y);
+            x += breadth + (c + 1 < colsCount ? gap : hInset);
+        }
+        contentWidth = x;
+        contentHeight = Math.max(maxColumnBottom + inset, bestMaxH + 2 * inset);
+    }
+
+    private static float spanHeight(float[] segH, int from, int to, float wordGap) {
+        float h = 0f;
+        for (int i = from; i < to; i++) {
+            if (i > from) h += wordGap;
+            h += segH[i];
+        }
+        return h;
+    }
+
+    private static int[] partitionBalanced(float[] segH, int cols, float wordGap) {
+        int n = segH.length;
+        int[] best = new int[cols + 1];
+        if (cols == 1) {
+            best[1] = n;
+            return best;
+        }
+        double[] bestScore = {Double.MAX_VALUE};
+        int[] cur = new int[cols + 1];
+        cur[cols] = n;
+        searchPartitions(segH, wordGap, 0, 1, cols, cur, best, bestScore);
+        return best;
+    }
+
+    private static void searchPartitions(float[] segH, float wordGap, int start, int colIdx, int cols,
+                                         int[] cur, int[] best, double[] bestScore) {
+        int n = segH.length;
+        if (colIdx == cols) {
+            float maxH = 0f, minH = Float.MAX_VALUE;
+            for (int c = 0; c < cols; c++) {
+                float ch = spanHeight(segH, cur[c], cur[c + 1], wordGap);
+                if (ch > maxH) maxH = ch;
+                if (ch < minH) minH = ch;
+            }
+            double score = maxH * 1000.0 + (maxH - minH) * 60.0;
+            if (score < bestScore[0]) {
+                bestScore[0] = score;
+                System.arraycopy(cur, 0, best, 0, cols + 1);
+            }
+            return;
+        }
+        int remainingCols = cols - colIdx;
+        for (int end = start + 1; end <= n - remainingCols; end++) {
+            cur[colIdx] = end;
+            searchPartitions(segH, wordGap, end, colIdx + 1, cols, cur, best, bestScore);
+        }
     }
 
     private void arrange() {

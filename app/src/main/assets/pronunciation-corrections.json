@@ -16481,8 +16481,8 @@
     "id": "entry-bd739190-9d3d-562f-bd0d-5ce944b52e08",
     "transliteration": "ama kereglegdekUn",
     "from": "",
-    "to": "ɑm xərə̆glə̆gdxuːn",
-    "reason": "Batch 115：无连字符纯空格短语按已核验单字唯一音标批量合成"
+    "to": "ɑm bul",
+    "reason": "Batch 121：词条正字由 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ 修正为 ᠪᠦᠯᠢ（anchor bul=bul）"
   },
   {
     "id": "entry-c76aa49a-ecf1-577e-b1ca-31ae172d30d8",
@@ -44397,15 +44397,15 @@
     "id": "entry-5fdbb4ec-dfec-5394-b8d0-4b654b7ba7b0",
     "transliteration": "ger kereglegdekUn",
     "from": "",
-    "to": "gər xərə̆glə̆gdxuːn",
-    "reason": "Batch 115：无连字符纯空格短语按已核验单字唯一音标批量合成"
+    "to": "gər bul",
+    "reason": "Batch 121：词条正字由 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ 修正为 ᠪᠦᠯᠢ（anchor bul=bul）"
   },
   {
     "id": "entry-2195366c-d966-58a6-b5f0-ce65f566294d",
     "transliteration": "ger kereglegdekUn bolqu",
     "from": "",
-    "to": "gər xərə̆glə̆gdxuːn bɔlɔ̆x",
-    "reason": "Batch 115：无连字符纯空格短语按已核验单字唯一音标批量合成"
+    "to": "gər bul bɔlɔ̆x",
+    "reason": "Batch 121：词条正字由 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ 修正为 ᠪᠦᠯᠢ（anchor bul=bul）"
   },
   {
     "id": "entry-93c11f5b-1fcb-599e-83b2-a0017ac7056d",
@@ -54813,8 +54813,8 @@
     "id": "entry-7bb8e468-fba9-5841-b2a6-69b8b272e774",
     "transliteration": "kOmUn kereglegdekUn",
     "from": "",
-    "to": "xun xərə̆glə̆gdxuːn",
-    "reason": "Batch 115：无连字符纯空格短语按已核验单字唯一音标批量合成"
+    "to": "xun bul",
+    "reason": "Batch 121：词条正字由 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ 修正为 ᠪᠦᠯᠢ（anchor bul=bul）"
   },
   {
     "id": "entry-0e45aaa9-e943-5d7b-922a-0823024591ad",
@@ -96799,8 +96799,8 @@
     "id": "entry-0b13f4ef-82d2-5dcc-8a04-1a2c233eb82e",
     "transliteration": "yeke ger kereglegdekUn",
     "from": "",
-    "to": "ix gər xərə̆glə̆gdxuːn",
-    "reason": "Batch 115：无连字符纯空格短语按已核验单字唯一音标批量合成"
+    "to": "ix gər bul",
+    "reason": "Batch 121：词条正字由 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ 修正为 ᠪᠦᠯᠢ（anchor bul=bul）"
   },
   {
     "id": "entry-1da7c11c-7a19-5908-a124-b13419f79f4e",

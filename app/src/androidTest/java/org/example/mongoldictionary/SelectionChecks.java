@@ -159,6 +159,7 @@ final class SelectionChecks {
     }
 
     private static void horizontal(Instrumentation i,MainActivity a)throws Exception {
+        settle(i);
         TextView[] labels=new TextView[3];
         int[] pos=new int[2];
         ui(i,()->{
@@ -203,6 +204,7 @@ final class SelectionChecks {
         VerticalTextView[] sample={null};
         float[] at=new float[5];
         int[] pos=new int[2];
+        settle(i);
         ui(i,()->{
             org.json.JSONObject demo=new org.json.JSONObject();
             demo.put("id",a.detailId);
@@ -236,6 +238,7 @@ final class SelectionChecks {
             check(sample[0].performAccessibilityAction(AccessibilityNodeInfo.ACTION_COPY,null),"Accessible copy");
             check(clipboard(a).equals(target),"Cross-column copy lost Unicode");
         });
+        settle(i);
         press(i,at[0],at[1]+at[2]/2,true);
         copyAction(i,a);
         Rect rect=new Rect();

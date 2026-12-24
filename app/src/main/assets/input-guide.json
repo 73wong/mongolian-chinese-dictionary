@@ -8,10 +8,10 @@
       "en": "Entries display in Altaic transliteration by default (ö, ü, ɣ, χ, x, š, č, ǰ; foreign ē, k, c, ł, ẑ, ĉ; preserving _ and -). You can switch to Kuribayashi transliteration in Settings → Transliteration display. Search accepts both Kuribayashi transliteration (qaGan, mOnggO, lhasa) and Altaic symbols (χaɣan, mönggö, łasa)."
     },
     {
-      "title_zh": "转写模糊查询",
-      "title_en": "Fuzzy transliteration",
-      "zh": "默认开启，可在搜索条件中关闭；开关选择会保存。仅转写字母参与混查：o/u、O/U、t/d、k/g。a 和 e 始终区分，不参与混查。大小写由“不分大小写”独立控制。",
-      "en": "Enabled by default; your choice in search filters is saved. Only transliteration uses these equivalences: o/u, O/U, t/d and k/g. The letters a and e remain distinct at every position. Ignore case is a separate option."
+      "title_zh": "搜索筛选与转写模糊查询",
+      "title_en": "Search filters & fuzzy transliteration",
+      "zh": "搜索范围可切换「全部 / 传统蒙古文 / 转写 / 西里尔蒙文」（“全部”已涵盖汉语释义）；选中单一文字后可进一步选择「包含 / 开头 / 整词 / 结尾」。转写模糊默认开启（仅在“全部”与“转写”下生效），只对传统蒙文易混字母组 o/u、O/U、t/d、k/g 放宽匹配；a 与 e 始终区分，转写大小写（如 O=ö 与 o、U=ü 与 u、G=ɣ 与 g、S=š 与 s）严格区分以保证回鹘字母对应准确。西里尔蒙古文检索默认自动不区分大小写。",
+      "en": "Filter search across All fields (which also covers Chinese glosses), Traditional Mongolian, Transliteration, or Cyrillic Mongolian; single-script modes add Contains, Starts with, Exact, and Ends with. Fuzzy transliteration is enabled by default for All and Transliteration, folding only traditionally ambiguous pairs: o/u, O/U, t/d, and k/g, while keeping a/e and transliteration case (such as O=ö, U=ü, G=ɣ, and S=š) distinct for exact script correspondence. Cyrillic searches automatically ignore case."
     }
   ],
   "note_zh": "蒙古文字、罗马字转写与键盘按键的对应关系。点击图片可放大。",

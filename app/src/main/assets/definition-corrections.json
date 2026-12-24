@@ -20140,5 +20140,23 @@
     "definition": "〔名〕①毛糙，粗糙：ᠥ ᠶᠢ ᠨᠢ ᠠᠪᠬᠤ 去掉毛边 ②毛病，错处，碴儿，缺陷，瑕疵。",
     "confirmed_by": "user",
     "confirmed_date": "2026-12-24"
+  },
+  {
+    "id": "entry-ddef278c-eb30-5f00-b7ed-b8971e42d21d",
+    "mongolian": "ᠲᠣᠬᠣᠨᠢᠭᠤᠯᠬᠤ",
+    "transliteration": "toqoniGulqu",
+    "original": "〔及〕①(ᠲᠣᠬᠤᠨᠢᠬᠤ 的使动态) ②抚慰，安抚，安慰，慰问，慰劳：ᠴᠡᠷᠢᠭ ᠦᠨ ᠭᠡᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ ᠶᠢ ᠲᠣᠬᠣᠨᠢᠭᠤᠯᠬᠤ 慰问军属 ③安排，安置，调整，整顿。",
+    "definition": "〔及〕①(ᠲᠣᠬᠤᠨᠢᠬᠤ 的使动态) ②抚慰，安抚，安慰，慰问，慰劳：ᠴᠡᠷᠢᠭ ᠦᠨ ᠭᠡᠷ ᠪᠦᠯᠢ ᠶᠢ ᠲᠣᠬᠣᠨᠢᠭᠤᠯᠬᠤ 慰问军属 ③安排，安置，调整，整顿。",
+    "note": "Batch 121：修正原始词库误把 ᠪᠦᠯᠢ(bUli) 错录为 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ(kereglegdekUn) 的例句",
+    "source": "Batch 121 (bUli source-corruption audit)"
+  },
+  {
+    "id": "entry-0b13f4ef-82d2-5dcc-8a04-1a2c233eb82e",
+    "mongolian": "ᠶᠡᠬᠡ ᠭᠡᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ",
+    "transliteration": "yeke ger bUli",
+    "original": "大家庭：ᠣᠯᠠᠨ ᠦᠨᠳᠦᠰᠦᠲᠡᠨ ᠦ ᠶᠡᠬᠡ ᠭᠡᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ 各民族的大家庭。",
+    "definition": "大家庭：ᠣᠯᠠᠨ ᠦᠨᠳᠦᠰᠦᠲᠡᠨ ᠦ ᠶᠡᠬᠡ ᠭᠡᠷ ᠪᠦᠯᠢ 各民族的大家庭。",
+    "note": "Batch 121：修正原始词库误把 ᠪᠦᠯᠢ(bUli) 错录为 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ(kereglegdekUn) 的例句",
+    "source": "Batch 121 (bUli source-corruption audit)"
   }
 ]

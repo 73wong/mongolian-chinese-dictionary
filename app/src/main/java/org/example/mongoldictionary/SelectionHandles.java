@@ -76,7 +76,8 @@ abstract class SelectionHandles extends ActionMode.Callback2 implements ViewTree
     private final class Handle extends View implements Runnable {
         private final boolean start;
         private final PopupWindow popup;
-        private final int size = dp(44);
+        private final int size = dp(36);
+        private final int offset = dp(8);
         private final PointF anchor = new PointF(), corner = new PointF();
         private final Object magnifier;
         private boolean dragging;
@@ -127,8 +128,10 @@ abstract class SelectionHandles extends ActionMode.Callback2 implements ViewTree
                 popup.dismiss();
                 return;
             }
-            int l = Math.round(location[0] + corner.x) - size / 2;
-            int t = Math.round(location[1] + corner.y) - size / 2;
+            // Offset the handle window outward along its teardrop diagonal so short selected words remain tappable.
+            int shift = start ? -offset : offset;
+            int l = Math.round(location[0] + corner.x) + shift - size / 2;
+            int t = Math.round(location[1] + corner.y) + shift - size / 2;
             if (!popup.isShowing()) popup.showAtLocation(view, Gravity.LEFT | Gravity.TOP, l, t);
             else if (l != left || t != top) popup.update(l, t, size, size);
             left = l;
@@ -146,7 +149,8 @@ abstract class SelectionHandles extends ActionMode.Callback2 implements ViewTree
             // Classic tilted teardrop pin: tip meets text corner, bulb extends cleanly outside column.
             float r = dp(7);
             float dist = dp(10);
-            float cx = size / 2f;
+            float shift = start ? offset : -offset;
+            float cx = size / 2f + shift;
             c.save();
             c.translate(cx, cx);
             c.rotate(start ? 135f : -45f);

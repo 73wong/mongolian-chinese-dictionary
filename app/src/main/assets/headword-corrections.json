@@ -4704,5 +4704,82 @@
     "transliteration": "Ujel sanaGan-u fronT",
     "confirmed_by": "user",
     "confirmed_date": "2026-12-24"
+  },
+  {
+    "id": "entry-3bc4d0b3-31d6-57a0-bbce-4512e1bc2980",
+    "original_mongolian": "ᠴᠡᠷᠢᠭ ᠢ ᠬᠦᠷᠢᠶᠡᠯᠡᠵᠦ ᠭᠡᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ ᠶᠢ ᠨᠢ ᠬᠠᠷ ᠠᠭᠠᠯᠵᠠᠬᠤ",
+    "original_transliteration": "cerig-i kUriyelejU ger kereglegdekUn-yi ni qar aGaljaqu",
+    "mongolian": "ᠴᠡᠷᠢᠭ ᠢ ᠬᠦᠷᠢᠶᠡᠯᠡᠵᠦ ᠭᠡᠷ ᠪᠦᠯᠢ ᠶᠢ ᠨᠢ ᠬᠠᠷᠠᠭᠠᠯᠵᠠᠬᠤ",
+    "transliteration": "cerig-i kUriyelejU ger bUli-yi ni qaraGaljaqu",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 121 (bUli source-corruption audit)",
+    "note": "Batch 121：修正误录词干 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ->ᠪᠦᠯᠢ 及断词误录 ᠬᠠᠷ ᠠᠭᠠᠯᠵᠠᠬᠤ->ᠬᠠᠷᠠᠭᠠᠯᠵᠠᠬᠤ"
+  },
+  {
+    "id": "entry-bd739190-9d3d-562f-bd0d-5ce944b52e08",
+    "original_mongolian": "ᠠᠮᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ",
+    "original_transliteration": "ama kereglegdekUn",
+    "mongolian": "ᠠᠮᠠ ᠪᠦᠯᠢ",
+    "transliteration": "ama bUli",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 121 (bUli source-corruption audit)",
+    "note": "Batch 121：修正误录词干 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ->ᠪᠦᠯᠢ"
+  },
+  {
+    "id": "entry-7bb8e468-fba9-5841-b2a6-69b8b272e774",
+    "original_mongolian": "ᠬᠥᠮᠦᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ",
+    "original_transliteration": "kOmUn kereglegdekUn",
+    "mongolian": "ᠬᠥᠮᠦᠨ ᠪᠦᠯᠢ",
+    "transliteration": "kOmUn bUli",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 121 (bUli source-corruption audit)",
+    "note": "Batch 121：修正误录词干 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ->ᠪᠦᠯᠢ"
+  },
+  {
+    "id": "entry-5fdbb4ec-dfec-5394-b8d0-4b654b7ba7b0",
+    "original_mongolian": "ᠭᠡᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ",
+    "original_transliteration": "ger kereglegdekUn",
+    "mongolian": "ᠭᠡᠷ ᠪᠦᠯᠢ",
+    "transliteration": "ger bUli",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 121 (bUli source-corruption audit)",
+    "note": "Batch 121：修正误录词干 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ->ᠪᠦᠯᠢ"
+  },
+  {
+    "id": "entry-2195366c-d966-58a6-b5f0-ce65f566294d",
+    "original_mongolian": "ᠭᠡᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ ᠪᠣᠯᠬᠤ",
+    "original_transliteration": "ger kereglegdekUn bolqu",
+    "mongolian": "ᠭᠡᠷ ᠪᠦᠯᠢ ᠪᠣᠯᠬᠤ",
+    "transliteration": "ger bUli bolqu",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 121 (bUli source-corruption audit)",
+    "note": "Batch 121：修正误录词干 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ->ᠪᠦᠯᠢ"
+  },
+  {
+    "id": "entry-0b13f4ef-82d2-5dcc-8a04-1a2c233eb82e",
+    "original_mongolian": "ᠶᠡᠬᠡ ᠭᠡᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ",
+    "original_transliteration": "yeke ger kereglegdekUn",
+    "mongolian": "ᠶᠡᠬᠡ ᠭᠡᠷ ᠪᠦᠯᠢ",
+    "transliteration": "yeke ger bUli",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 121 (bUli source-corruption audit)",
+    "note": "Batch 121：修正误录词干 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ->ᠪᠦᠯᠢ"
+  },
+  {
+    "id": "entry-e239891a-13a6-5d38-ab0c-e1bf70b2d4a0",
+    "original_mongolian": "ᠴᠡᠷᠢᠭ ᠦᠨ ᠭᠡᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ",
+    "original_transliteration": "cerig-Un ger kereglegdekUn",
+    "mongolian": "ᠴᠡᠷᠢᠭ ᠦᠨ ᠭᠡᠷ ᠪᠦᠯᠢ",
+    "transliteration": "cerig-Un ger bUli",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 121 (bUli source-corruption audit)",
+    "note": "Batch 121：修正误录词干 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ->ᠪᠦᠯᠢ"
   }
 ]

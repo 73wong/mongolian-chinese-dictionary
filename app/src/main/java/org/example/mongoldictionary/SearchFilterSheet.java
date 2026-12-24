@@ -73,9 +73,9 @@ final class SearchFilterSheet {
         LinearLayout mongolSeg = new LinearLayout(owner);
         mongolSeg.setGravity(Gravity.CENTER);
         mongolSeg.setMinimumHeight(dp(44));
-        mongolSeg.setPadding(0, dp(3), 0, dp(3));
+        mongolSeg.setPadding(0, dp(2), 0, dp(2));
         mongolSeg.setContentDescription(tr("传统蒙古文"));
-        VerticalWordView mongolGlyph = new VerticalWordView(owner, "\u182e\u1823\u1829\u182d\u1823\u182f", 11.5f, UiTheme.colors(owner).INK_SECONDARY);
+        VerticalWordView mongolGlyph = new VerticalWordView(owner, "\u182e\u1823\u1829\u182d\u1823\u182f", 13.5f, UiTheme.colors(owner).INK_SECONDARY);
         mongolSeg.addView(mongolGlyph, new LinearLayout.LayoutParams(-2, -2));
         scopeBar.addSegment(mongolSeg, new LinearLayout.LayoutParams(0, dp(44), 0.9f), 1, (idx, fromDrag) -> onScopePicked(idx, fromDrag));
 
@@ -181,12 +181,8 @@ final class SearchFilterSheet {
         fuzzy = f;
 
         translitSegLabel.setText(transliterationExample());
-        android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(tr("转写模糊"));
-        int leadLen = sb.length();
-        sb.append("  ·  mungGul → ").append(transliterationExample());
-        sb.setSpan(new android.text.style.ForegroundColorSpan(UiTheme.colors(owner).INK), 0, leadLen, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        sb.setSpan(new android.text.style.ForegroundColorSpan(UiTheme.colors(owner).INK_MUTED), leadLen, sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        fuzzyLabel.setText(sb);
+        fuzzyLabel.setText(tr("转写模糊"));
+        fuzzyLabel.setTextColor(UiTheme.colors(owner).INK);
         fuzzyToggle.setChecked(fuzzy, animate);
 
         scopeBar.setSelectedIndex(scopeToSegment(scope), animate);

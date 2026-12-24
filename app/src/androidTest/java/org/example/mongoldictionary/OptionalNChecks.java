@@ -32,21 +32,22 @@ final class OptionalNChecks {
         ui(instrumentation, () -> {
             TextView plain = text(host.root, "不带 n"), nasal = text(host.root, "带 n");
             check(plain != null && nasal != null, "Missing form labels");
-            ViewGroup left = (ViewGroup)plain.getParent(), right = (ViewGroup)nasal.getParent();
-            check(left.getLeft() < right.getLeft(), "Form order");
+            ViewGroup top = (ViewGroup)plain.getParent(), bottom = (ViewGroup)nasal.getParent();
+            check(top.getBottom() <= bottom.getTop(), "Form order");
             java.util.ArrayList<View> copyIcons = new java.util.ArrayList<>();
             host.root.findViewsWithText(copyIcons, "复制", View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
             check(copyIcons.isEmpty(), "Unexpected detail copy icon");
             check(text(host.root, "来源页／段：" + entry.optString("source_page")) == null, "Unexpected detail source row");
-            View a = left.getChildAt(0), b = right.getChildAt(0);
-            for (View v : new View[]{left, right, a, b, plain, nasal}) {
+            View a = top.getChildAt(0), b = bottom.getChildAt(0);
+            for (View v : new View[]{top, bottom, a, b, plain, nasal}) {
                 check(!v.isClickable() && !v.hasOnClickListeners(), "Unexpected headword tap action");
             }
-            check(a.getTop() == b.getTop() && plain.getTop() == nasal.getTop(), "Misaligned pair");
+            check(Math.abs((top.getLeft() + top.getRight()) - (bottom.getLeft() + bottom.getRight())) <= 2
+                    && Math.abs((plain.getLeft() + plain.getRight()) - (nasal.getLeft() + nasal.getRight())) <= 2, "Misaligned pair");
             check(a.getWidth() >= ((VerticalTextView)a).getContentWidth(), "Clipped word");
             screenshot(host,host.getWindow().getDecorView(),"optional-n-detail.png");
-            check(left.performLongClick() && ((VerticalTextView)a).selecting(), "Plain selection");
-            check(right.performLongClick() && ((VerticalTextView)b).selecting()
+            check(top.performLongClick() && ((VerticalTextView)a).selecting(), "Plain selection");
+            check(bottom.performLongClick() && ((VerticalTextView)b).selecting()
                     && !((VerticalTextView)a).selecting(), "Independent forms");
             VerticalSelection.dismiss(host);
         });
@@ -56,6 +57,7 @@ final class OptionalNChecks {
         ui(instrumentation, () -> screenshot(host,host.getWindow().getDecorView(),"optional-n-paper.png"));
         JSONObject numu = db.byId().get("entry-273dfce2-17d2-5da8-bb58-3fe2f03b42be");
         check(numu != null, "Missing numu(n) reference entry");
+        check("ᠨᠤᠮᠤ(᠊ᠨ)".equals(HomeScreen.listMongolianHead(numu)), "List headword must show optional -(᠊ᠨ) for numu(n)");
         ui(instrumentation, () -> host.detailScreen.detail(numu));
         ui(instrumentation, () -> {
             check(text(host.root, "[nʊm]") != null, "Reference entry missing target IPA fallback");
