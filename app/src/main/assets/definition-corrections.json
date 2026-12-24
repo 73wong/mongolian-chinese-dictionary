@@ -825,9 +825,11 @@
     "id": "entry-0f7c8715-99ad-5f1d-87e1-b2dd21e1c7c4",
     "transliteration": "andasi Ugei",
     "original": "不出一点差错，一丝不苟。",
-    "definition": "①不出一点差错，一丝不苟 ②〈蒙古国〉明显可辨，不会认错。",
+    "definition": "①不出一点差错，一丝不苟 ②明显可辨，不会认错。",
     "confirmed_by": "dictionary_crosscheck",
-    "confirmed_date": "2026-12-16"
+    "confirmed_date": "2026-12-16",
+    "note": "Batch 123：去掉本义自然引申②“明显可辨，不会认错”的冗余〈蒙古国〉标签",
+    "source": "Batch 123 (Mongolia-sense audit)"
   },
   {
     "id": "entry-f90572f8-d4e9-5e1b-b2dd-8c8383bfaa9c",
@@ -841,9 +843,11 @@
     "id": "entry-789c3602-4035-5347-bc35-fee2385980a6",
     "transliteration": "amar Ugei",
     "original": "不简单的，了不起的：ᠡᠨᠡ ᠬᠥᠮᠦᠨ ᠦᠨᠡᠬᠡᠷ ᠠᠮᠠᠷ ᠦᠭᠡᠢ ᠳ᠋ᠡ! 这个人真不简单哪！",
-    "definition": "①不简单的，了不起的：ᠡᠨᠡ ᠬᠥᠮᠦᠨ ᠦᠨᠡᠬᠡᠷ ᠠᠮᠠᠷ ᠦᠭᠡᠢ ᠳ᠋ᠡ! 这个人真不简单哪！ ②〈蒙古国〉困难的，不容易的。",
+    "definition": "①不简单的，了不起的：ᠡᠨᠡ ᠬᠥᠮᠦᠨ ᠦᠨᠡᠬᠡᠷ ᠠᠮᠠᠷ ᠦᠭᠡᠢ ᠳ᠋ᠡ! 这个人真不简单哪！ ②困难的，不容易的。",
     "confirmed_by": "dictionary_crosscheck",
-    "confirmed_date": "2026-12-16"
+    "confirmed_date": "2026-12-16",
+    "note": "Batch 123：去掉全蒙通用义②“困难的，不容易的”的冗余〈蒙古国〉标签",
+    "source": "Batch 123 (Mongolia-sense audit)"
   },
   {
     "id": "entry-54555620-6f67-5469-a6d0-9953ca65978a",
@@ -865,9 +869,11 @@
     "id": "entry-f4de13e3-cb48-5056-af70-060c9e5ecae7",
     "transliteration": "aljiyal Ugei",
     "original": "孜孜不倦。",
-    "definition": "①孜孜不倦 ②〈蒙古国〉不觉疲劳的。",
+    "definition": "①孜孜不倦 ②不觉疲劳的。",
     "confirmed_by": "dictionary_crosscheck",
-    "confirmed_date": "2026-12-16"
+    "confirmed_date": "2026-12-16",
+    "note": "Batch 123：去掉全蒙通用义②“不觉疲劳的”的冗余〈蒙古国〉标签",
+    "source": "Batch 123 (Mongolia-sense audit)"
   },
   {
     "id": "entry-aa4b7158-6345-5be8-8ec4-6c2fa83216dc",
@@ -1051,9 +1057,11 @@
     "id": "entry-3c627120-84dc-563d-8287-3707d7e8c5a5",
     "transliteration": "cidal Ugei",
     "original": "①无力的，没有力气的，没有力量的，没有劲儿的 ②没有能耐的，无能力的，没有本事的，没有本领的。",
-    "definition": "①无力的，没有力气的，没有力量的，没有劲儿的 ②没有能耐的，无能力的，没有本事的，没有本领的 ③〈蒙古国〉家境贫寒的，经济拮据的。",
+    "definition": "①无力的，没有力气的，没有力量的，没有劲儿的 ②没有能耐的，无能力的，没有本事的，没有本领的 ③家境贫寒的，经济拮据的。",
     "confirmed_by": "dictionary_crosscheck",
-    "confirmed_date": "2026-12-16"
+    "confirmed_date": "2026-12-16",
+    "note": "Batch 125：去掉自然引申义“家境贫寒的”上的冗余〈蒙古国〉标签",
+    "source": "Batch 125 (Mongolia-sense audit)"
   },
   {
     "id": "entry-2f5e0686-efcd-5d82-a7c2-d2b1bd0b0b1d",
@@ -1207,9 +1215,11 @@
     "id": "entry-e218116e-fc71-5520-af1c-b0f5e6448577",
     "transliteration": "medege Ugei",
     "original": "①不懂事的，不通情理的 ②失去知觉的，不省人事的。",
-    "definition": "①不懂事的，不通情理的 ②失去知觉的，不省人事的 ③〈蒙古国〉没有消息的，杳无音信的。",
+    "definition": "①不懂事的，不通情理的 ②失去知觉的，不省人事的 ③没有消息的，杳无音信的。",
     "confirmed_by": "dictionary_crosscheck",
-    "confirmed_date": "2026-12-17"
+    "confirmed_date": "2026-12-17",
+    "note": "Batch 127 方向 B：“无消息/杳无音信”系全蒙本义常用义，移除冗余 〈蒙古国〉",
+    "source": "Batch 127 方向 B（l–n 段 〈蒙古国〉 义项复核）"
   },
   {
     "id": "entry-e1236e12-4afe-5526-b3bf-f4a26a35c96f",
@@ -1389,9 +1399,11 @@
     "id": "entry-e4e3eb80-854d-55d7-abd3-6bce3a7ff6e0",
     "transliteration": "nige jerge",
     "original": "一度，一阵，一顿，一道：ᠨᠢᠭᠡ ᠵᠡᠷᠭᠡ ᠶᠠᠷᠢᠯᠴᠠᠪᠠ 谈了一阵。",
-    "definition": "①一度，一阵，一顿，一道：ᠨᠢᠭᠡ ᠵᠡᠷᠭᠡ ᠶᠠᠷᠢᠯᠴᠠᠪᠠ 谈了一阵 ②〈蒙古国〉同时，一齐，一并。",
+    "definition": "①一度，一阵，一顿，一道：ᠨᠢᠭᠡ ᠵᠡᠷᠭᠡ ᠶᠠᠷᠢᠯᠴᠠᠪᠠ 谈了一阵 ②同时，一齐，一并。",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-17"
+    "confirmed_date": "2026-12-17",
+    "note": "Batch 127 方向 B：“同时/一齐”系全蒙常用义，移除冗余 〈蒙古国〉",
+    "source": "Batch 127 方向 B（l–n 段 〈蒙古国〉 义项复核）"
   },
   {
     "id": "entry-86fe98cf-82b7-5a2d-ae30-23bad2ef177e",
@@ -1649,9 +1661,11 @@
     "id": "entry-bca3c407-7ebc-5e3c-a6d1-60c589cd7dbd",
     "transliteration": "Gal Golomta",
     "original": "①灶火，锅灶 ②〈旧〉（子孙接续的）香烟。",
-    "definition": "①灶火，锅灶 ②〈旧〉（子孙接续的）香烟 ③〈蒙古国〉家庭，家园，祖居。",
+    "definition": "①灶火，锅灶 ②〈旧〉（子孙接续的）香烟 ③家庭，家园，祖居。",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-17"
+    "confirmed_date": "2026-12-17",
+    "note": "Batch 125：去掉全蒙共同文化词“家庭，家园，祖居”上的冗余〈蒙古国〉标签",
+    "source": "Batch 125 (Mongolia-sense audit)"
   },
   {
     "id": "entry-c7b23802-6913-5daa-bb85-fc7405ae1a16",
@@ -1689,9 +1703,11 @@
     "id": "entry-ada86e48-a93b-500a-a5ba-fc78b9d82216",
     "transliteration": "egUle saGuqu",
     "original": "结翳，生翳。",
-    "definition": "①结翳，生翳 ②〈蒙古国〉云层聚厚，阴云密布。",
+    "definition": "①结翳，生翳 ②云层聚厚，阴云密布。",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-17"
+    "confirmed_date": "2026-12-17",
+    "note": "Batch 125：去掉自然字面义“云层聚厚，阴云密布”上的冗余〈蒙古国〉标签",
+    "source": "Batch 125 (Mongolia-sense audit)"
   },
   {
     "id": "entry-f0d4b859-71f8-5685-9793-0741d43428cc",
@@ -1806,9 +1822,11 @@
     "id": "entry-9c6be673-2211-52fa-bfae-841e3be4141e",
     "transliteration": "niGuca Uge",
     "original": "暗语，黑话。",
-    "definition": "①暗语，黑话 ②〈蒙古国〉密码，口令。",
+    "definition": "①暗语，黑话 ②密码，口令。",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-17"
+    "confirmed_date": "2026-12-17",
+    "note": "Batch 127 方向 B：“密码/口令”系自然引申通用义，移除冗余 〈蒙古国〉",
+    "source": "Batch 127 方向 B（l–n 段 〈蒙古国〉 义项复核）"
   },
   {
     "id": "entry-2401d27e-971e-5b90-8212-29fe7a7d6795",
@@ -1878,9 +1896,11 @@
     "id": "entry-f3905b1f-a5bc-57b5-88dc-36d17c7c7644",
     "transliteration": "niruGu turuGu",
     "original": "①背脊什么的 ②梁啊檩啊什么的。",
-    "definition": "①背脊什么的 ②梁啊檩啊什么的 ③〈蒙古国〉身材，个头，体态。",
+    "definition": "①背脊什么的 ②梁啊檩啊什么的 ③身材，个头，体态。",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-17"
+    "confirmed_date": "2026-12-17",
+    "note": "Batch 127 方向 B：“身材/体态”系全蒙通用引申，移除冗余 〈蒙古国〉",
+    "source": "Batch 127 方向 B（l–n 段 〈蒙古国〉 义项复核）"
   },
   {
     "id": "entry-ba24b054-f0eb-5c1f-b1e8-c7f484a61bda",
@@ -1902,9 +1922,11 @@
     "id": "entry-12888f56-e9d2-5efe-a149-af4934a736f3",
     "transliteration": "ilegUU sanaG_a",
     "original": "多心，疑心。",
-    "definition": "①多心，疑心 ②〈蒙古国〉贪心，非分之想，不切实际的念头。",
+    "definition": "①多心，疑心 ②贪心，非分之想，不切实际的念头。",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-17"
+    "confirmed_date": "2026-12-17",
+    "note": "Batch 126 方向 B：自然引申义并入常规义项，移除冗余 〈蒙古国〉 标签",
+    "source": "Batch 126 方向 B（g–k 段 〈蒙古国〉 义项复核）"
   },
   {
     "id": "entry-ee1c5c72-a409-54d9-927a-afeb6e6a3de1",
@@ -2103,9 +2125,11 @@
     "id": "entry-8794ff73-191a-549e-aff8-f3625c803365",
     "transliteration": "ebUgen abu",
     "original": "老大爷。",
-    "definition": "①老大爷 ②〈蒙古国〉祖父，爷爷。",
+    "definition": "①老大爷 ②祖父，爷爷。",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-17"
+    "confirmed_date": "2026-12-17",
+    "note": "Batch 125：去掉传统蒙语通用义“祖父，爷爷”上的冗余〈蒙古国〉标签",
+    "source": "Batch 125 (Mongolia-sense audit)"
   },
   {
     "id": "entry-cdbf6d69-72ea-5823-a4ba-9f73f3522bbb",
@@ -2295,9 +2319,11 @@
     "id": "entry-bdcabae2-9d88-5048-85f6-65a4e47b71ea",
     "transliteration": "Gal tasuraqu",
     "original": "①火中断 ②断炊。",
-    "definition": "①火中断 ②断炊 ③〈蒙古国〉〈转〉分家，另立门户。",
+    "definition": "①火中断 ②断炊 ③〈转〉分家，另立门户。",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-17"
+    "confirmed_date": "2026-12-17",
+    "note": "Batch 125：去掉通用转义“分家，另立门户”上的冗余〈蒙古国〉标签",
+    "source": "Batch 125 (Mongolia-sense audit)"
   },
   {
     "id": "entry-8a9e71a0-a444-50e0-a1a1-b956cb8a6894",
@@ -2311,9 +2337,11 @@
     "id": "entry-ac5e9568-f3fd-567b-acea-3946aa578058",
     "transliteration": "aciy_a tegegebUri",
     "original": "→ ᠠᠴᠢᠶ᠎ᠠ ᠲᠡᠭᠡᠭᠡᠰᠢ (本段:74a)",
-    "definition": "①驮子 ②货载 ③辎重 ④〈蒙古国〉货运，货物运输。",
+    "definition": "①驮子 ②货载 ③辎重 ④货运，货物运输。",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-17"
+    "confirmed_date": "2026-12-17",
+    "note": "Batch 123：去掉全蒙现代通用义④“货运，货物运输”的冗余〈蒙古国〉标签",
+    "source": "Batch 123 (Mongolia-sense audit)"
   },
   {
     "id": "entry-e3f0cc81-e87d-5c60-9810-aaa5d9e1b23f",
@@ -2351,9 +2379,11 @@
     "id": "entry-83b98fed-4d48-5f23-abd9-9fe63d88c991",
     "transliteration": "amitai Gooltai",
     "original": "活的，活着的，有生命的。",
-    "definition": "①活的，活着的，有生命的 ②〈蒙古国〉奄奄一息的，仅存一息的，勉强维生的。",
+    "definition": "①活的，活着的，有生命的 ②奄奄一息的，仅存一息的，勉强维生的。",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-17"
+    "confirmed_date": "2026-12-17",
+    "note": "Batch 123：去掉全蒙通用熟语义②“奄奄一息的”的冗余〈蒙古国〉标签",
+    "source": "Batch 123 (Mongolia-sense audit)"
   },
   {
     "id": "entry-f17d52c4-3630-52d7-ad32-61c28b1343d3",
@@ -2511,9 +2541,11 @@
     "id": "entry-37230535-942d-4dcc-8e7e-93bcacfaa5fe",
     "transliteration": "kereg bolqu",
     "original": "出事故。",
-    "definition": "①出事故 ②〈蒙古国〉有用，派上用场，需要。",
+    "definition": "①出事故 ②有用，派上用场，需要。",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-17"
+    "confirmed_date": "2026-12-17",
+    "note": "Batch 126 方向 B：“有用/需要”系全蒙基础常用义，移除冗余 〈蒙古国〉",
+    "source": "Batch 126 方向 B（g–k 段 〈蒙古国〉 义项复核）"
   },
   {
     "id": "entry-79335110-90c7-59e3-a78e-eb88d7e688cd",
@@ -2575,17 +2607,21 @@
     "id": "entry-e2a9c4b8-363b-5775-810a-4771ed5b1039",
     "transliteration": "kOndei cegeji",
     "original": "胸腔。",
-    "definition": "①胸腔 ②〈蒙古国〉〈转〉胸无点墨而自大的，不懂装懂的，狂妄自负的。",
+    "definition": "①胸腔 ②〈转〉胸无点墨而自大的，不懂装懂的，狂妄自负的。",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-17"
+    "confirmed_date": "2026-12-17",
+    "note": "Batch 126 方向 B：全蒙通用比喻熟语，移除冗余 〈蒙古国〉",
+    "source": "Batch 126 方向 B（g–k 段 〈蒙古国〉 义项复核）"
   },
   {
     "id": "entry-e0b778dc-a60a-51cd-b18b-7ed04d9db8d9",
     "transliteration": "kOl neilekU",
     "original": "沆瀣一气。",
-    "definition": "①沆瀣一气 ②〈蒙古国〉步调一致，齐步并进，协调配合。",
+    "definition": "①步调一致，齐步并进，协调配合 ②〈贬〉沆瀣一气。",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-17"
+    "confirmed_date": "2026-12-17",
+    "note": "Batch 126 方向 B：归正全蒙通用中性/正面义项，移除冗余 〈蒙古国〉 标签",
+    "source": "Batch 126 方向 B（g–k 段 〈蒙古国〉 义项复核）"
   },
   {
     "id": "entry-6d5e3a3b-0835-53ef-a4b3-e3d8ad17d6fc",
@@ -2658,9 +2694,11 @@
     "id": "entry-c38525e7-50c6-557d-8e13-271a0df42f6d",
     "transliteration": "caGan ebUgen",
     "original": "①〈宗〉(跳鬼时化装成的)白胡子老人 ②新年老人，圣诞老人，白雪老人。",
-    "definition": "①〈宗〉(跳鬼时化装成的)白胡子老人 ②新年老人，圣诞老人，白雪老人 ③〈蒙古国〉雪人。",
+    "definition": "①〈宗〉(跳鬼时化装成的)白胡子老人 ②新年老人，圣诞老人，白雪老人 ③雪人。",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-17"
+    "confirmed_date": "2026-12-17",
+    "note": "Batch 125：去掉通用义“雪人”上的冗余〈蒙古国〉标签",
+    "source": "Batch 125 (Mongolia-sense audit)"
   },
   {
     "id": "entry-35018b3a-e1c4-5d5c-bfb0-df33c5474eac",
@@ -2731,9 +2769,11 @@
     "id": "entry-93211817-def7-5842-9e62-e6c4af44fc03",
     "transliteration": "yeke Gar",
     "original": "巨擘，高手，好手，了不起的人。",
-    "definition": "①巨擘，高手，好手，了不起的人 ②〈蒙古国〉大号，大尺寸 ③〈蒙古国〉〈转〉狡猾的，耍心眼的。",
+    "definition": "①巨擘，高手，好手，了不起的人 ②大号，大尺寸 ③〈蒙古国〉〈转〉狡猾的，耍心眼的。",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-17"
+    "confirmed_date": "2026-12-17",
+    "note": "Batch 122：去掉通俗引申义②“大号，大尺寸”的冗余〈蒙古国〉标签",
+    "source": "Batch 122 (Mongolia-sense audit)"
   },
   {
     "id": "entry-c39ddcc7-5bc4-5f76-b006-f2d7d43abd3e",
@@ -2808,10 +2848,12 @@
     "mongolian": "ᠶᠠᠮᠤᠨ",
     "transliteration": "yamun",
     "original": "〔名〕①〈旧〉衙门 ②〈旧〉 (中央政府一级的)部(参见 ᠵᠣᠷᠭᠠᠨ ᠶᠠᠮᠤᠨ) ③ ＝ ᠬᠡᠯᠲᠡᠰ ② (616)",
-    "definition": "〔名〕①〈旧〉衙门 ②〈旧〉 (中央政府一级的)部(参见 ᠵᠣᠷᠭᠠᠨ ᠶᠠᠮᠤᠨ) ③（同 ᠬᠡᠯᠲᠡᠰ）部：ᠨᠠᠮ ᠤᠨ ᠬᠣᠷᠢᠶ᠎ᠠ ᠶᠢᠨ ᠤᠬᠠᠭᠤᠯᠬᠤ ᠬᠡᠯᠲᠡᠰ 党委宣传部 ④〈蒙古国〉部，政府部委。",
+    "definition": "〔名〕①〈旧〉衙门 ②〈旧〉 (中央政府一级的)部(参见 ᠵᠤᠷᠭᠠᠨ ᠶᠠᠮᠤᠨ) ③（同 ᠬᠡᠯᠲᠡᠰ）部：ᠨᠠᠮ ᠤᠨ ᠬᠣᠷᠢᠶ᠎ᠠ ᠶᠢᠨ ᠤᠬᠠᠭᠤᠯᠬᠤ ᠬᠡᠯᠲᠡᠰ 党委宣传部 ④〈蒙古国〉部，政府部委。",
     "confirmed_by": "user_workstation_single_062",
     "confirmed_date": "2026-12-18",
-    "reason": "Add verified Mongolia/modern high-frequency sense(s) for яам (Batch 062)"
+    "reason": "Add verified Mongolia/modern high-frequency sense(s) for яам (Batch 062)",
+    "note": "Batch 123：对齐互见指针与本库词头 ᠵᠤᠷᠭᠠᠨ ᠶᠠᠮᠤᠨ(jurGan yamun)",
+    "source": "Batch 123 (Direction A OCR/ref audit)"
   },
   {
     "id": "entry-b4e74682-d41c-5f76-8d99-ffd07b94f8d0",
@@ -2828,10 +2870,12 @@
     "mongolian": "ᠲᠢᠩᠬᠢᠮ",
     "transliteration": "tingkim",
     "original": "〔名〕①厅：ᠠᠯᠪᠠᠨ ᠲᠢᠩᠬᠢᠮ 办公厅；ᠳᠠᠢᠯᠠᠯᠭ᠎ᠠ ᠶᠢᠨ ᠲᠢᠩᠬᠢᠮ 宴会厅；ᠬᠣᠭᠣᠯᠠᠨ ᠤ ᠲᠢᠩᠬᠢᠮ 餐厅 ②亭子，亭：《ᠤᠯᠠᠭᠠᠨ ᠠ ᠤᠬᠢᠯᠠᠬᠤ ᠲᠢᠩᠬᠢᠮ 》《泣红亭》。",
-    "definition": "〔名〕①厅：ᠠᠯᠪᠠᠨ ᠲᠢᠩᠬᠢᠮ 办公厅；ᠳᠠᠢᠯᠠᠯᠭ᠎ᠠ ᠶᠢᠨ ᠲᠢᠩᠬᠢᠮ 宴会厅；ᠬᠣᠭᠣᠯᠠᠨ ᠤ ᠲᠢᠩᠬᠢᠮ 餐厅 ②亭子，亭：《ᠤᠯᠠᠭᠠᠨ ᠠ ᠤᠬᠢᠯᠠᠬᠤ ᠲᠢᠩᠬᠢᠮ 》《泣红亭》 ③〈蒙古国〉(高校的)教研室，系 ④〈蒙古国〉商会，议院(如工商会、议会院)。",
+    "definition": "〔名〕①厅：ᠠᠯᠪᠠᠨ ᠲᠢᠩᠬᠢᠮ 办公厅；ᠳᠠᠢᠯᠠᠯᠭ᠎ᠠ ᠶᠢᠨ ᠲᠢᠩᠬᠢᠮ 宴会厅；ᠬᠣᠭᠣᠯᠠᠨ ᠤ ᠲᠢᠩᠬᠢᠮ 餐厅 ②亭子，亭：《ᠤᠯᠠᠭᠠᠨ ᠠ ᠤᠬᠢᠯᠠᠬᠤ ᠲᠢᠩᠬᠢᠮ 》《泣红亭》 ③(高校的)教研室，系 ④〈蒙古国〉商会，议院(如工商会、议会院)。",
     "confirmed_by": "user_workstation_single_062",
     "confirmed_date": "2026-12-18",
-    "reason": "Add verified Mongolia/modern high-frequency sense(s) for тэнхим (Batch 062)"
+    "reason": "Add verified Mongolia/modern high-frequency sense(s) for тэнхим (Batch 062)",
+    "note": "Batch 122：去掉全蒙高校通用义③“教研室，系”的冗余〈蒙古国〉标签，仅保留机构义④",
+    "source": "Batch 122 (Mongolia-sense audit)"
   },
   {
     "id": "entry-afa0962a-aa02-5e82-9d81-84a0d4a3a998",
@@ -2870,10 +2914,12 @@
     "mongolian": "ᠵᠥᠷᠢᠴᠡᠯ",
     "transliteration": "jOricel",
     "original": "〔名〕矛盾，分歧，冲突。",
-    "definition": "〔名〕①矛盾，分歧，冲突 ②〈蒙古国〉〈法〉违章，违规，违法行为。",
+    "definition": "〔名〕①矛盾，分歧，冲突 ②〈法〉违章，违规，违法行为。",
     "confirmed_by": "user_workstation_single_062",
     "confirmed_date": "2026-12-18",
-    "reason": "Add verified Mongolia/modern high-frequency sense(s) for зөрчил (Batch 062)"
+    "reason": "Add verified Mongolia/modern high-frequency sense(s) for зөрчил (Batch 062)",
+    "note": "Batch 126 方向 B：〈法〉违规违法义为全蒙通用法学术语，移除冗余 〈蒙古国〉",
+    "source": "Batch 126 方向 B（g–k 段 〈蒙古国〉 义项复核）"
   },
   {
     "id": "entry-555bc893-aefe-5ff6-9250-1778a3b706df",
@@ -2902,10 +2948,12 @@
     "mongolian": "ᠭᠠᠢᠯᠢ",
     "transliteration": "Gaili",
     "original": "〔名〕税：ᠭᠠᠢᠯᠢ ᠠᠪᠬᠤ 收税；ᠭᠠᠢᠯᠢ ᠲᠤᠰᠢᠶᠠᠬᠤ 纳税。",
-    "definition": "〔名〕①税：ᠭᠠᠢᠯᠢ ᠠᠪᠬᠤ 收税；ᠭᠠᠢᠯᠢ ᠲᠤᠰᠢᠶᠠᠬᠤ 纳税 ②〈蒙古国〉海关，关税。",
+    "definition": "〔名〕①税：ᠭᠠᠢᠯᠢ ᠠᠪᠬᠤ 收税；ᠭᠠᠢᠯᠢ ᠲᠤᠰᠢᠶᠠᠬᠤ 纳税 ②海关，关税。",
     "confirmed_by": "user_workstation_single_062",
     "confirmed_date": "2026-12-18",
-    "reason": "Add verified Mongolia/modern high-frequency sense(s) for гааль (Batch 062)"
+    "reason": "Add verified Mongolia/modern high-frequency sense(s) for гааль (Batch 062)",
+    "note": "Batch 125：去掉全蒙通用义“海关，关税”上的冗余〈蒙古国〉标签",
+    "source": "Batch 125 (Mongolia-sense audit)"
   },
   {
     "id": "entry-3e7c2ecb-a545-5d3b-8020-075b20c1c639",
@@ -2934,10 +2982,12 @@
     "mongolian": "ᠬᠥᠲᠥᠯᠪᠥᠷᠢ",
     "transliteration": "kOtOlbOri",
     "original": "〔名〕①纲，纲领：ᠮᠥᠷ ᠦᠨ ᠬᠥᠲᠥᠯᠪᠥᠷᠢ 纲领 ②领导，引导。",
-    "definition": "〔名〕①纲，纲领：ᠮᠥᠷ ᠦᠨ ᠬᠥᠲᠥᠯᠪᠥᠷᠢ 纲领 ②领导，引导 ③〈蒙古国〉计划，方案，节目，教学大纲。",
+    "definition": "〔名〕①纲，纲领：ᠮᠥᠷ ᠦᠨ ᠬᠥᠲᠥᠯᠪᠥᠷᠢ 纲领 ②领导，引导 ③计划，方案，节目，教学大纲。",
     "confirmed_by": "user_workstation_single_062",
     "confirmed_date": "2026-12-18",
-    "reason": "Add verified Mongolia/modern high-frequency sense(s) for хөтөлбөр (Batch 062)"
+    "reason": "Add verified Mongolia/modern high-frequency sense(s) for хөтөлбөр (Batch 062)",
+    "note": "Batch 126 方向 B：“计划/节目/大纲”系全蒙现代通用词义，移除冗余 〈蒙古国〉",
+    "source": "Batch 126 方向 B（g–k 段 〈蒙古国〉 义项复核）"
   },
   {
     "id": "entry-0cc793a9-8c08-5fcb-8891-55e62331c612",
@@ -2984,10 +3034,12 @@
     "mongolian": "ᠵᠠᠬᠢᠷᠤᠯ",
     "transliteration": "jakirul",
     "original": "〔名〕① ＝ ᠵᠠᠬᠢᠷᠤᠯᠭ᠎ᠠ (本段:1305a) ②长，首长：ᠰᠤᠷᠭᠠᠭᠤᠯᠢ ᠶᠢᠨ ᠵᠠᠬᠢᠷᠤᠯ 校长。",
-    "definition": "〔名〕①（同 ᠵᠠᠬᠢᠷᠤᠯᠭ᠎ᠠ(᠊ᠨ)）管辖，控制，支配 ②长，首长：ᠰᠤᠷᠭᠠᠭᠤᠯᠢ ᠶᠢᠨ ᠵᠠᠬᠢᠷᠤᠯ 校长 ③〈蒙古国〉总经理，总裁，院长，主任(公司或机构最高负责人)。",
+    "definition": "〔名〕①（同 ᠵᠠᠬᠢᠷᠤᠯᠭ᠎ᠠ(᠊ᠨ)）管辖，控制，支配 ②长，首长，院长，主任，总经理，总裁：ᠰᠤᠷᠭᠠᠭᠤᠯᠢ ᠶᠢᠨ ᠵᠠᠬᠢᠷᠤᠯ 校长。",
     "confirmed_by": "user_workstation_single_062",
     "confirmed_date": "2026-12-18",
-    "reason": "Add verified Mongolia/modern high-frequency sense(s) for захирал (Batch 062)"
+    "reason": "Add verified Mongolia/modern high-frequency sense(s) for захирал (Batch 062)",
+    "note": "Batch 126 方向 B：全蒙通用职位称谓合并入②，移除冗余 〈蒙古国〉 标签",
+    "source": "Batch 126 方向 B（g–k 段 〈蒙古国〉 义项复核）"
   },
   {
     "id": "entry-ba13d36e-6733-54eb-8e55-326ba991be3f",
@@ -3098,20 +3150,24 @@
     "mongolian": "ᠠᠬᠠᠮᠠᠳ",
     "transliteration": "aqamad",
     "original": "〔形〕①长(子、女等)：ᠠᠬᠠᠮᠠᠳ ᠬᠦᠦ 长子 ②年长的，老(些)的：ᠠᠬᠠᠮᠠᠳ ᠪᠠᠢᠯᠳᠤᠭᠴᠢ 老战士；ᠠᠬᠠᠮᠠᠳ ᠵᠣᠬᠢᠶᠠᠯᠴᠢ 老作家〔名〕兄长，长者，长辈：ᠭᠡᠷ ᠦᠨ ᠠᠬᠠᠮᠠᠳ 家长。",
-    "definition": "〔形〕①长(子、女等)：ᠠᠬᠠᠮᠠᠳ ᠬᠦᠦ 长子 ②年长的，老(些)的：ᠠᠬᠠᠮᠠᠳ ᠪᠠᠢᠯᠳᠤᠭᠴᠢ 老战士；ᠠᠬᠠᠮᠠᠳ ᠵᠣᠬᠢᠶᠠᠯᠴᠢ 老作家〔名〕①兄长，长者，长辈：ᠭᠡᠷ ᠦᠨ ᠠᠬᠠᠮᠠᠳ 家长 ②〈蒙古国〉〈军〉上尉 ③〈蒙古国〉船长，机长，(运动队)队长。",
+    "definition": "〔形〕①长(子、女等)：ᠠᠬᠠᠮᠠᠳ ᠬᠦᠦ 长子 ②年长的，老(些)的：ᠠᠬᠠᠮᠠᠳ ᠪᠠᠢᠯᠳᠤᠭᠴᠢ 老战士；ᠠᠬᠠᠮᠠᠳ ᠵᠣᠬᠢᠶᠠᠯᠴᠢ 老作家〔名〕①兄长，长者，长辈：ᠭᠡᠷ ᠦᠨ ᠠᠬᠠᠮᠠᠳ 家长 ②〈蒙古国〉〈军〉上尉 ③船长，机长，(运动队)队长。",
     "confirmed_by": "user_workstation_single_062",
     "confirmed_date": "2026-12-18",
-    "reason": "Add verified Mongolia/modern high-frequency sense(s) for ахмад (Batch 062)"
+    "reason": "Add verified Mongolia/modern high-frequency sense(s) for ахмад (Batch 062)",
+    "note": "Batch 122：去掉通用义③“船长，机长，队长”的冗余〈蒙古国〉标签，仅保留军衔②",
+    "source": "Batch 122 (Mongolia-sense audit)"
   },
   {
     "id": "entry-63545dcb-9edd-5493-8258-32bafccbeecc",
     "mongolian": "ᠳᠤᠯᠠᠭᠠᠨ",
     "transliteration": "dulaGan",
     "original": "〔形〕①暖的，暖和的，温暖的，和煦的：ᠠᠭᠤᠷ ᠠᠮᠢᠰᠬᠤᠯ ᠳᠤᠯᠠᠭᠠᠨ 气候温暖；ᠳᠤᠯᠠᠭᠠᠨ ᠳᠡᠪᠡᠯ 暖和的蒙古袍 ②温和的 ③顺眼的，顺心的，顺耳的：ᠨᠢᠳᠦᠨ ᠳᠦ ᠳᠤᠯᠠᠭᠠᠨ ᠬᠠᠷᠠᠭᠳᠠᠬᠤ 看起来顺眼；ᠴᠢᠬᠢᠨ ᠳᠦ ᠠᠶᠠᠲᠠᠢ ᠨᠢᠳᠦᠨ ᠳᠦ ᠳᠤᠯᠠᠭᠠᠨ 喜闻乐见。",
-    "definition": "〔形〕①暖的，暖和的，温暖的，和煦的：ᠠᠭᠤᠷ ᠠᠮᠢᠰᠬᠤᠯ ᠳᠤᠯᠠᠭᠠᠨ 气候温暖；ᠳᠤᠯᠠᠭᠠᠨ ᠳᠡᠪᠡᠯ 暖和的蒙古袍 ②温和的 ③顺眼的，顺心的，顺耳的：ᠨᠢᠳᠦᠨ ᠳᠦ ᠳᠤᠯᠠᠭᠠᠨ ᠬᠠᠷᠠᠭᠳᠠᠬᠤ 看起来顺眼；ᠴᠢᠬᠢᠨ ᠳᠦ ᠠᠶᠠᠲᠠᠢ ᠨᠢᠳᠦᠨ ᠳᠦ ᠳᠤᠯᠠᠭᠠᠨ 喜闻乐见〔名〕①〈物〉热量，热能 ②〈蒙古国〉暖气，供暖。",
+    "definition": "〔形〕①暖的，暖和的，温暖的，和煦的：ᠠᠭᠤᠷ ᠠᠮᠢᠰᠬᠤᠯ ᠳᠤᠯᠠᠭᠠᠨ 气候温暖；ᠳᠤᠯᠠᠭᠠᠨ ᠳᠡᠪᠡᠯ 暖和的蒙古袍 ②温和的 ③顺眼的，顺心的，顺耳的：ᠨᠢᠳᠦᠨ ᠳᠦ ᠳᠤᠯᠠᠭᠠᠨ ᠬᠠᠷᠠᠭᠳᠠᠬᠤ 看起来顺眼；ᠴᠢᠬᠢᠨ ᠳᠦ ᠠᠶᠠᠲᠠᠢ ᠨᠢᠳᠦᠨ ᠳᠦ ᠳᠤᠯᠠᠭᠠᠨ 喜闻乐见〔名〕①〈物〉热量，热能 ②暖气，供暖。",
     "confirmed_by": "user_workstation_single_062",
     "confirmed_date": "2026-12-18",
-    "reason": "Add verified Mongolia/modern high-frequency sense(s) for дулаан (Batch 062)"
+    "reason": "Add verified Mongolia/modern high-frequency sense(s) for дулаан (Batch 062)",
+    "note": "Batch 125：去掉全蒙现代通用义“暖气，供暖”上的冗余〈蒙古国〉标签",
+    "source": "Batch 125 (Mongolia-sense audit)"
   },
   {
     "id": "entry-47bfecf6-5c7d-5186-83b4-1520f0006059",
@@ -3621,9 +3677,9 @@
     "mongolian": "ᠨᠡᠢᠲᠡᠯᠡᠯ",
     "transliteration": "neitelel",
     "original": "〔名〕刊载，刊登，登载。",
-    "definition": "〔名〕①刊载，刊登，登载 ②〈蒙古国〉文章，报道，专栏评论，网帖。",
+    "definition": "〔名〕①刊载，刊登，登载 ②文章，报道，专栏评论，网帖。",
     "source": "https://mongoltoli.mn/dictionary/detail/62390",
-    "note": "Batch 068 (高频审校 #52 нийтлэл): 蒙古国媒体与网络极高频词。"
+    "note": "Batch 068 (高频审校 #52 нийтлэл): 蒙古国媒体与网络极高频词。；Batch 127 方向 B：“文章/报道/评论”系全蒙通用媒体术语，移除冗余 〈蒙古国〉"
   },
   {
     "id": "entry-1f211569-5b9e-5e06-a581-7b8af2dd0e37",
@@ -3891,9 +3947,9 @@
     "mongolian": "ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠴᠢ",
     "transliteration": "nairaGuluGci",
     "original": "〔名〕编辑，编者，编写者，编纂者。",
-    "definition": "〔名〕①编辑，编者，编写者，编纂者 ②〈蒙古国〉导演(电影、戏剧、电视等)，调配师。",
+    "definition": "〔名〕①编辑，编者，编写者，编纂者 ②导演(电影、戏剧、电视等)，调配师。",
     "source": "https://mongoltoli.mn/dictionary/detail/61149",
-    "note": "Batch 068 (高频审校 #82 найруулагч): 经典蒙中影视职业词义差异（内蒙原偏“编辑”）。"
+    "note": "Batch 068 (高频审校 #82 найруулагч): 经典蒙中影视职业词义差异（内蒙原偏“编辑”）。；Batch 127 方向 B：“导演”系全蒙现代通用影视术语，移除冗余 〈蒙古国〉"
   },
   {
     "id": "entry-f11556b5-2d70-573c-8897-43f6ffd46828",
@@ -4467,9 +4523,9 @@
     "mongolian": "ᠠᠬᠠᠯᠠᠭᠴᠢ",
     "transliteration": "aqalaGci",
     "original": "〔形〕当头儿的，领头的〔名〕长：ᠠᠢᠮᠠᠭ ᠤᠨ ᠠᠬᠠᠯᠠᠭᠴᠢ 酋长。",
-    "definition": "〔形〕当头儿的，领头的〔名〕①长：ᠠᠢᠮᠠᠭ ᠤᠨ ᠠᠬᠠᠯᠠᠭᠴᠢ 酋长 ②〈蒙古国〉队长，组长，领队 ③〈蒙古国〉〈军〉军士，士官。",
+    "definition": "〔形〕当头儿的，领头的〔名〕①长：ᠠᠢᠮᠠᠭ ᠤᠨ ᠠᠬᠠᠯᠠᠭᠴᠢ 酋长 ②队长，组长，领队 ③〈蒙古国〉〈军〉军士，士官。",
     "source": "https://mongoltoli.mn/dictionary/detail/8335",
-    "note": "Batch 069 (联合大批量 #056 ахлагч): 体育、职场与军衔三高频义。"
+    "note": "Batch 069 (联合大批量 #056 ахлагч): 体育、职场与军衔三高频义。；Batch 122：去掉通用义②“队长，组长，领队”的冗余〈蒙古国〉标签，仅保留军衔③"
   },
   {
     "id": "entry-8bfde041-ed08-5913-8d74-1882f5c8da27",
@@ -4494,9 +4550,9 @@
     "mongolian": "ᠨᠡᠢᠯᠡᠭᠦᠯᠦᠭᠴᠢ",
     "transliteration": "neilegUlUgci",
     "original": "〔名〕附和者，讨好者，阿谀者，迎合者。",
-    "definition": "〔名〕①附和者，讨好者，阿谀者，迎合者 ②〈蒙古国〉供应商，供货商 ③〈蒙古国〉出资人，股东(常用于 ᠬᠤᠪᠢ ᠨᠡᠢᠯᠡᠭᠦᠯᠦᠭᠴᠢ)。",
+    "definition": "〔名〕①附和者，讨好者，阿谀者，迎合者 ②供应商，供货商 ③出资人，股东(如 ᠬᠤᠪᠢ ᠨᠡᠢᠯᠡᠭᠦᠯᠦᠭᠴᠢ)。",
     "source": "https://mongoltoli.mn/dictionary/detail/62247",
-    "note": "Batch 069 (联合大批量 #059 нийлүүлэгч): 商贸合同超高价值差异词！"
+    "note": "Batch 069 (联合大批量 #059 нийлүүлэгч): 商贸合同超高价值差异词！；Batch 122：去掉通用商贸义②“供应商，供货商”的冗余〈蒙古国〉标签；Batch 127 方向 B：“出资人/股东”系全蒙通用商法术语，移除冗余 〈蒙古国〉"
   },
   {
     "id": "entry-db6e4dcb-074c-5644-a9ed-0206a781a892",
@@ -4585,9 +4641,9 @@
     "mongolian": "ᠵᠠᠶᠢᠭ",
     "transliteration": "jayiG",
     "original": "〔名〕 → ᠵᠠᠶᠢᠭ ᠤᠨ ᠶᠣᠰᠣ (本段:1319c)",
-    "definition": "〔名〕①〈宗〉（同 ᠵᠠᠶᠢᠭ ᠤᠨ ᠶᠣᠰᠣ）(佛教的)法规 ②〈蒙古国〉规矩，章程，制度，规程。",
+    "definition": "〔名〕①〈宗〉（同 ᠵᠠᠶᠢᠭ ᠤᠨ ᠶᠣᠰᠣ）(佛教的)法规 ②规矩，章程，制度，规程。",
     "source": "https://mongoltoli.mn/dictionary/detail/41808",
-    "note": "Batch 069 (联合大批量 #069 жаяг): 从宗教扩展至现代日常的高频词。"
+    "note": "Batch 069 (联合大批量 #069 жаяг): 从宗教扩展至现代日常的高频词。；Batch 126 方向 B：宗教法规向常规规章制度的自然引申全蒙通用，移除冗余 〈蒙古国〉"
   },
   {
     "id": "entry-bb2c9d41-6dc1-569c-91e6-e252a66daf40",
@@ -5368,9 +5424,9 @@
     "mongolian": "ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨ",
     "transliteration": "kOdelgegen",
     "original": "〔名〕运动，活动，动作，行动。",
-    "definition": "〔名〕①运动，活动，动作，行动 ②〈蒙古国〉交通，车流(道路上车辆行人的通行)。",
+    "definition": "〔名〕①运动，活动，动作，行动 ②交通，车流。",
     "source": "https://mongoltoli.mn/dictionary/detail/112227",
-    "note": "Batch 093 深度批审 (高频单字089 #26 хөдөлгөөн)"
+    "note": "Batch 093 深度批审 (高频单字089 #26 хөдөлгөөн)；Batch 123：去掉全蒙通用义②“交通，车流”的冗余〈蒙古国〉标签与括号解释"
   },
   {
     "id": "entry-129b1edf-f828-52db-9f0d-0abbe5469182",
@@ -5593,9 +5649,9 @@
     "mongolian": "ᠬᠦᠯᠢᠴᠡᠯ",
     "transliteration": "kUlicel",
     "original": "〔名〕忍耐，耐心，耐性，容忍。",
-    "definition": "〔名〕①忍耐，耐心，耐性，容忍 ②〈蒙古国〉歉意，宽恕，原谅(常用于道歉语“请求谅解”)。",
+    "definition": "〔名〕①忍耐，耐心，耐性，容忍 ②歉意，宽恕，原谅。",
     "source": "https://mongoltoli.mn/dictionary/detail/117422",
-    "note": "Batch 093 深度批审 (高频单字089 #51 хүлцэл)"
+    "note": "Batch 093 深度批审 (高频单字089 #51 хүлцэл)；Batch 126 方向 B：全蒙书面及礼貌用语通用义，移除冗余 〈蒙古国〉 与机械括号备注"
   },
   {
     "id": "entry-e0f76a2c-688d-5d54-bf3a-9a9ef8cb7f0e",
@@ -5692,9 +5748,9 @@
     "mongolian": "ᠠᠩᠭᠢ",
     "transliteration": "anggi /1",
     "original": "〔名〕①班，班级：ᠨᠢᠭᠡᠳᠦᠭᠡᠷ ᠠᠩᠭᠢ 一年级 ②队：ᠭᠠᠵᠠᠷ ᠰᠢᠨᠵᠢᠯᠡᠭᠡᠨ ᠦ ᠠᠩᠭᠢ 地质勘察队 ③编，篇章 ④〈生〉纲：ᠰᠢᠪᠠᠭᠤᠨ ᠤ ᠠᠩᠭᠢ 鸟纲 ⑤〈经〉部类：ᠨᠢᠭᠡᠳᠦᠭᠡᠷ ᠠᠩᠭᠢ 第一部类 ⑥截，段，部分：ᠬᠣᠶᠠᠷ ᠠᠩᠭᠢ ᠪᠣᠯᠭᠠᠨ ᠲᠠᠰᠤ ᠴᠠᠪᠴᠢᠪᠠ 斩为两段。",
-    "definition": "〔名〕①班，班级；教室：ᠨᠢᠭᠡᠳᠦᠭᠡᠷ ᠠᠩᠭᠢ 一年级 ②队，部队，单位：ᠭᠠᠵᠠᠷ ᠰᠢᠨᠵᠢᠯᠡᠭᠡᠨ ᠦ ᠠᠩᠭᠢ 地质勘察队 ③编，篇章；(影视剧的)集 ④〈生〉纲：ᠰᠢᠪᠠᠭᠤᠨ ᠤ ᠠᠩᠭᠢ 鸟纲 ⑤〈经〉部类：ᠨᠢᠭᠡᠳᠦᠭᠡᠷ ᠠᠩᠭᠢ 第一部类 ⑥截，段，部分：ᠬᠣᠶᠠᠷ ᠠᠩᠭᠢ ᠪᠣᠯᠭᠠᠨ ᠲᠠᠰᠤ ᠴᠠᠪᠴᠢᠪᠠ 斩为两段〔形〕〈蒙古国〉〈口〉截然不同的，另类的，特别的(常作“完全不同”用)。",
+    "definition": "〔名〕①班，班级；教室：ᠨᠢᠭᠡᠳᠦᠭᠡᠷ ᠠᠩᠭᠢ 一年级 ②队，部队，单位：ᠭᠠᠵᠠᠷ ᠰᠢᠨᠵᠢᠯᠡᠭᠡᠨ ᠦ ᠠᠩᠭᠢ 地质勘察队 ③编，篇章；(影视剧的)集 ④〈生〉纲：ᠰᠢᠪᠠᠭᠤᠨ ᠤ ᠠᠩᠭᠢ 鸟纲 ⑤〈经〉部类：ᠨᠢᠭᠡᠳᠦᠭᠡᠷ ᠠᠩᠭᠢ 第一部类 ⑥截，段，部分：ᠬᠣᠶᠠᠷ ᠠᠩᠭᠢ ᠪᠣᠯᠭᠠᠨ ᠲᠠᠰᠤ ᠴᠠᠪᠴᠢᠪᠠ 斩为两段〔形〕〈蒙古国〉〈口〉截然不同的，另类的，特别的。",
     "source": "https://mongoltoli.mn/dictionary/detail/5672",
-    "note": "Batch 093 深度批审 (高频单字089 #62 анги)"
+    "note": "Batch 093 深度批审 (高频单字089 #62 анги)；Batch 123：去掉与前文“截然不同的”语义重复的括号备注"
   },
   {
     "id": "entry-aab4410c-1571-5fbe-b40d-d30cf292ffa8",
@@ -6475,9 +6531,9 @@
     "mongolian": "ᠳᠠᠷᠤᠮᠲᠠ",
     "transliteration": "darumta",
     "original": "〔名〕①负担：ᠬᠥᠮᠦᠨ ᠳᠦ ᠳᠠᠷᠤᠮᠲᠠ ᠪᠣᠯᠬᠤ 给人家造成负担 ②压力，重压 ③镇压。",
-    "definition": "〔名〕①负担：ᠬᠥᠮᠦᠨ ᠳᠦ ᠳᠠᠷᠤᠮᠲᠠ ᠪᠣᠯᠬᠤ 给人家造成负担 ②压力，重压 ③镇压 ④〈蒙古国〉欺压，霸凌；精神压迫，心理抑郁。",
+    "definition": "〔名〕①负担：ᠬᠥᠮᠦᠨ ᠳᠦ ᠳᠠᠷᠤᠮᠲᠠ ᠪᠣᠯᠬᠤ 给人家造成负担 ②压力，重压 ③镇压 ④欺压，霸凌；精神压迫，心理抑郁。",
     "source": "https://mongoltoli.mn/dictionary/detail/32028",
-    "note": "Batch 093 深度批审 (蒙中差异091 #05 дарамт)"
+    "note": "Batch 093 深度批审 (蒙中差异091 #05 дарамт)；Batch 123：去掉自然引申义④“欺压，霸凌；精神压迫”的冗余〈蒙古国〉标签"
   },
   {
     "id": "entry-7c10ced3-2ae8-5272-8775-1c6a99529701",
@@ -18817,9 +18873,11 @@
     "id": "entry-ae565a02-c886-5559-b6d0-6abc8c4f8c9b",
     "transliteration": "a qa",
     "original": "咦(表示惊奇)：ᠠ ᠬᠠ! ᠲᠠ ᠴᠢᠨᠢ ᠪᠠᠰᠠ ᠡᠨᠳᠡ ᠢᠷᠡᠭᠰᠡᠨ ᠶᠤᠮ ‍ᠦᠦ? 咦！你也到这儿来啦？",
-    "definition": "咦(表示惊奇)：ᠠ ᠬᠠ! ᠲᠠ ᠴᠢᠨᠢ ᠪᠠᠰᠠ ᠡᠨᠳᠡ ᠢᠷᠡᠭᠰᠡᠨ ᠶᠤᠮ ᠦᠦ? 咦！你也到这儿来啦？",
+    "definition": "咦(表示惊奇)：ᠠ ᠬᠠ! ᠲᠠ ᠴᠢᠨᠢ ᠪᠠᠰᠠ ᠡᠨᠳᠡ ᠢᠷᠡᠭᠰᠡᠨ ᠶᠤᠮ ᠤᠤ? 咦！你也到这儿来啦？",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-24"
+    "confirmed_date": "2026-12-24",
+    "note": "Batch 122：统一 ᠶᠤᠮ 疑问助词阴阳性  ᠦᠦ ->  ᠤᠤ（同库内其余用例）",
+    "source": "Batch 122 (Direction A case & harmony audit)"
   },
   {
     "id": "entry-2381445f-b275-5608-a679-c2701d033ec6",
@@ -19113,9 +19171,11 @@
     "id": "entry-70d0ea2d-146a-52cf-b200-6affd32dd04d",
     "transliteration": "cigiraG",
     "original": "〔形〕①强壮，强健，健壮，壮实，敦实，结实，坚实：ᠪᠡᠶ᠎ᠡ ᠴᠢᠨᠢ ᠴᠢᠭᠢᠷᠠᠭ ‍ᠦᠦ 你身体健康吗 ②强，豪强。",
-    "definition": "〔形〕①强壮，强健，健壮，壮实，敦实，结实，坚实：ᠪᠡᠶ᠎ᠡ ᠴᠢᠨᠢ ᠴᠢᠭᠢᠷᠠᠭ ᠦᠦ 你身体健康吗 ②强，豪强。",
+    "definition": "〔形〕①强壮，强健，健壮，壮实，敦实，结实，坚实：ᠪᠡᠶ᠎ᠡ ᠴᠢᠨᠢ ᠴᠢᠭᠢᠷᠠᠭ ᠤᠤ 你身体健康吗 ②强，豪强。",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-24"
+    "confirmed_date": "2026-12-24",
+    "note": "Batch 122：修正阳性词干 ᠴᠢᠭᠢᠷᠠᠭ 疑问助词阴阳性  ᠦᠦ ->  ᠤᠤ",
+    "source": "Batch 122 (Direction A case & harmony audit)"
   },
   {
     "id": "entry-cbd3c1a1-2fad-51d0-beb2-3aeb8e4b2be4",
@@ -19753,9 +19813,11 @@
     "id": "entry-7b507305-109b-59e4-a47a-6c684ee49240",
     "transliteration": "tanaiki",
     "original": "〔代〕 → ᠲᠠᠨ ᠤ᠎ᠬᠢ (992)",
-    "definition": "〔代〕 → ᠲᠠᠨ ᠤ ᠬᠢ (992)",
+    "definition": "〔代〕（同 ᠲᠠᠨ ᠤ ᠬᠢ）①您的 ②你们的，你们那儿的。",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-24"
+    "confirmed_date": "2026-12-24",
+    "note": "修正双窄空格互见 ᠲᠠᠨ ᠤ ᠬᠢ → ᠲᠠᠨ ᠤ ᠬᠢ 并就地展开",
+    "source": "Batch 126 方向 A（互见死链勘误）"
   },
   {
     "id": "entry-21ebcded-a2d1-5cd5-8c7a-3a6de02dcc14",
@@ -20105,9 +20167,11 @@
     "id": "entry-5bd5209f-21db-568d-9947-a761a901b60b",
     "transliteration": "UU",
     "original": "〔名〕疣，瘊子：ᠨᠢᠭᠤᠷ ᠭᠠᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢ ‍ᠦᠦ ᠭᠠᠷᠬᠤ 脸和手上长瘊子。",
-    "definition": "〔名〕疣，瘊子：ᠨᠢᠭᠤᠷ ᠭᠠᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢ ᠦᠦ ᠭᠠᠷᠬᠤ 脸和手上长瘊子。",
+    "definition": "〔名〕疣，瘊子：ᠨᠢᠭᠤᠷ ᠭᠠᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢ ᠦᠦ ᠭᠠᠷᠬᠤ 脸和手上长瘊子。",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-24"
+    "confirmed_date": "2026-12-24",
+    "note": "Batch 125：修正独立名词 ᠦᠦ(瘊子) 前误加的 NNBSP 粘连 ᠨᠢ ᠦᠦ -> ᠨᠢ ᠦᠦ",
+    "source": "Batch 125 (Direction A spacing/NNBSP audit)"
   },
   {
     "id": "entry-20af7e3c-652b-522f-ae60-65f6fc38685b",
@@ -20146,8 +20210,8 @@
     "mongolian": "ᠲᠣᠬᠣᠨᠢᠭᠤᠯᠬᠤ",
     "transliteration": "toqoniGulqu",
     "original": "〔及〕①(ᠲᠣᠬᠤᠨᠢᠬᠤ 的使动态) ②抚慰，安抚，安慰，慰问，慰劳：ᠴᠡᠷᠢᠭ ᠦᠨ ᠭᠡᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ ᠶᠢ ᠲᠣᠬᠣᠨᠢᠭᠤᠯᠬᠤ 慰问军属 ③安排，安置，调整，整顿。",
-    "definition": "〔及〕①(ᠲᠣᠬᠤᠨᠢᠬᠤ 的使动态) ②抚慰，安抚，安慰，慰问，慰劳：ᠴᠡᠷᠢᠭ ᠦᠨ ᠭᠡᠷ ᠪᠦᠯᠢ ᠶᠢ ᠲᠣᠬᠣᠨᠢᠭᠤᠯᠬᠤ 慰问军属 ③安排，安置，调整，整顿。",
-    "note": "Batch 121：修正原始词库误把 ᠪᠦᠯᠢ(bUli) 错录为 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ(kereglegdekUn) 的例句",
+    "definition": "〔及〕①(ᠲᠣᠬᠣᠨᠢᠬᠤ 的使动态) ②抚慰，安抚，安慰，慰问，慰劳：ᠴᠡᠷᠢᠭ ᠦᠨ ᠭᠡᠷ ᠪᠦᠯᠢ ᠶᠢ ᠲᠣᠬᠣᠨᠢᠭᠤᠯᠬᠤ 慰问军属 ③安排，安置，调整，整顿。",
+    "note": "Batch 121：修正原始词库误把 ᠪᠦᠯᠢ(bUli) 错录为 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ(kereglegdekUn) 的例句；Batch 122：对齐使动态指针与本库原形词头 ᠲᠣᠬᠣᠨᠢᠬᠤ",
     "source": "Batch 121 (bUli source-corruption audit)"
   },
   {
@@ -20158,5 +20222,887 @@
     "definition": "大家庭：ᠣᠯᠠᠨ ᠦᠨᠳᠦᠰᠦᠲᠡᠨ ᠦ ᠶᠡᠬᠡ ᠭᠡᠷ ᠪᠦᠯᠢ 各民族的大家庭。",
     "note": "Batch 121：修正原始词库误把 ᠪᠦᠯᠢ(bUli) 错录为 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ(kereglegdekUn) 的例句",
     "source": "Batch 121 (bUli source-corruption audit)"
+  },
+  {
+    "id": "entry-d818d552-88e9-55b8-9790-e22f2e08493a",
+    "mongolian": "ᠲᠤᠬᠠᠢ",
+    "transliteration": "tuqai",
+    "original": "〔后〕①关于，有关：ᠴᠠᠭ ᠤᠨ ᠪᠠᠢᠳᠠᠯ ᠤᠨ ᠲᠤᠬᠠᠢ ᠢᠯᠡᠳᠬᠡᠯ 关于时事的报告 ②(加领格表示特定的时间或地点)当时的、当地的：ᠲᠤᠬᠠᠢ ᠶᠢᠨ ᠭᠠᠵᠠᠷ 当地；ᠲᠤᠬᠠᠢ ᠶᠢᠨ ᠦᠶ᠎ᠡ 当时 ③(同 ᠶᠠᠭᠤᠨ ᠤ 等连用表示)为，为啥，为何：ᠶᠠᠭᠤᠨ ᠤ ᠲᠤᠬᠠᠢ ᠢᠷᠡᠪᠡ? 为什么来的？ ④论(用于论文篇名)：《ᠦᠢᠯᠡᠳᠦᠯᠭᠡ ᠶᠢᠨ ᠲᠤᠬᠠᠢ》《实践论》； 《ᠵᠥᠷᠢᠴᠡᠯ ᠶᠢᠨ ᠲᠤᠬᠠᠢ》《矛盾论》。",
+    "definition": "〔后〕①关于，有关：ᠴᠠᠭ ᠤᠨ ᠪᠠᠢᠳᠠᠯ ᠤᠨ ᠲᠤᠬᠠᠢ ᠢᠯᠡᠳᠬᠡᠯ 关于时事的报告 ②(加领格表示特定的时间或地点)当时的、当地的：ᠲᠤᠬᠠᠢ ᠶᠢᠨ ᠭᠠᠵᠠᠷ 当地；ᠲᠤᠬᠠᠢ ᠶᠢᠨ ᠦᠶ᠎ᠡ 当时 ③(同 ᠶᠠᠭᠤᠨ ᠤ 等连用表示)为，为啥，为何：ᠶᠠᠭᠤᠨ ᠤ ᠲᠤᠬᠠᠢ ᠢᠷᠡᠪᠡ? 为什么来的？ ④论(用于论文篇名)：《ᠦᠢᠯᠡᠳᠦᠯᠭᠡ ᠶᠢᠨ ᠲᠤᠬᠠᠢ》《实践论》； 《ᠵᠥᠷᠢᠴᠡᠯ ᠦᠨ ᠲᠤᠬᠠᠢ》《矛盾论》。",
+    "note": "Batch 122：修正辅音结尾词干 ᠵᠥᠷᠢᠴᠡᠯ 误用元音属格  ᠶᠢᠨ ->  ᠦᠨ",
+    "source": "Batch 122 (Direction A case & harmony audit)"
+  },
+  {
+    "id": "entry-464b51a8-78a3-5a12-ae61-03c4bb0de60a",
+    "mongolian": "ᠴᠠᠬᠢᠯᠭᠠᠨᠵᠢᠭᠤᠯᠬᠤ",
+    "transliteration": "cakilGanjiGulqu",
+    "original": "〔及〕①(ᠴ ᠠᠬᠢᠯᠭᠠᠨᠵᠢᠬᠤ 的使动态) ②电气化。",
+    "definition": "〔及〕①(ᠴᠠᠬᠢᠯᠭᠠᠨᠵᠢᠬᠤ 的使动态) ②电气化。",
+    "note": "Batch 122：合并 OCR 断字空格 ᠴ ᠠᠬᠢᠯᠭᠠᠨᠵᠢᠬᠤ -> ᠴᠠᠬᠢᠯᠭᠠᠨᠵᠢᠬᠤ",
+    "source": "Batch 122 (Direction A OCR-split audit)"
+  },
+  {
+    "id": "entry-a52fcf7a-cc6a-5757-af82-18a60cbc8c77",
+    "mongolian": "ᠳᠡᠭᠳᠡᠭᠦᠯᠬᠦ",
+    "transliteration": "degdegUlkU",
+    "original": "〔及〕①(ᠳᠡ ᠭᠳᠡᠬᠦ 的使动态) ②滋，生，滋生 ③引起，挑起。",
+    "definition": "〔及〕①(ᠳᠡᠭᠳᠡᠬᠦ 的使动态) ②滋，生，滋生 ③引起，挑起。",
+    "note": "Batch 122：合并 OCR 断字空格 ᠳᠡ ᠭᠳᠡᠬᠦ -> ᠳᠡᠭᠳᠡᠬᠦ",
+    "source": "Batch 122 (Direction A OCR-split audit)"
+  },
+  {
+    "id": "entry-c8d54725-a016-5458-85c3-eadc84ad0d60",
+    "mongolian": "ᠪᠠᠭᠠᠬᠢᠭᠤᠯᠬᠤ",
+    "transliteration": "baGakiGulqu",
+    "original": "〔及〕①(ᠪᠠᠭᠠᠬᠢᠬᠤ 的使动态) ②冒，喷出：ᠤᠲᠤᠭ᠎ᠠ ᠪᠠᠭᠠᠬᠢᠭᠤᠯᠬᠤ 冒浓烟。",
+    "definition": "〔及〕①(ᠪᠠᠭᠠᠭᠢᠬᠤ 的使动态) ②冒，喷出：ᠤᠲᠤᠭ᠎ᠠ ᠪᠠᠭᠠᠬᠢᠭᠤᠯᠬᠤ 冒浓烟。",
+    "note": "Batch 122：对齐使动态指针与本库原形词头 ᠪᠠᠭᠠᠭᠢᠬᠤ",
+    "source": "Batch 122 (Direction A morph-pointer audit)"
+  },
+  {
+    "id": "entry-7f53ec05-e87b-5d1f-bb7d-66775b9cfdf6",
+    "mongolian": "ᠪᠣᠢᠵᠢᠭᠤᠯᠬᠤ",
+    "transliteration": "boijiGulqu",
+    "original": "〔及〕①(ᠪᠤᠢᠵᠢᠬᠤ 的使动态) ②培育，培养，培植，抚养，抚育，养育，保育，栽培。",
+    "definition": "〔及〕①(ᠪᠣᠢᠵᠢᠬᠤ 的使动态) ②培育，培养，培植，抚养，抚育，养育，保育，栽培。",
+    "note": "Batch 122：对齐使动态指针与本库原形词头 ᠪᠣᠢᠵᠢᠬᠤ",
+    "source": "Batch 122 (Direction A morph-pointer audit)"
+  },
+  {
+    "id": "entry-f96eadd6-65af-54e9-865c-6f7705eb00b2",
+    "mongolian": "ᠴᠢᠳᠥᠷᠯᠡᠭᠳᠡᠬᠦ",
+    "transliteration": "cidOrlegdekU",
+    "original": "〔不及〕①(ᠴᠢᠳᠦᠷᠯᠡᠬᠦ 的被动态) ②(被问得)张口结舌、无话对答。",
+    "definition": "〔不及〕①(ᠴᠢᠳᠥᠷᠯᠡᠬᠦ 的被动态) ②(被问得)张口结舌、无话对答。",
+    "note": "Batch 122：对齐被动态指针与本库原形词头 ᠴᠢᠳᠥᠷᠯᠡᠬᠦ",
+    "source": "Batch 122 (Direction A morph-pointer audit)"
+  },
+  {
+    "id": "entry-c8ceb1c8-8f7b-571a-a97d-d67ab8053752",
+    "mongolian": "ᠵᠣᠬᠢᠴᠠᠯᠳᠤᠬᠤ",
+    "transliteration": "jokicalduqu",
+    "original": "〔不及〕①(ᠵᠣᠭᠢᠴᠠᠬᠤ 的互动态) ②协调，相适应，相称。",
+    "definition": "〔不及〕①(ᠵᠣᠬᠢᠴᠠᠬᠤ 的互动态) ②协调，相适应，相称。",
+    "note": "Batch 122：修正互动态指针辅音误录 ᠵᠣᠭᠢᠴᠠᠬᠤ -> ᠵᠣᠬᠢᠴᠠᠬᠤ",
+    "source": "Batch 122 (Direction A morph-pointer audit)"
+  },
+  {
+    "id": "entry-021fb30e-8ded-5c35-9ad5-2c1c43edc467",
+    "mongolian": "ᠵᠣᠳᠣᠯᠴᠠᠬᠤ",
+    "transliteration": "jodolcaqu",
+    "original": "〔不及〕①(ᠵᠣᠳᠤᠬᠤ 的同动态) ②聚众斗殴，打群架。",
+    "definition": "〔不及〕①(ᠵᠣᠳᠣᠬᠤ 的同动态) ②聚众斗殴，打群架。",
+    "note": "Batch 122：对齐同动态指针与本库原形词头 ᠵᠣᠳᠣᠬᠤ",
+    "source": "Batch 122 (Direction A morph-pointer audit)"
+  },
+  {
+    "id": "entry-ab9cc3c7-61a1-5648-978f-53898dd7a58a",
+    "mongolian": "ᠵᠥᠪᠰᠢᠯᠳᠦᠬᠦ",
+    "transliteration": "jObsildUkU",
+    "original": "〔不及〕①(ᠵᠦᠪᠰᠢᠬᠦ 的互动态) ②商讨，磋商 ③评议，审议。",
+    "definition": "〔不及〕①(ᠵᠥᠪᠰᠢᠬᠦ 的互动态) ②商讨，磋商 ③评议，审议。",
+    "note": "Batch 122：对齐互动态指针与本库原形词头 ᠵᠥᠪᠰᠢᠬᠦ",
+    "source": "Batch 122 (Direction A morph-pointer audit)"
+  },
+  {
+    "id": "entry-22580483-bbae-58f8-a270-d8ae3e04c2d5",
+    "mongolian": "ᠵᠥᠪᠳᠡᠯᠴᠡᠬᠦ",
+    "transliteration": "jObdelcekU",
+    "original": "〔及〕①(ᠵᠦᠪᠳᠡᠬᠦ 的同动态) ②商量，商议，磋商，商榷。",
+    "definition": "〔及〕①(ᠵᠥᠪᠳᠡᠬᠦ 的同动态) ②商量，商议，磋商，商榷。",
+    "note": "Batch 122：对齐同动态指针与本库原形词头 ᠵᠥᠪᠳᠡᠬᠦ",
+    "source": "Batch 122 (Direction A morph-pointer audit)"
+  },
+  {
+    "id": "entry-526cced2-14a5-565e-8139-6743cd6d4fcf",
+    "mongolian": "ᠵᠥᠷᠢᠯᠴᠡᠬᠦ",
+    "transliteration": "jOrilcekU",
+    "original": "〔不及〕①(ᠵᠦᠷᠢᠬᠦ 的同动态) ②错开，交错，来来往往 ③相矛盾，相抵触。",
+    "definition": "〔不及〕①(ᠵᠥᠷᠢᠬᠦ 的同动态) ②错开，交错，来来往往 ③相矛盾，相抵触。",
+    "note": "Batch 122：对齐同动态指针与本库原形词头 ᠵᠥᠷᠢᠬᠦ",
+    "source": "Batch 122 (Direction A morph-pointer audit)"
+  },
+  {
+    "id": "entry-ef8eb971-ad4d-537f-800c-54325616c7b3",
+    "mongolian": "ᠬᠦᠢᠭᠦᠯᠳᠦᠬᠦ",
+    "transliteration": "kUigUldUkU",
+    "original": "〔不及〕①(ᠬᠦᠢᠬᠦᠬᠦ 的互动态) ②簇拥，蜂拥 ③熙熙攘攘。",
+    "definition": "〔不及〕①(ᠬᠦᠢᠭᠦᠬᠦ 的互动态) ②簇拥，蜂拥 ③熙熙攘攘。",
+    "note": "Batch 122：修正互动态指针辅音误录 ᠬᠦᠢᠬᠦᠬᠤ/ᠬᠦᠢᠬᠦᠬᠦ -> ᠬᠦᠢᠭᠦᠬᠦ",
+    "source": "Batch 122 (Direction A morph-pointer audit)"
+  },
+  {
+    "id": "entry-bf2c60ac-6797-53a4-9fe7-b50eacb155b9",
+    "mongolian": "ᠨᠢᠭᠡᠳᠦᠯᠵᠢᠭᠦᠯᠬᠦ",
+    "transliteration": "nigedUljigUlkU",
+    "original": "〔及〕①(ᠨᠢᠭᠡᠲᠦᠯᠵᠢᠬᠦ 的使动态) ②统一，一体化，整体化。",
+    "definition": "〔及〕①(ᠨᠢᠭᠡᠳᠦᠯᠵᠢᠬᠦ 的使动态) ②统一，一体化，整体化。",
+    "note": "Batch 122：修正使动态指针辅音误录 ᠨᠢᠭᠡᠲᠦᠯᠵᠢᠬᠦ -> ᠨᠢᠭᠡᠳᠦᠯᠵᠢᠬᠦ",
+    "source": "Batch 122 (Direction A morph-pointer audit)"
+  },
+  {
+    "id": "entry-28242058-38f9-55b3-a588-a180c7dda2a4",
+    "mongolian": "ᠰᠠᠭᠠᠲᠠᠭᠤᠯᠬᠤ",
+    "transliteration": "saGataGulqu",
+    "original": "〔及〕①(ᠰᠠᠭᠠᠳᠠᠬᠤ 的使动态) ②延搁，延误，耽误，贻误 ③拦阻，阻碍，阻挡，防碍，打搅 ④看顾，照管，哄，照料：ᠰᠡᠳᠬᠢᠯ ᠰᠠᠭᠠᠲᠠᠭᠤᠯᠬᠤ 寻找安慰；ᠬᠡᠦᠬᠡᠳ ᠰᠠᠭᠠᠲᠠᠭᠤᠯᠬᠤ 哄孩子。",
+    "definition": "〔及〕①(ᠰᠠᠭᠠᠲᠠᠬᠤ 的使动态) ②延搁，延误，耽误，贻误 ③拦阻，阻碍，阻挡，防碍，打搅 ④看顾，照管，哄，照料：ᠰᠡᠳᠬᠢᠯ ᠰᠠᠭᠠᠲᠠᠭᠤᠯᠬᠤ 寻找安慰；ᠬᠡᠦᠬᠡᠳ ᠰᠠᠭᠠᠲᠠᠭᠤᠯᠬᠤ 哄孩子。",
+    "note": "Batch 122：修正使动态指针辅音误录 ᠰᠠᠭᠠᠳᠠᠬᠤ -> ᠰᠠᠭᠠᠲᠠᠬᠤ",
+    "source": "Batch 122 (Direction A morph-pointer audit)"
+  },
+  {
+    "id": "entry-61620be7-704a-596c-b5df-86be905a1243",
+    "mongolian": "ᠰᠡᠬᠡᠭᠡᠷᠡᠭᠦᠯᠬᠦ",
+    "transliteration": "sekegeregUlkU",
+    "original": "〔及〕①(ᠰᠡᠭᠡᠭᠡᠷᠡᠬᠦ 的使动态) ② → ᠰᠡᠩᠬᠡᠷᠡᠭᠦᠯᠬᠦ (881)",
+    "definition": "〔及〕①(ᠰᠡᠬᠡᠭᠡᠷᠡᠬᠦ 的使动态) ②（同 ᠰᠡᠩᠬᠡᠷᠡᠭᠦᠯᠬᠦ）(ᠰᠡᠩᠬᠡᠷᠡᠬᠦ 的使动态)；启蒙，启示，启导，启发，开导。",
+    "note": "Batch 122：修正使动态指针辅音误录 ᠰᠡᠭᠡᠭᠡᠷᠡᠬᠦ -> ᠰᠡᠬᠡᠭᠡᠷᠡᠬᠦ",
+    "source": "Batch 122 (Direction A morph-pointer audit)"
+  },
+  {
+    "id": "entry-1ed5fedd-25dd-5118-8d2f-3083b3b35dc9",
+    "mongolian": "ᠰᠢᠷᠣᠢᠲᠣᠭᠤᠯᠬᠤ",
+    "transliteration": "siroitoGulqu",
+    "original": "〔及〕①(ᠰᠢᠷᠤᠢᠲᠤᠬᠤ 的使动态) ②不接话碴儿：ᠦᠭᠡ ᠰᠢᠷᠣᠢᠲᠣᠭᠤᠯᠬᠤ ᠦᠭᠡᠢ 接话碴儿(不使谈话中断)。",
+    "definition": "〔及〕①(ᠰᠢᠷᠣᠢᠲᠣᠬᠤ 的使动态) ②不接话碴儿：ᠦᠭᠡ ᠰᠢᠷᠣᠢᠲᠣᠭᠤᠯᠬᠤ ᠦᠭᠡᠢ 接话碴儿(不使谈话中断)。",
+    "note": "Batch 122：对齐使动态指针与本库原形词头 ᠰᠢᠷᠣᠢᠲᠣᠬᠤ",
+    "source": "Batch 122 (Direction A morph-pointer audit)"
+  },
+  {
+    "id": "entry-8869f72e-5194-5ee9-a41b-6cc3859aab05",
+    "mongolian": "ᠲᠣᠳᠣᠷᠠᠭᠤᠯᠬᠤ",
+    "transliteration": "todoraGulqu",
+    "original": "〔及〕①(ᠲᠣᠳᠤᠷᠠᠬᠤ 的使动态) ②显示，弄明，弄清楚。",
+    "definition": "〔及〕①(ᠲᠣᠳᠣᠷᠠᠬᠤ 的使动态) ②显示，弄明，弄清楚。",
+    "note": "Batch 122：对齐使动态指针与本库原形词头 ᠲᠣᠳᠣᠷᠠᠬᠤ",
+    "source": "Batch 122 (Direction A morph-pointer audit)"
+  },
+  {
+    "id": "entry-0375224c-e99e-5ad6-8a27-15991778e4ac",
+    "mongolian": "ᠲᠤᠤᠱᠯᠠᠭᠤᠯᠬᠤ",
+    "transliteration": "tuuSlaGulqu",
+    "original": "〔及〕①(ᠲᠣᠣᠱᠯᠠᠬᠤ 的使动态) ②贯彻：ᠨᠠᠮ ᠤᠨ ᠪᠣᠳᠣᠯᠭ᠎ᠠ ᠶᠢ ᠲᠤᠤᠱᠯᠠᠭᠤᠯᠬᠤ 贯彻党的政策。",
+    "definition": "〔及〕①(ᠲᠤᠤᠱᠯᠠᠬᠤ 的使动态) ②贯彻：ᠨᠠᠮ ᠤᠨ ᠪᠣᠳᠣᠯᠭ᠎ᠠ ᠶᠢ ᠲᠤᠤᠱᠯᠠᠭᠤᠯᠬᠤ 贯彻党的政策。",
+    "note": "Batch 122：对齐使动态指针与本库原形词头 ᠲᠤᠤᠱᠯᠠᠬᠤ",
+    "source": "Batch 122 (Direction A morph-pointer audit)"
+  },
+  {
+    "id": "entry-modern-094-tsag-agaar",
+    "mongolian": "ᠴᠠᠭ ᠠᠭᠠᠷ",
+    "transliteration": "caG aGar",
+    "original": "〔名〕〈蒙古国〉天气，气象(日常“天气”通用表达)。",
+    "definition": "〔名〕天气，气象。",
+    "note": "Batch 122：去掉全蒙通用基础词上的冗余〈蒙古国〉标签与机械括号说明",
+    "source": "Batch 122 (Mongolia-sense audit)"
+  },
+  {
+    "id": "entry-b6d26c13-c7bf-5403-b642-f0d38ba0c3a0",
+    "mongolian": "ᠰᠠᠴᠠ",
+    "transliteration": "saca",
+    "original": "〔后〕〈书〉……之后立即，……之后马上：ᠢᠷᠡᠭᠡᠳ ᠰᠠᠴᠠ ᠪᠤᠴᠠ＝ᠪᠪᠠᠢ来到之后立即返回了。",
+    "definition": "〔后〕〈书〉……之后立即，……之后马上：ᠢᠷᠡᠭᠡᠳ ᠰᠠᠴᠠ ᠪᠤᠴᠠᠪᠠᠢ 来到之后立即返回了。",
+    "note": "Batch 123：清理例句夹带符号与叠字乱码 ᠪᠤᠴᠠ＝ᠪᠪᠠᠢ -> ᠪᠤᠴᠠᠪᠠᠢ",
+    "source": "Batch 123 (Direction A OCR/ref audit)"
+  },
+  {
+    "id": "entry-5944272a-5a09-5904-b3ce-7dcf0b767ec3",
+    "mongolian": "ᠮᠣᠯ",
+    "transliteration": "mol",
+    "original": "〔名〕尾(二十八宿之一，东方苍龙七宿的第六宿。参见 ᠬᠣᠷᠢᠨ ᠨᠠᠢ᠍ᠮᠠᠨᠣᠳᠣ)。",
+    "definition": "〔名〕尾(二十八宿之一，东方苍龙七宿的第六宿。参见 ᠬᠣᠷᠢᠨ ᠨᠠᠢ᠍ᠮᠠᠨ ᠣᠳᠣ)。",
+    "note": "Batch 123：补全《二十八宿》参见词间空格 ᠨᠠᠢ᠍ᠮᠠᠨᠣᠳᠣ -> ᠨᠠᠢ᠍ᠮᠠᠨ ᠣᠳᠣ",
+    "source": "Batch 123 (Direction A OCR/ref audit)"
+  },
+  {
+    "id": "entry-22322035-cd67-5fd5-be4c-0d22cdc5d495",
+    "mongolian": "ᠮᠧᠭ",
+    "transliteration": "mEg",
+    "original": "〔名〕星(二十八宿之一，南方朱雀七宿的第四宿。参见 ᠬᠣᠷᠢᠨᠨᠠᠢ᠍ᠮᠠᠨ ᠣᠳᠣ)。",
+    "definition": "〔名〕星(二十八宿之一，南方朱雀七宿的第四宿。参见 ᠬᠣᠷᠢᠨ ᠨᠠᠢ᠍ᠮᠠᠨ ᠣᠳᠣ)。",
+    "note": "Batch 123：补全《二十八宿》参见词间空格 ᠬᠣᠷᠢᠨᠨᠠᠢ᠍ᠮᠠᠨ -> ᠬᠣᠷᠢᠨ ᠨᠠᠢ᠍ᠮᠠᠨ",
+    "source": "Batch 123 (Direction A OCR/ref audit)"
+  },
+  {
+    "id": "entry-faa61b5e-5e07-5e3c-ac0e-7fd79e9f6749",
+    "mongolian": "ᠰᠢᠷᠠᠸᠠᠨ",
+    "transliteration": "sirawan",
+    "original": "〔名〕女(二十八宿之一，北方玄武七宿的第三宿。参见 ᠬᠣᠷᠢᠨ ᠨᠠᠢ᠍ᠮᠠᠠ ᠣᠳᠣ)。",
+    "definition": "〔名〕女(二十八宿之一，北方玄武七宿的第三宿。参见 ᠬᠣᠷᠢᠨ ᠨᠠᠢ᠍ᠮᠠᠨ ᠣᠳᠣ)。",
+    "note": "Batch 123：修正《二十八宿》参见错字 ᠨᠠᠢ᠍ᠮᠠᠠ -> ᠨᠠᠢ᠍ᠮᠠᠨ",
+    "source": "Batch 123 (Direction A OCR/ref audit)"
+  },
+  {
+    "id": "entry-e066d762-dc45-5235-9700-a69035c3e2d7",
+    "mongolian": "ᠳᠡᠪᠡᠭᠡᠷᠡᠬᠦ",
+    "transliteration": "debegerekU /1",
+    "original": "〔不及〕翻浆(参见 ᠳᠡᠪᠡᠬᠡ ᠬᠥᠭᠡᠷᠬᠦ)。",
+    "definition": "〔不及〕翻浆(参见 ᠳᠡᠪᠡᠭᠡ ᠬᠥᠭᠡᠷᠬᠦ)。",
+    "note": "Batch 123：修正互见指针错字 ᠳᠡᠪᠡᠬᠡ -> ᠳᠡᠪᠡᠭᠡ(debege kOgerkU)",
+    "source": "Batch 123 (Direction A OCR/ref audit)"
+  },
+  {
+    "id": "entry-f6a53b34-4749-532b-b9bb-f121474abc18",
+    "mongolian": "ᠰᠢᠷᠣᠢ ᠣᠳᠣ",
+    "transliteration": "siroi odo",
+    "original": "土曜(七曜之一。参见 ᠲᠣᠯᠤᠭᠠᠨ ᠭᠠᠷᠠᠭ )。",
+    "definition": "土曜(七曜之一。参见 ᠳᠣᠯᠣᠭᠠᠨ ᠭᠠᠷᠠᠭ )。",
+    "note": "Batch 123：修正互见指针错字 ᠲᠣᠯᠤᠭᠠᠨ -> ᠳᠣᠯᠣᠭᠠᠨ(doloGan GaraG)",
+    "source": "Batch 123 (Direction A OCR/ref audit)"
+  },
+  {
+    "id": "entry-8ebe73f4-f527-579b-9fda-1b3de9fb34ad",
+    "mongolian": "ᠲᠦᠪᠰᠢᠲᠦ",
+    "transliteration": "tUbsitU",
+    "original": "ᠲᠦᠪᠰᠢᠲᠦ ᠠᠶᠠᠯᠭᠤ〈语〉平声(参见 ᠲᠦᠷᠪᠡᠨ ᠠᠶᠠᠯᠭᠤ)。",
+    "definition": "ᠲᠦᠪᠰᠢᠲᠦ ᠠᠶᠠᠯᠭᠤ〈语〉平声(参见 ᠳᠥᠷᠪᠡᠨ ᠠᠶᠠᠯᠭᠤ)。",
+    "note": "Batch 123：修正互见指针错字 ᠲᠦᠷᠪᠡᠨ -> ᠳᠥᠷᠪᠡᠨ(dOrben ayalGu)",
+    "source": "Batch 123 (Direction A OCR/ref audit)"
+  },
+  {
+    "id": "entry-816d6cb7-c9d8-5995-83b6-e63c6126c95f",
+    "mongolian": "ᠰᠤᠨᠳᠠᠯᠠᠭ᠎ᠠ",
+    "transliteration": "sundalaG_a",
+    "original": "〔名〕叠骑(参见 ᠰᠤᠨᠲᠠᠯᠠᠬᠤ )。",
+    "definition": "〔名〕叠骑(参见 ᠰᠤᠨᠳᠠᠯᠠᠬᠤ )。",
+    "note": "Batch 123：修正互见指针错字 ᠰᠤᠨᠲᠠᠯᠠᠬᠤ -> ᠰᠤᠨᠳᠠᠯᠠᠬᠤ(sundalaqu)",
+    "source": "Batch 123 (Direction A OCR/ref audit)"
+  },
+  {
+    "id": "entry-4abdb1aa-b63c-52e3-b5a4-839734e612fa",
+    "mongolian": "ᠰᠡᠲᠡᠷ ᠲᠠᠲᠠᠬᠤ",
+    "transliteration": "seter tataqu",
+    "original": "→ ᠰᠡᠲᠡᠷᠯᠡᠬᠦ (本段:890b)",
+    "definition": "〔及〕（同 ᠰᠡᠲᠡᠷᠯᠡᠬᠦ）系彩绸带(参见 ᠰᠡᠲᠡᠷ)。",
+    "note": "Batch 123：修正互见指针错字 ᠰᠡᠳᠡᠷ -> ᠰᠡᠲᠡᠷ(seter)",
+    "source": "Batch 123 (Direction A OCR/ref audit)"
+  },
+  {
+    "id": "entry-9aa5b326-c683-51c3-8052-4ee8f494612f",
+    "mongolian": "ᠰᠡᠲᠡᠷᠯᠡᠬᠦ",
+    "transliteration": "seterlekU",
+    "original": "〔及〕系彩绸带(参见 ᠰᠡᠳᠡᠷ)。",
+    "definition": "〔及〕系彩绸带(参见 ᠰᠡᠲᠡᠷ)。",
+    "note": "Batch 123：修正互见指针错字 ᠰᠡᠳᠡᠷ -> ᠰᠡᠲᠡᠷ(seter)",
+    "source": "Batch 123 (Direction A OCR/ref audit)"
+  },
+  {
+    "id": "entry-e95e8124-cdf3-5b30-8323-38d2f6df7685",
+    "mongolian": "ᠲᠠᠢᠲᠠᠭ ᠲᠠᠢᠲᠠᠭ",
+    "transliteration": "taitaG taitaG",
+    "original": "(膝盖朝里两脚外撇)一瘸一瘸地(参见 ᠮᠠᠢᠳᠠᠭ ᠲᠠᠢᠳᠠᠭ)。",
+    "definition": "(膝盖朝里两脚外撇)一瘸一瘸地(参见 ᠮᠠᠢᠲᠠᠭ ᠲᠠᠢᠲᠠᠭ)。",
+    "note": "Batch 123：修正互见指针错字 ᠮᠠᠢᠳᠠᠭ ᠲᠠᠢᠳᠠᠭ -> ᠮᠠᠢᠲᠠᠭ ᠲᠠᠢᠲᠠᠭ(maitaG taitaG)",
+    "source": "Batch 123 (Direction A OCR/ref audit)"
+  },
+  {
+    "id": "entry-8caadfa7-65e7-5804-b84d-7901c3d1f417",
+    "mongolian": "ᠹᠧᠩᠴᠢᠨ",
+    "transliteration": "fEngcin",
+    "original": "〔名〕 ＝ ᠤᠷᠭᠠᠨ (218)",
+    "definition": "〔名〕（同 ᠣᠷᠭᠠᠨ）〈艺〉风琴。",
+    "note": "Batch 123：修正风琴参见错码 ᠤᠷᠭᠠᠨ(套马杆 urGan) -> ᠣᠷᠭᠠᠨ(风琴 orGan)；Batch 125：展开风琴 ᠣᠷᠭᠠᠨ 释义",
+    "source": "Batch 123 (Direction A OCR/ref audit)"
+  },
+  {
+    "id": "entry-7e38f0a7-fab6-50b2-95c1-2820220bfc9f",
+    "mongolian": "ᠬᠦᠴᠦ(᠊ᠨ)",
+    "transliteration": "kUcU(n)",
+    "original": "〔名〕①力，劲儿，力量，力气，劲头：ᠡᠮ ᠦᠨ ᠬᠦᠴᠦ 药劲儿；ᠬᠦᠴᠦ ᠪᠡᠷ ᠳᠠᠭᠠᠭᠤᠯᠬᠤ ᠪᠠᠷ ᠶᠣᠰᠣ ᠪᠠᠷ ᠢᠲᠡᠭᠡᠭᠦᠯ 以力服人莫若以理服人；ᠪᠦᠯᠬᠦᠮᠳᠡᠯ ᠪᠣᠯ ᠬᠦᠴᠦ ᠶᠤᠮ 团结就是力量 ②实力，势力 ③工，役 ④膘：ᠮᠠᠯ ᠤᠨ ᠬᠦᠴᠦ ᠶᠡᠬᠡ ᠰᠠᠢᠨ ᠪᠠᠢᠨ᠎ᠠ 畜膘很好 ⑤效力。",
+    "definition": "〔名〕①力，劲儿，力量，力气，劲头：ᠡᠮ ᠦᠨ ᠬᠦᠴᠦ 药劲儿；ᠬᠦᠴᠦ ᠪᠡᠷ ᠳᠠᠭᠠᠭᠤᠯᠬᠤ ᠪᠠᠷ ᠶᠣᠰᠣ ᠪᠠᠷ ᠢᠲᠡᠭᠡᠭᠦᠯ 以力服人莫若以理服人；ᠮᠥᠩᠬᠡ ᠲᠩᠷᠢ ᠶᠢᠨ ᠬᠦᠴᠦᠨ ᠳᠦᠷ 长生天气力里(蒙元圣旨、碑铭惯用开篇语，意为凭长生天之力) ②实力，势力 ③工，役 ④膘：ᠮᠠᠯ ᠤᠨ ᠬᠦᠴᠦ ᠶᠡᠬᠡ ᠰᠠᠢᠨ ᠪᠠᠢᠨ᠎ᠠ 畜膘很好 ⑤效力。",
+    "note": "Batch 124：将政治标语“团结就是力量”替换为蒙元碑铭经典用语“长生天气力里”(mOngke tngri-yin kUcUn-dUr)",
+    "source": "Batch 124 (Cultural examples replacement)"
+  },
+  {
+    "id": "entry-dbbafddb-d647-5a0a-9da2-dc58a2edca9f",
+    "mongolian": "ᠮᠥᠩᠬᠡ ᠲᠩᠷᠢ",
+    "transliteration": "mOngke tngri",
+    "original": "苍天。",
+    "definition": "苍天，长生天：ᠮᠥᠩᠬᠡ ᠲᠩᠷᠢ ᠶᠢᠨ ᠬᠦᠴᠦᠨ ᠳᠦᠷ 长生天气力里(蒙元诏敕开篇惯用语，意为托长生天鸿福)。",
+    "note": "Batch 124：为“mOngke tngri”补充长生天释义与经典文献例句“长生天气力里”",
+    "source": "Batch 124 (Cultural examples replacement)"
+  },
+  {
+    "id": "entry-9b01edac-f4cb-5ff4-a1c2-c25b96ce937e",
+    "mongolian": "ᠪᠠᠭᠰᠢ",
+    "transliteration": "baGsi",
+    "original": "〔名〕①老师，教师，师傅，先生 ②师资 ③导师：ᠦᠭᠡᠢᠭᠦᠦ ᠠᠩᠭᠢ ᠶᠢᠨ ᠬᠤᠪᠢᠰᠬᠠᠯ ᠤᠨ ᠪᠠᠭᠰᠢ 无产阶级的革命导师。",
+    "definition": "〔名〕①老师，教师，师傅，先生 ②师资 ③导师，师傅：ᠨᠣᠮ ᠤᠨ ᠪᠠᠭᠰᠢ 经师，授业恩师；ᠮᠣᠷᠢᠨ ᠬᠤᠭᠤᠷ ᠤᠨ ᠪᠠᠭᠰᠢ 马头琴老师。",
+    "note": "Batch 124：将政治标语例句替换为经师与马头琴老师例句",
+    "source": "Batch 124 (Cultural examples replacement)"
+  },
+  {
+    "id": "entry-8807568a-d16f-55ec-b159-f69742571964",
+    "mongolian": "ᠬᠡᠪ ᠵᠠᠩᠰᠢᠯ",
+    "transliteration": "keb jangsil",
+    "original": "①风格：ᠡᠪ ᠬᠠᠮᠲᠤ ᠶᠣᠰᠣᠨ ᠤ ᠬᠡᠪ ᠵᠠᠩᠰᠢᠯ 共产主义风格 ②风俗，习俗，风俗习惯。",
+    "definition": "①风格，风范：ᠮᠣᠩᠭᠣᠯ ᠵᠢᠷᠤᠭ ᠤᠨ ᠬᠡᠪ ᠵᠠᠩᠰᠢᠯ 蒙古画风格 ②风俗，习俗，风俗习惯。",
+    "note": "Batch 124：将“共产主义风格”例句替换为“蒙古画风格”",
+    "source": "Batch 124 (Cultural examples replacement)"
+  },
+  {
+    "id": "entry-5ba14fd2-fa49-544d-95e3-efea3e487a40",
+    "mongolian": "ᠪᠦᠯᠬᠦᠮᠳᠡᠬᠦ",
+    "transliteration": "bUlkUmdekU～bOlkOmdekU",
+    "original": "〔不及〕团结：ᠪᠦᠯᠬᠦᠮᠳᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠬᠦᠴᠦᠨ ᠪᠦᠬᠦᠨ ᠲᠡᠢ ᠪᠦᠯᠬᠦᠮᠳᠡᠬᠦ 团结一切可以团结的力量。",
+    "definition": "〔不及〕团结，凝聚：ᠣᠯᠠᠨ ᠠᠢᠯ ᠡᠪ ᠢᠶᠡᠷ ᠪᠦᠯᠬᠦᠮᠳᠡᠬᠦ 邻里牧户和睦团结(蒙谚 ᠡᠪᠲᠦ ᠱᠠᠭᠠᠵᠠᠭᠠᠢ ᠪᠤᠭᠤ ᠪᠠᠷᠢᠨ᠎ᠠ 齐心的喜鹊能抓鹿)。",
+    "note": "Batch 124：将政治口号替换为牧户和睦团结例句与蒙古传统谚语",
+    "source": "Batch 124 (Cultural examples replacement)"
+  },
+  {
+    "id": "entry-f42b9538-d1f8-5b40-9cba-117832babdbf",
+    "mongolian": "ᠡᠪᠯᠡᠷᠡᠰᠢ",
+    "transliteration": "ebleresi",
+    "original": "ᠡᠪᠯᠡᠷᠡᠰᠢ ᠦᠭᠡᠢ不可调和的，不可妥协的：ᠱᠤᠭᠤᠮ ᠤᠨ ᠲᠡᠮᠡᠴᠡᠯ ᠪᠣᠯ ᠡᠪᠯᠡᠷᠡᠰᠢ ᠦᠭᠡᠢ ᠶᠤᠮ 路线斗争是不可调和的。",
+    "definition": "ᠡᠪᠯᠡᠷᠡᠰᠢ ᠦᠭᠡᠢ不可调和的，不可妥协的：ᠡᠪᠯᠡᠷᠡᠰᠢ ᠦᠭᠡᠢ ᠵᠥᠷᠢᠴᠡᠯ 不可调和的矛盾。",
+    "note": "Batch 124：将“路线斗争”例句替换为自然语义例句“不可调和的矛盾”",
+    "source": "Batch 124 (Cultural examples replacement)"
+  },
+  {
+    "id": "entry-81292a8d-7542-58db-8b04-206734849826",
+    "mongolian": "ᠤᠬᠠᠮᠰᠠᠷ",
+    "transliteration": "uqamsar",
+    "original": "〔名〕①觉悟，自觉，自觉性：ᠱᠤᠭᠤᠮ ᠤᠨ ᠲᠡᠮᠡᠴᠡᠯ ᠦᠨ ᠤᠬᠠᠮᠰᠠᠷ 路线斗争觉悟 ②意识。",
+    "definition": "〔名〕①觉悟，自觉，自觉性：ᠪᠠᠢᠭᠠᠯᠢ ᠬᠠᠮᠠᠭᠠᠯᠠᠬᠤ ᠤᠬᠠᠮᠰᠠᠷ 生态保护意识 ②意识。",
+    "note": "Batch 124：将“路线斗争觉悟”替换为“生态保护意识”",
+    "source": "Batch 124 (Cultural examples replacement)"
+  },
+  {
+    "id": "entry-72815e52-b298-5680-81af-86898e83b004",
+    "mongolian": "ᠤᠬᠠᠮᠰᠠᠷᠠᠯ",
+    "transliteration": "uqamsaral",
+    "original": "〔名〕 → ᠤᠬᠠᠮᠰᠠᠷ (本段:231a)",
+    "definition": "〔名〕（同 ᠤᠬᠠᠮᠰᠠᠷ）①觉悟，自觉，自觉性：ᠪᠠᠢᠭᠠᠯᠢ ᠬᠠᠮᠠᠭᠠᠯᠠᠬᠤ ᠤᠬᠠᠮᠰᠠᠷ 生态保护意识 ②意识。",
+    "note": "Batch 124：同步将互见条“路线斗争觉悟”替换为“生态保护意识”",
+    "source": "Batch 124 (Cultural examples replacement)"
+  },
+  {
+    "id": "entry-8d567a9a-a286-5546-b3ab-4d7133c60453",
+    "mongolian": "ᠬᠤᠷᠴᠠ ᠰᠢᠷᠦᠭᠦᠨ",
+    "transliteration": "qurca sirUgUn",
+    "original": "①剧烈的，激烈的，紧张的，尖锐的：ᠬᠤᠷᠴᠠ ᠰᠢᠷᠦᠭᠦᠨ ᠠᠩᠭᠢ ᠶᠢᠨ ᠲᠡᠮᠡᠴᠡᠯ 激烈的阶级斗争 ②快速的，急速的，飞快的。",
+    "definition": "①剧烈的，激烈的，紧张的，尖锐的：ᠬᠤᠷᠴᠠ ᠰᠢᠷᠦᠭᠦᠨ ᠪᠠᠷᠢᠯᠳᠤᠭᠠᠨ 激烈的搏克角逐 ②快速的，急速的，飞快的。",
+    "note": "Batch 124：将“激烈的阶级斗争”替换为“激烈的搏克角逐”",
+    "source": "Batch 124 (Cultural examples replacement)"
+  },
+  {
+    "id": "entry-f759d2b0-78cf-5e2f-a601-84699632323c",
+    "mongolian": "ᠬᠤᠷᠴᠠᠳᠤᠯ",
+    "transliteration": "qurcadul",
+    "original": "〔名〕尖锐，尖锐化，尖锐程度：ᠠᠩᠭᠢ ᠶᠢᠨ ᠲᠡᠮᠡᠴᠡᠯ ᠦᠨ ᠬᠤᠷᠴᠠᠳᠤᠯ 阶级斗争的尖锐化。",
+    "definition": "〔名〕尖锐，尖锐化，尖锐程度：ᠵᠥᠷᠢᠴᠡᠯ ᠦᠨ ᠬᠤᠷᠴᠠᠳᠤᠯ 矛盾的激化程度。",
+    "note": "Batch 124：将“阶级斗争的尖锐化”替换为“矛盾的激化程度”",
+    "source": "Batch 124 (Cultural examples replacement)"
+  },
+  {
+    "id": "entry-9293b973-c6fa-56eb-a1fa-a44fca0e1f69",
+    "mongolian": "ᠮᠡᠷᠭᠡᠵᠢᠬᠦ",
+    "transliteration": "mergejikU",
+    "original": "〔不及〕①擅长 ②专业化，专门化：ᠤᠯᠠᠢᠵᠤ ᠮᠡᠷᠭᠡᠵᠢᠬᠦ 红专。",
+    "definition": "〔不及〕①擅长 ②专业化，专门化：ᠮᠣᠩᠭᠣᠯ ᠰᠤᠳᠤᠯᠤᠯ ᠢᠶᠠᠷ ᠮᠡᠷᠭᠡᠵᠢᠬᠦ 专攻蒙古学。",
+    "note": "Batch 124：将“红专”口号替换为“专攻蒙古学”",
+    "source": "Batch 124 (Cultural examples replacement)"
+  },
+  {
+    "id": "entry-d9c5c953-edc2-5283-b997-3b82acb4c09a",
+    "mongolian": "ᠪᠡᠰᠡᠷᠡᠭ ᠪᠣᠯᠬᠤ",
+    "transliteration": "besereg bolqu",
+    "original": "①变混血，变杂种 ②窘迫：ᠺᠣᠯᠣᠨᠢ ᠤᠯᠤᠰ ᠤᠳ ᠤᠨ ᠠᠵᠢᠯᠴᠢᠨ ᠤ ᠠᠮᠢᠳᠤᠷᠠᠯ ᠤᠯᠠᠮ ᠪᠡᠰᠡᠷᠡᠭ ᠪᠣᠯᠵᠠᠢ 殖民地国家的工人生活更加穷困窘迫了。",
+    "definition": "①变混血，变杂种 ②窘迫：ᠭᠠᠩ ᠵᠤᠳ ᠠᠴᠠ ᠪᠣᠯᠵᠤ ᠠᠮᠢᠳᠤᠷᠠᠯ ᠪᠡᠰᠡᠷᠡᠭ ᠪᠣᠯᠪᠠ 因旱灾与雪灾生活变得窘迫。",
+    "note": "Batch 124：将冷战时代例句替换为牧区旱雪灾生活语境",
+    "source": "Batch 124 (Cultural examples replacement)"
+  },
+  {
+    "id": "entry-e6c59350-a94c-5442-be05-b36b4fcbc95e",
+    "mongolian": "ᠳᠠᠯᠠᠢ ᠶᠢᠨ ᠵᠠᠯᠠᠬᠠᠭ",
+    "transliteration": "dalai-yin jalaqaG",
+    "original": "水毋。",
+    "definition": "水母。",
+    "note": "Batch 125：修正源库汉字错别字“水毋”->“水母”",
+    "source": "Batch 125 (Direction A typo audit)"
+  },
+  {
+    "id": "entry-53ea51db-dccf-5caf-b259-5d52405004a6",
+    "mongolian": "ᠲᠣᠭᠣᠰᠣᠷᠠᠬᠤ",
+    "transliteration": "toGosoraqu",
+    "original": "〔不及〕① ＝ ᠲᠣᠭᠣᠰᠣᠲᠤᠬᠤ /1 (中段:1064b) ②起尘，尘土飞扬。",
+    "definition": "〔不及〕①（同 ᠲᠣᠭᠣᠰᠣᠲᠣᠬᠤ /1）沾尘，尘封，积满灰尘，盖满尘土；(远处)尘土弥漫 ②起尘，尘土飞扬。",
+    "note": "Batch 125：修正①互见错字 ᠲᠣᠭᠣᠰᠣᠲᠤᠬᠤ -> ᠲᠣᠭᠣᠰᠣᠲᠣᠬᠤ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-e114e9b3-3ae2-5209-8afb-a31b9a56edc3",
+    "mongolian": "ᠴᠤᠷᠬᠠᠢ",
+    "transliteration": "curqai",
+    "original": "〔名〕 → ᠤᠯᠠᠭᠠᠨ ᠳᠡᠯᠪᠡ (240)",
+    "definition": "〔名〕（同 ᠤᠯᠠᠭᠠᠨ ᠳᠠᠯᠪᠠ）狗鱼。",
+    "note": "Batch 125：修正互见错字 ᠳᠡᠯᠪᠡ->ᠳᠠᠯᠪᠠ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-55f1c5ef-5bf2-5f49-a6e6-a99adb76c6d9",
+    "mongolian": "ᠳᠠᠢᠪᠠᠢᠬᠤ",
+    "transliteration": "daibaiqu",
+    "original": "〔不及〕 → ᠬᠠᠢᠪᠠᠢᠵᠤ ᠳᠠᠢᠪᠠᠢᠬᠤ (532)",
+    "definition": "〔不及〕（同 ᠬᠠᠢᠪᠠᠢᠵᠤ ᠲᠠᠢᠪᠠᠢᠬᠤ）歪歪斜斜，歪歪扭扭。",
+    "note": "Batch 125：修正互见错字 ᠳᠠᠢᠪᠠᠢᠬᠤ->ᠲᠠᠢᠪᠠᠢᠬᠤ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-da6ebccb-4465-5240-b8ab-96a1a53e8149",
+    "mongolian": "ᠳᠥᠵᠢᠷ ᠬᠣᠢᠷᠭᠤ",
+    "transliteration": "dOjir qoirGu",
+    "original": "＝ ᠵᠠᠯᠬᠠᠭᠤ ᠬᠣᠢᠷᠭᠤ (1314)",
+    "definition": "〔形〕（同 ᠵᠠᠯᠬᠠᠭᠤ ᠬᠣᠢᠷᠭᠣ）（同 ᠵᠠᠯᠬᠠᠭᠤ）懒的，懒惰的，懒散的，慵懒的，懒怠的，怠懒的，惰性的〔名〕懒汉 ◇ᠵᠠᠯᠬᠠᠭᠤ ᠶᠢᠨ ᠭᠠᠳᠠᠨ᠎ᠠ ᠠᠷᠭᠠᠯ ᠦᠭᠡᠢ᠂ ᠵᠠᠯᠭᠢᠳᠠᠭ ᠤᠨ ᠭᠡᠷ ᠲᠦ ᠵᠠᠢᠳᠠᠰᠤ ᠦᠭᠡᠢ 懒汉屋外缺烧粪，馋鬼家里无下水。",
+    "note": "Batch 125：修正互见尾音节 ᠬᠣᠢᠷᠭᠤ->ᠬᠣᠢᠷᠭᠣ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-fe2f4bfb-b4fa-54df-99c9-639f8491043a",
+    "mongolian": "ᠵᠠᠩᠳᠤᠸᠠᠨ",
+    "transliteration": "jangduwan",
+    "original": "〔名〕 ＝ ᠵᠠᠩᠳᠤᠸᠠᠨ ᠲᠤᠷᠭ᠎ᠠ (本段:1300a)",
+    "definition": "〔名〕（同 ᠵᠠᠩᠳᠤᠸᠠᠨ ᠲᠣᠷᠭ᠎ᠠ）漳缎。",
+    "note": "Batch 125：修正互见错字 ᠲᠤᠷᠭ᠎ᠠ->ᠲᠣᠷᠭ᠎ᠠ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-3ad377d3-7adf-5c61-96f2-ebc9660a0a49",
+    "mongolian": "ᠵᠡᠯᠡᠨ",
+    "transliteration": "jelen",
+    "original": "〔形〕 → ᠪᠡᠯᠡᠨ ᠵᠠᠯᠠᠨ (448)",
+    "definition": "〔形〕（同 ᠪᠡᠯᠡᠨ ᠵᠡᠯᠡᠨ）现成的，已就的。",
+    "note": "Batch 125：修正互见错字 ᠵᠠᠯᠠᠨ->ᠵᠡᠯᠡᠨ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-3b91f47d-82b0-5a22-a60e-b1e6be09b5cb",
+    "mongolian": "ᠵᠢᠷᠭᠤᠭᠠᠳᠠᠢ",
+    "transliteration": "jirGuGadai /1",
+    "original": "〔名〕 → ᠵᠢᠷᠭᠤᠭᠠᠲᠠᠢ ᠬᠤᠷᠤᠭᠤ (本段:1347c)",
+    "definition": "〔名〕（同 ᠵᠢᠷᠭᠤᠭᠠᠳᠠᠢ ᠬᠤᠷᠤᠭᠤ）歧指。",
+    "note": "Batch 125：修正互见错字 ᠵᠢᠷᠭᠤᠭᠠᠲᠠᠢ->ᠵᠢᠷᠭᠤᠭᠠᠳᠠᠢ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-927d5158-3e2e-53b8-8932-3d110196f61d",
+    "mongolian": "ᠵᠣᠭᠣᠰᠣᠨ ᠲᠠᠮᠠᠭ᠎ᠠ",
+    "transliteration": "joGoson tamaG_a",
+    "original": "＝ ᠪᠠᠯ ᠲᠠᠮᠠᠭ᠎ᠠ (448)",
+    "definition": "（同 ᠪᠡᠯ ᠲᠠᠮᠠᠭ᠎ᠠ）制钱烙印(一种图案印记)。",
+    "note": "Batch 125：修正互见错字 ᠪᠠᠯ->ᠪᠡᠯ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-3446f690-e6a9-517f-b2d0-58d42005c68a",
+    "mongolian": "ᠵᠣᠯᠢ",
+    "transliteration": "joli",
+    "original": "〔名〕 → ᠴᠤᠭ ᠵᠠᠯᠢ (1276)",
+    "definition": "〔名〕（同 ᠴᠣᠭ ᠵᠠᠯᠢ）（同 ᠴᠣᠭ ᠰᠦᠯᠳᠡ）朝气，意气，生气，气魄，精神：ᠴᠣᠭ ᠰᠦᠯᠳᠡ ᠪᠠᠳᠠᠷᠠᠬᠤ 意气风发。",
+    "note": "Batch 125：修正互见错字 ᠴᠤᠭ->ᠴᠣᠭ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-4a9e9541-26dc-57ad-9fee-c2f6df7eeb4c",
+    "mongolian": "ᠨᠠᠮ ᠰᠡᠯᠡᠭᠦᠦ",
+    "transliteration": "nam selegUU",
+    "original": "＝ ᠨᠠᠮ ᠰᠡᠯᠡᠭᠦᠨ (下段:343c)",
+    "definition": "（同 ᠨᠠᠮ ᠰᠡᠯᠡᠬᠦᠨ）①肃静的，寂静的，静静的，幽静的，安静的，清静的 ②安逸的，安闲的，安适的，清闲的。",
+    "note": "Batch 125：修正互见错字 ᠰᠡᠯᠡᠭᠦᠨ->ᠰᠡᠯᠡᠬᠦᠨ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-55463756-acc6-5505-ac34-b66fb0e1bb4f",
+    "mongolian": "ᠨᠠᠮᠤᠷ ᠤᠨ ᠡᠬᠢᠨ ᠰᠠᠷ᠎ᠠ",
+    "transliteration": "namur-un ekin sar_a",
+    "original": "＝ ᠨᠠᠮᠤᠷ ᠤᠨ ᠲᠡᠷᠢᠭᠦᠨ ᠰᠠᠷ᠎ᠠ (下段:345c)",
+    "definition": "（同 ᠨᠠᠮᠤᠷ ᠤᠨ ᠲᠠᠷᠢᠭᠤᠨ ᠰᠠᠷ᠎ᠠ）孟秋(阴历七月)。",
+    "note": "Batch 125：对齐互见词头 ᠲᠠᠷᠢᠭᠤᠨ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-e1b64200-8f98-5250-b4de-e212ef8b112c",
+    "mongolian": "ᠬᠠᠷᠢᠴᠠᠩᠭᠤᠢ ᠪᠤᠰᠤ ᠬᠡᠮᠵᠢᠭᠳᠡᠯ",
+    "transliteration": "qaricangGui busu kemjigdel",
+    "original": "〈数〉 ＝ ᠬᠠᠷᠢᠴᠠᠯᠠᠰᠢ ᠦᠭᠡᠢ ᠬᠡᠮᠵᠢᠭᠳᠡᠬᠦᠨ (下段:593c)",
+    "definition": "〈数〉（同 ᠬᠠᠷᠢᠴᠠᠯᠠᠰᠢ ᠦᠭᠡᠢ ᠬᠡᠮᠵᠢᠭᠳᠡᠯ）绝对值。",
+    "note": "Batch 125：修正互见错字 ᠬᠡᠮᠵᠢᠭᠳᠡᠬᠦᠨ->ᠬᠡᠮᠵᠢᠭᠳᠡᠯ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-5a2fdc4b-e8aa-5c7b-b279-631e0247e820",
+    "mongolian": "ᠰᠢᠪᠥᠭᠡᠨ ᠦ ᠬᠠᠮᠠᠷ",
+    "transliteration": "sibOgen-U qamar",
+    "original": "＝ ᠰᠢᠪᠥᠭᠡᠨ ᠦ ᠳᠠᠪᠠᠭ᠎ᠠ (本段:907b)",
+    "definition": "（同 ᠰᠢᠪᠥᠭᠡᠨ ᠦ ᠲᠠᠪᠠᠭ᠎ᠠ）锥子上的箍。",
+    "note": "Batch 125：修正互见错字 ᠳᠠᠪᠠᠭ᠎ᠠ->ᠲᠠᠪᠠᠭ᠎ᠠ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-55104a03-c2b8-5c58-94c6-451ab83237d1",
+    "mongolian": "ᠰᠢᠮᠲᠠ",
+    "transliteration": "simta",
+    "original": "〔及〕 → ᠠᠮᠲᠠ ᠰᠢᠮᠲᠠ (49)",
+    "definition": "〔及〕（同 ᠠᠮᠲᠠ ᠰᠢᠮᠲᠡ）味道，滋味，风味。",
+    "note": "Batch 125：修正互见尾音节 ᠰᠢᠮᠲᠠ->ᠰᠢᠮᠲᠡ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-95951854-5cf5-5d15-b79e-cc6c00fe8922",
+    "mongolian": "ᠲᠠᠷᠠᠢᠵᠤ ᠲᠡᠷᠡᠢᠬᠦ",
+    "transliteration": "taraiju tereikU",
+    "original": "→ ᠲᠡᠷᠡᠢᠵᠤ ᠲᠠᠷᠠᠢᠬᠤ (1048)",
+    "definition": "（同 ᠲᠡᠷᠡᠢᠵᠦ ᠲᠠᠷᠠᠢᠬᠤ）四仰八叉。",
+    "note": "Batch 125：修正互见副动词谐和 ᠲᠡᠷᠡᠢᠵᠤ->ᠲᠡᠷᠡᠢᠵᠦ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-8466aa45-64eb-5c17-ae1a-88dab6ecf578",
+    "mongolian": "ᠲᠣᠮᠵᠢᠶ᠎ᠠ",
+    "transliteration": "tomjiy_a",
+    "original": "〔名〕 → ᠬᠡᠮᠵᠢᠶ᠎ᠡ ᠲᠣᠮᠵᠢᠶ᠎ᠠ (610)",
+    "definition": "〔名〕（同 ᠬᠡᠮᠵᠢᠶ᠎ᠡ ᠳᠣᠮᠵᠢᠶ᠎ᠠ）限度，限量，分寸：ᠬᠡᠮᠵᠢᠶ᠎ᠡ ᠳᠣᠮᠵᠢᠶ᠎ᠠ ᠦᠭᠡᠢ 没分寸的。",
+    "note": "Batch 125：修正互见辅音 ᠲᠣᠮᠵᠢᠶ᠎ᠠ->ᠳᠣᠮᠵᠢᠶ᠎ᠠ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-0ec7f24e-5865-5ef2-9d68-47f711ff900b",
+    "mongolian": "ᠶᠠᠮᠠᠷᠴᠤ",
+    "transliteration": "yamarcu",
+    "original": "〔代〕→ ᠶᠠᠮᠠᠷ ᠴᠦ (本段:1386a)",
+    "definition": "〔代〕（同 ᠶᠠᠮᠠᠷ ᠴᠤ）任何的，无论什么样的：ᠶᠠᠮᠠᠷ ᠴᠤ ᠰᠢᠯᠲᠠᠭᠠᠨ ᠦᠭᠡᠢ 毫无原因。",
+    "note": "Batch 125：修正互见助词谐和 ᠴᠦ->ᠴᠤ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-69010950-e2ff-501c-94d8-80e3ab98df21",
+    "mongolian": "ᠭᠣᠳᠣᠭᠣᠢ",
+    "transliteration": "GodoGoi /1",
+    "original": "〔名〕〈方〉＝ ᠭᠤᠳᠤᠢ ᠰᠡᠭᠦᠯ (774)",
+    "definition": "〔名〕〈方〉（同 ᠭᠣᠳᠣᠢ ᠰᠡᠭᠦᠯ）(绵羊尾的)细尖儿。",
+    "note": "Batch 125：修正互见元音 ᠭᠤᠳᠤᠢ->ᠭᠣᠳᠣᠢ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-89ab5ee7-def8-5419-99cb-e8c8cc82b12d",
+    "mongolian": "ᠱᠦᠢᠮᠦ",
+    "transliteration": "SUimU",
+    "original": "〔名〕〈动〉 ＝ ᠳᠠᠯᠠᠢ ᠶᠢᠨ ᠵᠠᠯᠬᠠᠭ (1149)",
+    "definition": "〔名〕〈动〉（同 ᠳᠠᠯᠠᠢ ᠶᠢᠨ ᠵᠠᠯᠠᠬᠠᠭ）水母。",
+    "note": "Batch 125：修正互见错字 ᠵᠠᠯᠬᠠᠭ->ᠵᠠᠯᠠᠬᠠᠭ 并展开“水母”释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-d588e83f-516e-5c2b-a0b1-15abadf94e57",
+    "mongolian": "ᠦᠨᠦᠷ ᠬᠠᠩᠬᠤᠯᠬᠤ",
+    "transliteration": "UnUr qangqulqu",
+    "original": "＝ ᠦᠨᠦᠷ ᠠᠩᠬᠢᠯᠬᠤ (本段:304b)",
+    "definition": "（同 ᠦᠨᠦᠷ ᠠᠩᠭᠢᠯᠬᠤ）散发香味，芬芳扑鼻，香喷喷。",
+    "note": "Batch 125：修正互见辅音 ᠠᠩᠬᠢᠯᠬᠤ->ᠠᠩᠭᠢᠯᠬᠤ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-a088780b-7e60-5ef9-bd4f-9a75c0db89f4",
+    "mongolian": "ᠦᠰᠦᠨ ᠦ ᠬᠢᠲᠤᠭ᠎ᠠ",
+    "transliteration": "UsUn-U kituG_a",
+    "original": "＝ ᠦᠰᠦᠨ ᠦ ᠲᠣᠩᠭᠣᠷᠠᠭ (本段:318b)",
+    "definition": "（同 ᠦᠰᠦᠨ ᠦ ᠲᠤᠩᠭᠤᠷᠠᠭ）剃刀。",
+    "note": "Batch 125：修正互见元音 ᠲᠣᠩᠭᠣᠷᠠᠭ->ᠲᠤᠩᠭᠤᠷᠠᠭ 并展开释义",
+    "source": "Batch 125 (Direction A dead-redirect audit)"
+  },
+  {
+    "id": "entry-a081e72a-45c3-56d9-a059-ce6881297b0a",
+    "mongolian": "ᠳᠣᠯᠣᠭᠠᠨ ᠭᠠᠷᠠᠭ",
+    "transliteration": "doloGan GaraG",
+    "original": "七曜(日、月、火、水、木、金、土，蒙语中分别叫做 ᠠᠳᠢᠶ᠎ᠠ᠂ ᠰᠣᠮᠢᠶ᠎ᠠ᠂ ᠠᠩᠭᠠᠷᠠᠭ᠂ ᠪᠤᠳ᠋᠂ ᠪᠷᠨᠬᠠᠰᠪᠠᠲᠢ᠂ ᠱᠤᠭᠠᠷ᠎ᠠ᠂ ᠰᠠᠨᠢᠴᠠᠷ;或 ᠨᠢᠮ᠎ᠠ᠂ ᠳᠠᠸᠠ᠂ ᠮᠢᠭᠮᠠᠷ᠂ ᡀᠠᠭᠪᠠ᠂ ᠫᠥᠷᠪᠦ᠂ ᠪᠠᠰᠠᠩ᠂ ᠪᠢᠮᠪᠠ;或 ᠨᠠᠷᠠᠨ ᠣᠳᠣ᠂ ᠰᠠᠷᠠᠨ ᠣᠳᠣ᠂ ᠭᠠᠯ ᠣᠳᠣ᠂ ᠤᠰᠤᠨ ᠣᠳᠣ᠂ ᠮᠣᠳᠣᠨ ᠣᠳᠣ᠂ ᠠᠯᠲᠠᠨ ᠣᠳᠣ᠂ ᠰᠢᠷᠣᠢ ᠣᠳᠣ;或 ᠨᠠᠷᠠᠨ᠂ ᠰᠠᠷᠠᠨ᠂ ᠤᠯᠠᠭᠠᠨ ᠨᠢᠳᠦᠨ᠂ ᠥᠯᠡᠮᠵᠢ᠂ ᠭᠠᠳᠠᠰᠤᠨ᠂ ᠴᠣᠯᠮᠣᠨ᠂ ᠬᠣᠪᠳᠣᠭ ᠡᠮᠡᠭᠡᠨ)。",
+    "definition": "七曜(日、月、火、水、木、金、土，蒙语中分别叫做 ᠠᠳᠢᠶ᠎ᠠ᠂ ᠰᠣᠮᠢᠶ᠎ᠠ᠂ ᠠᠩᠭᠠᠷᠠᠭ᠂ ᠪᠤᠳ᠋᠂ ᠪᠷᠠᠬᠠᠰᠪᠠᠳᠢ᠂ ᠱᠤᠭᠠᠷ᠎ᠠ᠂ ᠰᠠᠨᠢᠴᠠᠷ;或 ᠨᠢᠮ᠎ᠠ᠂ ᠳᠠᠸᠠ᠂ ᠮᠢᠭᠮᠠᠷ᠂ ᡀᠠᠭᠪᠠ᠂ ᠫᠥᠷᠪᠦ᠂ ᠪᠠᠰᠠᠩ᠂ ᠪᠢᠮᠪᠠ;或 ᠨᠠᠷᠠᠨ ᠣᠳᠣ᠂ ᠰᠠᠷᠠᠨ ᠣᠳᠣ᠂ ᠭᠠᠯ ᠣᠳᠣ᠂ ᠤᠰᠤᠨ ᠣᠳᠣ᠂ ᠮᠣᠳᠣᠨ ᠣᠳᠣ᠂ ᠠᠯᠲᠠᠨ ᠣᠳᠣ᠂ ᠰᠢᠷᠣᠢ ᠣᠳᠣ;或 ᠨᠠᠷᠠᠨ᠂ ᠰᠠᠷᠠᠨ᠂ ᠤᠯᠠᠭᠠᠨ ᠨᠢᠳᠦᠨ᠂ ᠥᠯᠡᠮᠵᠢ᠂ ᠭᠠᠳᠠᠰᠤᠨ᠂ ᠴᠣᠯᠮᠣᠨ᠂ ᠬᠣᠪᠳᠣᠭ ᠡᠮᠡᠭᠡᠨ)。",
+    "note": "修正七曜木星传统蒙文错码 ᠪᠷᠨᠬᠠᠰᠪᠠᠲᠢ → ᠪᠷᠠᠬᠠᠰᠪᠠᠳᠢ（对齐主词头 braqasbadi）",
+    "source": "Batch 126 方向 A（正字/OCR 错码勘误）"
+  },
+  {
+    "id": "entry-f80d545a-9383-58b6-aad5-02b5e8026966",
+    "mongolian": "ᠨᠤᠭᠤᠯᠤᠭᠠᠷᠢ",
+    "transliteration": "nuGuluGari",
+    "original": "〔名〕①褶纹，皱褶 ②拐脖儿：ᠲᠡᠮᠦᠷ ᠶᠠᠨᠲᠤᠩ ᠦᠨ ᠨᠤᠭᠤᠯᠤᠭᠠᠷᠢ 铁皮烟筒的拐脖儿。",
+    "definition": "〔名〕①褶纹，皱褶 ②拐脖儿：ᠲᠡᠮᠦᠷ ᠶᠠᠨᠲᠤᠩ ᠤᠨ ᠨᠤᠭᠤᠯᠤᠭᠠᠷᠢ 铁皮烟筒的拐脖儿。",
+    "note": "修正阳性词干 ᠶᠠᠨᠲᠤᠩ 属格元音谐和  ᠦᠨ →  ᠤᠨ",
+    "source": "Batch 126 方向 A（正字/格缀谐和勘误）"
+  },
+  {
+    "id": "entry-e337d342-14a6-5738-a93a-346ea8bb49ea",
+    "mongolian": "ᠰᠠᠭᠭᠠᠬᠤ",
+    "transliteration": "saGGaqu",
+    "original": "〔不及〕①胀，发胀，膨胀，涌涨，升涨，上涨，上涌，溢涨：ᠳᠣᠲᠣᠷ᠎ᠠ ᠰᠠᠭᠭᠠᠬᠤ 胸口发胀；ᠬᠥᠭᠡᠰᠦ ᠰᠠᠭᠭᠠᠬᠤ 泡沫溢起 ②发作：ᠠᠷᠢᠬᠢ ᠨᠢ ᠰᠠᠭᠭᠠᠬᠤ (由于外因)酒劲发作 ③(心情)兴奋、激动：ᠰᠡᠳᠬᠢᠯ ᠰᠠᠭᠭᠠᠬᠤ 心情激动。",
+    "definition": "〔不及〕①胀，发胀，膨胀，涌涨，升涨，上涨，上涌，溢涨：ᠳᠣᠲᠣᠷ᠎ᠠ ᠰᠠᠭᠭᠠᠬᠤ 胸口发胀；ᠬᠥᠭᠡᠰᠦ ᠰᠠᠭᠭᠠᠬᠤ 泡沫溢起 ②发作：ᠠᠷᠢᠬᠢ ᠨᠢ ᠰᠠᠭᠭᠠᠬᠤ (由于外因)酒劲发作 ③(心情)兴奋、激动：ᠰᠡᠳᠬᠢᠯ ᠰᠠᠭᠭᠠᠬᠤ 心情激动。",
+    "note": "修正第三人称领属虚词 ᠨᠢ 前误用 \\u202f 为普通空格",
+    "source": "Batch 126 方向 A（正字/窄空格误用勘误）"
+  },
+  {
+    "id": "entry-9832e93d-e424-57e2-beed-256986f13026",
+    "mongolian": "ᠲᠣᠬᠣᠷᠣᠭᠤᠯᠬᠤ",
+    "transliteration": "toqoroGulqu",
+    "original": "〔及〕①(ᠲᠣᠬᠤᠷᠬᠤ 的使动态) ②劝慰，抚慰。",
+    "definition": "〔及〕①(ᠲᠣᠬᠣᠷᠬᠤ 的使动态) ②劝慰，抚慰。",
+    "note": "对齐使动态原形词头 ᠲᠣᠬᠤᠷᠬᠤ → ᠲᠣᠬᠣᠷᠬᠤ",
+    "source": "Batch 126 方向 A（形态指针勘误）"
+  },
+  {
+    "id": "entry-2dab1f84-8418-5fed-8aeb-11fadedd1693",
+    "mongolian": "ᠭᠤᠳᠤᠷᠠᠭᠤᠯᠬᠤ",
+    "transliteration": "GuduraGulqu",
+    "original": "〔及〕①(ᠭᠤᠳᠤᠷᠬᠤ 的使动态) ②捅过去 ③塞进，塞入，藏起来：ᠠᠪᠳᠠᠷ᠎ᠠ ᠳᠣᠣᠭᠤᠷ ᠭᠤᠳᠤᠷᠠᠭᠤᠯᠬᠤ 塞入柜子底下。",
+    "definition": "〔及〕①(ᠭᠤᠳᠤᠷᠠᠬᠤ 的使动态) ②捅过去 ③塞进，塞入，藏起来：ᠠᠪᠳᠠᠷ᠎ᠠ ᠳᠣᠣᠭᠤᠷ ᠭᠤᠳᠤᠷᠠᠭᠤᠯᠬᠤ 塞入柜子底下。",
+    "note": "对齐使动态原形词头 ᠭᠤᠳᠤᠷᠬᠤ → ᠭᠤᠳᠤᠷᠠᠬᠤ",
+    "source": "Batch 126 方向 A（形态指针勘误）"
+  },
+  {
+    "id": "entry-8e9f05ff-fe67-5998-ae78-20a06606b454",
+    "mongolian": "ᠠᠢ ᠯᠠᠮᠠ ᠠ",
+    "transliteration": "ai lama a",
+    "original": "①→ ᠠ ᠯᠠᠮᠠ ᠡ (2) ②唷嗬(表示惊讶)：ᠠᠢ ᠯᠠᠮᠠ ᠠ! ᠬᠡᠴᠡᠭᠦᠦ ᠬᠠᠯᠭᠤᠭᠠᠲᠠᠢ ᠳ᠋ᠠ᠂ ᠡᠰᠡ ᠯᠡ ᠣᠢᠴᠢᠴᠢᠬᠠᠯ᠎ᠠ! 唷嗬！真滑，差一点跌倒！",
+    "definition": "①（同 ᠠ ᠯᠠᠮᠠ ᠠ）好家伙(表示讽刺、不满) ②唷嗬(表示惊讶)：ᠠᠢ ᠯᠠᠮᠠ ᠠ! ᠬᠡᠴᠡᠭᠦᠦ ᠬᠠᠯᠭᠤᠭᠠᠲᠠᠢ ᠳ᠋ᠠ᠂ ᠡᠰᠡ ᠯᠡ ᠣᠢᠴᠢᠴᠢᠬᠠᠯ᠎ᠠ! 唷嗬！真滑，差一点跌倒！",
+    "note": "修正错字互见 ᠠ ᠯᠠᠮᠠ ᠡ → ᠠ ᠯᠠᠮᠠ ᠠ 并就地展开义项",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-604b7a6b-d9d3-58c7-9d89-15fea4dd34be",
+    "mongolian": "ᠪᠠᠷᠠᠮ",
+    "transliteration": "baram",
+    "original": "〔语〕→ ᠥᠯᠥ ᠪᠠᠷᠠᠮ (317)",
+    "definition": "〔语〕（同 ᠦᠯᠦ ᠪᠠᠷᠠᠮ）不仅，不但，不只：ᠲᠡᠳᠡ ᠬᠠᠳᠤᠯᠠᠩ ᠤᠨ ᠲᠥᠯᠥᠪᠯᠡᠭᠡ ᠪᠡᠨ ᠪᠡᠶᠡᠯᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠢᠶᠡᠷ ᠦᠯᠦ ᠪᠠᠷᠠᠮ᠂ ᠪᠠᠰᠠ ᠡᠪᠦᠯᠵᠢᠶ᠎ᠡ ᠪᠡᠨ ᠵᠠᠰᠠᠵᠤ ᠪᠠᠷᠠᠵᠠᠢ 他们不但完成了打草计划，而且修整了冬营盘。",
+    "note": "修正错码互见 ᠥᠯᠥ ᠪᠠᠷᠠᠮ → ᠦᠯᠦ ᠪᠠᠷᠠᠮ 并就地展开",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-62408d6d-6958-5810-b47c-775b0454ac2c",
+    "mongolian": "ᠪᠤᠳᠠᠷᠠᠤ",
+    "transliteration": "budarau",
+    "original": "〔名〕 → ᠠᠳᠠᠷᠠᠤ ᠪᠤᠳᠠᠷᠠᠤ (71)",
+    "definition": "〔名〕（同 ᠠᠳᠠᠷᠠᠤ ᠪᠤᠲᠤᠷᠠᠤ）①崎岖不平的、凹凸不平的(地方) ②疙里疙瘩的、粗糙的(表面)。",
+    "note": "修正错字互见 ᠠᠳᠠᠷᠠᠤ ᠪᠤᠳᠠᠷᠠᠤ → ᠠᠳᠠᠷᠠᠤ ᠪᠤᠲᠤᠷᠠᠤ 并就地展开",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-c47ecab8-4ed6-5b73-8c81-3daf62c8b8bc",
+    "mongolian": "ᠴᠠᠬᠢᠯᠭᠠᠨ ᠵᠠᠢ",
+    "transliteration": "cakilGan jai",
+    "original": "＝ ᠳ᠋ᠢᠶᠠᠨ ᠻᠢ (1180)",
+    "definition": "〔名〕（同 ᠳ᠋ᠢᠶᠠᠨ ᡂᠢ）电池。",
+    "note": "修正错字互见 ᠳ᠋ᠢᠶᠠᠨ ᠻᠢ → ᠳ᠋ᠢᠶᠠᠨ ᡂᠢ 并就地展开",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-5f44c833-43f9-5815-84cc-296ad89af26b",
+    "mongolian": "ᠴᠢᠴᠠᠤᠯᠠᠬᠤ",
+    "transliteration": "cicaulaqu",
+    "original": "〔及〕〈口〉 → ᠰᠠᠴᠠᠭᠤᠯᠬᠤ (874)",
+    "definition": "〔及〕〈口〉（同 ᠰᠠᠴᠠᠭᠤᠯᠠᠬᠤ）对比，比较，比高低，比高矮。",
+    "note": "修正缺字互见 ᠰᠠᠴᠠᠭᠤᠯᠬᠤ → ᠰᠠᠴᠠᠭᠤᠯᠠᠬᠤ 并就地展开",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-85b67db2-8825-5cf3-9ab8-f8920f3e7ff4",
+    "mongolian": "ᠴᠤᠯᠴᠤᠩ",
+    "transliteration": "culcung",
+    "original": "〔名〕①赘肉，赘瘤，肿瘤 ②→ ᠪᠣᠯᠴᠣᠩ ᠴᠤᠯᠴᠤᠩ (476)",
+    "definition": "〔名〕①赘肉，赘瘤，肿瘤 ②（同 ᠪᠣᠯᠴᠣᠩ）这儿鼓起一块那儿鼓起一块的。",
+    "note": "对齐互见词头 ᠪᠣᠯᠴᠣᠩ ᠴᠤᠯᠴᠤᠩ → ᠪᠣᠯᠴᠣᠩ 并就地展开义项②",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-1c34cbcb-22b1-5e96-b44f-06900db4c870",
+    "mongolian": "ᠳᠣᠩᠭᠣᠰ",
+    "transliteration": "dongGos",
+    "original": "〔拟〕 → ᠳᠣᠩᠭᠣᠰ ᠳᠣᠩᠭᠣᠰ (本段:1183a)",
+    "definition": "〔拟〕（同 ᠳᠣᠩᠭᠣᠰ ᠳᠤᠩᠭᠤᠰ）冈冈(鸟啼啭声)。",
+    "note": "修正错字互见 ᠳᠣᠩᠭᠣᠰ ᠳᠣᠩᠭᠣᠰ → ᠳᠣᠩᠭᠣᠰ ᠳᠤᠩᠭᠤᠰ 并就地展开",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-9a6525af-a563-58b9-9939-9faa019187bf",
+    "mongolian": "ᠵᠡᠮ",
+    "transliteration": "jem",
+    "original": "〔名〕①残肉，残骸 ② → ᠬᠡᠮ ᠵᠠᠮ (757)",
+    "definition": "〔名〕①残肉，残骸 ②（同 ᠭᠡᠮ ᠵᠡᠮ）病，症，病症；毛病，弊病，恶习，缺陷，缺点。",
+    "note": "修正错字互见 ᠬᠡᠮ ᠵᠠᠮ → ᠭᠡᠮ ᠵᠡᠮ 并就地展开义项②",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-d6fb1981-2cca-5caa-934b-552827585440",
+    "mongolian": "ᠵᠤᠪᠠ",
+    "transliteration": "juba",
+    "original": "〔名〕 → ᠵᠣᠪᠠᠭ᠎ᠠ (本段:1361b)",
+    "definition": "〔名〕（同 ᠵᠤᠪᠠᠭ᠎ᠠ）险巇的小道。",
+    "note": "修正错码互见 ᠵᠣᠪᠠᠭ᠎ᠠ → ᠵᠤᠪᠠᠭ᠎ᠠ 并就地展开",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-ecee7876-ab86-5298-9ef4-d28eb9b9b030",
+    "mongolian": "ᠵᠤᠪᠠ ᠵᠠᠮ",
+    "transliteration": "juba jam",
+    "original": "＝ ᠵᠤᠪᠠ (本段:1361b)",
+    "definition": "（同 ᠵᠤᠪᠠ）险巇的小道。",
+    "note": "同步就地展开互见 ᠵᠤᠪᠠ",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-e519dd69-40a7-5106-afb2-bba0bcedfc97",
+    "mongolian": "ᠬᠠᠩᠭᠢᠶᠠᠯ",
+    "transliteration": "qanggiyal",
+    "original": "〔形〕①窈窕的，秀颀的，苗条的 ② → ᠬᠠᠩᠭᠢᠶᠠᠯ ᠲᠠᠩᠬᠢᠶᠠᠯ (本段:541a)",
+    "definition": "〔形〕①窈窕的，秀颀的，苗条的 ②（同 ᠬᠠᠩᠭᠢᠶᠠᠯ ᠲᠠᠩᠭᠢᠶᠠᠯ）纤弱的，弱不禁风的。",
+    "note": "修正错字互见 ᠲᠠᠩᠬᠢᠶᠠᠯ → ᠲᠠᠩᠭᠢᠶᠠᠯ 并就地展开义项②",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-8ac48918-8dd5-59be-921b-06033050860c",
+    "mongolian": "ᠰᠡᠷᠬᠡᠪᠡᠯᠵᠡᠬᠦ",
+    "transliteration": "serkebeljekU",
+    "original": "〔不及〕 → ᠰᠡᠷᠭᠡᠯᠵᠡᠬᠦ (本段:896c)",
+    "definition": "〔不及〕（同 ᠰᠡᠷᠬᠡᠯᠵᠡᠬᠦ）①(羯山羊)性欲发作 ②〈转〉不懂装懂，装腔作势。",
+    "note": "修正错字互见 ᠰᠡᠷᠭᠡᠯᠵᠡᠬᠦ → ᠰᠡᠷᠬᠡᠯᠵᠡᠬᠦ 并就地展开",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-523fb31c-a2d0-55b7-8c3e-d02da4984b3a",
+    "mongolian": "ᠰᠢᠪᠡᠭ",
+    "transliteration": "sibeg",
+    "original": "ᠰᠢᠪᠡᠭ ᠰᠢᠪᠠᠭ＝ ᠰᠢᠪᠠᠷ ᠠᠪᠢᠷ (下段:906c)",
+    "definition": "ᠰᠢᠪᠡᠭ ᠰᠢᠪᠠᠭ（同 ᠰᠢᠪᠡᠷ）①嘁嘁喳喳，叽叽咕咕，喁喁(私语)，窃窃(密语)：ᠰᠢᠪᠡᠷ ᠠᠪᠢᠷ ᠶᠠᠷᠢᠯᠴᠠᠬᠤ 嘁嘁喳喳地说 ②淅淅沥沥：ᠪᠣᠷᠣᠭᠠᠨ ᠰᠢᠪᠡᠷ ᠠᠪᠢᠷ ᠣᠷᠣᠬᠤ 雨淅淅沥沥地下。",
+    "note": "对齐同页词头 ᠰᠢᠪᠡᠷ (906c) 并就地展开",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-c46d3981-e43f-5b21-9ee3-bbc27fae5928",
+    "mongolian": "ᠲᠣᠭᠳᠣᠷ",
+    "transliteration": "toGdor",
+    "original": "ᠲᠣᠭᠳᠣᠷ ᠲᠠᠭᠲᠠᠷ→ ᠲᠣᠭᠲᠣᠭ ᠲᠠᠭᠲᠠᠭ (中段:1069b)",
+    "definition": "ᠲᠣᠭᠳᠣᠷ ᠲᠠᠭᠲᠠᠷ（同 ᠲᠣᠭᠳᠣᠭ ᠲᠠᠭᠳᠠᠭ）(身体矮小的孩子行动时)噔噔地。",
+    "note": "修正错字互见 ᠲᠣᠭᠲᠣᠭ ᠲᠠᠭᠲᠠᠭ → ᠲᠣᠭᠳᠣᠭ ᠲᠠᠭᠳᠠᠭ 并就地展开",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-ba27fd20-c862-5ce9-b30a-360b210ce4eb",
+    "mongolian": "ᠲᠣᠮᠣᠷᠠᠭᠤᠨ",
+    "transliteration": "tomoraGun",
+    "original": "〔形〕①较大的，较粗大的 ② → ᠲᠣᠳᠣᠷᠬᠠᠢ ᠲᠣᠮᠣᠷᠠᠭᠤᠨ (1077)",
+    "definition": "〔形〕①较大的，较粗大的 ②（同 ᠲᠣᠳᠣᠷᠬᠠᠢ ᠲᠣᠮᠤᠷᠠᠭᠤᠨ）清晰的，明确的，鲜明的，清清楚楚的，明明白白的。",
+    "note": "修正错字互见 ᠲᠣᠮᠣᠷᠠᠭᠤᠨ → ᠲᠣᠮᠤᠷᠠᠭᠤᠨ 并就地展开义项②",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-c87ec47f-84ed-5b9f-87a3-9739c929b2ad",
+    "mongolian": "ᠲᠣᠮᠣᠷᠤᠨ",
+    "transliteration": "tomorun",
+    "original": "〔形〕 → ᠲᠣᠮᠣᠷᠠᠭᠤᠨ (中段:1071b)",
+    "definition": "〔形〕（同 ᠲᠣᠮᠣᠷᠠᠭᠤᠨ）①较大的，较粗大的 ②（同 ᠲᠣᠳᠣᠷᠬᠠᠢ ᠲᠣᠮᠤᠷᠠᠭᠤᠨ）清晰的，明确的，鲜明的，清清楚楚的，明明白白的。",
+    "note": "修正错字互见 ᠲᠣᠮᠣᠷᠠᠭᠤᠨ → ᠲᠣᠮᠤᠷᠠᠭᠤᠨ 并就地展开义项②",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-21a20a15-0553-514a-8647-091a8cd56d4d",
+    "mongolian": "ᠲᠤᠱᠠ ᠳᠦᠩᠭᠡ",
+    "transliteration": "tuSa dUngge",
+    "original": "→ ᠲᠤᠰᠢᠶ᠎ᠠ ᠳᠦᠩᠭᠡ (1091)",
+    "definition": "（同 ᠲᠤᠰᠢᠶ᠎ᠠ ᠲᠦᠩᠭᠡ）脚镣。",
+    "note": "修正错字互见 ᠲᠤᠰᠢᠶ᠎ᠠ ᠳᠦᠩᠭᠡ → ᠲᠤᠰᠢᠶ᠎ᠠ ᠲᠦᠩᠭᠡ 并就地展开",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-d4f235d4-6817-5551-9b5d-1f6384b2d734",
+    "mongolian": "ᠭᠣᠳᠣᠩ ᠬᠢᠬᠦ",
+    "transliteration": "Godong kikU",
+    "original": "＝ ᠭᠤᠳᠤᠰ ᠬᠢᠬᠦ (775)",
+    "definition": "（同 ᠭᠣᠳᠣᠰ ᠬᠢᠬᠦ）翘一下。",
+    "note": "修正错码互见 ᠭᠤᠳᠤᠰ ᠬᠢᠬᠦ → ᠭᠣᠳᠣᠰ ᠬᠢᠬᠦ 并就地展开",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-df0bc77c-7a0b-5e32-bf46-aa1552e5aa92",
+    "mongolian": "ᠭᠤᠢᠪᠢᠷ",
+    "transliteration": "Guibir",
+    "original": "ᠭᠤᠢᠪᠢᠷ ᠭᠣᠢᠪᠢᠷ＝ ᠭᠤᠢᠪᠢᠩ ᠭᠣᠢᠪᠢᠩ (中段:778b)",
+    "definition": "ᠭᠤᠢᠪᠢᠷ ᠭᠣᠢᠪᠢᠷ（同 ᠭᠤᠢᠪᠢᠩ）(精疲力尽等时)晃晃悠悠地、晃晃荡荡地。",
+    "note": "对齐同页词头 ᠭᠤᠢᠪᠢᠩ (778a) 并就地展开",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-e8c752eb-bc7e-516c-b5f9-a4e9b429de29",
+    "mongolian": "ᠥᠩᠬᠥᠷᠢᠳᠡᠵᠦ ᠳᠥᠩᠬᠥᠷᠢᠳᠡᠬᠦ",
+    "transliteration": "OngkOridejU dOngkOridekU",
+    "original": "→ ᠥᠩᠬᠥᠷᠢᠵᠦ ᠳᠥᠩᠬᠥᠷᠢᠬᠦ (267)",
+    "definition": "（同 ᠥᠩᠬᠥᠷᠢᠵᠦ ᠲᠥᠩᠭᠥᠷᠢᠬᠦ）滚来滚去。",
+    "note": "修正错字互见 ᠥᠩᠬᠥᠷᠢᠵᠦ ᠳᠥᠩᠬᠥᠷᠢᠬᠦ → ᠥᠩᠬᠥᠷᠢᠵᠦ ᠲᠥᠩᠭᠥᠷᠢᠬᠦ 并就地展开",
+    "source": "Batch 126 方向 A（互见死链勘误）"
+  },
+  {
+    "id": "entry-c9b8a121-ce8a-5c48-b214-3c9524350ae7",
+    "mongolian": "ᠪᠠ",
+    "transliteration": "ba /8",
+    "original": "ᠪᠠ ᠪᠠ㞎()㞎()(泛指脏东西)。",
+    "definition": "ᠪᠠ ᠪᠠ㞎㞎(泛指脏东西)。",
+    "note": "清理空括号残余 㞎()㞎() → 㞎㞎",
+    "source": "Batch 127 方向 A（空括号残余勘误）"
+  },
+  {
+    "id": "entry-c53ff63b-3fbe-5ff5-bf79-25d3db30b115",
+    "mongolian": "ᠭᠤᠳᠤᠷᠠᠭ᠎ᠠ",
+    "transliteration": "GuduraG_a /1",
+    "original": "〔名〕槽刨()，沟刨。",
+    "definition": "〔名〕槽刨，沟刨。",
+    "note": "清理空括号残余 槽刨() → 槽刨",
+    "source": "Batch 127 方向 A（空括号残余勘误）"
+  },
+  {
+    "id": "entry-6d20b4a7-572f-5860-948c-3a56525ce452",
+    "mongolian": "ᠴᠡᠭᠴᠡᠬᠡᠢ",
+    "transliteration": "cegcekei",
+    "original": "〔名〕〈动〉① ②红雀。",
+    "definition": "〔名〕〈动〉①鹡鸰 ②红雀。",
+    "note": "补回义项①脱漏释义“鹡鸰”（对照 sir_a cegceUkei 黄鹡鸰及 boro qaraGcin）",
+    "source": "Batch 127 方向 A（脱漏义项与死链互见勘误）"
+  },
+  {
+    "id": "entry-9f281320-8605-5e45-a544-d3ccd77cb108",
+    "mongolian": "ᠴᠡᠭᠴᠡᠦᠬᠡᠢ",
+    "transliteration": "cegceUkei",
+    "original": "〔名〕 ＝ ᠴᠡᠭᠴᠡᠬᠡᠢ (本段:1241c)",
+    "definition": "〔名〕〈动〉（同 ᠴᠡᠭᠴᠡᠬᠡᠢ）①鹡鸰 ②红雀。",
+    "note": "同步补回义项①脱漏释义“鹡鸰”",
+    "source": "Batch 127 方向 A（脱漏义项与死链互见勘误）"
+  },
+  {
+    "id": "entry-590ae4ce-f9b3-5212-9aa1-9921eb1f0ffd",
+    "mongolian": "ᠪᠣᠷᠣ ᠬᠠᠷᠠᠭᠴᠢᠨ",
+    "transliteration": "boro qaraGcin",
+    "original": "→ ᠴᠡᠭᠴᠡᠭᠡᠢ ① (1241)",
+    "definition": "（同 ᠴᠡᠭᠴᠡᠬᠡᠢ）鹡鸰。",
+    "note": "修正错字互见 ᠴᠡᠭᠴᠡᠭᠡᠢ → ᠴᠡᠭᠴᠡᠬᠡᠢ 并就地展开义项①",
+    "source": "Batch 127 方向 A（死链互见勘误）"
+  },
+  {
+    "id": "entry-8de7972e-f1b6-5fc5-a65d-19e9dd58c6c3",
+    "mongolian": "ᠬᠦᠦ",
+    "transliteration": "kUU /1",
+    "original": "〔名〕①儿，子，儿子 ②男孩 ③(象棋中的)兵、卒(参见 ᠰᠢᠳᠡᠷ᠎ᠡ )。",
+    "definition": "〔名〕①儿，子，儿子 ②男孩 ③(象棋中的)兵、卒(参见 ᠰᠢᠲᠠᠷ᠎ᠠ)。",
+    "note": "修正象棋参见词头误录 ᠰᠢᠳᠡᠷ᠎ᠡ → ᠰᠢᠲᠠᠷ᠎ᠠ",
+    "source": "Batch 127 方向 A（参见指针勘误）"
+  },
+  {
+    "id": "entry-01577f51-ba52-53cd-8f60-e2df08093dd9",
+    "mongolian": "ᠲᠡᠷᠭᠡ(᠊ᠨ)",
+    "transliteration": "terge(n)",
+    "original": "〔名〕①车，车子，车辆 ②(象棋中的)车(参见 ᠰᠢᠳᠡᠷ᠎ᠡ)。",
+    "definition": "〔名〕①车，车子，车辆 ②(象棋中的)车(参见 ᠰᠢᠲᠠᠷ᠎ᠠ)。",
+    "note": "修正象棋参见词头误录 ᠰᠢᠳᠡᠷ᠎ᠡ → ᠰᠢᠲᠠᠷ᠎ᠠ",
+    "source": "Batch 127 方向 A（参见指针勘误）"
+  },
+  {
+    "id": "entry-fff3ada5-0864-5982-a719-b73f8086d6bf",
+    "mongolian": "ᠲᠡᠮᠡᠭᠡ(᠊ᠨ)",
+    "transliteration": "temege(n)",
+    "original": "〔名〕①骆驼(参见 ᠲᠠᠪᠤᠨ ᠬᠣᠰᠢᠭᠤ ᠮᠠᠯ ; ᠪᠣᠣᠷ᠎ᠠ 种公驼，ᠠᠳᠠ 骟驼，ᠢᠩᠭᠡ 母骆驼，ᠪᠣᠳᠤᠭᠤ 骆驼羔，ᠲᠣᠷᠤᠮ 二岁骆驼，ᠲᠡᠢᠯᠦᠭ 三岁到五岁之间的未骟过的公骆驼，ᠭᠣᠨᠵᠢᠨ ᠲᠡᠮᠡᠭᠡ 三岁母骆驼，ᠲᠦᠨᠵᠢᠨ ᠲᠡᠮᠡᠭᠡ 四岁母骆驼) ②(象棋中的)象、相(参见 ᠰᠢᠲᠡᠷ᠎ᠡ ) ③(羊拐的)《耳》面(参见 ᠱᠠᠭ᠎ᠠ) ◇ᠲᠡᠮᠡᠭᠡ ᠢᠮᠠᠭᠠᠨ ᠤ ᠢᠯᠭᠠᠭᠠᠲᠠᠢ 驼羊之别(犹言：相差悬殊)；ᠲᠡᠮᠡᠭᠡ ᠬᠠᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠬᠥᠮᠦᠨ ᠪᠤᠤᠷ᠎ᠠ ᠶᠢᠨ ᠢᠶᠠᠨ ᠵᠠᠩ ᠢ ᠠᠨᠳᠠᠬᠤ ᠦᠭᠡᠢ 放骆驼的人摸得透公骆驼的脾气；ᠲᠡᠮᠡᠭᠡ ᠭᠡᠬᠦ ᠳᠦ ᠢᠮᠠᠭ᠎ᠠ ᠭᠡᠨ᠎ᠡ 人家说东你说西(直译：人家说骆驼你说山羊)。",
+    "definition": "〔名〕①骆驼(参见 ᠲᠠᠪᠤᠨ ᠬᠣᠰᠢᠭᠤ ᠮᠠᠯ ; ᠪᠣᠣᠷ᠎ᠠ 种公驼，ᠠᠳᠠ 骟驼，ᠢᠩᠭᠡ 母骆驼，ᠪᠣᠳᠤᠭᠤ 骆驼羔，ᠲᠣᠷᠤᠮ 二岁骆驼，ᠲᠡᠢᠯᠦᠭ 三岁到五岁之间的未骟过的公骆驼，ᠭᠣᠨᠵᠢᠨ ᠲᠡᠮᠡᠭᠡ 三岁母骆驼，ᠲᠦᠨᠵᠢᠨ ᠲᠡᠮᠡᠭᠡ 四岁母骆驼) ②(象棋中的)象、相(参见 ᠰᠢᠲᠠᠷ᠎ᠠ) ③(羊拐的)《耳》面(参见 ᠱᠠᠭ᠎ᠠ) ◇ᠲᠡᠮᠡᠭᠡ ᠢᠮᠠᠭᠠᠨ ᠤ ᠢᠯᠭᠠᠭᠠᠲᠠᠢ 驼羊之别(犹言：相差悬殊)；ᠲᠡᠮᠡᠭᠡ ᠬᠠᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠬᠥᠮᠦᠨ ᠪᠤᠤᠷ᠎ᠠ ᠶᠢᠨ ᠢᠶᠠᠨ ᠵᠠᠩ ᠢ ᠠᠨᠳᠠᠬᠤ ᠦᠭᠡᠢ 放骆驼的人摸得透公骆驼的脾气；ᠲᠡᠮᠡᠭᠡ ᠭᠡᠬᠦ ᠳᠦ ᠢᠮᠠᠭ᠎ᠠ ᠭᠡᠨ᠎ᠡ 人家说东你说西(直译：人家说骆驼你说山羊)。",
+    "note": "修正象棋参见词头误录 ᠰᠢᠲᠡᠷ᠎ᠡ → ᠰᠢᠲᠠᠷ᠎ᠠ",
+    "source": "Batch 127 方向 A（参见指针勘误）"
   }
 ]

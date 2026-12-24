@@ -2394,11 +2394,11 @@
     "id": "entry-c635718a-e857-5013-a21d-0a0659520e77",
     "original_mongolian": "ᠬᠢᠨ᠎ᠠ",
     "original_transliteration": "kin_a～kin_e",
-    "mongolian": "ᠬᠢᠨ᠎ᠠ",
+    "mongolian": "ᠬᠢᠨ᠎ᠡ",
     "transliteration": "kin_e",
     "confirmed_by": "user",
     "confirmed_date": "2026-12-23",
-    "note": "Batch 110 工作站核定收敛（kin_/kin_ · converge_B）。"
+    "note": "Batch 110 工作站核定收敛（kin_/kin_ · converge_B）；Batch 123：修正阴性词头尾音节 MVS+a -> MVS+e(ᠬᠢᠨ᠎ᠡ)"
   },
   {
     "id": "entry-08bf8770-5673-581e-8f01-6d18972f9aa4",
@@ -4232,10 +4232,11 @@
     "id": "entry-8aa6ae30-4f9c-53af-80b0-e03d5a040afb",
     "original_mongolian": "ᠨᠢᠭᠡ ᠥᠯᠥ ᠮᠡᠳᠡᠭᠳᠡᠭᠴᠢ ᠎ᠲᠡᠢ ᠲᠡᠭᠰᠢᠳᠬᠡᠯ",
     "original_transliteration": "nige OlO medegdegci_tei tegsidkel",
-    "mongolian": "ᠨᠢᠭᠡ ᠥᠯᠥ ᠮᠡᠳᠡᠭᠳᠡᠭᠴᠢ ᠲᠡᠢ ᠲᠡᠭᠰᠢᠳᠬᠡᠯ",
-    "transliteration": "nige OlO medegdegci_tei tegsidkel",
+    "mongolian": "ᠨᠢᠭᠡ ᠦᠯᠦ ᠮᠡᠳᠡᠭᠳᠡᠭᠴᠢ ᠲᠡᠢ ᠲᠡᠭᠰᠢᠳᠬᠡᠯ",
+    "transliteration": "nige UlU medegdegci_tei tegsidkel",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-24"
+    "confirmed_date": "2026-12-24",
+    "note": "修正错码词头 ᠥᠯᠥ → ᠦᠯᠦ（“未知”对应 UlU，非“灰青毛” OlO）"
   },
   {
     "id": "entry-6e27270d-78c7-54ef-8c6f-d8579e72ca2f",
@@ -4781,5 +4782,137 @@
     "confirmed_date": "2026-12-24",
     "source": "Batch 121 (bUli source-corruption audit)",
     "note": "Batch 121：修正误录词干 ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦᠨ->ᠪᠦᠯᠢ"
+  },
+  {
+    "id": "entry-8a68dbb5-2cf9-521a-9c82-14965049d023",
+    "original_mongolian": "ᠵᠡᠷᠭᠡ ᠳᠡᠰ ᠤᠨ ᠦᠵᠡᠯᠲᠡ",
+    "original_transliteration": "jerge des-un Ujelte",
+    "mongolian": "ᠵᠡᠷᠭᠡ ᠳᠡᠰ ᠦᠨ ᠦᠵᠡᠯᠲᠡ",
+    "transliteration": "jerge des-Un Ujelte",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 122 (Direction A harmony & suffix audit)",
+    "note": "Batch 122：修正阴性词干 ᠳᠡᠰ(des) 误接阳性属格  ᠤᠨ ->  ᠦᠨ(des-Un)"
+  },
+  {
+    "id": "entry-e2dfd35b-e3ee-5943-9962-e1d0c01adc0b",
+    "original_mongolian": "ᠵᠡᠷᠭᠡ ᠳᠡᠰ ᠤᠨ ᠳᠦᠷᠢᠮ",
+    "original_transliteration": "jerge des-un dUrim",
+    "mongolian": "ᠵᠡᠷᠭᠡ ᠳᠡᠰ ᠦᠨ ᠳᠦᠷᠢᠮ",
+    "transliteration": "jerge des-Un dUrim",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 122 (Direction A harmony & suffix audit)",
+    "note": "Batch 122：修正阴性词干 ᠳᠡᠰ(des) 误接阳性属格  ᠤᠨ ->  ᠦᠨ(des-Un)"
+  },
+  {
+    "id": "entry-8172ce74-2335-5150-ae8e-96c6fc35df11",
+    "original_mongolian": "ᠬᠥᠮᠦᠨ ᠦ ᠴᠢᠨᠠᠷ ᠦᠨ ᠣᠨᠣᠯ",
+    "original_transliteration": "kOmUn-U cinar-Un onol",
+    "mongolian": "ᠬᠥᠮᠦᠨ ᠦ ᠴᠢᠨᠠᠷ ᠤᠨ ᠣᠨᠣᠯ",
+    "transliteration": "kOmUn-U cinar-un onol",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 122 (Direction A harmony & suffix audit)",
+    "note": "Batch 122：修正阳性词干 ᠴᠢᠨᠠᠷ(cinar) 误接阴性属格  ᠦᠨ ->  ᠤᠨ(cinar-un)"
+  },
+  {
+    "id": "entry-e4e92610-e98d-539e-a931-a7500eca1a64",
+    "original_mongolian": "ᠪᠠᠢᠨ ᠰᠠᠭᠤ ᠨ",
+    "original_transliteration": "bain saGu-n",
+    "mongolian": "ᠪᠠᠢᠨ ᠰᠠᠭᠤᠨ",
+    "transliteration": "bain saGun",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 122 (Direction A suffix-split audit)",
+    "note": "Batch 122：合并副动词后缀误切分 ᠰᠠᠭᠤ ᠨ(saGu-n) -> ᠰᠠᠭᠤᠨ(saGun)"
+  },
+  {
+    "id": "entry-c1e4d64a-8574-5411-abba-89a2f7e4f279",
+    "original_mongolian": "ᠬᠤᠷᠳᠤᠨ ᠤ ᠲᠠᠰᠢᠯᠲᠠ",
+    "original_transliteration": "qurdun-u tesilte",
+    "mongolian": "ᠬᠤᠷᠳᠤᠨ ᠤ ᠲᠡᠰᠢᠯᠲᠡ",
+    "transliteration": "qurdun-u tesilte",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 123 (Direction A front/back vowel code alignment)",
+    "note": "Batch 123：修正滑冰词头 ᠲᠠᠰᠢᠯᠲᠠ(拍掌 tasilta) 误码 -> ᠲᠡᠰᠢᠯᠲᠡ(滑冰 tesilte)"
+  },
+  {
+    "id": "entry-2cb9c658-fd10-52de-9d5a-9c79d8f78692",
+    "original_mongolian": "ᠲᠦᠷᠭᠡᠨ ᠲᠠᠰᠢᠯᠲᠠ",
+    "original_transliteration": "tUrgen tesilte",
+    "mongolian": "ᠲᠦᠷᠭᠡᠨ ᠲᠡᠰᠢᠯᠲᠡ",
+    "transliteration": "tUrgen tesilte",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 123 (Direction A front/back vowel code alignment)",
+    "note": "Batch 123：修正滑冰词头 ᠲᠠᠰᠢᠯᠲᠠ(拍掌 tasilta) 误码 -> ᠲᠡᠰᠢᠯᠲᠡ(滑冰 tesilte)"
+  },
+  {
+    "id": "entry-e87f38a0-15ba-5bb3-85d4-5cf020a12fa5",
+    "original_mongolian": "ᠤᠷᠠᠨ ᠲᠠᠰᠢᠯᠲᠠ",
+    "original_transliteration": "uran tesilte",
+    "mongolian": "ᠤᠷᠠᠨ ᠲᠡᠰᠢᠯᠲᠡ",
+    "transliteration": "uran tesilte",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 123 (Direction A front/back vowel code alignment)",
+    "note": "Batch 123：修正滑冰词头 ᠲᠠᠰᠢᠯᠲᠠ(拍掌 tasilta) 误码 -> ᠲᠡᠰᠢᠯᠲᠡ(滑冰 tesilte)"
+  },
+  {
+    "id": "entry-be6a34e0-b0f6-5f10-a564-3cd668ecf127",
+    "original_mongolian": "ᠲᠣᠨ   ᠺᠢᠯᠣᠮᠧᠲ᠋ᠷ",
+    "original_transliteration": "ton - KilomETr",
+    "mongolian": "ᠲᠣᠨ ᠺᠢᠯᠣᠮᠧᠲ᠋ᠷ",
+    "transliteration": "ton - KilomETr",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 125 (Direction A spacing/NNBSP audit)",
+    "note": "Batch 125：清理词头空格内夹杂的多余 NNBSP(ᠲᠣᠨ \\u202f ᠺᠢᠯᠣᠮᠧᠲ᠋ᠷ -> ᠲᠣᠨ ᠺᠢᠯᠣᠮᠧᠲ᠋ᠷ)"
+  },
+  {
+    "id": "entry-bf07c3c1-547e-5028-97e6-cb5e5ffdb08e",
+    "original_mongolian": "ᠴᠡᠷᠢᠭ ᠳᠠᠢᠨ ᠤ ᠭᠠᠵᠠᠷ ᠪᠠᠢᠴᠠ ᠶᠢᠨ ᠰᠢᠨᠵᠢᠯ ᠡᠯ",
+    "original_transliteration": "cerig dain-u Gajar baica-yin sinjil el",
+    "mongolian": "ᠴᠡᠷᠢᠭ ᠳᠠᠢᠨ ᠤ ᠭᠠᠵᠠᠷ ᠪᠠᠢᠴᠠ ᠶᠢᠨ ᠰᠢᠨᠵᠢᠯᠡᠯ",
+    "transliteration": "cerig dain-u Gajar baica-yin sinjilel",
+    "confirmed_by": "batch_126_orthography_and_ocr_review",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 126 方向 A（传统蒙文 OCR 断词勘误）",
+    "note": "合并词头 OCR 断词 ᠰᠢᠨᠵᠢᠯ ᠡᠯ → ᠰᠢᠨᠵᠢᠯᠡᠯ"
+  },
+  {
+    "id": "entry-472d732e-52c8-5620-9b28-aab5482416b1",
+    "original_mongolian": "ᠳᠣᠭ‍ ᠣᠭᠢ ᠱᠣᠭᠣᠭᠢ",
+    "original_transliteration": "doG* ogi SoGogi",
+    "mongolian": "ᠳᠣᠭᠣᠭᠢ ᠱᠣᠭᠣᠭᠢ",
+    "transliteration": "doGogi SoGogi",
+    "confirmed_by": "batch_127_orthography_and_ocr_review",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 127 方向 A（传统蒙文 OCR 断词勘误）",
+    "note": "合并词头 OCR 断词及 ZWJ/星号残留 ᠳᠣᠭ‍ ᠣᠭᠢ (doG* ogi) → ᠳᠣᠭᠣᠭᠢ (doGogi)"
+  },
+  {
+    "id": "entry-2f91ed21-deb5-560d-b14a-e124cd9d5eaa",
+    "original_mongolian": "ᠱᠠ",
+    "original_transliteration": "Sa /1'",
+    "mongolian": "ᠱᠠ",
+    "transliteration": "Sa /1",
+    "confirmed_by": "batch_127_orthography_and_ocr_review",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 127 方向 A（转写标点残余勘误）",
+    "note": "清除转写末尾多余撇号 Sa /1' → Sa /1"
+  },
+  {
+    "id": "entry-8da612af-4c8c-5480-9c0d-6497d971d571",
+    "original_mongolian": "ᠱᠠ",
+    "original_transliteration": "Sa /2'",
+    "mongolian": "ᠱᠠ",
+    "transliteration": "Sa /2",
+    "confirmed_by": "batch_127_orthography_and_ocr_review",
+    "confirmed_date": "2026-12-24",
+    "source": "Batch 127 方向 A（转写标点残余勘误）",
+    "note": "清除转写末尾多余撇号 Sa /2' → Sa /2"
   }
 ]

@@ -19,6 +19,10 @@ public final class SearchChecks {
   JSONObject particle=new JSONObject().put("transliteration","-uu / -UU");
   for(String q:new String[]{"uu","-uu","\u2011uu","UU","-UU","\u2011UU"})check(SearchRules.matches(particle,q,2,1,false,false));
   check(!SearchRules.matches(particle,"uU",2,1,false,false));
+  JSONObject nnbspParticle=new JSONObject().put("mongolian","\u202fᠤᠤ").put("transliteration","uu / UU");
+  check(SearchRules.matches(nnbspParticle,"\u202fᠤᠤ",1,1,false,false));
+  check(!SearchRules.matches(nnbspParticle,"ᠤᠤ",1,1,false,false));
+  check(SearchRules.matches(nnbspParticle,"ᠤᠤ",1,3,false,false));
   JSONObject ordinal=new JSONObject().put("transliteration","-duGar / -dUger").put("pronunciation_extra","-дугаар\nдугаар\n-дүгээр\nдүгээр");
   for(String q:new String[]{"-dUger","\u2011dUger","dUger","-duGar","\u2011duGar","duGar","\u2011дүгээр"})check(SearchRules.matches(ordinal,q,0,0,false,true));
   check(!SearchRules.matches(new JSONObject().put("transliteration","uu"),"UU",2,1,false,false));
