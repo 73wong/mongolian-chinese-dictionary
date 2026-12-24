@@ -8832,5 +8832,32 @@
     "to": "ташрамж",
     "source": "Batch 095 cascade",
     "note": "Batch 095 短语同步 (ташаарамж→ташрамж)：随单词拼写校正同步。"
+  },
+  {
+    "id": "entry-17c1b9c6-bee4-509a-b372-133728fb25b9",
+    "mongolian": "ᠪᠠᠳᠠᠷᠠᠭᠤᠯᠲᠤ",
+    "transliteration": "badaraGultu",
+    "from": "бадруулт",
+    "to": "бадаргуулт",
+    "source": "https://mongoltoli.mn/dictionary/detail/10339",
+    "note": "Batch 132 西里尔拼写校正 (бадруулт→бадаргуулт)：对齐 MongolToli #10339 бадаргуулт төр 标准拼写。"
+  },
+  {
+    "id": "entry-b124d5b1-8c41-563d-bdd6-25c31911e3b2",
+    "mongolian": "ᠪᠠᠷᠳᠠᠭᠠᠷ",
+    "transliteration": "bardaGar",
+    "from": "бардагар",
+    "to": "бардгар",
+    "source": "https://mongoltoli.mn/dictionary/detail/11919",
+    "note": "Batch 132 西里尔拼写校正 (бардагар→бардгар)：对齐 MongolToli #11919 与现代喀尔喀短元音脱落规则。"
+  },
+  {
+    "id": "entry-b96009f3-1ea8-5cf6-95ce-c08275eb91da",
+    "mongolian": "ᠰᠠᠨᠵᠢᠭᠢᠨᠠᠭᠤᠷ",
+    "transliteration": "sanjiginaGur",
+    "from": "санжигнуур",
+    "to": "санжгануур",
+    "source": "https://mongoltoli.mn/dictionary/detail/76711",
+    "note": "Batch 132 西里尔拼写校正 (санжигнуур→санжгануур)：对齐 MongolToli #76711 及同根动词 санжганах。"
   }
 ]
