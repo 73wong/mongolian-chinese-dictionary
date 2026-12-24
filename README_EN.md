@@ -8,28 +8,27 @@
 
 ## Downloads
 
-Pre-built APKs and the standalone offline voice pack are published on [GitHub Releases](https://github.com/73wong/mongolian-chinese-dictionary/releases) (latest release: **v1.4.0**):
+Pre-built APKs and the standalone offline voice pack are published on [GitHub Releases](https://github.com/73wong/mongolian-chinese-dictionary/releases) (latest release: **v1.5.0**):
 
-| Package | Description | v1.4.0 Size |
+| Package | Description | v1.5.0 Size |
 |---|---|---:|
-| `toli-lite.apk` | **Lite edition** with full dictionary index and fonts, without bundled audio | 20.1 MB |
-| `toli-full.apk` | **Full edition** with all 25,910 entry pronunciations bundled offline | 257.5 MB |
+| `toli-lite.apk` | **Lite edition** with full dictionary index and fonts, without bundled audio | 20.2 MB |
+| `toli-full.apk` | **Full edition** with offline pronunciations covering 25,916 entries (25,903 voice files) bundled offline | 257.7 MB |
 | `toli-voice-v2.zip` | **Standalone voice pack** importable inside the Lite edition | 208.6 MiB (218.7 MB) |
 
 ---
 
-## Key Metrics (v1.4.0)
+## Key Metrics (v1.5.0)
 
-| Metric | v1.4.0 Released |
+| Metric | v1.5.0 Released |
 |---|---:|
-| Total dictionary entries | 53,041 |
-| Khalkha Cyrillic mappings | 51,139 |
+| Total dictionary entries (deduplicated) | 52,936 |
+| Khalkha Cyrillic mappings | 51,035 |
 | Cyrillic coverage | 96.41% |
-| Entries with voice recordings | 25,910 |
-| Lite APK size | 20.1 MB |
-| Full APK size | 257.5 MB |
-
-> Note: Active work on `main` toward `v1.5.0` currently carries 53,043 entries and 51,141 Cyrillic mappings with ongoing IPA and definition reviews. Official metrics apply strictly to tagged releases.
+| IPA pronunciation coverage | 40,632 (76.76%) |
+| Entries with voice recordings | 25,916 |
+| Lite APK size | 20.2 MB |
+| Full APK size | 257.7 MB |
 
 ---
 
@@ -45,7 +44,7 @@ Pre-built APKs and the standalone offline voice pack are published on [GitHub Re
 
 ## Milestones & Ongoing Curation
 
-- Expanded Khalkha Cyrillic coverage from an initial **26,679** correspondences to **51,139** (96.41%) in v1.4.0.
+- Expanded Khalkha Cyrillic coverage from an initial **26,679** correspondences to **51,035** (96.41%) and IPA pronunciation coverage to **40,632** (76.76%) in v1.5.0, alongside Route 1 Mongolian Unicode normalization and deduplication of 107 redundant optional-`n` redirect aliases.
 - Engineered vertical selection handles and mixed Chinese/Mongolian inline rendering without external Android UI dependencies.
 - Normalized Kuribayashi transliterations, optional-`n` nominal forms, historical scan typos, duplicate entries, and Chinese sense ordering.
 - Compressed the 25,910-entry audio archive into `toli-voice-v2.zip` to support lightweight distribution alongside a complete offline APK.
@@ -55,7 +54,7 @@ Pre-built APKs and the standalone offline voice pack are published on [GitHub Re
 
 ## Lite vs. Full Edition
 
-Both editions use the exact same offline SQLite dictionary (`dictionary.db`), search engine, UI, and favorites storage. Choose **Full** (`257.5 MB`) for instant offline pronunciation on install, or **Lite** (`20.1 MB`) if you prefer a compact APK and optional post-install import of `toli-voice-v2.zip`.
+Both editions use the exact same offline SQLite dictionary (`dictionary.db`), search engine, UI, and favorites storage. Choose **Full** (`257.7 MB`) for instant offline pronunciation on install, or **Lite** (`20.2 MB`) if you prefer a compact APK and optional post-install import of `toli-voice-v2.zip`.
 
 ---
 

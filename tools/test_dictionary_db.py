@@ -61,7 +61,7 @@ class DictionaryDbTests(unittest.TestCase):
         finally:
             conn.close()
 
-        self.assertEqual(len(rows), 53043)
+        self.assertEqual(len(rows), 52936)
         dual_tr = [r['transliteration'] for r in rows.values() if '～' in r.get('transliteration', '')]
         self.assertEqual(dual_tr, ['la～le'])
 
