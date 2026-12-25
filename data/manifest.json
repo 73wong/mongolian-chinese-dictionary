@@ -1,12 +1,20 @@
 {
-  "version": "1.0.1-offline",
-  "archive": "dictionary-data.zip",
-  "archive_sha256": "39a8975a94bad7639f8e8ff0ab9f96bdfa3e4b66875b6470b4cd789e2205cab4",
-  "archive_bytes": 837409906,
-  "dictionary_sha256": "ba41a37dce4ca149a36d305e315deae4ac96c5ad3faa002731773f2503215a0b",
-  "entries": 53412,
-  "audio_entries": 25911,
+  "version": "1.6.0",
+  "archive": "toli-base-v1.6.0.zip",
+  "archive_sha256": "f21abfe0f4092a98deaf17cdea588480cd48d746cb85ddd8a1791ad97f5ccf21",
+  "archive_bytes": 5157034,
+  "dictionary_sha256": "f82c867fc5dc33e69ff8860dbac2a42b6ce309e566317d0cc09f661e1902f6ae",
+  "entries": 54007,
+  "audio_entries": 25910,
   "audio_files": 25903,
   "missing_source_audio": 350,
-  "source": "http://hkuri.cneas.tohoku.ac.jp/p01/mongol/list?groupId=12"
+  "source": "http://hkuri.cneas.tohoku.ac.jp/p01/mongol/list?groupId=12",
+  "source_dictionary_sha256": "5ec0be7510c2b82513c1ccd814540414f92ff9fedf0cc298ed10119ebe026ef1",
+  "merged_inputs": {
+    "supplemental-entries.json": "92eca24584d5bdead419fa4086fad956fe5642ce3b1a21339101876da0cd4411",
+    "pronunciation-corrections.json": "001dc685d0a0027af4c9f1ca8cc340112c1e5dbe700e6d812ab0f37bf2225885",
+    "headword-corrections.json": "552ada1ce5fb89bac8419ded213cbcc18b29f2834687069693105783b0d90a88",
+    "cyrillic-additions.json": "6020c35b6fd4b154eac523f0c2cbdd0c20838febc1fed86634a6b984049742fe",
+    "cyrillic-corrections.json": "6198c186f150320c1217a0057d21fceef0f298df351c075bb42409b815b6adf2"
+  }
 }

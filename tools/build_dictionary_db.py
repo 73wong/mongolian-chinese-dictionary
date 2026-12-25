@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Build a reproducible, indexed runtime dictionary from the audited source assets."""
+import argparse
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 import json, sqlite3, unicodedata, hashlib, re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -159,13 +161,10 @@ def search_variants(value,field,display='',nasal=''):
                         if '_' in clean and clean != exp:
                             forms.append(clean.replace('_', ''))
     return list(dict.fromkeys(forms))
-def build():
-    _, preflight_errors, preflight_lines = preflight_summary(ASSETS, verify_java=False, show_all=False)
-    if preflight_errors:
-        raise ValueError('; '.join(preflight_errors))
-    for line in preflight_lines:
-        if '[CRITICAL]' in line or '[WARN]' in line:
-            print('Preflight:', line)
+
+
+def merged_base():
+    """Fold reviewed spellings and supplements before resolving alias chains."""
     rows=read('dictionary.json'); ids={r['id'] for r in rows}; heads={(r.get('mongolian'),r.get('transliteration')) for r in rows}
     for r in read('supplemental-entries.json'):
         head=(r.get('mongolian'),r.get('transliteration'))
@@ -193,6 +192,20 @@ def build():
         r=byid.get(c['id'])
         if r and c['transliteration'] in (r.get('transliteration'), prior.get(c['id'])) and r.get('pronunciation_extra')==c['from']:
             r['pronunciation_extra']=c['to']
+    for row in rows:
+        for key in ('audio_urls', 'references', 'saved_page', 'audio_source'):
+            row.pop(key, None)
+    return rows, byid, prior
+
+
+def build():
+    _, preflight_errors, preflight_lines = preflight_summary(ASSETS, verify_java=False, show_all=False)
+    if preflight_errors:
+        raise ValueError('; '.join(preflight_errors))
+    for line in preflight_lines:
+        if '[CRITICAL]' in line or '[WARN]' in line:
+            print('Preflight:', line)
+    rows, byid, prior = merged_base()
     for r in rows:
         r.pop('resolved_definition',None);r.pop('resolved_pronunciation',None);r.pop('resolved_audio_file',None)
         r.pop('definition_reference',None);r.pop('definition_reference_id',None);r.pop('definition_reference_note',None)
@@ -225,8 +238,6 @@ def build():
         nasal = with_n(r, overrides)
         if nasal:
             r['with_n'] = nasal
-        for dead_key in ('audio_urls', 'references', 'saved_page', 'audio_source'):
-            r.pop(dead_key, None)
         db.execute('INSERT INTO entries VALUES(?,?,?)',(pos,r['id'],dumps(r,ensure_ascii=False,separators=(',',':'))))
         resolved_disp = r.get('resolved_definition','')
         nasal_key = prepare(nasal) if nasal else ''
@@ -243,4 +254,37 @@ def build():
     db.commit();db.close();temp.replace(target)
     digest=hashlib.sha256(target.read_bytes()).hexdigest();(ASSETS/'dictionary-db-version.txt').write_text(digest+'\n')
     print(f'Built {len(rows)} entries, {target.stat().st_size} bytes, sha256 {digest}')
-if __name__=='__main__':build()
+
+
+def export_base(output, manifest):
+    """Package an intermediate snapshot, never a flattened runtime export."""
+    from restore_data import digest
+    if digest(ASSETS / "dictionary.json") != manifest["source_dictionary_sha256"]:
+        raise ValueError("Export requires the original lab source, not a merged snapshot")
+    rows, _, _ = merged_base()
+    data = json.dumps(rows, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    info = ZipInfo('dictionary.json')
+    info.create_system = 3
+    info.external_attr = 0o100644 << 16
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with ZipFile(output, 'x') as archive:
+        archive.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=9)
+    print(json.dumps(dict(archive=output.name, archive_bytes=output.stat().st_size,
+                          archive_sha256=digest(output), entries=len(rows),
+                          dictionary_sha256=hashlib.sha256(data).hexdigest(),
+                          audio_entries=sum(bool(r.get('audio_file')) for r in rows),
+                          merged_inputs={name: digest(ASSETS / name)
+                                         for name in manifest['merged_inputs']}), indent=2))
+
+
+if __name__ == '__main__':
+    from restore_data import verify_input
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--export-base', type=Path, help="Write a new text-only base ZIP")
+    args = parser.parse_args()
+    manifest = json.loads((ROOT / 'data/manifest.json').read_bytes())
+    verify_input(ASSETS, manifest)
+    if args.export_base:
+        export_base(args.export_base, manifest)
+    else:
+        build()

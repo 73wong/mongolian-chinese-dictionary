@@ -36,7 +36,7 @@ tasks.register('verifyOfflineData') {
     doLast {
         def dictionary = file('src/main/assets/dictionary.json')
         if (!dictionary.isFile()) {
-            throw new GradleException('Offline data missing. Run: python3 tools/restore_data.py /path/to/dictionary-data.zip')
+            throw new GradleException('Offline data missing. Run: python3 tools/restore_data.py /path/to/toli-base-v1.6.0.zip')
         }
     }
 }
@@ -46,7 +46,8 @@ tasks.named('preBuild').configure { dependsOn('verifyOfflineData') }
 tasks.register('buildDictionaryDatabase', Exec) {
     workingDir rootProject.projectDir
     commandLine 'python3', 'tools/build_dictionary_db.py'
-    inputs.file(rootProject.file('tools/build_dictionary_db.py'))
+    inputs.files(rootProject.file('tools/build_dictionary_db.py'), rootProject.file('tools/restore_data.py'),
+            rootProject.file('data/manifest.json'))
     inputs.files(fileTree('src/main/assets') { include '*.json'; exclude 'ui-en.json', 'input-guide.json' })
     outputs.files(file('src/main/assets/dictionary.db'), file('src/main/assets/dictionary-db-version.txt'))
 }
@@ -69,7 +70,8 @@ if (lite) {
         workingDir rootProject.projectDir
         commandLine 'python3', 'tools/build_full_assets.py'
         def pack = System.getenv('TOLI_VOICE_V2') ?: 'app/build/outputs/voice/toli-voice-v2.zip'
-        inputs.files(rootProject.file('tools/build_full_assets.py'), rootProject.file('data/voice-v2.json'))
+        inputs.files(rootProject.file('tools/build_full_assets.py'), rootProject.file('tools/build_dictionary_db.py'),
+                rootProject.file('data/voice-v2.json'))
         inputs.property('packPath', pack)
         inputs.files(rootProject.file(pack))
         inputs.files(fileTree('src/main/assets') { exclude 'audio/**' })

@@ -63,6 +63,7 @@ release/
 *.apks
 /toli-voice-*.zip
 /dictionary-data.zip
+/toli-base-*.zip
 app/src/main/assets/audio/
 app/src/main/assets/dictionary.json
 

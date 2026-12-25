@@ -4,9 +4,8 @@ set -eu
 cd "$(dirname "$0")/.."
 out=release/local-audit
 mkdir -p "$out"
-./gradlew :app:assembleDebug :app:buildVoicePack "$@"
+./gradlew :app:assembleDebug "$@"
 cp app/build/outputs/apk/debug/app-debug.apk "$out/toli-full.apk"
-cp app/build/outputs/voice/toli-voice-v1.zip "$out/"
 cp "${TOLI_VOICE_V2:-app/build/outputs/voice/toli-voice-v2.zip}" "$out/toli-voice-v2.zip"
 ./gradlew --project-cache-dir .gradle/lite-project -Plite :app:assembleDebug "$@"
 cp app/build/lite/outputs/apk/debug/app-debug.apk "$out/toli-lite.apk"
@@ -20,7 +19,7 @@ with ZipFile('toli-voice-v2.zip') as pack:
     expected = {'assets/' + entry.filename: (entry.file_size, entry.CRC) for entry in pack.infolist()}
 
 with Path('SHA256SUMS').open('w') as output:
-    for name in ('toli-full.apk', 'toli-lite.apk', 'toli-voice-v1.zip', 'toli-voice-v2.zip'):
+    for name in ('toli-full.apk', 'toli-lite.apk', 'toli-voice-v2.zip'):
         with ZipFile(name) as archive:
             if name.endswith('.apk'):
                 lite = name == 'toli-lite.apk'

@@ -1,37 +1,72 @@
-"""Restore the versioned offline data Release asset into a source checkout."""
-import argparse,hashlib,json,re,shutil,tempfile,zipfile
+"""Restore a verified text baseline without touching existing audio or local edits."""
+import argparse
+import hashlib
+import json
+import os
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
+import tempfile
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / "app/src/main/assets"
+
+
 def digest(path):
- h=hashlib.sha256()
- with path.open('rb') as f:
-  for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
- return h.hexdigest()
-def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('archive',type=Path);a=p.parse_args()
- manifest=json.loads((ROOT/'data/manifest.json').read_text())
- if digest(a.archive)!=manifest['archive_sha256']:raise ValueError('Data archive checksum mismatch')
- assets=ROOT/'app/src/main/assets';assets.mkdir(parents=True,exist_ok=True)
- with tempfile.TemporaryDirectory(prefix='data-stage-',dir=assets) as tmp:
-  stage=Path(tmp)
-  with zipfile.ZipFile(a.archive) as z:
-   names=z.namelist()
-   if len(names)!=len(set(names)):raise ValueError('Duplicate archive paths')
-   if len(names)!=manifest['audio_files']+1:raise ValueError('Unexpected file count')
-   for info in z.infolist():
-    name=info.filename
-    if name!='dictionary.json' and not re.fullmatch(r'audio/[a-f0-9]{64}\.(mp3|wav|m4a|ogg)',name):raise ValueError('Unexpected archive path')
-    if info.file_size>(100*1024*1024 if name=='dictionary.json' else 20*1024*1024):raise ValueError('Oversized member')
-    dest=stage/name;dest.parent.mkdir(parents=True,exist_ok=True)
-    with z.open(info) as src,dest.open('wb') as dst:shutil.copyfileobj(src,dst)
-    expected=manifest['dictionary_sha256'] if name=='dictionary.json' else dest.stem
-    if digest(dest)!=expected:raise ValueError('File checksum mismatch: '+name)
-  rows=json.loads((stage/'dictionary.json').read_text())
-  if len(rows)!=manifest['entries']:raise ValueError('Wrong entry count')
-  for row in rows:
-   if row.get('audio_file') and not (stage/'audio'/row['audio_file']).is_file():raise ValueError('Missing audio reference')
-  (assets/'audio').mkdir(exist_ok=True)
-  for source in (stage/'audio').iterdir():source.replace(assets/'audio'/source.name)
-  (stage/'dictionary.json').replace(assets/'dictionary.json')
- print('Restored',manifest['entries'],'entries and',manifest['audio_entries'],'entries with offline audio.')
-if __name__=='__main__':main()
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def verify_input(assets, manifest):
+    path = assets / "dictionary.json"
+    actual = digest(path)
+    if actual == manifest["source_dictionary_sha256"]:
+        return  # Original lab input. All overlays are applied from scratch.
+    if actual != manifest["dictionary_sha256"]:
+        raise ValueError("Unrecognized dictionary.json. See docs/building.md for the pinned base.")
+    for name, expected in manifest["merged_inputs"].items():
+        if digest(assets / name) != expected:
+            raise ValueError(f"{name} changed since the snapshot. Rebuild from the lab source "
+                             "or restore from the v1.6.0 full APK in a clean checkout.")
+
+
+def restore(archive, assets, manifest):
+    # The signed full APK also contains the original pre-merge source for maintainers.
+    source = archive.suffix.lower() == ".apk"
+    name = "assets/dictionary.json" if source else "dictionary.json"
+    key = "source_dictionary_sha256" if source else "dictionary_sha256"
+    if not source and (archive.stat().st_size != manifest["archive_bytes"] or
+                       digest(archive) != manifest["archive_sha256"]):
+        raise ValueError("Base ZIP checksum mismatch. See data/manifest.json.")
+    with ZipFile(archive) as z:
+        if z.namelist().count(name) != 1 or (not source and len(z.infolist()) != 1):
+            raise ValueError("Unexpected dictionary archive contents")
+        if z.getinfo(name).file_size > 100 * 1024 * 1024:
+            raise ValueError("Dictionary too large")
+        data = z.read(name)
+    if hashlib.sha256(data).hexdigest() != manifest[key]:
+        raise ValueError("Dictionary checksum mismatch")
+    rows = json.loads(data)
+    if not source and (len(rows) != manifest["entries"] or
+                       sum(bool(r.get("audio_file")) for r in rows) != manifest["audio_entries"]):
+        raise ValueError("Dictionary inventory mismatch")
+    assets.mkdir(parents=True, exist_ok=True)
+    target = assets / "dictionary.json"
+    with tempfile.TemporaryDirectory(dir=assets) as tmp:
+        stage = Path(tmp) / target.name
+        stage.write_bytes(data)
+        try:
+            os.link(stage, target)
+        except FileExistsError:
+            if digest(target) != manifest[key]:
+                raise FileExistsError("Existing dictionary differs. Use a fresh checkout.") from None
+    print(f"Verified {len(rows)} base records. Audio is supplied separately.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    args = parser.parse_args()
+    restore(args.archive, ASSETS, json.loads((ROOT / "data/manifest.json").read_bytes()))

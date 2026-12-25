@@ -1,6 +1,6 @@
 # 双版本离线构建与验证
 
-下文构建命令生成本地调试包。维护者可按[签名说明](signing.md)另行生成两个签名轮换的 Release 包。v1.3.0 两个版本均使用 versionCode 20。对外发布前需核实分发授权。
+下文构建命令生成本地调试包。维护者可按[签名说明](signing.md)另行生成两个签名轮换的 Release 包。v1.6.0 两个版本均使用 versionCode 23。对外发布前需核实分发授权。
 
 ## 安装方式
 
@@ -17,7 +17,7 @@
 
 ## 构建
 
-恢复 README 中的原始数据并配置 JDK 21、Android 35 和 Python 3.9+。项目根目录运行以下命令，已有本地 Gradle 缓存时可以加 `--offline`。
+按[源码构建指南](building.md)恢复基础包并配置 JDK 21、Android 35 和 Python 3.9+。项目根目录运行以下命令，已有本地 Gradle 缓存时可以加 `--offline`。
 
 ```sh
 # 已下载官方 v2 包时指定其路径，使用绝对路径，无需解压
@@ -25,16 +25,17 @@ export TOLI_VOICE_V2=/path/to/toli-voice-v2.zip
 tools/build_distributions.sh
 ```
 
-四个产物及 `SHA256SUMS` 位于 `release/local-audit/`，重复运行会替换该目录中同名的测试产物。脚本逐项比对全量版与 v2 包的录音路径、字节数、CRC，并检查两种 APK 的原始 JSON 和 SQLite 文件。单独构建时使用以下命令，独立的 Gradle 缓存防止跨版本清理输出。
+两个 APK、v2 语音包及 `SHA256SUMS` 位于 `release/local-audit/`，重复运行会替换该目录中同名的测试产物。脚本逐项比对全量版与 v2 包的录音路径、字节数、CRC，并检查两种 APK 的基础 JSON 和 SQLite 文件。单独构建时使用以下命令，独立的 Gradle 缓存防止跨版本清理输出。
 
 ```sh
 ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
 ./gradlew --project-cache-dir .gradle/lite-project -Plite :app:assembleDebug :app:assembleDebugAndroidTest
+# 可选，仅限已有完整原始 MP3 的维护者，常规构建跳过
 ./gradlew :app:buildVoicePack :app:buildVoicePackV2
 ```
 
 - 默认 APK 路径为 `app/build/outputs/apk/debug/app-debug.apk`。轻量 APK 路径为 `app/build/lite/outputs/apk/debug/app-debug.apk`。
-- 轻量构建只需要已恢复的原始词库和 Git 中的源文件。临时资产树排除录音和原始 JSON，在 SQLite 副本上删除四个可再生索引并压实。首次启动先校验副本，再于事务中创建索引，成功后才启用。全量版沿用预建索引。
+- 轻量构建只需要已恢复的基础词库和 Git 中的源文件。临时资产树排除录音和基础 JSON，在 SQLite 副本上删除四个可再生索引并压实。首次启动先校验副本，再于事务中创建索引，成功后才启用。全量版沿用预建索引。
 - 语音包的文件名、排列、日期及存储方式固定。打包逐文件核对内容散列，检查成品库的每个引用。整包大小、文件数和 SHA-256 由 [voice-v1.json](../data/voice-v1.json) 和 [voice-v2.json](../data/voice-v2.json) 分别固定，编译进 APK。换一套录音时需要明确更新语音包版本及校验信息。
 - 导入流写入私有临时文件，超过预期字节数立即终止。匹配完整 SHA-256 后才打开 ZIP 检查条目数量，再原子替换。播放时只提取单条录音。导出时直接流式读取，避免为导出再缓存整套录音。
 
