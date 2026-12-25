@@ -8859,5 +8859,14 @@
     "to": "санжгануур",
     "source": "https://mongoltoli.mn/dictionary/detail/76711",
     "note": "Batch 132 西里尔拼写校正 (санжигнуур→санжгануур)：对齐 MongolToli #76711 及同根动词 санжганах。"
+  },
+  {
+    "id": "entry-a1-supplement-a1-195-1",
+    "mongolian": "᠊ᠳᠤᠭᠠᠷ / ᠊ᠳᠦᠭᠡᠷ",
+    "transliteration": "-duGar / -dUger",
+    "from": "-дугаар\nдугаар\n-дүгээр\nдүгээр",
+    "to": "-дугаар\n-дүгээр",
+    "source": "User-confirmed cleanup, 2026-12-25",
+    "note": "Batch 142：-duGar / -dUger 属回鹘蒙文后缀词条，西里尔只保留带连字符的后缀形式"
   }
 ]

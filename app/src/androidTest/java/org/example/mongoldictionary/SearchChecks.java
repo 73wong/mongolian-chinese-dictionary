@@ -27,6 +27,12 @@ public final class SearchChecks {
   for(String q:new String[]{"-dUger","\u2011dUger","dUger","-duGar","\u2011duGar","duGar","\u2011дүгээр"})check(SearchRules.matches(ordinal,q,0,0,false,true));
   check(!SearchRules.matches(new JSONObject().put("transliteration","uu"),"UU",2,1,false,false));
   check(SearchRules.matches(new JSONObject().put("transliteration","aci/2"),"aci/2",2,1,false,false));
+  check(SearchRules.matches(new JSONObject().put("transliteration","aci/2"),"aci",2,1,false,false));
+  JSONObject boro=new JSONObject().put("transliteration","boro /1");
+  check(SearchRules.matches(boro,"boro",2,1,false,false));
+  check(SearchRules.matches(boro,"boro /1",2,1,false,false));
+  JSONObject qori=new JSONObject().put("transliteration","qori(n) /1");
+  for(String q:new String[]{"qori","qorin","qori(n)","qori(n) /1"})check(SearchRules.matches(qori,q,2,1,false,false));
 
   JSONObject r=new JSONObject().put("mongolian","ᠬᠡᠷᠡᠭ\u202fᠢᠶᠡᠨ").put("transliteration","kereg bolqu").put("pronunciation_extra","хэрэг\nөөр").put("definition","发生事情");
   String[][] pairs={{"morin","murin"},{"kOl","gUl"},{"kereg","gereg"},{"tala","dala"}};
@@ -58,5 +64,36 @@ public final class SearchChecks {
   check(SearchRules.matches(new JSONObject().put("mongolian","ᠹᠷᠣᠨᠲ"),"ᠹᠷᠣᠨᠲ\u180b",1,1,false));
   check(SearchRules.matches(new JSONObject().put("mongolian","ᠨᠠᠢ\u180dᠮᠠᠨ"),"ᠨᠠᠢᠮᠠᠨ",1,1,false));
   check(SearchRules.matches(new JSONObject().put("mongolian","ᠥ"),"ᠥ\u180c",1,1,false));
+
+  // Example-sentence search parity: resolved_definition drops stale replaced text, transliteration matches examples, and scope=1 contains finds Mongolian examples.
+  JSONObject ex=new JSONObject()
+      .put("mongolian","ᠬᠦᠴᠦ(᠊ᠨ)")
+      .put("transliteration","kUcU(n)")
+      .put("definition","①力：ᠪᠦᠯᠬᠦᠮᠳᠡᠯ ᠪᠣᠯ ᠬᠦᠴᠦ ᠶᠤᠮ 团结就是力量")
+      .put("resolved_definition","①力：ᠮᠥᠩᠬᠡ ᠲᠩᠷᠢ\u202fᠶᠢᠨ ᠬᠦᠴᠦᠨ\u202fᠳᠦᠷ 长生天气力里");
+  check(!SearchRules.matches(ex,"团结就是力量",0,3,false,true));
+  check(SearchRules.matches(ex,"长生天气力里",0,3,false,true));
+  check(SearchRules.matches(ex,"mOngke tngri",0,3,false,true));
+  check(SearchRules.matches(ex,"kUcUn-dUr",2,3,false,true));
+  check(SearchRules.matches(ex,"tngri yin",0,3,false,true));
+  check(SearchRules.matches(ex,"ᠲᠩᠷᠢ ᠶᠢᠨ",1,3,false,false));
+  String exDef=ex.optString("resolved_definition");
+  int[] mLat=SearchRules.findDefinitionMatch(exDef,"kUcUn-dUr",2,false,true);
+  check(mLat!=null&&exDef.substring(mLat[0],mLat[1]).equals("ᠬᠦᠴᠦᠨ\u202fᠳᠦᠷ"));
+  int[] mZh=SearchRules.findDefinitionMatch(exDef,"长生天气力里",0,false,true);
+  check(mZh!=null&&exDef.substring(mZh[0],mZh[1]).equals("长生天气力里"));
+  int[] mMon=SearchRules.findDefinitionMatch(exDef,"ᠲᠩᠷᠢ ᠶᠢᠨ",1,false,false);
+  check(mMon!=null&&exDef.substring(mMon[0],mMon[1]).equals("ᠲᠩᠷᠢ\u202fᠶᠢᠨ"));
+
+  check(SearchRules.matches(new JSONObject().put("transliteration","aU'To'"),"aüto",2,1,false,false));
+  check(SearchRules.matches(new JSONObject().put("transliteration","anaTomi"),"anatomi",2,1,false,false));
+  check(SearchRules.matches(new JSONObject().put("transliteration","lEKCi"),"lēkci",2,1,false,false));
+  check(SearchRules.matches(new JSONObject().put("transliteration","cen_e"),"cene",2,1,false,false));
+  check(SearchRules.matches(new JSONObject().put("transliteration","la / le"),"la",2,1,false,false));
+  check(SearchRules.matches(new JSONObject().put("transliteration","la / le"),"le",2,1,false,false));
+  check(SearchRules.matches(new JSONObject().put("transliteration","la～le"),"la",2,1,false,false));
+  check(SearchRules.matches(new JSONObject().put("mongolian","᠊ᠳᠤᠭᠠᠷ / ᠊ᠳᠦᠭᠡᠷ"),"᠊ᠳᠤᠭᠠᠷ",1,1,false,false));
+  check(SearchRules.matches(new JSONObject().put("pronunciation_extra","хэрэгцээ(н)"),"хэрэгцээн",3,1,false,false));
+  check(SearchRules.matches(new JSONObject().put("pronunciation_extra","морь(морин)"),"морин",3,1,false,false));
  }
 }

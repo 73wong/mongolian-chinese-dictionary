@@ -17,10 +17,68 @@ _SENSE_RE = re.compile(r'[①-⑳]|〔[^〕]+〕')
 _TAG_PAREN_RE = re.compile(r'〈[^〉]+〉|\([^)]*\)')
 _GLOSS_SPLIT_RE = re.compile(r'[：。；（]')
 _REF_MARK_RE = re.compile(r'[⇒→＝]')
+_HOMOGRAPH_SUFFIX_RE = re.compile(r'\s*/\d+$')
+_DISPLAY_MARKER_TRANS = str.maketrans({'D': 'd', 'T': 't', 'K': 'k', 'C': 'c', "'": '', '`': '', '*': ''})
+_CYR_PAREN_RE = re.compile(r'^([^()]+?)\(([^()]+)\)$')
+_MONGOL_SPAN_RE = re.compile(r'[\u1820-\u18AA\u180B-\u180F\u180E\u202F\u200C\u200D ]+')
+_MONGOL_MAP = {
+    '\u1820': 'a', '\u1821': 'e', '\u1822': 'i',
+    '\u1823': 'o', '\u1824': 'u', '\u1825': 'O', '\u1826': 'U', '\u1827': 'E',
+    '\u1828': 'n', '\u1829': 'ng', '\u182a': 'b', '\u182b': 'p',
+    '\u182e': 'm', '\u182f': 'l', '\u1830': 's', '\u1831': 'S',
+    '\u1832': 't', '\u1833': 'd', '\u1834': 'c', '\u1835': 'j',
+    '\u1836': 'y', '\u1837': 'r', '\u1838': 'w',
+    '\u1839': 'f', '\u183a': 'K', '\u183b': 'C', '\u183c': 'c', '\u183d': 'z',
+    '\u183e': 'H', '\u183f': 'R', '\u1840': 'lh', '\u1841': 'zh', '\u1842': 'ch',
+}
 def prepare(s):
     stripped = s.translate(_HYPHEN_TRANS).translate(_MONGOL_CTRL_TRANS).strip(_STRIP_CHARS)
     return stripped if stripped.isascii() else unicodedata.normalize('NFC', stripped)
 def fuzzy(s): return s.translate(_FUZZY_TRANS)
+def _mon_word_to_latin(word):
+    has_masc = any(c in '\u1820\u1823\u1824' for c in word)
+    has_fem = any(c in '\u1821\u1825\u1826' for c in word)
+    front = has_fem and not has_masc
+    out = []
+    for c in word:
+        if c == '\u182c':
+            out.append('k' if front else 'q')
+        elif c == '\u182d':
+            out.append('g' if front else 'G')
+        else:
+            mapped = _MONGOL_MAP.get(c)
+            if mapped:
+                out.append(mapped)
+    return ''.join(out)
+def example_translit_variants(text):
+    if not text:
+        return []
+    forms = []
+    for span in _MONGOL_SPAN_RE.findall(text):
+        if not any('\u1820' <= c <= '\u18AA' for c in span):
+            continue
+        parts = re.split(r'([ \u202f]+)', span.strip())
+        dash_parts, space_parts = [], []
+        for part in parts:
+            if not part:
+                continue
+            if '\u202f' in part:
+                dash_parts.append('-')
+                space_parts.append(' ')
+            elif ' ' in part:
+                dash_parts.append(' ')
+                space_parts.append(' ')
+            else:
+                tr = _mon_word_to_latin(part)
+                dash_parts.append(tr)
+                space_parts.append(tr)
+        s_dash = ''.join(dash_parts).strip()
+        s_space = ''.join(space_parts).strip()
+        if s_dash:
+            forms.append(s_dash)
+        if s_space and s_space != s_dash:
+            forms.append(s_space)
+    return list(dict.fromkeys(forms))
 OPTIONAL_N = '(᠊ᠨ)'
 
 def with_n(row, overrides):
@@ -37,25 +95,69 @@ def with_n(row, overrides):
     return base.replace('᠎', '') + 'ᠨ'
 
 def search_variants(value,field,display='',nasal=''):
-    if field == 1 and nasal:
-        return list(dict.fromkeys((value, value.removesuffix(OPTIONAL_N), nasal)))
-    # Mirror SearchRules.fieldVariants. Keep the source searchable and exclude examples
-    # and usage notes from the short Chinese terms used for exact/prefix matches.
-    if field==4 and display and ('〈蒙古国〉' in display or (not _REF_MARK_RE.search(value) and prepare(display)!=value)):
-        display=prepare(display)
-        forms=dict.fromkeys((value,display))
-        for sense in _SENSE_RE.split(display):
-            gloss=_GLOSS_SPLIT_RE.split(_TAG_PAREN_RE.sub('',sense),1)[0]
-            for term in gloss.split('，'):
-                if term.strip():forms[term.strip()]=None
-        return list(forms)
-    if field==3:return value.split('\n')
+    if field == 1:
+        if nasal:
+            return list(dict.fromkeys((value, value.removesuffix(OPTIONAL_N), nasal)))
+        if ' / ' in value:
+            return list(dict.fromkeys([value] + [p.strip() for p in value.split(' / ') if p.strip()]))
+        return [value]
+    # Mirror SearchRules.fieldVariants. Index effective definition (drop overridden stale definition
+    # when !redirect), plus a space-normalized copy for example phrases containing NNBSP.
+    if field==4:
+        is_redir = bool(_REF_MARK_RE.search(value))
+        has_mn_sense = '〈蒙古国〉' in display
+        if display and (has_mn_sense or (not is_redir and prepare(display) != value)):
+            eff = prepare(display)
+            forms = dict.fromkeys((value, eff) if has_mn_sense else (eff,))
+            if '\u202f' in eff:
+                forms[eff.replace('\u202f', ' ')] = None
+            for sense in _SENSE_RE.split(eff):
+                gloss = _GLOSS_SPLIT_RE.split(_TAG_PAREN_RE.sub('', sense), 1)[0]
+                for term in gloss.split('，'):
+                    if term.strip():
+                        forms[term.strip()] = None
+            return list(forms)
+        if '\u202f' in value:
+            return [value, value.replace('\u202f', ' ')]
+        return [value]
+    if field==3:
+        forms=[]
+        for line in value.split('\n'):
+            forms.append(line)
+            m = _CYR_PAREN_RE.match(line.strip())
+            if m:
+                before, inner = m.group(1), m.group(2).strip()
+                spaced = bool(before) and before[-1].isspace()
+                stem = before.strip()
+                if stem:
+                    forms.append(stem)
+                if inner:
+                    forms.append(inner if (spaced or len(inner) >= 3) else (stem + inner))
+        return list(dict.fromkeys(forms))
     if field!=2:return [value]
     forms=[]
-    for form in value.split(' / '):
-        for item in (form,form[1:]) if form.startswith('-') and len(form)>1 else (form,):
-            forms.append(item)
-            if item.endswith('(n)') and len(item)>3:forms.extend([item[:-3],item[:-3]+'n'])
+    for raw_form in value.split(' / '):
+        split_tilde = raw_form.split('～') if '～' in raw_form else (raw_form,)
+        parts = [raw_form, *(p for p in split_tilde if p)] if len(split_tilde) > 1 else [raw_form]
+        for form in parts:
+            base=_HOMOGRAPH_SUFFIX_RE.sub('',form)
+            candidates=(form,) if base==form else (form,base)
+            for cand in candidates:
+                for item in (cand,cand[1:]) if cand.startswith('-') and len(cand)>1 else (cand,):
+                    forms.append(item)
+                    if item.endswith('(n)') and len(item)>3:
+                        expanded = [item, item[:-3], item[:-3]+'n']
+                    else:
+                        expanded = [item]
+                    for exp in expanded:
+                        forms.append(exp)
+                        clean = exp.translate(_DISPLAY_MARKER_TRANS)
+                        if clean and clean != exp:
+                            forms.append(clean)
+                        if '_' in exp:
+                            forms.append(exp.replace('_', ''))
+                        if '_' in clean and clean != exp:
+                            forms.append(clean.replace('_', ''))
     return list(dict.fromkeys(forms))
 def build():
     _, preflight_errors, preflight_lines = preflight_summary(ASSETS, verify_java=False, show_all=False)
@@ -134,7 +236,10 @@ def build():
                 v+=' / '+prepare(r['transliteration_aliases'])
             for n in search_variants(v,field,resolved_disp,nasal_key):
                 c=n.lower();db.execute('INSERT INTO search_values VALUES(?,?,?,?,?,?)',(pos,field,n,c,fuzzy(n) if field==2 else None,fuzzy(c) if field==2 else None))
-    for col in ['n','c','f','fc']:db.execute(f'CREATE INDEX search_{col} ON search_values({col},field,pos)' + (' WHERE field=2' if col in ['f','fc'] else ''))
+        eff_def = prepare(resolved_disp) if (resolved_disp and ('〈蒙古国〉' in resolved_disp or not _REF_MARK_RE.search(r.get('definition','')))) else prepare(r.get('definition',''))
+        for n in example_translit_variants(eff_def):
+            c=n.lower();db.execute('INSERT INTO search_values VALUES(?,?,?,?,?,?)',(pos,5,n,c,fuzzy(n),fuzzy(c)))
+    for col in ['n','c','f','fc']:db.execute(f'CREATE INDEX search_{col} ON search_values({col},field,pos)' + (' WHERE field IN (2, 5)' if col in ['f','fc'] else ''))
     db.commit();db.close();temp.replace(target)
     digest=hashlib.sha256(target.read_bytes()).hexdigest();(ASSETS/'dictionary-db-version.txt').write_text(digest+'\n')
     print(f'Built {len(rows)} entries, {target.stat().st_size} bytes, sha256 {digest}')

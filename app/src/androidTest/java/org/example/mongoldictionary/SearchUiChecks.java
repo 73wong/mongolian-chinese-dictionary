@@ -129,7 +129,9 @@ final class SearchUiChecks {
             ui(i,()->{
                 bounds(a.root);
                 screenshot(a,a.getWindow().getDecorView(),"search-filter-zh.png");
-                check("mong\u0263ol · 整词".contentEquals(((TextView)field(a.results,"activeSummaryText")).getText()),"Morphing trigger pill mismatch");
+                check("mong\u0263ol · 整词".contentEquals(((TextView)field(a.results,"activeSummaryText")).getText()),"Status row filter chip mismatch");
+                View triggerIcon=(View)field(a.results,"filterTriggerIcon");
+                check(triggerIcon.getWidth()==UiTheme.dp(a,20) && triggerIcon.getHeight()==UiTheme.dp(a,20),"Filter icon must remain fixed 20dp");
                 SearchFilterSheet sheet=(SearchFilterSheet)field(a.results,"filterDrawer");
                 SearchFilterSheet.SegmentedSliderBar scopeBar=(SearchFilterSheet.SegmentedSliderBar)field(sheet,"scopeBar");
                 SearchFilterSheet.SegmentedSliderBar matchBar=(SearchFilterSheet.SegmentedSliderBar)field(sheet,"matchBar");
@@ -159,8 +161,37 @@ final class SearchUiChecks {
                 click(drawer,"全部");
                 check((Integer)field(a.results,"scope")==0 && (Integer)field(a.results,"matchMode")==3,"Returning to All did not reset matchMode to 3");
                 check(shownText(drawer,"整词")==null,"All scope should collapse match bar");
-                check(((View)field(a.results,"activeSummaryText")).getVisibility()==View.GONE,"Morphing button did not collapse back to icon-only on defaults");
+                check(((View)field(a.results,"activeSummaryText")).getVisibility()==View.GONE,"Status filter label did not collapse back on defaults");
+                clickDesc(drawer,"传统蒙古文");
+                check(((View)field(a.results,"filterDot")).getVisibility()==View.VISIBLE,"Filter dot indicator missing");
+                clickDesc(a.root,"清除筛选");
+                check((Integer)field(a.results,"scope")==0 && (Integer)field(a.results,"matchMode")==3,"Clear chip did not reset scope/matchMode");
+                check(((View)field(a.results,"filterDot")).getVisibility()==View.GONE && ((View)field(a.results,"activeFilterChip")).getVisibility()==View.GONE,"Clear chip did not hide indicator/chip");
                 clickDesc(a.root,"搜索筛选");
+                ((EditText)field(a.results,"search")).setText("kUcUn-dUr");
+            });
+            NavigationChecks.await(i,()->shownContains(a.root,"长生天气力里")!=null);
+            ui(i,()->{
+                ListView lv=(ListView)field(a.results,"list");
+                lv.performItemClick(lv.getChildAt(0),0,0);
+            });
+            NavigationChecks.await(i,()->a.details);
+            settle(i);
+            ui(i,()->{
+                VerticalTextView defView=null;
+                java.util.ArrayDeque<View> q=new java.util.ArrayDeque<>();
+                q.add(a.root);
+                while(!q.isEmpty()){
+                    View v=q.poll();
+                    if(v instanceof VerticalTextView && ((VerticalTextView)v).getHighlightX()>=0f){defView=(VerticalTextView)v;break;}
+                    if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int c=0;c<g.getChildCount();c++)q.add(g.getChildAt(c));}
+                }
+                check(defView!=null,"Detail screen must highlight matched example span");
+                a.onBackPressed();
+            });
+            NavigationChecks.await(i,()->!a.details);
+            ui(i,()->{
+                ((EditText)field(a.results,"search")).setText("");
                 prefs.edit().putString("language","en").commit();
                 call(a,"home");
                 clickDesc(a.root,"Search filters");

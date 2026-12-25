@@ -46,6 +46,8 @@ public final class VerticalTextView extends View {
     private boolean centerVertically;
     private boolean interactive = true;
     private final boolean useVertPunct;
+    private int highlightStart = -1, highlightEnd = -1;
+    private Paint searchHighlightPaint;
 
     static final class Piece {
         final String text;
@@ -248,6 +250,25 @@ public final class VerticalTextView extends View {
         this.minTrimHeight = minHeightDp * getResources().getDisplayMetrics().density;
         requestLayout();
         return this;
+    }
+
+    /** Highlights a matched source character range [start, end) inside the vertical view. */
+    public VerticalTextView highlightRange(int start, int end) {
+        this.highlightStart = start;
+        this.highlightEnd = end;
+        invalidate();
+        return this;
+    }
+
+    /** Returns the left X coordinate of the first highlighted piece, or -1 if none. */
+    public float getHighlightX() {
+        if (highlightStart < 0 || highlightEnd <= highlightStart) return -1f;
+        for (Piece p : pieces) {
+            if (p.text.trim().isEmpty()) continue;
+            int pEnd = p.start + p.text.length();
+            if (p.start < highlightEnd && pEnd > highlightStart) return p.x + offsetX();
+        }
+        return -1f;
     }
 
     public float getContentWidth() {
@@ -762,6 +783,42 @@ public final class VerticalTextView extends View {
         boolean clipped = canvas.getClipBounds(drawClip);
         float dx = offsetX();
         float dy = offsetY();
+        if (highlightStart >= 0 && highlightEnd > highlightStart) {
+            float density = getResources().getDisplayMetrics().density;
+            float hlPadX = 3f * density;
+            float hlPadY = 2f * density;
+            float hlRadius = 5.5f * density;
+            if (searchHighlightPaint == null) {
+                searchHighlightPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                searchHighlightPaint.setColor(UiTheme.colors(getContext()).MATCH_HIGHLIGHT);
+            }
+            float segL = 0f, segT = 0f, segR = 0f, segB = 0f;
+            boolean hasSeg = false;
+            for (Piece piece : pieces) {
+                if (piece.text.trim().isEmpty()) continue;
+                boolean hit = piece.start < highlightEnd && (piece.start + piece.text.length()) > highlightStart;
+                if (!hit) continue;
+                float px = piece.x + dx;
+                float py = piece.y + dy;
+                float pr = px + piece.breadth;
+                float pb = py + piece.advance;
+                // Merge adjacent highlighted tokens in the same vertical column into one seamless pill.
+                if (hasSeg && Math.abs(px - segL) < textSizePx * 0.6f && py >= segT && (py - segB) < textSizePx * 0.6f) {
+                    segL = Math.min(segL, px);
+                    segR = Math.max(segR, pr);
+                    segB = Math.max(segB, pb);
+                } else {
+                    if (hasSeg && (!clipped || (segR + hlPadX >= drawClip.left && segL - hlPadX <= drawClip.right))) {
+                        canvas.drawRoundRect(segL - hlPadX, segT - hlPadY, segR + hlPadX, segB + hlPadY, hlRadius, hlRadius, searchHighlightPaint);
+                    }
+                    segL = px; segT = py; segR = pr; segB = pb;
+                    hasSeg = true;
+                }
+            }
+            if (hasSeg && (!clipped || (segR + hlPadX >= drawClip.left && segL - hlPadX <= drawClip.right))) {
+                canvas.drawRoundRect(segL - hlPadX, segT - hlPadY, segR + hlPadX, segB + hlPadY, hlRadius, hlRadius, searchHighlightPaint);
+            }
+        }
         for (Piece piece : pieces) {
             if (piece.text.trim().isEmpty()) continue;
             float px = piece.x + dx;

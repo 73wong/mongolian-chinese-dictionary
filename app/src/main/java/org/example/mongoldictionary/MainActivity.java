@@ -230,6 +230,8 @@ public class MainActivity extends Activity {
 
     @Override public void onBackPressed() {
         if (VerticalSelection.dismiss(this)) return;
+        if (!details && !settingsOpen && results.isDrawerOpen()) { results.closeDrawer(); return; }
+        if (!details && !settingsOpen && results.isFavoritesOnly()) { results.exitFavorites(); return; }
         if (settingsOpen) closeSettings();
         else if (details) home();
         else if (results.searching) { hideKeyboard(); results.searching = false; home(); }

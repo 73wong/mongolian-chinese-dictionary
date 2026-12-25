@@ -29,8 +29,10 @@ final class DetailScreen extends DictionaryScreen {
         updateDetailStar(starBtn, e);
         starBtn.setOnClickListener(v -> {
             String k = key(e);
-            if (!host.favorites.remove(k)) host.favorites.add(k);
+            boolean added = !host.favorites.remove(k);
+            if (added) host.favorites.add(k);
             host.prefs.edit().putStringSet("entries", new HashSet<>(host.favorites)).apply();
+            SearchFilterSheet.hapticToggle(starBtn, added);
             updateDetailStar(starBtn, e);
         });
         LinearLayout.LayoutParams starLp = new LinearLayout.LayoutParams(dp(40), dp(40));
@@ -101,6 +103,7 @@ final class DetailScreen extends DictionaryScreen {
         sheetCard.setOrientation(LinearLayout.HORIZONTAL);
         sheetCard.setBaselineAligned(false);
         sheetCard.setPadding(dp(12), dp(14), dp(14), dp(16));
+        UiTheme.animateEnter(sheetCard);
 
         if (headMon != null) {
             FrameLayout leftRail = new FrameLayout(host);
@@ -154,7 +157,10 @@ final class DetailScreen extends DictionaryScreen {
             audioBtn.setFocusable(true);
             host.audio.styleDetailAudioButton(audioBtn, hasAudio, false);
             if (hasAudio) {
-                audioBtn.setOnClickListener(v -> host.audio.toggleEntryAudio(e, audioBtn, true));
+                audioBtn.setOnClickListener(v -> {
+                    v.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK);
+                    host.audio.toggleEntryAudio(e, audioBtn, true);
+                });
             } else {
                 audioBtn.setOnClickListener(v -> host.settingsPage());
             }
@@ -217,10 +223,25 @@ final class DetailScreen extends DictionaryScreen {
         final VerticalTextView defView = new VerticalTextView(host, field(e, "definition"), 20, defHeightDp, true)
                 .setTrimHeight(96)
                 .annotate(e);
+        String activeQuery = host.results == null ? "" : host.results.currentQuery();
+        if (!activeQuery.trim().isEmpty()) {
+            int[] hit = SearchRules.findDefinitionMatch(
+                    defView.source,
+                    activeQuery,
+                    host.results.currentScope(),
+                    host.results.currentIgnoreCase(),
+                    host.results.currentFuzzy()
+            );
+            if (hit != null) defView.highlightRange(hit[0], hit[1]);
+        }
         panel.addView(defView, new ViewGroup.LayoutParams(-2, -2));
         panel.post(() -> {
             if (defView.getContentWidth() > panel.getWidth() - dp(4)) {
                 swipeHint.setVisibility(View.VISIBLE);
+            }
+            float hlX = defView.getHighlightX();
+            if (hlX >= 0f) {
+                panel.scrollTo(Math.max(0, Math.round(hlX - panel.getWidth() * 0.3f)), 0);
             }
         });
         rightCol.addView(panel, new LinearLayout.LayoutParams(-1, -2));

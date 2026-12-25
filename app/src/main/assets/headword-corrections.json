@@ -4432,9 +4432,10 @@
     "original_mongolian": "‍ᠤᠤ",
     "original_transliteration": "uu",
     "mongolian": "ᠤᠤ",
-    "transliteration": "uu",
+    "transliteration": "uu / UU",
     "confirmed_by": "user",
-    "confirmed_date": "2026-12-24"
+    "confirmed_date": "2026-12-24",
+    "note": "Batch 134: interjection uu takes both masculine and feminine vowel harmony (uu / UU)"
   },
   {
     "id": "entry-4732844d-055b-5da9-a901-0324a5aa1968",
@@ -4914,5 +4915,15 @@
     "confirmed_date": "2026-12-24",
     "source": "Batch 127 方向 A（转写标点残余勘误）",
     "note": "清除转写末尾多余撇号 Sa /2' → Sa /2"
+  },
+  {
+    "id": "entry-87484696-f288-5792-b7aa-2cdcdbcc7304",
+    "original_mongolian": "ᠯᠠ",
+    "original_transliteration": "la～le",
+    "mongolian": "ᠯᠠ",
+    "transliteration": "la / le",
+    "confirmed_by": "user",
+    "confirmed_date": "2026-12-25",
+    "note": "Batch 135: unify remaining ～ dual transliteration la～le -> la / le consistent with uu / UU and -duGar / -dUger"
   }
 ]

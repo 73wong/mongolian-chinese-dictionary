@@ -83,6 +83,25 @@ final class OptionalNChecks {
             check((pos2.x - s3.x) > (s2.x - s1.x), "Expected wider gap before new POS section");
             screenshot(host, host.getWindow().getDecorView(), "numu-layout-detail.png");
         });
+
+        List<JSONObject> boroExact = db.search("boro", 2, 1, false, false, Collections.emptySet(), false, () -> false);
+        boolean hasBoro1 = false, hasBoro2 = false;
+        for (JSONObject row : boroExact) {
+            String tr = row.optString("transliteration");
+            if ("boro /1".equals(tr)) hasBoro1 = true;
+            if ("boro /2".equals(tr)) hasBoro2 = true;
+        }
+        check(hasBoro1 && hasBoro2, "Exact search for boro must return boro /1 and boro /2");
+
+        JSONObject uu = db.byId().get("entry-48cf945e-4077-5bda-a9fa-e9443ef2cfc8");
+        check(uu != null, "Missing exclamatory uu entry");
+        ui(instrumentation, () -> host.detailScreen.detail(uu));
+        ui(instrumentation, () -> {
+            check(text(host.root, "uu / \u00FC\u00FC") != null, "Exclamatory uu must show dual transliteration");
+            check(text(host.root, "\u0443\u0443, \u04AF\u04AF") != null, "Exclamatory uu must show dual Cyrillic");
+            check(text(host.root, "[\u028A\u02D0], [u\u02D0]") != null, "Exclamatory uu must show dual IPA");
+            screenshot(host, host.getWindow().getDecorView(), "uu-detail.png");
+        });
     }
 
     private static VerticalTextView findDefinitionView(View v) {

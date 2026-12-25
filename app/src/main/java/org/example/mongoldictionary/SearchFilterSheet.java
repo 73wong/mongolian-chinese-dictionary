@@ -63,8 +63,10 @@ final class SearchFilterSheet {
 
         root = new LinearLayout(owner);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(10), dp(10), dp(10), dp(10));
-        root.setBackground(UiTheme.card(owner, UiTheme.colors(owner).SURFACE, UiTheme.colors(owner).BORDER, UiTheme.RADIUS_CARD));
+        root.setPadding(dp(12), dp(12), dp(12), dp(10));
+        root.setBackground(UiTheme.cardStroke(owner, UiTheme.colors(owner).SURFACE, UiTheme.colors(owner).BORDER, 0.75f, UiTheme.RADIUS_CARD));
+        root.setElevation(UiTheme.dpFloat(owner, 2f));
+        root.setClipToOutline(true);
 
         // 1. Scope sliding bar: 全部 | ᠮᠣᠩᠭᠣᠯ (vertical) | mongɣol/mongGol | монгол
         scopeBar = new SegmentedSliderBar(owner, 11, 3);
@@ -75,7 +77,7 @@ final class SearchFilterSheet {
         mongolSeg.setMinimumHeight(dp(44));
         mongolSeg.setPadding(0, dp(2), 0, dp(2));
         mongolSeg.setContentDescription(tr("传统蒙古文"));
-        VerticalWordView mongolGlyph = new VerticalWordView(owner, "\u182e\u1823\u1829\u182d\u1823\u182f", 13.5f, UiTheme.colors(owner).INK_SECONDARY);
+        VerticalWordView mongolGlyph = new VerticalWordView(owner, "\u182e\u1823\u1829\u182d\u1823\u182f", 19.5f, UiTheme.colors(owner).INK_SECONDARY);
         mongolSeg.addView(mongolGlyph, new LinearLayout.LayoutParams(-2, -2));
         scopeBar.addSegment(mongolSeg, new LinearLayout.LayoutParams(0, dp(44), 0.9f), 1, (idx, fromDrag) -> onScopePicked(idx, fromDrag));
 
@@ -87,7 +89,7 @@ final class SearchFilterSheet {
         // 2. Match sliding bar (shown only for single-script searches): 包含 | 开头 | 整词 | 结尾
         LinearLayout modeWrap = new LinearLayout(owner);
         modeWrap.setOrientation(LinearLayout.VERTICAL);
-        matchBar = new SegmentedSliderBar(owner, 11, 3);
+        matchBar = new SegmentedSliderBar(owner, 10, 3);
         String[] modeLabels = {"包含", "开头", "整词", "结尾"};
         for (int i = 0; i < modeLabels.length; i++) {
             final int segIndex = i;
@@ -111,26 +113,26 @@ final class SearchFilterSheet {
         LinearLayout trWrap = new LinearLayout(owner);
         trWrap.setOrientation(LinearLayout.VERTICAL);
         View divider = UiTheme.hairline(owner);
-        LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(-1, Math.max(1, dp(1)));
-        divLp.topMargin = dp(8);
-        divLp.bottomMargin = dp(4);
+        LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(-1, 1);
+        divLp.setMargins(dp(4), dp(10), dp(4), dp(6));
         trWrap.addView(divider, divLp);
 
         LinearLayout fuzzyRow = new LinearLayout(owner);
         fuzzyRow.setOrientation(LinearLayout.HORIZONTAL);
         fuzzyRow.setGravity(Gravity.CENTER_VERTICAL);
-        fuzzyRow.setMinimumHeight(dp(44));
-        fuzzyRow.setPadding(dp(4), dp(2), dp(4), dp(2));
-        fuzzyRow.setBackground(UiTheme.rippleGhost(owner, 8));
+        fuzzyRow.setMinimumHeight(dp(42));
+        fuzzyRow.setPadding(dp(6), dp(2), dp(4), dp(2));
+        fuzzyRow.setBackground(UiTheme.rippleGhost(owner, 9));
         fuzzyRow.setClickable(true);
         fuzzyRow.setFocusable(true);
 
         fuzzyLabel = new TextView(owner);
-        fuzzyLabel.setTextSize(13);
+        fuzzyLabel.setTextSize(14);
+        fuzzyLabel.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         fuzzyRow.addView(fuzzyLabel, new LinearLayout.LayoutParams(0, -2, 1));
 
         fuzzyToggle = new TogglePill(fuzzy, this::onFuzzyToggled);
-        LinearLayout.LayoutParams tLp = new LinearLayout.LayoutParams(dp(42), dp(24));
+        LinearLayout.LayoutParams tLp = new LinearLayout.LayoutParams(dp(46), dp(28));
         tLp.leftMargin = dp(10);
         fuzzyRow.addView(fuzzyToggle, tLp);
 
@@ -250,6 +252,7 @@ final class SearchFilterSheet {
             float density = getResources().getDisplayMetrics().density;
             float scaledDensity = getResources().getDisplayMetrics().scaledDensity;
             paint.setTypeface(DictionaryFont.get(context));
+            paint.setFakeBoldText(true);
             paint.setTextSize(sizeSp * scaledDensity);
             paint.setColor(color);
             paint.getTextBounds(word, 0, word.length(), bounds);
@@ -300,8 +303,10 @@ final class SearchFilterSheet {
         private final List<View> items = new ArrayList<>();
         private final List<OnPick> listeners = new ArrayList<>();
         private final Paint thumbPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint shadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint dividerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final RectF thumbRect = new RectF();
-        private final float thumbRadiusPx, minFlickVelocityPx;
+        private final float thumbRadiusPx, minFlickVelocityPx, shadowDyPx, dividerW, dividerInsetY;
         private final int touchSlop;
 
         private int selected = 0;
@@ -319,13 +324,21 @@ final class SearchFilterSheet {
         SegmentedSliderBar(Context context, int radiusDp, int padDp) {
             super(context);
             float density = getResources().getDisplayMetrics().density;
-            thumbRadiusPx = Math.max(6f, radiusDp - 3f) * density;
+            boolean dark = (context.getResources().getConfiguration().uiMode
+                & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+            thumbRadiusPx = Math.max(6f, radiusDp - 2f) * density;
             minFlickVelocityPx = 420f * density;
+            shadowDyPx = 1.25f * density;
+            dividerW = Math.max(1f, density);
+            dividerInsetY = 9f * density;
             touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
             int padPx = UiTheme.dp(context, padDp);
             setPadding(padPx, padPx, padPx, padPx);
-            setBackground(UiTheme.card(context, UiTheme.colors(context).BG, UiTheme.colors(context).BORDER, radiusDp));
-            thumbPaint.setColor(UiTheme.colors(context).SURFACE_ACTIVE);
+            setBackground(UiTheme.rounded(context, UiTheme.colors(context).SURFACE_SUBTLE, radiusDp));
+            thumbPaint.setColor(dark ? 0xFF636366 : UiTheme.colors(context).SURFACE);
+            shadowPaint.setColor(dark ? 0x33000000 : 0x1A000000);
+            dividerPaint.setColor(dark ? 0x2EFFFFFF : 0x1E000000);
 
             row = new LinearLayout(context);
             row.setOrientation(LinearLayout.HORIZONTAL);
@@ -359,7 +372,7 @@ final class SearchFilterSheet {
         private void updateLabelColors(int activeIndex) {
             if (highlighted == activeIndex) return;
             highlighted = activeIndex;
-            int activeFg = UiTheme.colors(getContext()).SURFACE;
+            int activeFg = UiTheme.colors(getContext()).INK;
             int idleFg = UiTheme.colors(getContext()).INK_SECONDARY;
             for (int i = 0; i < items.size(); i++) {
                 View v = items.get(i);
@@ -388,19 +401,33 @@ final class SearchFilterSheet {
         }
 
         @Override protected void dispatchDraw(Canvas canvas) {
-            if (thumbLeft >= 0f && thumbWidth > 0f && row.getHeight() > 0) {
-                float left = row.getLeft() + thumbLeft;
-                float top = row.getTop();
-                float right = left + thumbWidth;
-                float bottom = top + row.getHeight();
-                if (thumbScale < 0.999f) {
-                    float insetX = (right - left) * (1f - thumbScale) * 0.5f;
-                    float insetY = (bottom - top) * (1f - thumbScale) * 0.5f;
-                    thumbRect.set(left + insetX, top + insetY, right - insetX, bottom - insetY);
-                } else {
-                    thumbRect.set(left, top, right, bottom);
+            float rowLeft = row.getLeft();
+            float rowTop = row.getTop();
+            float rowH = row.getHeight();
+            float tl = rowLeft + thumbLeft;
+            float tr = tl + thumbWidth;
+            if (items.size() > 1 && rowH > dividerInsetY * 2) {
+                for (int i = 0; i < items.size() - 1; i++) {
+                    float x = rowLeft + items.get(i).getRight();
+                    if (thumbLeft >= 0f && x >= tl - 6f && x <= tr + 6f) continue;
+                    canvas.drawRoundRect(x - dividerW * 0.5f, rowTop + dividerInsetY, x + dividerW * 0.5f, rowTop + rowH - dividerInsetY, dividerW, dividerW, dividerPaint);
                 }
-                canvas.drawRoundRect(thumbRect, thumbRadiusPx * thumbScale, thumbRadiusPx * thumbScale, thumbPaint);
+            }
+            if (thumbLeft >= 0f && thumbWidth > 0f && rowH > 0) {
+                float top = rowTop;
+                float bottom = rowTop + rowH;
+                if (thumbScale < 0.999f) {
+                    float insetX = (tr - tl) * (1f - thumbScale) * 0.5f;
+                    float insetY = (bottom - top) * (1f - thumbScale) * 0.5f;
+                    thumbRect.set(tl + insetX, top + insetY, tr - insetX, bottom - insetY);
+                } else {
+                    thumbRect.set(tl, top, tr, bottom);
+                }
+                float r = thumbRadiusPx * thumbScale;
+                thumbRect.offset(0f, shadowDyPx);
+                canvas.drawRoundRect(thumbRect, r, r, shadowPaint);
+                thumbRect.offset(0f, -shadowDyPx);
+                canvas.drawRoundRect(thumbRect, r, r, thumbPaint);
             }
             super.dispatchDraw(canvas);
         }
@@ -723,18 +750,21 @@ final class SearchFilterSheet {
         @Override public CharSequence getAccessibilityClassName() { return "android.widget.Switch"; }
 
         @Override protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-            setMeasuredDimension(dp(42), dp(24));
+            setMeasuredDimension(dp(46), dp(28));
         }
 
         @Override protected void onDraw(Canvas canvas) {
             float w = getWidth(), h = getHeight(), r = h / 2f;
-            int trackOff = UiTheme.colors(owner).INK_FAINT;
+            float d = getResources().getDisplayMetrics().density;
+            int trackOff = UiTheme.colors(owner).BORDER;
             int trackOn = UiTheme.colors(owner).SURFACE_ACTIVE;
             paint.setColor((Integer) colorEval.evaluate(progress, trackOff, trackOn));
             canvas.drawRoundRect(0, 0, w, h, r, r, paint);
-            float pad = dp(3);
+            float pad = 2.5f * d;
             float thumbR = r - pad;
             float cx = r + (w - 2 * r) * progress;
+            paint.setColor(0x1E000000);
+            canvas.drawCircle(cx, r + d, thumbR, paint);
             paint.setColor(UiTheme.colors(owner).SURFACE);
             canvas.drawCircle(cx, r, thumbR, paint);
         }

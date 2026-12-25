@@ -23,23 +23,24 @@ final class UiTheme {
         final int BG, SURFACE, SURFACE_SUBTLE, SURFACE_ACTIVE;
         final int BORDER, BORDER_STRONG, HAIRLINE;
         final int INK, INK_BODY, INK_SECONDARY, INK_MUTED, INK_FAINT;
-        final int RIPPLE, RIPPLE_ON_DARK;
+        final int RIPPLE, RIPPLE_ON_DARK, MATCH_HIGHLIGHT;
 
         private Palette(boolean dark) {
             BG = dark ? 0xFF000000 : 0xFFF6F6F6;
-            SURFACE = dark ? 0xFF131313 : 0xFFFFFFFF;
-            SURFACE_SUBTLE = dark ? 0xFF242424 : 0xFFEDEDED;
+            SURFACE = dark ? 0xFF1C1C1E : 0xFFFFFFFF;
+            SURFACE_SUBTLE = dark ? 0xFF2C2C2E : 0xFFEFEFF0;
             SURFACE_ACTIVE = dark ? 0xFFFFFFFF : 0xFF111111;
-            BORDER = dark ? 0xFF393939 : 0xFFE2E2E2;
+            BORDER = dark ? 0xFF38383A : 0xFFE5E5EA;
             BORDER_STRONG = dark ? 0xFFFFFFFF : 0xFF111111;
-            HAIRLINE = dark ? 0xFF2D2D2D : 0xFFECECEC;
+            HAIRLINE = dark ? 0xFF2C2C2E : 0xFFE5E5EA;
             INK = dark ? 0xFFFFFFFF : 0xFF111111;
-            INK_BODY = dark ? 0xFFE3E3E3 : 0xFF333333;
-            INK_SECONDARY = dark ? 0xFFBBBBBB : 0xFF555555;
-            INK_MUTED = dark ? 0xFFA4A4A4 : 0xFF767676;
-            INK_FAINT = dark ? 0xFF888888 : 0xFFA8A8A8;
-            RIPPLE = dark ? 0x29FFFFFF : 0x16000000;
+            INK_BODY = dark ? 0xFFE5E5EA : 0xFF2C2C2E;
+            INK_SECONDARY = dark ? 0xFFAEAEB2 : 0xFF555555;
+            INK_MUTED = dark ? 0xFF8E8E93 : 0xFF767676;
+            INK_FAINT = dark ? 0xFF636366 : 0xFFAEAEB2;
+            RIPPLE = dark ? 0x29FFFFFF : 0x14000000;
             RIPPLE_ON_DARK = dark ? 0x26000000 : 0x29FFFFFF;
+            MATCH_HIGHLIGHT = dark ? 0xFF3A3A3C : 0xFFE5E5EA;
         }
     }
 
@@ -52,9 +53,17 @@ final class UiTheme {
                 == android.content.res.Configuration.UI_MODE_NIGHT_YES ? NIGHT : DAY;
     }
 
-    // Unified corner radii
-    static final int RADIUS_CARD = 12;
-    static final int RADIUS_SHEET = 20;
+    // Unified Apple-calibrated corner radii
+    static final int RADIUS_CARD = 14;
+    static final int RADIUS_SHEET = 22;
+
+    static void animateEnter(View view) {
+        if (view == null) return;
+        view.setAlpha(0.92f);
+        view.setTranslationY(dp(view.getContext(), 8));
+        view.animate().alpha(1f).translationY(0f).setDuration(170)
+                .setInterpolator(new android.view.animation.DecelerateInterpolator(2.0f)).start();
+    }
 
     private static Typeface serifFace;
 
