@@ -38,8 +38,20 @@ public final class PerformanceChecks {
   JSONObject legacy=new JSONObject(ids.get(revolution).toString()).put("transliteration_aliases","qobisqal / qubisqal～qobisqal");
   ids.put(revolution,legacy);
   first=new java.util.ArrayList<>(ids.values());
+  // Historical corrections for merged redirects must still match the surviving entry.
+  java.util.Map<String,String> redirects=new java.util.HashMap<>();
+  for(String[] pair:EntryAliases.PAIRS){
+   if(ids.containsKey(pair[0]) || !ids.containsKey(pair[1]) || redirects.put(pair[0],pair[1])!=null)
+    throw new AssertionError("Invalid bundled redirect: "+pair[0]+" -> "+pair[1]);
+  }
   for(int pass=0;pass<2;pass++){
-   for(JSONObject c:approved){JSONObject row=ids.get(c.getString("id"));if(row==null||!ReferenceDefinitions.text(row).equals(c.getString("definition")))throw new AssertionError("Review failed: "+c.optInt("review_number"));}
+   for(JSONObject c:approved){
+    String id=c.getString("id");
+    String target=redirects.getOrDefault(id,id);
+    JSONObject row=ids.get(target);
+    if(row==null||!ReferenceDefinitions.text(row).equals(c.getString("definition")))
+     throw new AssertionError("Review failed: "+id+" -> "+target+" pass="+pass);
+   }
    if(pass==0)ReferenceDefinitions.apply(context,first);
   }
   if(legacy.has("transliteration_aliases"))throw new AssertionError("Obsolete search aliases on import");

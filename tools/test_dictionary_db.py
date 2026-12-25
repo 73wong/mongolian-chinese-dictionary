@@ -61,7 +61,12 @@ class DictionaryDbTests(unittest.TestCase):
         finally:
             conn.close()
 
-        self.assertEqual(len(rows), 52936)
+        self.assertEqual(len(rows), 52937)
+        sky = rows['entry-supplement-144-koke-tngri']
+        self.assertEqual(sky['mongolian'], 'ᠬᠥᠬᠡ ᠲᠩᠷᠢ')
+        self.assertEqual(sky['transliteration'], 'kOke tngri')
+        self.assertEqual(sky['pronunciation_extra'], 'хөх тэнгэр')
+        self.assertEqual(sky['definition'], '〔名〕蓝天，青天：ᠮᠥᠩᠬᠡ ᠬᠥᠬᠡ ᠲᠩᠷᠢ 永恒的蓝天(蒙古族传统敬天用语)。')
         dual_tr = [r['transliteration'] for r in rows.values() if '～' in r.get('transliteration', '')]
         self.assertEqual(dual_tr, [])
         self.assertEqual(rows['entry-87484696-f288-5792-b7aa-2cdcdbcc7304']['transliteration'], 'la / le')

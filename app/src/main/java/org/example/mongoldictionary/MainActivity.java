@@ -234,7 +234,7 @@ public class MainActivity extends Activity {
         if (!details && !settingsOpen && results.isFavoritesOnly()) { results.exitFavorites(); return; }
         if (settingsOpen) closeSettings();
         else if (details) home();
-        else if (results.searching) { hideKeyboard(); results.searching = false; home(); }
+        else if (results.searching) results.exitSearch();
         else moveTaskToBack(true);
     }
     @Override public void onSaveInstanceState(Bundle out) {

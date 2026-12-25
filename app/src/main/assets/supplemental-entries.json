@@ -45,7 +45,7 @@
     "confirmed_date": "2026-11-17",
     "pronunciation_annotations": [
       {
-        "text": "ᠳᠤᠷᠠᠲᠠᠢ\u202fᠤᠤ?",
+        "text": "ᠳᠤᠷᠠᠲᠠᠢ ᠤᠤ?",
         "ipa": "[jʊː]"
       }
     ]
@@ -3836,5 +3836,17 @@
     "confirmed_by": "user",
     "confirmed_date": "2026-12-21",
     "definition_provenance": "Plural of ᠲᠠᠷᠢᠶᠠᠴᠢᠨ (entry-b9e67dce-5d70-542c-909e-cd270970be91)."
+  },
+  {
+    "id": "entry-supplement-144-koke-tngri",
+    "mongolian": "ᠬᠥᠬᠡ ᠲᠩᠷᠢ",
+    "transliteration": "kOke tngri",
+    "pronunciation": "xox təŋgə̆r",
+    "pronunciation_extra": "хөх тэнгэр",
+    "references": [],
+    "audio_urls": [],
+    "confirmed_date": "2026-12-25",
+    "definition_provenance": "Монгол хэлний их тайлбар толь 113812 (хөх тэнгэр), 93105 (мөнх хөх тэнгэр).",
+    "definition": "〔名〕蓝天，青天：ᠮᠥᠩᠬᠡ ᠬᠥᠬᠡ ᠲᠩᠷᠢ 永恒的蓝天(蒙古族传统敬天用语)。"
   }
 ]

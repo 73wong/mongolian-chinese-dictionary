@@ -24,7 +24,9 @@ final class HomeScreen extends DictionaryScreen {
     private EditText search;
     private TextView count;
     private ListView list;
-    private Button loadMoreButton;
+    private LinearLayout topBar;
+    private boolean moreAvailable;
+    private List<RowItem> boundItems;
     private LinearLayout favoritesChip, emptyFavoritesBox;
     private TextView emptyFavoritesMsg;
     private ImageView favoritesStar;
@@ -61,7 +63,17 @@ final class HomeScreen extends DictionaryScreen {
     private final java.util.concurrent.ExecutorService searchWorker = java.util.concurrent.Executors.newSingleThreadExecutor();
     private volatile int searchGeneration;
 
+    void exitSearch() {
+        host.hideKeyboard();
+        searching = false;
+        query = "";
+        resultPosition = resultTop = 0;
+        searchLimit = PAGE_SIZE;
+        host.home();
+    }
+
     void cancel() {
+        moreAvailable = false;
         searchGeneration++;
         searchHandler.removeCallbacksAndMessages(null);
     }
@@ -129,7 +141,7 @@ final class HomeScreen extends DictionaryScreen {
         host.settingsOpen = false;
         host.shell();
 
-        LinearLayout topBar = new LinearLayout(host);
+        topBar = new LinearLayout(host);
         topBar.setGravity(Gravity.CENTER_VERTICAL);
         host.root.addView(topBar, new LinearLayout.LayoutParams(-1, dp(48)));
         startupMenu = new ImageButton(host);
@@ -189,24 +201,31 @@ final class HomeScreen extends DictionaryScreen {
         title.setTypeface(UiTheme.serif(host));
         title.setPadding(0, dp(6), 0, dp(20));
         landing.addView(title);
-        landing.setVisibility(searching ? View.GONE : View.VISIBLE);
 
         // Architectural Flat Search Field
         final LinearLayout searchBar = new LinearLayout(host);
         searchBar.setGravity(Gravity.CENTER_VERTICAL);
         searchBar.setBackground(UiTheme.card(host, UiTheme.colors(host).SURFACE, UiTheme.colors(host).BORDER, UiTheme.RADIUS_CARD));
-        searchBar.setPadding(dp(14), 0, dp(4), 0);
+        searchBar.setPadding(0, 0, dp(4), 0);
         LinearLayout.LayoutParams sbLp = new LinearLayout.LayoutParams(-1, dp(52));
         sbLp.topMargin = dp(2);
         host.root.addView(searchBar, sbLp);
 
         ImageView searchIcon = new ImageView(host);
-        searchIcon.setImageResource(R.drawable.ic_search);
+        searchIcon.setScaleType(ImageView.ScaleType.CENTER);
         searchIcon.setColorFilter(UiTheme.colors(host).INK);
-        searchIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(dp(20), dp(20));
-        iconLp.rightMargin = dp(10);
-        searchBar.addView(searchIcon, iconLp);
+        searchBar.addView(searchIcon, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        Runnable updateSearchHeader = () -> {
+            landing.setVisibility(searching ? View.GONE : View.VISIBLE);
+            updateTopBar();
+            searchIcon.setImageResource(searching ? R.drawable.ic_back : R.drawable.ic_search);
+            searchIcon.setContentDescription(searching ? tr("返回") : null);
+            searchIcon.setBackground(searching ? UiTheme.rippleGhost(host, 20) : null);
+            searchIcon.setOnClickListener(searching ? v -> host.onBackPressed() : null);
+            searchIcon.setClickable(searching);
+            searchIcon.setFocusable(searching);
+        };
+        updateSearchHeader.run();
 
         search = new EditText(host);
         search.setSingleLine(true);
@@ -386,23 +405,21 @@ final class HomeScreen extends DictionaryScreen {
         saLp.topMargin = dp(12);
         emptyFavoritesBox.addView(searchAllBtn, saLp);
 
-        loadMoreButton = new Button(host);
-        loadMoreButton.setAllCaps(false);
-        loadMoreButton.setText(tr("加载更多结果"));
-        loadMoreButton.setTextSize(14);
-        loadMoreButton.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        loadMoreButton.setTextColor(UiTheme.colors(host).INK);
-        loadMoreButton.setBackground(UiTheme.ripplePill(host, UiTheme.colors(host).SURFACE, UiTheme.colors(host).BORDER_STRONG, UiTheme.RADIUS_CARD, false));
-        loadMoreButton.setStateListAnimator(null);
-        loadMoreButton.setVisibility(View.GONE);
-        loadMoreButton.setOnClickListener(v -> {
-            rememberScroll();
-            searchLimit += PAGE_SIZE;
-            refresh();
+        list.setOnScrollListener(new AbsListView.OnScrollListener() {
+            @Override public void onScrollStateChanged(AbsListView view, int state) {}
+
+            @Override public void onScroll(AbsListView view, int first, int shown, int total) {
+                if (view != list || !moreAvailable || shown == 0 || first + shown < total - 6) return;
+                // ListView can call onScroll while laying out. Schedule at most one next page.
+                moreAvailable = false;
+                int generation = searchGeneration;
+                searchHandler.post(() -> {
+                    if (generation != searchGeneration || view != list) return;
+                    searchLimit += PAGE_SIZE;
+                    refresh(true);
+                });
+            }
         });
-        LinearLayout.LayoutParams moreLp = new LinearLayout.LayoutParams(-1, dp(46));
-        moreLp.setMargins(0, dp(6), 0, dp(4));
-        host.root.addView(loadMoreButton, moreLp);
 
         list.setOnItemClickListener((parent, view, position, id) -> {
             rememberScroll();
@@ -414,9 +431,9 @@ final class HomeScreen extends DictionaryScreen {
             searchBar.setBackground(focus
                 ? UiTheme.cardStroke(host, UiTheme.colors(host).SURFACE, UiTheme.colors(host).BORDER_STRONG, 1.5f, UiTheme.RADIUS_CARD)
                 : UiTheme.card(host, UiTheme.colors(host).SURFACE, UiTheme.colors(host).BORDER, UiTheme.RADIUS_CARD));
-            if (focus) {
+            if (focus && !searching) {
                 searching = true;
-                landing.setVisibility(View.GONE);
+                updateSearchHeader.run();
             }
         });
         host.root.setFocusableInTouchMode(true);
@@ -439,6 +456,7 @@ final class HomeScreen extends DictionaryScreen {
     }
 
     private void saveSearchOptions() {
+        searchLimit = PAGE_SIZE;
         updateSearchHint();
         if (scope == 0) matchMode = 3;
         host.getSharedPreferences("ui", host.MODE_PRIVATE).edit()
@@ -519,7 +537,13 @@ final class HomeScreen extends DictionaryScreen {
         }
     }
 
+    private void updateTopBar() {
+        // Keep the active favorites scope visible until the user exits it.
+        topBar.setVisibility(searching && !onlyFavorites ? View.GONE : View.VISIBLE);
+    }
+
     private void updateFavoritesChip() {
+        updateTopBar();
         if (favoritesChip == null || favoritesStar == null || favoritesLabel == null) return;
         int fg = onlyFavorites ? UiTheme.colors(host).SURFACE : UiTheme.colors(host).INK_SECONDARY;
         favoritesStar.setImageResource(onlyFavorites ? R.drawable.ic_star_filled : R.drawable.ic_star_outline);
@@ -704,6 +728,9 @@ final class HomeScreen extends DictionaryScreen {
     private void bindList(List<JSONObject> rows, List<RowItem> items) {
         visible.clear();
         visible.addAll(rows);
+        boundItems = items;
+        final boolean compact = !query.trim().isEmpty();
+        list.setDividerHeight(dp(compact ? 5 : 8));
         list.setAdapter(new BaseAdapter() {
             @Override public int getCount() { return items.size(); }
             @Override public Object getItem(int pos) { return items.get(pos); }
@@ -713,7 +740,8 @@ final class HomeScreen extends DictionaryScreen {
                 if (convertView == null) {
                     LinearLayout card = new LinearLayout(host);
                     card.setOrientation(LinearLayout.VERTICAL);
-                    card.setPadding(dp(16), dp(13), dp(12), dp(13));
+                    int inset = dp(compact ? 8 : 13);
+                    card.setPadding(dp(16), inset, dp(12), inset);
                     card.setBackground(UiTheme.rippleCard(host, UiTheme.colors(host).SURFACE, UiTheme.colors(host).BORDER, UiTheme.RADIUS_CARD, false));
 
                     LinearLayout topRow = new LinearLayout(host);
@@ -763,7 +791,7 @@ final class HomeScreen extends DictionaryScreen {
                     h.definition = new HighlightTextView(host);
                     h.definition.setTextSize(14);
                     h.definition.setTextColor(UiTheme.colors(host).INK_BODY);
-                    h.definition.setLineSpacing(0, 1.34f);
+                    h.definition.setLineSpacing(0, compact ? 1.2f : 1.34f);
                     h.definition.setMaxLines(2);
                     h.definition.setEllipsize(TextUtils.TruncateAt.END);
                     h.definition.setPadding(0, dp(5), 0, 0);
@@ -775,7 +803,7 @@ final class HomeScreen extends DictionaryScreen {
                     h = (RowHolder) convertView.getTag();
                 }
 
-                final JSONObject entry = rows.get(pos);
+                final JSONObject entry = visible.get(pos);
                 RowItem item = items.get(pos);
 
                 String headText = item.mongolian.isEmpty() ? item.translit : (item.translit + "   " + item.mongolian);
@@ -825,7 +853,10 @@ final class HomeScreen extends DictionaryScreen {
         list.setSelectionFromTop(resultPosition, resultTop);
     }
 
-    void refresh() {
+    void refresh() { refresh(false); }
+
+    private void refresh(boolean append) {
+        moreAvailable = false;
         updateFavoritesChip();
         updateQuickFilterBar();
 
@@ -846,7 +877,6 @@ final class HomeScreen extends DictionaryScreen {
             lastRefreshQuery = null;
             visible.clear();
             list.setAdapter(null);
-            if (loadMoreButton != null) loadMoreButton.setVisibility(View.GONE);
             if (clearHistoryButton != null) clearHistoryButton.setVisibility(View.GONE);
             count.setText(tr("正在准备离线词库…"));
             return;
@@ -866,7 +896,6 @@ final class HomeScreen extends DictionaryScreen {
         if (requested.trim().isEmpty()) {
             if (emptyFavoritesBox != null) emptyFavoritesBox.setVisibility(View.GONE);
             if (list != null) list.setVisibility(View.VISIBLE);
-            if (loadMoreButton != null) loadMoreButton.setVisibility(View.GONE);
             if (starsOnly) {
                 if (clearHistoryButton != null) clearHistoryButton.setVisibility(View.GONE);
                 searchWorker.execute(() -> {
@@ -913,7 +942,9 @@ final class HomeScreen extends DictionaryScreen {
         }
 
         if (clearHistoryButton != null) clearHistoryButton.setVisibility(View.GONE);
-        count.setText("…");
+        if (!append) count.setText("…");
+        // The index returns a ranked prefix. Reuse rendered rows only while their IDs agree.
+        final List<JSONObject> previous = append ? new ArrayList<>(visible) : Collections.emptyList();
         searchHandler.postDelayed(() -> searchWorker.execute(() -> {
             long started = android.os.SystemClock.elapsedRealtime();
             List<JSONObject> matches = new ArrayList<>();
@@ -923,22 +954,26 @@ final class HomeScreen extends DictionaryScreen {
                 IndexedDictionary.SearchPage page = ((IndexedDictionary) snapshot).searchPage(
                     requested, selectedScope, selectedMode, folded, ambiguous, foldCyrillic, stars, starsOnly, limit, () -> generation != searchGeneration);
                 hasMore = page.hasMore;
-                for (JSONObject e : page.items) {
-                    if (generation != searchGeneration || Thread.currentThread().isInterrupted()) return;
-                    matches.add(e);
-                    items.add(buildRowItem(e, stars, requested, selectedScope, foldCase, ambiguous));
-                }
+                matches.addAll(page.items);
             } else {
                 for (JSONObject e : snapshot) {
                     if (generation != searchGeneration || Thread.currentThread().isInterrupted()) return;
                     if ((!starsOnly || stars.contains(key(e))) && SearchRules.matches(e, requested, selectedScope, selectedMode, folded, ambiguous, foldCyrillic)) {
                         if (matches.size() >= limit) { hasMore = true; break; }
                         matches.add(e);
-                        items.add(buildRowItem(e, stars, requested, selectedScope, foldCase, ambiguous));
                     }
                 }
             }
-            final boolean more = hasMore;
+            boolean samePrefix = append && matches.size() >= previous.size();
+            for (int i = 0; samePrefix && i < previous.size(); i++) {
+                samePrefix = key(previous.get(i)).equals(key(matches.get(i)));
+            }
+            final int reused = samePrefix ? previous.size() : 0;
+            for (int i = reused; i < matches.size(); i++) {
+                if (generation != searchGeneration || Thread.currentThread().isInterrupted()) return;
+                items.add(buildRowItem(matches.get(i), stars, requested, selectedScope, foldCase, ambiguous));
+            }
+            final boolean more = hasMore && matches.size() > reused;
             android.util.Log.i("DictionaryPerf", "search_ms=" + (android.os.SystemClock.elapsedRealtime() - started) + " count=" + matches.size() + " more=" + more);
             host.runOnUiThread(() -> {
                 if (generation != searchGeneration || host.isFinishing() || host.isDestroyed()) return;
@@ -953,10 +988,16 @@ final class HomeScreen extends DictionaryScreen {
                 }
                 if (list != null) list.setVisibility(showFavEmpty ? View.GONE : View.VISIBLE);
                 count.setText(matches.isEmpty() ? tr("没有匹配词条。") : (more ? matches.size() + "+" : matches.size()) + tr(" 条结果"));
-                if (loadMoreButton != null) loadMoreButton.setVisibility(more ? View.VISIBLE : View.GONE);
-                bindList(matches, items);
+                if (reused > 0) {
+                    visible.addAll(matches.subList(reused, matches.size()));
+                    boundItems.addAll(items);
+                    ((BaseAdapter) list.getAdapter()).notifyDataSetChanged();
+                } else {
+                    bindList(matches, items);
+                }
+                moreAvailable = more;
             });
-        }), 120);
+        }), append ? 0 : 120);
     }
 
 }

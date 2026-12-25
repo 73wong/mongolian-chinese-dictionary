@@ -13,9 +13,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
 import android.widget.FrameLayout;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 
 /** Swiss International Monochrome design system: calibrated achromatic grays, deep carbon ink, crisp hairlines. */
 final class UiTheme {
@@ -147,33 +147,18 @@ final class UiTheme {
         return line;
     }
 
-    /** Unified Swiss top-bar back control with vector chevron, aligned flush to content margin. */
-    static LinearLayout backButton(Context context, String label, Runnable onClick) {
-        LinearLayout btn = new LinearLayout(context);
-        btn.setOrientation(LinearLayout.HORIZONTAL);
-        btn.setGravity(Gravity.CENTER_VERTICAL);
-        btn.setMinimumHeight(dp(context, 44));
-        btn.setPadding(dp(context, 2), 0, dp(context, 12), 0);
-        btn.setBackground(rippleGhost(context, 10));
-        btn.setClickable(true);
+    /** Keep the chevron near the leading edge and the full former label area tappable. */
+    static ImageButton backButton(Context context, String label, Runnable onClick) {
+        ImageButton btn = new ImageButton(context, null, 0);
+        btn.setLayoutParams(new LinearLayout.LayoutParams(dp(context, 72), dp(context, 48)));
+        btn.setImageResource(R.drawable.ic_back);
+        btn.setColorFilter(colors(context).INK);
+        btn.setScaleType(ImageView.ScaleType.CENTER);
+        btn.setContentDescription(label);
+        btn.setBackground(rippleGhost(context, 12));
+        btn.setPaddingRelative(0, 0, dp(context, 40), 0);
         btn.setFocusable(true);
         btn.setOnClickListener(v -> onClick.run());
-
-        ImageView icon = new ImageView(context);
-        icon.setImageResource(R.drawable.ic_back);
-        icon.setColorFilter(UiTheme.colors(context).INK);
-        icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        LinearLayout.LayoutParams iLp = new LinearLayout.LayoutParams(dp(context, 20), dp(context, 20));
-        iLp.rightMargin = dp(context, 4);
-        btn.addView(icon, iLp);
-
-        TextView text = new TextView(context);
-        text.setText(label);
-        text.setTextSize(15);
-        text.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        text.setTextColor(colors(context).INK);
-        btn.addView(text);
-
         return btn;
     }
 

@@ -9,9 +9,9 @@ import java.util.*;
 import java.util.zip.*;
 
 public final class ImportChecks {
-    // Base rows after legacy and optional-n merges, plus every supplemental ID.
+    // Count the original source rows before redirects are merged.
     static int bundledCount(Context app) throws Exception {
-        return 52749 + StorageScaleChecks.supplemental(app);
+        return 53_712 - EntryAliases.PAIRS.length + StorageScaleChecks.supplemental(app);
     }
     static void require(boolean condition,String message){if(!condition)throw new AssertionError(message);}
     static byte[] zip(String csv, String path,byte[] audio) throws Exception {

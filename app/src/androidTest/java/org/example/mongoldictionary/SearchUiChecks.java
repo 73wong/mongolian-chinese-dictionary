@@ -54,6 +54,40 @@ final class SearchUiChecks {
     static void screenshot(Activity a,View view,String name)throws Exception{check(view.getWidth()>0&&view.getHeight()>0,"Unlaid-out screenshot");Bitmap image=Bitmap.createBitmap(view.getWidth(),view.getHeight(),Bitmap.Config.ARGB_8888);view.draw(new Canvas(image));try(java.io.FileOutputStream out=a.openFileOutput(name,0)){image.compress(Bitmap.CompressFormat.PNG,100,out);}image.recycle();}
     static void settle(Instrumentation i)throws Exception{android.os.SystemClock.sleep(260);i.waitForIdleSync();}
     static void bounds(View v){if(v.getVisibility()!=View.VISIBLE)return;if(v instanceof TextView && v.isClickable()){TextView t=(TextView)v;check(t.getHeight()>=40*v.getResources().getDisplayMetrics().density,"Small tap target: "+t.getText()+" height="+t.getHeight()+" density="+v.getResources().getDisplayMetrics().density);if(t.getLayout()!=null)check(t.getLayout().getHeight()<=t.getHeight()-t.getCompoundPaddingTop()-t.getCompoundPaddingBottom(),"Clipped button: "+t.getText());}if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int n=0;n<g.getChildCount();n++)bounds(g.getChildAt(n));}}
+    private static void checkPaging(Instrumentation i, MainActivity a) throws Exception {
+        ui(i, () -> {
+            EditText search = (EditText) field(a.results, "search");
+            search.requestFocus();
+            search.setText("a");
+            check(!a.results.startupMenu.isShown(), "Header still occupies search space");
+        });
+        NavigationChecks.await(i, () -> ((List<?>) field(a.results, "visible")).size() == 200);
+        ui(i, () -> ((ListView) field(a.results, "list")).setSelection(199));
+        NavigationChecks.await(i, () -> ((List<?>) field(a.results, "visible")).size() > 200);
+        ui(i, () -> {
+            ListView list = (ListView) field(a.results, "list");
+            check(list.getFirstVisiblePosition() > 150, "Pagination lost scroll position");
+            Set<String> ids = new HashSet<>();
+            for (Object row : (List<?>) field(a.results, "visible")) {
+                check(ids.add(((org.json.JSONObject) row).getString("id")), "Duplicate paged result");
+            }
+            check(ids.size() == list.getCount(), "Adapter out of sync");
+            list.setSelection(list.getCount() - 1);
+        });
+        ui(i, () -> ((EditText) field(a.results, "search")).setText("苹果"));
+        NavigationChecks.await(i, () -> !((List<?>) field(a.results, "visible")).isEmpty());
+        ui(i, () -> {
+            check((Integer) field(a.results, "searchLimit") == 200, "New query retained page limit");
+            check(((ListView) field(a.results, "list")).getFirstVisiblePosition() == 0, "New query retained offset");
+            check(((List<?>) field(a.results, "visible")).stream().anyMatch(row ->
+                    "entry-2ed02c3e-eafd-5984-9c14-15c81b94d9fd".equals(((org.json.JSONObject) row).optString("id"))),
+                    "Stale page replaced the new query");
+            clickDesc(a.root, "返回");
+            check(!a.results.searching && a.results.currentQuery().isEmpty(), "Search exit left a query");
+        });
+        NavigationChecks.await(i, () -> a.results.startupMenu.isShown());
+    }
+
     static String run(Instrumentation i)throws Exception{
         SharedPreferences prefs=i.getTargetContext().getSharedPreferences("ui",0);Map<String,?> before=new HashMap<>(prefs.getAll());MainActivity[] host={null};
         try{
@@ -84,13 +118,16 @@ final class SearchUiChecks {
             });
             ui(i,()->((EditText)field(a.results,"search")).setText("ХЯТАД"));
             NavigationChecks.await(i,()->!((List<?>)field(a.results,"visible")).isEmpty());
+            checkPaging(i, a);
             ui(i,()->{
                 ((EditText)field(a.results,"search")).setText("");
                 screenshot(a,a.getWindow().getDecorView(),"search-home-zh.png");
                 bounds(a.root);
                 a.results.startupMenu.performClick();
                 check(text(a.root,"输入与转写指南")!=null,"Guide missing in settings");
-                a.closeSettings();
+                check(desc(a.root,"返回") instanceof ImageButton && shownText(a.root,"返回")==null,
+                        "Settings back control must be an accessible icon");
+                clickDesc(a.root,"返回");
             });
             ui(i,()->{
                 EditText search=(EditText)field(a.results,"search");
@@ -187,7 +224,9 @@ final class SearchUiChecks {
                     if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int c=0;c<g.getChildCount();c++)q.add(g.getChildAt(c));}
                 }
                 check(defView!=null,"Detail screen must highlight matched example span");
-                a.onBackPressed();
+                check(desc(a.root,"返回") instanceof ImageButton && shownText(a.root,"返回")==null,
+                        "Detail back control must be an accessible icon");
+                clickDesc(a.root,"返回");
             });
             NavigationChecks.await(i,()->!a.details);
             ui(i,()->{

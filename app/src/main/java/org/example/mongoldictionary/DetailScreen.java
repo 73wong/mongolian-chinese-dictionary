@@ -210,9 +210,9 @@ final class DetailScreen extends DictionaryScreen {
         defTitle.setTextColor(UiTheme.colors(host).INK_MUTED);
         defHeader.addView(defTitle, new LinearLayout.LayoutParams(0, -2, 1));
         final TextView swipeHint = new TextView(host);
-        swipeHint.setText(UiText.language(host).equals("en") ? "Swipe →" : "左右滑动 →");
-        swipeHint.setTextSize(11);
-        swipeHint.setTextColor(UiTheme.colors(host).INK_MUTED);
+        swipeHint.setTextSize(12);
+        swipeHint.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        swipeHint.setTextColor(UiTheme.colors(host).INK_SECONDARY);
         swipeHint.setVisibility(View.GONE);
         defHeader.addView(swipeHint);
         rightCol.addView(defHeader, new LinearLayout.LayoutParams(-1, -2));
@@ -235,10 +235,19 @@ final class DetailScreen extends DictionaryScreen {
             if (hit != null) defView.highlightRange(hit[0], hit[1]);
         }
         panel.addView(defView, new ViewGroup.LayoutParams(-2, -2));
+        String forward = tr("← 左滑查看更多");
+        String backward = tr("右滑查看前文 →");
+        String both = tr("← 左右滑动 →");
+        Runnable updateHint = () -> {
+            boolean next = panel.canScrollHorizontally(1);
+            boolean prev = panel.canScrollHorizontally(-1);
+            swipeHint.setVisibility(next || prev ? View.VISIBLE : View.GONE);
+            String hint = next ? (prev ? both : forward) : backward;
+            if (!hint.contentEquals(swipeHint.getText())) swipeHint.setText(hint);
+        };
+        panel.setOnScrollChangeListener((v, x, y, oldX, oldY) -> updateHint.run());
+        panel.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> updateHint.run());
         panel.post(() -> {
-            if (defView.getContentWidth() > panel.getWidth() - dp(4)) {
-                swipeHint.setVisibility(View.VISIBLE);
-            }
             float hlX = defView.getHighlightX();
             if (hlX >= 0f) {
                 panel.scrollTo(Math.max(0, Math.round(hlX - panel.getWidth() * 0.3f)), 0);
